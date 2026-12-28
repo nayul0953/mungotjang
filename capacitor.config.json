@@ -1,0 +1,9 @@
+{
+  "appId": "com.mungotjang.app",
+  "appName": "멍옷장",
+  "webDir": "www",
+  "backgroundColor": "#fff8ee",
+  "android": {
+    "allowMixedContent": false
+  }
+}

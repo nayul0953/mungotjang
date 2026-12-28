@@ -1,0 +1,15 @@
+# 의존성 / 빌드 결과물
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+
+# 서명 키(절대 깃허브에 올리지 마세요!)
+*.keystore
+*.jks

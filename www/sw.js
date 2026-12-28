@@ -1,0 +1,151 @@
+/*
+ * 멍옷장 서비스워커 (오프라인 캐시)
+ * ------------------------------------------------------------
+ * 앱을 처음 한 번 열면 www 안의 모든 파일(HTML·PNG 79장·아이콘)을
+ * 폰(브라우저)에 저장해 두었다가, 인터넷이 없어도 앱이 열리게 합니다.
+ *
+ * ★ www 안의 파일을 고쳤을 때는 아래 CACHE_VERSION 의 숫자를
+ *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
+ *   옛 버전 대신 새 버전을 다시 받아 갑니다.
+ */
+const CACHE_VERSION = 'v1';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
+
+/* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './ball-red.png',
+  './bori-blink-raincoat-scarf.png',
+  './bori-blink.png',
+  './bori-combo-t01-h02-sniff.png',
+  './bori-combo-t01-h02.png',
+  './bori-sit-blink-raincoat-scarf.png',
+  './bori-sit-raincoat-scarf.png',
+  './bori-sit.png',
+  './bori-sleep-raincoat-scarf.png',
+  './bori-sleep.png',
+  './bori-sniff-overalls-scarf.png',
+  './bori-sniff-raincoat-scarf.png',
+  './bori-sniff-vest-scarf.png',
+  './bori-sniff.png',
+  './bori-wear-bandana.png',
+  './bori-wear-overalls-scarf.png',
+  './bori-wear-overalls.png',
+  './bori-wear-padding.png',
+  './bori-wear-raincoat-scarf.png',
+  './bori-wear-raincoat.png',
+  './bori-wear-scarf.png',
+  './bori-wear-vest-bandana.png',
+  './bori-wear-vest-scarf.png',
+  './bori-wear-vest.png',
+  './boutique-sheet-bori.png',
+  './boutique-sheet-cheese.png',
+  './boutique-sheet-dubu.png',
+  './boutique-sheet-kkami.png',
+  './cheese-blink.png',
+  './cheese-sleep.png',
+  './cheese-sniff-raincoat.png',
+  './cheese-sniff.png',
+  './cheese-wear-bandana.png',
+  './cheese-wear-overalls.png',
+  './cheese-wear-padding.png',
+  './cheese-wear-raincoat.png',
+  './cheese-wear-scarf.png',
+  './cheese-wear-vest.png',
+  './decor-frame.png',
+  './decor-lamp.png',
+  './decor-plant.png',
+  './dish-kibble.png',
+  './dubu-blink.png',
+  './dubu-sniff-raincoat.png',
+  './dubu-sniff.png',
+  './dubu-wear-bandana.png',
+  './dubu-wear-overalls.png',
+  './dubu-wear-padding.png',
+  './dubu-wear-raincoat.png',
+  './dubu-wear-scarf.png',
+  './dubu-wear-vest.png',
+  './kkami-blink.png',
+  './kkami-sleep-raincoat-scarf.png',
+  './kkami-sleep.png',
+  './kkami-sniff-raincoat-scarf.png',
+  './kkami-sniff-raincoat.png',
+  './kkami-sniff.png',
+  './kkami-wear-bandana.png',
+  './kkami-wear-overalls.png',
+  './kkami-wear-padding.png',
+  './kkami-wear-raincoat-scarf.png',
+  './kkami-wear-raincoat.png',
+  './kkami-wear-scarf.png',
+  './kkami-wear-vest.png',
+  './park-bg.png',
+  './pet-bori.png',
+  './pet-cheese.png',
+  './pet-dubu.png',
+  './pet-kkami.png',
+  './room-bg.png',
+  './rug-mint.png',
+  './rug-pink.png',
+  './sniff-sheet-bori.png',
+  './sniff-sheet-cheese.png',
+  './sniff-sheet-dubu.png',
+  './sniff-sheet-kkami.png',
+  './sofa-mustard.png',
+  './sofa-navy.png',
+  './treat-snack.png',
+];
+
+/* 설치: 모든 파일을 캐시에 저장하고 바로 새 버전으로 전환 */
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+/* 활성화: 예전 버전 캐시(mungotjang-v0 등)는 지우기 */
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key.startsWith('mungotjang-') && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+/* 요청 처리: 캐시에 있으면 캐시에서 바로 응답(오프라인 OK),
+   없으면 인터넷에서 받아와 캐시에 저장 */
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;   // 외부 사이트 요청은 건드리지 않음
+
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
+          if (request.mode === 'navigate') return caches.match('./index.html');
+          return new Response('', { status: 504, statusText: 'Offline' });
+        });
+    })
+  );
+});
