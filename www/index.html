@@ -60,7 +60,8 @@ html, body {
   background: var(--linen);
   color: var(--ink);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden;
+  /* v14: overflow-x: hidden은 scroll container를 만들어 position: sticky(상점 카테고리 탭)를 깨뜨릴 수 있어 clip으로! */
+  overflow-x: clip;
 }
 
 body {
@@ -680,15 +681,18 @@ body {
   50% { transform: translateY(3px) rotate(10deg); }
   75% { transform: translateY(5px) rotate(16deg); }
 }
+/* v14: 전용 킁킁 도트가 없는 기본 옷(체크 조끼·패딩·목도리·손수건 등)은 고개를 푹 숙이는
+   14° 딥 모션으로 28px 산책 화면에서도 킁킁이 또렷하게 보여요 */
 @keyframes sniffNod {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  30% { transform: translateY(2px) rotate(8deg); }
-  60% { transform: translateY(1px) rotate(3deg); }
-  80% { transform: translateY(3px) rotate(11deg); }
+  30% { transform: translateY(3px) rotate(14deg); }
+  60% { transform: translateY(1px) rotate(5deg); }
+  80% { transform: translateY(3px) rotate(13deg); }
 }
+/* 전용 킁킁 스프라이트(멜빵바지·조합·부티크 시트)는 이미 고개를 숙인 그림이라 살짝만 끄덕여요 */
 @keyframes sniffGentle {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(2px) scaleY(0.95); }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(2px) rotate(2.5deg); }
 }
 @keyframes breathe {
   0%, 100% { transform: scaleY(1) translateY(0); }
@@ -704,7 +708,7 @@ body {
 }
 .sniff-gentle {
   transform-origin: center bottom;
-  animation: sniffNod 0.5s ease-in-out infinite;
+  animation: sniffGentle 0.5s ease-in-out infinite;
 }
 /* 부티크 실제 도트 입은 펫도 소파에서 앉기/웅크려 자기 자세가 되도록! */
 .boutique-sit {
@@ -729,6 +733,187 @@ body {
   transform: translateX(-50%);
   transition: left 1.15s ease-in-out, bottom 1.15s ease-in-out;
   z-index: 3;
+}
+
+/* v14: 열린 공원 (온라인 산책) */
+.walk-mode-bar {
+  display: flex;
+  gap: 6px;
+  background: #f3e8d7;
+  border: 2px solid #e2d1b9;
+  border-radius: 999px;
+  padding: 4px;
+  margin: 0 0 10px;
+}
+.walk-mode-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b5140;
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  line-height: 1.1;
+  padding: 6px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.walk-mode-btn.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 0 #d9c4a5, 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+.walk-mode-btn[data-mode="park"].active {
+  background: #e7f2ea;
+  color: #2f5e54;
+  box-shadow: 0 2px 0 #b9d4bf, 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+.walk-mode-count {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7a5a1e;
+  background: #fff3d6;
+  border: 1px solid #e6c98f;
+  border-radius: 999px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.park-visitors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.park-visitor {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  transform: translateX(-50%);
+  transition: left 1.15s ease-in-out, bottom 1.15s ease-in-out;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 2;
+}
+.park-visitor-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.park-visitor-name {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  transform: translateX(-50%);
+  font-family: 'Jua', sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1.5px solid #6b4e37;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.park-visitor-bubble,
+.park-my-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+  display: none;
+  font-family: 'Jua', sans-serif;
+  font-size: 11px;
+  line-height: 1.1;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: #fffdf9;
+  border: 1.5px solid #6b4e37;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  z-index: 5;
+  animation: parkBubblePop 0.18s ease-out;
+}
+.park-visitor-bubble.show,
+.park-my-bubble.show {
+  display: block;
+}
+@keyframes parkBubblePop {
+  0% { transform: translateX(-50%) translateY(4px) scale(0.88); opacity: 0; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+.park-greetings {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+.park-greetings.show {
+  display: flex;
+}
+.park-greet-btn {
+  min-height: 36px;
+  border: 1.5px solid #b9d4bf;
+  border-radius: 999px;
+  background: #f3faf4;
+  color: #2f5e54;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.park-greet-btn:active {
+  background: #dcefe1;
+  transform: scale(0.96);
+}
+.park-visitor-overlay {
+  z-index: 1250;
+}
+.park-visitor-card {
+  max-width: 320px;
+  border-color: #b9d4bf;
+  background: #fffaf2;
+}
+.park-visitor-card .result-title {
+  font-size: 22px;
+  margin: 2px 0 8px;
+}
+.park-card-rows {
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid #e6d6bd;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.park-card-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.park-card-row span {
+  color: var(--ink-muted);
+  flex: 0 0 auto;
+}
+.park-card-row strong {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .sew-controls {
@@ -1169,14 +1354,19 @@ body {
   margin: 12px 0 6px;
   color: var(--ink);
 }
-/* 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) */
+/* 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) — v14: 스크롤해도 위에 고정 */
 .shop-cat-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 15;
   display: flex;
   gap: 6px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 2px 2px 8px;
-  margin-bottom: 2px;
+  padding: 8px 2px;
+  margin: 0 -2px 2px;
+  background: var(--linen-soft, #fbf6ee);
+  box-shadow: 0 6px 8px -8px rgba(74, 55, 42, 0.3);
   scrollbar-width: none;
 }
 .shop-cat-tabs::-webkit-scrollbar { display: none; }
@@ -2516,17 +2706,24 @@ body {
     <section id="screen-walk" class="screen">
       <h1 class="title">산책</h1>
       <p class="subtitle" id="walk-sub">톡톡 쓰다듬어 보세요</p>
+      <div class="walk-mode-bar" id="walk-mode-bar" role="tablist" aria-label="산책 모드">
+        <button type="button" class="walk-mode-btn active" id="btn-walk-solo" data-mode="solo" role="tab" aria-selected="true">혼자 산책</button>
+        <button type="button" class="walk-mode-btn" id="btn-walk-park" data-mode="park" role="tab" aria-selected="false">🌳 열린 공원 <span class="walk-mode-count" id="park-count-badge">접속 0마리</span></button>
+      </div>
       <div class="walk-stage" id="walk-stage">
         <div class="walk-sun"></div>
         <div class="walk-path"></div>
+        <div class="park-visitors" id="park-visitors"></div>
         <div class="walk-dog-wrap" id="walk-pet-mover">
           <div class="room-pet-inner pet-avatar walking" id="walk-pet-sprite"></div>
+          <div class="park-my-bubble" id="walk-my-bubble" aria-live="polite"></div>
         </div>
         <div class="walk-outfit-badge" id="walk-badge">
           <span class="walk-dot" id="walk-dot" style="background:#f5ebdc"></span>
           <span id="walk-outfit-name">산책 준비 완료!</span>
         </div>
       </div>
+      <div class="park-greetings" id="park-greetings" aria-label="빠른 인사"></div>
       <p class="subtitle" id="walk-msg" style="margin-top:0">옷장에서 만든 옷을 입히고 산책해 보세요.</p>
       <button class="btn-secondary" id="btn-walk-make" style="width:100%">새 옷 만들러 가기</button>
     </section>
@@ -2681,6 +2878,24 @@ body {
       <button class="btn-primary" id="btn-closet-preview-wear" type="button">입히기</button>
       <button class="btn-secondary" id="btn-closet-preview-close" type="button">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- 열린 공원 방문자 카드 -->
+<div class="result-overlay park-visitor-overlay" id="park-visitor-overlay">
+  <div class="result-card park-visitor-card">
+    <div class="pet-avatar" id="park-card-sprite" style="width:76px;height:76px;margin:0 auto 2px;"></div>
+    <h3 class="result-title" id="park-card-pet-name">펫 이름</h3>
+    <div class="park-card-rows">
+      <div class="park-card-row"><span>집</span><strong id="park-card-house">-</strong></div>
+      <div class="park-card-row"><span>코드</span><strong id="park-card-code">------</strong></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btn-park-add-friend" type="button">친구 추가</button>
+      <button class="btn-secondary" id="btn-park-visit" type="button">놀러가기</button>
+      <button class="btn-secondary" id="btn-park-card-close" type="button">닫기</button>
+    </div>
+    <div class="friend-note" id="park-card-note" style="margin-top:8px;"></div>
   </div>
 </div>
 
@@ -3046,7 +3261,9 @@ body {
     plain: 'bori-sniff.png',
     vest_scarf: 'bori-sniff-vest-scarf.png',
     raincoat_scarf: 'bori-sniff-raincoat-scarf.png',
-    overalls_scarf: 'bori-sniff-overalls-scarf.png'
+    overalls_scarf: 'bori-sniff-overalls-scarf.png',
+    // v14: 멜빵바지 단독 착용 전용 킁킁 도트 (멜빵바지+목도리는 위의 overalls_scarf 도트)
+    overalls: 'bori-sniff-overalls.png'
   };
   const BORI_SIT = {
     plain: 'bori-sit.png',
@@ -3940,14 +4157,16 @@ body {
       }
       if (mode === 'sniff') {
         const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
-        // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 옷 조합 *_sniff)
-        const dedicated = BORI_SNIFF[comboKey] || ((!mainBody && !neckAcc) ? BORI_SNIFF.plain : '');
+        // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 멜빵바지 단독 / 옷 조합 *_sniff)
+        const dedicated = BORI_SNIFF[comboKey]
+          || ((!mainBody && !neckAcc) ? BORI_SNIFF.plain : '')
+          || ((mainBody && !neckAcc) ? BORI_SNIFF[mainBody.patternId] : '');
         if (dedicated) {
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${dedicated}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
-        // 2) 전용 sniff 이미지가 없는 옷(vest·overalls·padding·scarf·bandana 등)은 옷 입은 모습 그대로 고개를 숙여 냄새를 맡아요
+        // 2) 전용 sniff 이미지가 없는 옷(vest·padding·scarf·bandana 등)은 옷 입은 모습 그대로 고개를 푹 숙여 냄새를 맡아요
         let sniffBase = p.sprite;
         let sniffAccLayer = '';
         if (mainBody && BORI_COMBOS[comboKey]) {
@@ -4024,16 +4243,14 @@ body {
         }
       }
       if (comboKey && PET_COMBOS[p.id] && PET_COMBOS[p.id][comboKey]) {
-        const cls = mode === 'sniff' ? ' class="sniff-gentle"' : '';
-        const poseStyle = mode === 'sleep' ? sleepStyle : '';
-        return `<div${cls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
+        const poseStyle = mode === 'sleep' ? sleepStyle : (mode === 'sniff' ? sniffStyle : '');
+        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
           <img src="${PET_COMBOS[p.id][comboKey]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (targetItem && petSet[targetItem.patternId]) {
-        const cls = mode === 'sniff' ? ' class="sniff-gentle"' : '';
-        const poseStyle = mode === 'sleep' ? sleepStyle : '';
-        return `<div${cls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
+        const poseStyle = mode === 'sleep' ? sleepStyle : (mode === 'sniff' ? sniffStyle : '');
+        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
           <img src="${petSet[targetItem.patternId]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
@@ -4736,6 +4953,9 @@ body {
     currentScreenName = name;
     if (prevScreen === 'friends' && name !== 'friends') leaveFriendsScreen();
     if (name === 'friends') enterFriendsScreen();
+    // v14: 열린 공원 — 산책 탭을 떠날 때 공원에서 나가고, 들어올 때 기억한 모드로 다시 입장
+    if (prevScreen === 'walk' && name !== 'walk') onLeaveWalkScreen();
+    if (name === 'walk') onEnterWalkScreen();
   }
 
   function setStudioStep(step) {
@@ -6772,7 +6992,7 @@ body {
     'bori-wear-vest-scarf.png', 'bori-wear-vest-bandana.png',
     'bori-wear-raincoat-scarf.png', 'bori-wear-overalls-scarf.png',
     'bori-sniff.png', 'bori-sniff-vest-scarf.png',
-    'bori-sniff-raincoat-scarf.png', 'bori-sniff-overalls-scarf.png',
+    'bori-sniff-raincoat-scarf.png', 'bori-sniff-overalls-scarf.png', 'bori-sniff-overalls.png',
     'bori-sleep.png', 'bori-sit.png', 'bori-sit-raincoat-scarf.png', 'bori-sleep-raincoat-scarf.png',
     'bori-blink-raincoat-scarf.png', 'bori-sit-blink-raincoat-scarf.png',
     'bori-blink.png', 'kkami-blink.png', 'dubu-blink.png', 'cheese-blink.png',
@@ -6820,6 +7040,7 @@ body {
       mover.style.left = targetX + '%';
       mover.style.bottom = targetBottom + 'px';
       walkLastX = targetX;
+      parkOnMyWalkMove();
 
       walkSniffTimer = setTimeout(() => {
         const iNow = loadCloset();
@@ -6833,6 +7054,7 @@ body {
         inner.classList.remove('walking');
         inner.classList.add('sniffing');
         inner.innerHTML = renderPixelPetSVG(getPet(), w, 28, 'sniff', a, h);
+        parkOnMyPose('sniff');
         const sniffPop = document.createElement('span');
         sniffPop.className = 'heart-pop';
         const foundCoin = Math.random() < 0.35;
@@ -6852,6 +7074,7 @@ body {
           inner.classList.remove('sniffing');
           inner.classList.add('walking');
           inner.innerHTML = renderPixelPetSVG(getPet(), w, 28, 'walk', a, h);
+          parkOnMyPose('walk');
           walkBusy = false;
         }, 2400);
       }, 1150);
@@ -6992,6 +7215,7 @@ body {
 
   function stepWalkRoam() {
     if (walkBusy) return;
+    if (parkJoined) return; // v14: 열린 공원에서는 친구들이 보는 앞에서 제멋대로 안 움직이고, 내가 톡 누른 곳으로만 이동해요
     const mover = document.getElementById('walk-pet-mover');
     const inner = document.getElementById('walk-pet-sprite');
     if (!mover || !inner) return;
@@ -7645,33 +7869,47 @@ body {
     if (typeof playTick === 'function') playTick(640, 0.06);
   }
 
-  function addFriendByCode() {
-    const input = document.getElementById('friend-code-input');
-    const raw = (input && input.value) ? String(input.value).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
-    if (raw.length !== 6) { setAddMsg('친구 코드는 영문 대문자와 숫자 6자리예요.', true); return; }
-    if (raw === getMyFriendCode()) { setAddMsg('그건 내 친구 코드예요! 친구에게 받은 코드를 넣어 주세요.', true); return; }
-    if (getFriends().some(f => f.code === raw)) { setAddMsg('이미 추가된 친구예요.', false); return; }
+  // v14: 친구 코드로 친구 추가하는 공통 흐름 (친구 탭 입력칸 + 열린 공원 방문자 카드에서 함께 사용)
+  function addFriendByCodeFlow(codeInput, hooks) {
+    const h = hooks || {};
+    const say = (text, isErr) => { if (typeof h.setMsg === 'function') h.setMsg(text, isErr); };
+    const raw = String(codeInput == null ? '' : codeInput).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (raw.length !== 6) { say('친구 코드는 영문 대문자와 숫자 6자리예요.', true); return Promise.resolve(false); }
+    if (raw === getMyFriendCode()) { say('그건 내 친구 코드예요! 친구에게 받은 코드를 넣어 주세요.', true); return Promise.resolve(false); }
+    if (getFriends().some(f => f.code === raw)) { say('이미 추가된 친구예요.', false); return Promise.resolve(false); }
     if (!fbReady && !initFirebase()) {
       updateConnBadge();
-      setAddMsg('오프라인 상태예요. 인터넷이 연결되면 친구를 추가할 수 있어요.', true);
-      return;
+      say('오프라인 상태예요. 인터넷이 연결되면 친구를 추가할 수 있어요.', true);
+      return Promise.resolve(false);
     }
-    const btn = document.getElementById('btn-add-friend');
+    const btn = h.btn || null;
     if (btn) btn.disabled = true;
-    setAddMsg('친구 집을 찾아보는 중...', false);
+    say('친구 집을 찾아보는 중...', false);
+    const addEntry = (entry) => {
+      const next = getFriends();
+      if (!next.some(f => f.code === raw)) next.push(entry);
+      saveFriends(next);
+      renderFriendList();
+      if (typeof h.onAdded === 'function') h.onAdded(entry);
+      say('친구를 추가했어요! 놀러가기를 눌러 구경해 보세요.', false);
+      showFriendToast('친구 추가 완료!');
+      return true;
+    };
     let p;
     try {
       p = fbDb.collection('houses').doc(raw).get();
     } catch (e) {
       if (btn) btn.disabled = false;
-      setAddMsg(friendlyError(e), true);
-      return;
+      say(friendlyError(e), true);
+      return Promise.resolve(false);
     }
-    p.then(doc => {
+    return p.then(doc => {
       if (btn) btn.disabled = false;
       if (!doc.exists) {
-        setAddMsg('찾을 수 없는 코드예요. 코드를 다시 확인해 주세요.', true);
-        return;
+        // 열린 공원에서 만난 방문자는 아직 집 상태를 안 올렸을 수도 있어요 → 공원에서 본 모습으로 추가
+        if (h.fallbackEntry) return addEntry(h.fallbackEntry);
+        say('찾을 수 없는 코드예요. 코드를 다시 확인해 주세요.', true);
+        return false;
       }
       const d = doc.data() || {};
       const entry = {
@@ -7684,16 +7922,21 @@ body {
         decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : null,
         decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : null
       };
-      const next = getFriends();
-      if (!next.some(f => f.code === raw)) next.push(entry);
-      saveFriends(next);
-      if (input) input.value = '';
-      setAddMsg('친구를 추가했어요! 놀러가기를 눌러 구경해 보세요.', false);
-      showFriendToast('친구 추가 완료!');
-      renderFriendList();
+      return addEntry(entry);
     }).catch(err => {
       if (btn) btn.disabled = false;
-      setAddMsg(friendlyError(err), true);
+      say(friendlyError(err), true);
+      return false;
+    });
+  }
+
+  function addFriendByCode() {
+    const input = document.getElementById('friend-code-input');
+    const btn = document.getElementById('btn-add-friend');
+    addFriendByCodeFlow(input ? input.value : '', {
+      setMsg: setAddMsg,
+      btn: btn,
+      onAdded: () => { if (input) input.value = ''; }
     });
   }
 
@@ -8252,6 +8495,671 @@ body {
     });
   }
 
+  /* ===== v14: 열린 공원 (온라인 산책 · Firestore park/{code}) =====
+     - 산책 탭에서 '🌳 열린 공원'을 누르면 내 친구 코드(park/{code})로 공원에 입장해요.
+     - 다른 방문자의 도트는 renderPixelPetSVG(..., eqOverride)로 그려서 내 착장을 절대 건드리지 않아요.
+     - Spark 무료 한도를 아끼려고 입장·이동·인사·25초 하트비트에만 문서를 쓰고, 2분 넘게 신호가 없는 방문자는 숨겨요.
+     - 원격 문자열(petName·houseName·msg)은 전부 textContent로만 그려 XSS를 막아요. */
+  const PARK_COLLECTION = 'park';
+  const PARK_MODE_KEY = 'mungotjang_walk_mode';
+  const PARK_STALE_MS = 120000;
+  const PARK_MSG_FRESH_MS = 5000;
+  const PARK_HEARTBEAT_MS = 25000;
+  const PARK_MIN_WRITE_GAP_MS = 700;
+  const PARK_MAX_VISITORS = 40;
+  let parkMode = 'solo';
+  let parkPref = 'solo';
+  try { parkPref = localStorage.getItem(PARK_MODE_KEY) === 'park' ? 'park' : 'solo'; } catch (e) { parkPref = 'solo'; }
+  let parkJoined = false;
+  let parkPose = 'walk';
+  let parkMsg = '';
+  let parkMsgAt = 0;
+  let parkUnsub = null;
+  let parkHeartbeatTimer = null;
+  let parkSweepTimer = null;
+  let parkWriteTimer = null;
+  let parkLastWriteAt = 0;
+  let parkFallingBack = false;
+  let parkMyBubbleTimer = null;
+  let parkCardCode = '';
+  let parkCardData = null;
+  const parkVisitors = new Map();
+
+  function parkSafeHex(c) {
+    return (typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim())) ? c.trim() : null;
+  }
+  function parkCleanText(v, max) {
+    return String(v == null ? '' : v)
+      .replace(/[\u0000-\u001f\u007f<>]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, max || 20);
+  }
+  function parkCleanMsg(v) { return parkCleanText(v, 24); }
+
+  // 기본 옷(도안)만 안전하게 실어요 — 화면에 그릴 때 쓰는 최소 필드
+  function parkSafeOutfit(it) {
+    if (!it || typeof it !== 'object') return null;
+    const pid = (typeof it.patternId === 'string') ? it.patternId : '';
+    if (!PATTERNS.some(p => p.id === pid)) return null;
+    let acc = null;
+    if (typeof it.accuracy === 'number' && isFinite(it.accuracy)) acc = Math.max(0, Math.min(100, Math.round(it.accuracy)));
+    const fabricId = (typeof it.fabricId === 'string' && FABRICS.some(f => f.id === it.fabricId)) ? it.fabricId : '';
+    return {
+      patternId: pid,
+      fabricId: fabricId,
+      fabricColor: parkSafeHex(it.fabricColor),
+      fabricStripe: parkSafeHex(it.fabricStripe),
+      threadColor: parkSafeHex(it.threadColor),
+      accuracy: acc
+    };
+  }
+  function parkSafeBoutiqueEq(eq) {
+    const src = (eq && typeof eq === 'object') ? eq : {};
+    const out = { hat: '', neck: '', top: '', acc: '' };
+    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+      const id = typeof src[sl] === 'string' ? src[sl] : '';
+      if (id && boutiqueItemById(id)) out[sl] = id;
+    });
+    if (typeof src._last === 'string' && ['hat', 'neck', 'top', 'acc'].indexOf(src._last) >= 0) out._last = src._last;
+    return out;
+  }
+  function parkSafeBoutiqueAcc(acc) {
+    const src = (acc && typeof acc === 'object') ? acc : {};
+    const out = {};
+    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+      const v = src[sl];
+      if (typeof v === 'number' && isFinite(v)) out[sl] = Math.max(0, Math.min(100, Math.round(v)));
+    });
+    return out;
+  }
+  function parkClampX(v) {
+    const n = Number(v);
+    if (!isFinite(n)) return 50;
+    return Math.round(Math.max(12, Math.min(88, n)) * 10) / 10;
+  }
+  function parkClampY(v) {
+    const n = Number(v);
+    if (!isFinite(n)) return 58;
+    return Math.round(Math.max(46, Math.min(138, n)) * 10) / 10;
+  }
+
+  // Firestore park/{code} 문서 — 순수 함수라 단위 테스트하기 쉬워요
+  function buildParkPayload(input) {
+    const src = (input && typeof input === 'object') ? input : {};
+    const petId = PETS.some(p => p.id === src.petId) ? src.petId : 'bori';
+    const petDef = PETS.find(p => p.id === petId) || PETS[0];
+    const now = (typeof src.now === 'number' && isFinite(src.now)) ? src.now : Date.now();
+    const msg = parkCleanMsg(src.msg);
+    const msgAtOk = (typeof src.msgAt === 'number' && isFinite(src.msgAt)) ? src.msgAt : now;
+    return {
+      code: typeof src.code === 'string' ? src.code : '',
+      petId: petId,
+      petName: parkCleanText(src.petName, 10) || petDef.name,
+      houseName: parkCleanText(src.houseName, 14),
+      wearing: parkSafeOutfit(src.wearing),
+      wearingAcc: parkSafeOutfit(src.wearingAcc),
+      wearingHat: parkSafeOutfit(src.wearingHat),
+      boutiqueEq: parkSafeBoutiqueEq(src.boutiqueEq),
+      boutiqueAcc: parkSafeBoutiqueAcc(src.boutiqueAcc),
+      x: parkClampX(src.x),
+      y: parkClampY(src.y),
+      pose: src.pose === 'sniff' ? 'sniff' : 'walk',
+      msg: msg,
+      msgAt: msg ? msgAtOk : 0,
+      updatedAt: now
+    };
+  }
+
+  // 받은 문서 검증 + 2분 넘은 유령 방문자는 버리기
+  function normalizeParkVisitor(id, data, now) {
+    const d = (data && typeof data === 'object') ? data : {};
+    const rawId = String(id == null ? '' : id);
+    const code = (typeof d.code === 'string' && FRIEND_CODE_RE.test(d.code)) ? d.code : (FRIEND_CODE_RE.test(rawId) ? rawId : '');
+    if (!code) return null;
+    const t = (typeof d.updatedAt === 'number' && isFinite(d.updatedAt)) ? d.updatedAt : 0;
+    const nowMs = (typeof now === 'number' && isFinite(now)) ? now : Date.now();
+    if (!t || (nowMs - t) > PARK_STALE_MS) return null;
+    const petDef = PETS.find(p => p.id === d.petId) || PETS[0];
+    const msg = parkCleanMsg(d.msg);
+    return {
+      code: code,
+      petId: petDef.id,
+      petName: parkCleanText(d.petName, 10) || petDef.name,
+      houseName: parkCleanText(d.houseName, 14),
+      wearing: parkSafeOutfit(d.wearing),
+      wearingAcc: parkSafeOutfit(d.wearingAcc),
+      wearingHat: parkSafeOutfit(d.wearingHat),
+      boutiqueEq: parkSafeBoutiqueEq(d.boutiqueEq),
+      boutiqueAcc: parkSafeBoutiqueAcc(d.boutiqueAcc),
+      x: parkClampX(d.x),
+      y: parkClampY(d.y),
+      pose: d.pose === 'sniff' ? 'sniff' : 'walk',
+      msg: msg,
+      msgAt: (typeof d.msgAt === 'number' && isFinite(d.msgAt)) ? d.msgAt : 0,
+      updatedAt: t
+    };
+  }
+
+  function parkGreetingFor(pet) {
+    return (pet && pet.kind === 'cat') ? '야옹!' : '멍!';
+  }
+
+  function getMyParkLook() {
+    const items = loadCloset();
+    const wearRaw = items.find(x => x.id === getWearingId()) || null;
+    const accRaw = items.find(x => x.id === getWearingAccId()) || null;
+    const hatRaw = items.find(x => x.id === getWearingHatId()) || null;
+    const wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+    const wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+    const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+    return { wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat, boutiqueEq: getBoutiqueEq(), boutiqueAcc: getMyBoutiqueAcc() };
+  }
+
+  function parkCurrentXY() {
+    const mover = document.getElementById('walk-pet-mover');
+    let x = 50, y = 58;
+    if (mover && mover.style) {
+      const lx = parseFloat(mover.style.left);
+      const by = parseFloat(mover.style.bottom);
+      if (isFinite(lx)) x = lx;
+      if (isFinite(by)) y = by;
+    }
+    return { x: parkClampX(x), y: parkClampY(y) };
+  }
+
+  function buildMyParkPayload(pose, now) {
+    const pet = getPet();
+    const look = getMyParkLook();
+    const xy = parkCurrentXY();
+    return buildParkPayload({
+      code: getMyFriendCode(),
+      petId: pet.id,
+      petName: pet.name,
+      houseName: getHouseName(),
+      wearing: look.wearing,
+      wearingAcc: look.wearingAcc,
+      wearingHat: look.wearingHat,
+      boutiqueEq: look.boutiqueEq,
+      boutiqueAcc: look.boutiqueAcc,
+      x: xy.x,
+      y: xy.y,
+      pose: pose === 'sniff' ? 'sniff' : 'walk',
+      msg: parkMsg,
+      msgAt: parkMsgAt,
+      now: (typeof now === 'number') ? now : Date.now()
+    });
+  }
+
+  function parkSavePref(mode) {
+    parkPref = mode === 'park' ? 'park' : 'solo';
+    try { localStorage.setItem(PARK_MODE_KEY, parkPref); } catch (e) {}
+  }
+
+  function parkSetModeUI(mode) {
+    parkMode = mode === 'park' ? 'park' : 'solo';
+    const soloBtn = document.getElementById('btn-walk-solo');
+    const parkBtn = document.getElementById('btn-walk-park');
+    if (soloBtn) {
+      soloBtn.classList.toggle('active', parkMode === 'solo');
+      soloBtn.setAttribute('aria-selected', parkMode === 'solo' ? 'true' : 'false');
+    }
+    if (parkBtn) {
+      parkBtn.classList.toggle('active', parkMode === 'park');
+      parkBtn.setAttribute('aria-selected', parkMode === 'park' ? 'true' : 'false');
+    }
+    const greet = document.getElementById('park-greetings');
+    if (greet) greet.classList.toggle('show', parkMode === 'park');
+    if (parkMode === 'solo') {
+      const bubble = document.getElementById('walk-my-bubble');
+      if (bubble) bubble.classList.remove('show');
+    }
+  }
+
+  function parkUpdateCountBadge(count) {
+    const badge = document.getElementById('park-count-badge');
+    if (!badge) return;
+    const n = Math.max(0, Math.min(99, Number(count) || 0));
+    badge.textContent = '접속 ' + n + '마리';
+  }
+  function parkRefreshCount() {
+    const now = Date.now();
+    let n = 0;
+    parkVisitors.forEach(v => {
+      if (v && v.data && (now - v.data.updatedAt) <= PARK_STALE_MS) n++;
+    });
+    if (parkJoined) n++;
+    parkUpdateCountBadge(n);
+  }
+
+  function parkWriteNow(pose) {
+    if (!parkJoined || !fbReady) return Promise.resolve(false);
+    const code = getMyFriendCode();
+    if (!code) return Promise.resolve(false);
+    let payload;
+    try { payload = buildMyParkPayload(pose || parkPose, Date.now()); }
+    catch (e) { return Promise.resolve(false); }
+    parkLastWriteAt = Date.now();
+    let p;
+    try { p = fbDb.collection(PARK_COLLECTION).doc(code).set(payload); }
+    catch (e) { parkHandleError(e); return Promise.resolve(false); }
+    return p.then(() => true).catch(err => { parkHandleError(err); return false; });
+  }
+  function parkQueueWrite(pose, immediate) {
+    if (!parkJoined) return;
+    if (pose === 'walk' || pose === 'sniff') parkPose = pose;
+    const wait = immediate ? 0 : Math.max(0, PARK_MIN_WRITE_GAP_MS - (Date.now() - parkLastWriteAt));
+    if (parkWriteTimer) { clearTimeout(parkWriteTimer); parkWriteTimer = null; }
+    if (wait <= 0) { parkWriteNow(parkPose); return; }
+    parkWriteTimer = setTimeout(() => {
+      parkWriteTimer = null;
+      if (parkJoined) parkWriteNow(parkPose);
+    }, wait);
+  }
+  function parkOnMyWalkMove() {
+    if (!parkJoined) return;
+    parkPose = 'walk';
+    parkQueueWrite('walk', true);
+  }
+  function parkOnMyPose(pose) {
+    if (!parkJoined) return;
+    parkQueueWrite(pose === 'sniff' ? 'sniff' : 'walk', true);
+  }
+
+  function parkHideBubble(entry) {
+    if (!entry) return;
+    entry.bubbleShown = false;
+    if (entry.bubbleTimer) { clearTimeout(entry.bubbleTimer); entry.bubbleTimer = null; }
+    if (entry.bubbleEl) entry.bubbleEl.classList.remove('show');
+  }
+
+  function parkRemoveVisitor(code) {
+    const entry = parkVisitors.get(code);
+    if (!entry) return;
+    if (entry.bubbleTimer) { clearTimeout(entry.bubbleTimer); entry.bubbleTimer = null; }
+    if (entry.el) {
+      if (entry.el.parentNode && typeof entry.el.parentNode.removeChild === 'function') entry.el.parentNode.removeChild(entry.el);
+      else if (typeof entry.el.remove === 'function') entry.el.remove();
+    }
+    parkVisitors.delete(code);
+    if (parkCardCode === code) closeParkVisitorCard();
+  }
+
+  function parkUpsertVisitor(v) {
+    const root = document.getElementById('park-visitors');
+    if (!root) return;
+    const code = v.code;
+    let entry = parkVisitors.get(code);
+    if (!entry) {
+      if (parkVisitors.size >= PARK_MAX_VISITORS) return;
+      const el = document.createElement('div');
+      el.className = 'park-visitor';
+      el.setAttribute('data-code', code);
+      const bubbleEl = document.createElement('div');
+      bubbleEl.className = 'park-visitor-bubble';
+      const inner = document.createElement('div');
+      inner.className = 'park-visitor-inner room-pet-inner';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'park-visitor-name';
+      el.appendChild(bubbleEl);
+      el.appendChild(inner);
+      el.appendChild(nameEl);
+      el.style.left = v.x + '%';
+      el.style.bottom = v.y + 'px';
+      el.addEventListener('click', (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        const cur = parkVisitors.get(code);
+        if (cur) openParkVisitorCard(cur.data);
+      });
+      root.appendChild(el);
+      entry = { el: el, inner: inner, nameEl: nameEl, bubbleEl: bubbleEl, data: v, prevX: v.x, sig: '', natLeft: false, faceLeft: false, bubbleShown: false, lastMsgAt: 0, bubbleTimer: null };
+      parkVisitors.set(code, entry);
+    }
+    const prevData = entry.data || v;
+    // 1) 이동 + 바라보는 방향 (prevX보다 왼쪽으로 가면 뒤집어요)
+    if (v.x !== prevData.x) {
+      entry.faceLeft = v.x < entry.prevX;
+      entry.prevX = v.x;
+    }
+    if (entry.el.style) {
+      entry.el.style.left = v.x + '%';
+      entry.el.style.bottom = v.y + 'px';
+    }
+    // 2) 코디·자세가 바뀌었을 때만 도트를 다시 그려요 (eqOverride → 내 착장과 분리!)
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
+    const sig = JSON.stringify([v.petId, v.pose, v.wearing, v.wearingAcc, v.wearingHat, eq, v.boutiqueAcc]);
+    if (sig !== entry.sig) {
+      const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
+      entry.inner.innerHTML = renderPixelPetSVG(petDef, v.wearing, 28, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
+      entry.inner.classList.toggle('walking', v.pose === 'walk');
+      entry.inner.classList.toggle('sniffing', v.pose === 'sniff');
+      entry.sig = sig;
+      entry.natLeft = elFacesLeft(entry.inner);
+    }
+    if (entry.inner && entry.inner.classList) entry.inner.classList.toggle('flip', entry.faceLeft !== !!entry.natLeft);
+    // 3) 이름표 (textContent → 원격 문자열도 HTML로 해석되지 않아요)
+    if (entry.nameEl && entry.nameEl.textContent !== v.petName) entry.nameEl.textContent = v.petName;
+    if (entry.nameEl) entry.nameEl.setAttribute('title', v.houseName || v.petName);
+    // 4) 인사말 풍선은 최근 5초 동안만 보여요
+    const now = Date.now();
+    const age = now - v.msgAt;
+    if (v.msg && v.msgAt > 0 && age >= -1000 && age <= PARK_MSG_FRESH_MS) {
+      if (entry.bubbleEl.textContent !== v.msg) entry.bubbleEl.textContent = v.msg;
+      if (!entry.bubbleShown || entry.lastMsgAt !== v.msgAt) {
+        entry.lastMsgAt = v.msgAt;
+        entry.bubbleShown = true;
+        entry.bubbleEl.classList.add('show');
+        if (entry.bubbleTimer) clearTimeout(entry.bubbleTimer);
+        entry.bubbleTimer = setTimeout(() => {
+          const cur = parkVisitors.get(code);
+          if (!cur) return;
+          cur.bubbleShown = false;
+          cur.bubbleEl.classList.remove('show');
+        }, Math.max(200, PARK_MSG_FRESH_MS - Math.max(0, age)));
+      }
+    } else if (entry.bubbleShown) {
+      parkHideBubble(entry);
+    }
+    entry.data = v;
+  }
+
+  function parkSweepStale() {
+    const now = Date.now();
+    let changed = false;
+    Array.from(parkVisitors.keys()).forEach(k => {
+      const v = parkVisitors.get(k);
+      if (!v) return;
+      if ((now - v.data.updatedAt) > PARK_STALE_MS) { parkRemoveVisitor(k); changed = true; }
+      else if (v.bubbleShown && (now - v.data.msgAt) > PARK_MSG_FRESH_MS) parkHideBubble(v);
+    });
+    if (changed) parkRefreshCount();
+  }
+
+  function parkSubscribe() {
+    if (!fbReady) return;
+    const code = getMyFriendCode();
+    if (parkUnsub) { try { parkUnsub(); } catch (e) {} parkUnsub = null; }
+    try {
+      parkUnsub = fbDb.collection(PARK_COLLECTION).onSnapshot(snap => {
+        if (!parkJoined) return;
+        const now = Date.now();
+        const seen = {};
+        snap.forEach(doc => {
+          const id = doc.id;
+          if (id === code) return;
+          const v = normalizeParkVisitor(id, doc.data() || {}, now);
+          if (!v) return;
+          if (!parkVisitors.has(id) && parkVisitors.size >= PARK_MAX_VISITORS) return;
+          seen[id] = true;
+          parkUpsertVisitor(v);
+        });
+        Array.from(parkVisitors.keys()).forEach(k => {
+          const entry = parkVisitors.get(k);
+          if (!seen[k] || !entry || (now - entry.data.updatedAt) > PARK_STALE_MS) parkRemoveVisitor(k);
+        });
+        parkRefreshCount();
+      }, err => {
+        parkHandleError(err);
+      });
+    } catch (e) { parkHandleError(e); }
+  }
+
+  function parkTeardown(deleteDoc) {
+    const wasJoined = parkJoined;
+    parkJoined = false;
+    if (parkUnsub) { try { parkUnsub(); } catch (e) {} parkUnsub = null; }
+    if (parkHeartbeatTimer) { clearInterval(parkHeartbeatTimer); parkHeartbeatTimer = null; }
+    if (parkSweepTimer) { clearInterval(parkSweepTimer); parkSweepTimer = null; }
+    if (parkWriteTimer) { clearTimeout(parkWriteTimer); parkWriteTimer = null; }
+    Array.from(parkVisitors.keys()).forEach(k => parkRemoveVisitor(k));
+    if (parkMyBubbleTimer) { clearTimeout(parkMyBubbleTimer); parkMyBubbleTimer = null; }
+    const bubble = document.getElementById('walk-my-bubble');
+    if (bubble) bubble.classList.remove('show');
+    parkMsg = '';
+    parkMsgAt = 0;
+    parkUpdateCountBadge(0);
+    if (deleteDoc && wasJoined && fbReady) {
+      const code = getMyFriendCode();
+      try { fbDb.collection(PARK_COLLECTION).doc(code).delete().catch(() => {}); } catch (e) {}
+    }
+  }
+
+  function parkFallbackToSolo() {
+    parkTeardown(true);
+    parkSetModeUI('solo');
+    parkSavePref('solo');
+  }
+
+  function parkHandleError(err) {
+    if (parkFallingBack) return;
+    parkFallingBack = true;
+    setTimeout(() => { parkFallingBack = false; }, 4000);
+    showFriendToast('열린 공원에 연결하지 못했어요. 혼자 산책으로 돌아갈게요');
+    parkFallbackToSolo();
+  }
+
+  function joinOpenPark(opts) {
+    const o = opts || {};
+    if (parkJoined) { parkSetModeUI('park'); return; }
+    if (!initFirebase()) {
+      if (!o.silent) showFriendToast('오프라인 상태예요. 혼자 산책으로 걸어요');
+      parkSetModeUI('solo');
+      parkSavePref('solo');
+      return;
+    }
+    parkJoined = true;
+    parkPose = 'walk';
+    parkMsg = '';
+    parkMsgAt = 0;
+    parkSetModeUI('park');
+    parkSavePref('park');
+    parkUpdateCountBadge(1);
+    parkSubscribe();
+    parkWriteNow('walk');
+    parkHeartbeatTimer = setInterval(() => {
+      if (!parkJoined) return;
+      if (document.visibilityState === 'hidden') return;
+      parkWriteNow(parkPose);
+    }, PARK_HEARTBEAT_MS);
+    parkSweepTimer = setInterval(() => { if (parkJoined) parkSweepStale(); }, 10000);
+    if (!o.silent) showFriendToast('🌳 열린 공원에 들어왔어요!');
+  }
+
+  function leaveOpenPark(opts) {
+    const o = opts || {};
+    parkTeardown(true);
+    parkSetModeUI('solo');
+    if (!o.keepPref) parkSavePref('solo');
+  }
+  function onEnterWalkScreen() {
+    renderParkGreetingButtons();
+    if (parkPref === 'park' && navigator.onLine !== false) joinOpenPark({ silent: true });
+    else parkSetModeUI('solo');
+  }
+  function onLeaveWalkScreen() {
+    if (parkJoined) leaveOpenPark({ keepPref: true });
+    else parkSetModeUI('solo');
+  }
+
+  function showMyParkBubble(text) {
+    const b = document.getElementById('walk-my-bubble');
+    if (!b) return;
+    b.textContent = text;
+    b.classList.add('show');
+    if (parkMyBubbleTimer) clearTimeout(parkMyBubbleTimer);
+    parkMyBubbleTimer = setTimeout(() => { b.classList.remove('show'); }, PARK_MSG_FRESH_MS);
+  }
+
+  function parkSendGreeting(text) {
+    const clean = parkCleanMsg(text);
+    if (!clean || !parkJoined) return;
+    parkMsg = clean;
+    parkMsgAt = Date.now();
+    showMyParkBubble(clean);
+    playTick(620, 0.07);
+    parkWriteNow(parkPose);
+  }
+
+  function renderParkGreetingButtons() {
+    const box = document.getElementById('park-greetings');
+    if (!box) return;
+    box.innerHTML = '';
+    const labels = [parkGreetingFor(getPet()), '반가워요!', '옷 예쁘다!', '킁킁~'];
+    labels.forEach(text => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'park-greet-btn';
+      b.textContent = text;
+      b.addEventListener('click', (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        parkSendGreeting(text);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // 방문자 카드 (펫이름 · 집이름 · 코드 + 친구 추가 / 놀러가기)
+  function openParkVisitorCard(v) {
+    if (!v) return;
+    parkCardCode = v.code;
+    parkCardData = v;
+    const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
+    const spriteEl = document.getElementById('park-card-sprite');
+    if (spriteEl) {
+      const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
+      spriteEl.innerHTML = renderPixelPetSVG(petDef, v.wearing, 76, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
+    }
+    const nameEl = document.getElementById('park-card-pet-name');
+    if (nameEl) nameEl.textContent = v.petName;
+    const houseEl = document.getElementById('park-card-house');
+    if (houseEl) houseEl.textContent = v.houseName || (v.petName + '네 집');
+    const codeEl = document.getElementById('park-card-code');
+    if (codeEl) codeEl.textContent = v.code;
+    const isFriend = getFriends().some(f => f.code === v.code);
+    const addBtn = document.getElementById('btn-park-add-friend');
+    if (addBtn) { addBtn.disabled = isFriend; addBtn.textContent = isFriend ? '이미 친구예요' : '친구 추가'; }
+    const note = document.getElementById('park-card-note');
+    if (note) { note.textContent = ''; note.classList.remove('error', 'ok'); }
+    const ov = document.getElementById('park-visitor-overlay');
+    if (ov) ov.classList.add('show');
+    playTick(560, 0.06);
+  }
+  function closeParkVisitorCard() {
+    parkCardCode = '';
+    parkCardData = null;
+    const ov = document.getElementById('park-visitor-overlay');
+    if (ov) ov.classList.remove('show');
+  }
+
+  function parkFallbackFriendEntry(v) {
+    return {
+      code: v.code,
+      petId: v.petId,
+      petName: v.petName,
+      houseName: v.houseName,
+      boutiqueEq: normalizeBoutiqueEq(v.boutiqueEq),
+      boutiqueAcc: v.boutiqueAcc || null,
+      decorState: null,
+      decorPos: null
+    };
+  }
+
+  function parkAddFriendFromCard() {
+    const v = parkCardData;
+    if (!v) return;
+    const btn = document.getElementById('btn-park-add-friend');
+    const note = document.getElementById('park-card-note');
+    if (btn && btn.disabled) return;
+    const setNote = (text, isErr) => {
+      if (!note) return;
+      note.textContent = text || '';
+      note.classList.toggle('error', !!isErr);
+      note.classList.toggle('ok', !!text && !isErr);
+    };
+    addFriendByCodeFlow(v.code, { setMsg: setNote, btn: btn, fallbackEntry: parkFallbackFriendEntry(v) }).then(ok => {
+      if (!btn) return;
+      btn.disabled = !!ok;
+      btn.textContent = ok ? '친구 추가 완료!' : '친구 추가';
+      if (ok) showFriendToast(v.petName + ' 친구 추가 완료!');
+    });
+  }
+
+  function ensureFriendForParkVisitor(v) {
+    if (!v) return Promise.resolve(false);
+    if (getFriends().some(f => f.code === v.code)) return Promise.resolve(true);
+    const entry = parkFallbackFriendEntry(v);
+    const addLocal = () => {
+      const list = getFriends();
+      if (!list.some(f => f.code === v.code)) list.push(entry);
+      saveFriends(list);
+      renderFriendList();
+      return true;
+    };
+    if (!fbReady && !initFirebase()) return Promise.resolve(addLocal());
+    let p;
+    try { p = fbDb.collection('houses').doc(v.code).get(); }
+    catch (e) { return Promise.resolve(addLocal()); }
+    return p.then(doc => {
+      if (doc.exists) {
+        const d = doc.data() || {};
+        if (typeof d.petId === 'string') entry.petId = d.petId;
+        if (typeof d.petName === 'string') entry.petName = d.petName;
+        if (typeof d.houseName === 'string') entry.houseName = d.houseName;
+        if (d.boutiqueEq) entry.boutiqueEq = normalizeBoutiqueEq(d.boutiqueEq);
+        if (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') entry.boutiqueAcc = d.boutiqueAcc;
+        if (d.decorState && typeof d.decorState === 'object') entry.decorState = d.decorState;
+        if (d.decorPos && typeof d.decorPos === 'object') entry.decorPos = d.decorPos;
+      }
+      return addLocal();
+    }).catch(() => addLocal());
+  }
+
+  function parkVisitFromCard() {
+    const v = parkCardData;
+    if (!v) return;
+    playTick(620, 0.06);
+    const code = v.code;
+    ensureFriendForParkVisitor(v).then(() => {
+      closeParkVisitorCard();
+      showScreen('friends');
+      if (getFriends().some(f => f.code === code)) openFriendVisit(code);
+    });
+  }
+
+  function initOpenParkFeature() {
+    parkSetModeUI('solo');
+    renderParkGreetingButtons();
+    parkUpdateCountBadge(0);
+    const soloBtn = document.getElementById('btn-walk-solo');
+    const parkBtn = document.getElementById('btn-walk-park');
+    if (soloBtn) soloBtn.addEventListener('click', () => {
+      if (parkMode === 'solo' && !parkJoined) return;
+      playTick(480, 0.05);
+      leaveOpenPark({});
+      showFriendToast('혼자 조용히 산책해요');
+    });
+    if (parkBtn) parkBtn.addEventListener('click', () => {
+      if (parkJoined) return;
+      playTick(660, 0.07);
+      joinOpenPark({});
+    });
+    const closeBtn = document.getElementById('btn-park-card-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(480, 0.05); closeParkVisitorCard(); });
+    const ov = document.getElementById('park-visitor-overlay');
+    if (ov) ov.addEventListener('click', e => { if (e.target === ov) closeParkVisitorCard(); });
+    const addBtn = document.getElementById('btn-park-add-friend');
+    if (addBtn) addBtn.addEventListener('click', parkAddFriendFromCard);
+    const visitBtn = document.getElementById('btn-park-visit');
+    if (visitBtn) visitBtn.addEventListener('click', parkVisitFromCard);
+    // 탭을 닫거나 앱이 백그라운드로 내려가면 공원에서 깔끔하게 나가요 (유령 방문자 방지)
+    window.addEventListener('pagehide', () => { if (parkJoined) parkTeardown(true); });
+    window.addEventListener('beforeunload', () => { if (parkJoined) parkTeardown(true); });
+    document.addEventListener('visibilitychange', () => {
+      if (!parkJoined) return;
+      if (document.visibilityState === 'visible') parkWriteNow(parkPose);
+    });
+  }
+
   // 화면 크기가 바뀌면(회전 등) 가구가 다시 방 밖으로 잘리지 않게 재배치
   window.addEventListener('resize', () => {
     applyRoomDecor();
@@ -8270,6 +9178,7 @@ body {
   initFirstLaunchPetPicker();
   initPetRenameModal();
   initFriendsFeature();
+  initOpenParkFeature();
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
   setTimeout(stepWalkRoam, 900);

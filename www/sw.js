@@ -1,14 +1,14 @@
 /*
  * 멍옷장 서비스워커 (오프라인 캐시)
  * ------------------------------------------------------------
- * 앱을 처음 한 번 열면 www 안의 모든 파일(HTML·PNG 79장·아이콘)을
+ * 앱을 처음 한 번 열면 www 안의 모든 파일(HTML·PNG 80장·아이콘)을
  * 폰(브라우저)에 저장해 두었다가, 인터넷이 없어도 앱이 열리게 합니다.
  *
  * ★ www 안의 파일을 고쳤을 때는 아래 CACHE_VERSION 의 숫자를
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v13';
+const CACHE_VERSION = 'v14';
 const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
@@ -29,6 +29,7 @@ const PRECACHE_URLS = [
   './bori-sleep-raincoat-scarf.png',
   './bori-sleep.png',
   './bori-sniff-overalls-scarf.png',
+  './bori-sniff-overalls.png',
   './bori-sniff-raincoat-scarf.png',
   './bori-sniff-vest-scarf.png',
   './bori-sniff.png',
