@@ -791,6 +791,112 @@ body {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
 }
 
+/* v16: 열린 공원 분수대 인터랙션 — 첨벙 물방울 · 동심원 물결 · 폴짝 점프 · 하루 1회 행운의 단추 */
+.fountain-fx {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.fountain-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dff6ff 45%, #8ed7ff 100%);
+  box-shadow: 0 0 4px rgba(190, 236, 255, 0.9);
+  opacity: 0;
+  animation: fountainDrop 0.82s cubic-bezier(0.22, 0.62, 0.4, 1) forwards;
+}
+.fountain-drop.plain {
+  background: #ffffff;
+  box-shadow: 0 0 3px rgba(214, 244, 255, 0.8);
+}
+@keyframes fountainDrop {
+  0% { transform: translate(0, 0) scale(0.45); opacity: 0.95; }
+  48% { transform: translate(calc(var(--dx) * 0.5), var(--peak)) scale(1.08); opacity: 0.95; }
+  100% { transform: translate(var(--dx), var(--end)) scale(0.32); opacity: 0; }
+}
+.fountain-ripple {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 250, 255, 0.92);
+  box-shadow: 0 0 6px rgba(180, 230, 255, 0.55);
+  opacity: 0;
+  animation: fountainRipple 0.95s ease-out forwards;
+}
+@keyframes fountainRipple {
+  0% { transform: scale(0.32); opacity: 0.92; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.fountain-sparkle {
+  position: absolute;
+  font-family: 'Jua', sans-serif;
+  line-height: 1;
+  color: #ffd84d;
+  text-shadow: 0 0 5px rgba(255, 214, 90, 0.95), 0 1px 0 #fff5cc;
+  opacity: 0;
+  animation: fountainSparkle 1s ease-out forwards;
+}
+@keyframes fountainSparkle {
+  0% { transform: translateY(0) scale(0.35) rotate(0deg); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-24px) scale(1.15) rotate(80deg); opacity: 0; }
+}
+.fountain-bonus-pop {
+  position: absolute;
+  width: 110px;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  color: #ffab00;
+  text-shadow: 0 2px 0 #fff8e1, 0 0 9px rgba(255, 200, 40, 0.95), 0 1px 3px rgba(90, 60, 0, 0.55);
+  white-space: nowrap;
+  opacity: 0;
+  animation: fountainBonusPop 1.5s ease-out forwards;
+}
+@keyframes fountainBonusPop {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  18% { transform: translateY(0) scale(1.15); opacity: 1; }
+  32% { transform: translateY(-2px) scale(1); opacity: 1; }
+  100% { transform: translateY(-46px) scale(1.05); opacity: 0; }
+}
+/* 내 펫 폴짝 점프 — flip(scaleX)은 inner 에, 점프는 svg 에 걸어 서로 방해하지 않아요 */
+.walk-dog-wrap.fountain-jump #walk-pet-sprite svg {
+  animation: fountainJump 0.95s cubic-bezier(0.3, 0.72, 0.4, 1) both;
+}
+@keyframes fountainJump {
+  0% { transform: translateY(0) rotate(0deg); }
+  10% { transform: translateY(1px) scaleY(0.88) scaleX(1.08) rotate(0deg); }
+  25% { transform: translateY(-11px) rotate(-7deg) scale(1.04); }
+  41% { transform: translateY(0) rotate(3deg); }
+  43% { transform: translateY(1px) scaleY(0.9) scaleX(1.06) rotate(0deg); }
+  59% { transform: translateY(-8px) rotate(8deg) scale(1.03); }
+  75% { transform: translateY(0) rotate(-3deg); }
+  84% { transform: translateY(-2px) rotate(1.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+/* 열린 공원의 다른 방문자 펫도 분수대 안이면 잔잔한 물결만 살짝 */
+.park-visitor.in-fountain::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 26px;
+  height: 9px;
+  margin-left: -13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 248, 255, 0.85);
+  box-sizing: border-box;
+  pointer-events: none;
+  animation: fountainVisitorRipple 2.2s ease-out infinite;
+}
+@keyframes fountainVisitorRipple {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
 /* v14: 열린 공원 (온라인 산책) */
 .walk-mode-bar {
   display: flex;
@@ -7345,8 +7451,15 @@ body {
     const mover = document.getElementById('walk-pet-mover');
     const inner = document.getElementById('walk-pet-sprite');
     if (mover && inner) {
+      // v16: 열린 공원 분수대 판정 — 무대 픽셀 좌표(왼쪽에서 px, 아래에서 px)로 탭 위치와 지금 펫 위치를 모두 확인해요
+      const prevLeftPct0 = (mover.style ? parseFloat(mover.style.left) : NaN);
+      const prevBottomPx0 = (mover.style ? parseFloat(mover.style.bottom) : NaN);
+      const tapFountain = (parkMode === 'park') && isInParkFountain((targetX / 100) * rect.width, targetBottom, rect.width, rect.height);
+      const petWasFountain = (parkMode === 'park') && isFinite(prevLeftPct0) && isFinite(prevBottomPx0)
+        && isInParkFountain((prevLeftPct0 / 100) * rect.width, prevBottomPx0, rect.width, rect.height);
       if (walkSniffTimer) clearTimeout(walkSniffTimer);
       if (walkResetTimer) clearTimeout(walkResetTimer);
+      if (fountainArriveTimer) { clearTimeout(fountainArriveTimer); fountainArriveTimer = null; }
       walkBusy = true;
 
       const itemsNow = loadCloset();
@@ -7365,6 +7478,15 @@ body {
       mover.style.bottom = targetBottom + 'px';
       walkLastX = targetX;
       parkOnMyWalkMove();
+
+      // v16: 열린 공원 분수대에 도착하면 킁킁(냄새 맡기) 대신 첨벙! 물방울·물결·폴짝 점프
+      if (tapFountain) {
+        const sameSpot = petWasFountain
+          && Math.abs((prevLeftPct0 / 100) * rect.width - (targetX / 100) * rect.width) < 6
+          && Math.abs(prevBottomPx0 - targetBottom) < 6;
+        parkFountainScheduleArrival(targetX, targetBottom, rect.width, rect.height, sameSpot ? 0 : FOUNTAIN_WALK_ARRIVE_MS);
+        return;   // 분수대에서는 킁킁 오버레이를 쓰지 않아요 (점프·물방울과 겹치지 않게)
+      }
 
       walkSniffTimer = setTimeout(() => {
         const iNow = loadCloset();
@@ -9109,6 +9231,7 @@ body {
     if (parkMode === 'solo') {
       const bubble = document.getElementById('walk-my-bubble');
       if (bubble) bubble.classList.remove('show');
+      parkFountainCleanup();   // v16: 혼자 산책에서는 분수대 효과·타이머를 모두 정리
     }
   }
 
@@ -9233,6 +9356,12 @@ body {
       entry.natLeft = elFacesLeft(entry.inner);
     }
     if (entry.inner && entry.inner.classList) entry.inner.classList.toggle('flip', entry.faceLeft !== !!entry.natLeft);
+    // v16: 다른 방문자 펫도 분수대 수반 안이면 잔잔한 물결만 살짝 표시 (내 펫 효과만큼 화려하진 않게)
+    if (entry.el && entry.el.classList) {
+      const fsz = fountainStageSize();
+      const inFountain = isParkPetInFountain(v.x, parkDocYToBottomPx(v.y), fsz.w, fsz.h);
+      entry.el.classList.toggle('in-fountain', inFountain);
+    }
     // 3) 이름표 (textContent → 원격 문자열도 HTML로 해석되지 않아요)
     if (entry.nameEl && entry.nameEl.textContent !== v.petName) entry.nameEl.textContent = v.petName;
     if (entry.nameEl) entry.nameEl.setAttribute('title', v.houseName || v.petName);
@@ -9310,6 +9439,7 @@ body {
     if (parkWriteTimer) { clearTimeout(parkWriteTimer); parkWriteTimer = null; }
     Array.from(parkVisitors.keys()).forEach(k => parkRemoveVisitor(k));
     if (parkMyBubbleTimer) { clearTimeout(parkMyBubbleTimer); parkMyBubbleTimer = null; }
+    parkFountainCleanup();   // v16: 분수대 타이머·점프·물보라 정리
     const bubble = document.getElementById('walk-my-bubble');
     if (bubble) bubble.classList.remove('show');
     parkMsg = '';
@@ -9416,6 +9546,338 @@ body {
       });
       box.appendChild(b);
     });
+  }
+
+  /* ===== v16: 열린 공원 분수대 인터랙션 (물방울 + 폴짝 점프 + 하루 1회 행운의 단추) =====
+     - 열린 공원(is-park · parkMode === 'park')에서만 동작해요. 혼자 산책에서는 절대 발동하지 않아요.
+     - 배경 park-open-*.png(1280×640, cover + center bottom) 위에서 분수대 수반(물)의 실제 화면 위치를
+       무대 크기에 맞춰 계산해서, 탭 좌표와 펫 좌표(x %, bottom px) 모두 같은 기준으로 판정해요.
+     - 하루 1번(mungotjang_fountain_bonus_date, setLS 래퍼 → users/{uid} 자동 동기화)은
+       행운의 단추 +3~10개를 더 줘요. 같은 날에는 다시 주지 않아요. */
+  const FOUNTAIN_BONUS_KEY = 'mungotjang_fountain_bonus_date';
+  const FOUNTAIN_IMG_W = 1280;
+  const FOUNTAIN_IMG_H = 640;
+  // park-open-*.png 원본 픽셀 기준 분수대 가운데 수반(물: x 481..797, y 322..417) + 돌 테두리 여유
+  const FOUNTAIN_SRC = { cx: 640, cy: 372, rx: 172, ry: 56 };
+  const FOUNTAIN_COOLDOWN_MS = 900;
+  const FOUNTAIN_JUMP_MS = 950;
+  const FOUNTAIN_WALK_ARRIVE_MS = 1150;   // .walk-dog-wrap 이동 transition 1.15s 와 같은 시각
+  const FOUNTAIN_BONUS_MIN = 3;
+  const FOUNTAIN_BONUS_MAX = 10;
+  const FOUNTAIN_SPLASH_LINES = ['첨벙! 시원해~', '와, 물장구다!', '물이 차가워!', '물보라 쏴아~', '여기 분수대 최고!'];
+  const FOUNTAIN_DONE_LINE = '오늘은 행운의 단추를 이미 받았어요! (내일 다시)';
+  const FOUNTAIN_DONE_BUBBLE = '행운의 단추는 내일 또!';
+  let fountainLastAt = 0;
+  let fountainJumpTimer = null;
+  let fountainArriveTimer = null;
+  let fountainJumping = false;
+
+  // 기기 로컬 날짜 YYYY-MM-DD (보너스 하루 1회 기준)
+  function todayKey(d) {
+    const t = (d instanceof Date && !isNaN(d.getTime())) ? d : new Date();
+    const pad2 = n => (n < 10 ? '0' + n : '' + n);
+    return t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+  }
+
+  // 무대 크기: 인자로 준 값 → 요소의 getBoundingClientRect / clientWidth → 기본 360×360
+  function fountainStageSize(w, h) {
+    const stage = document.getElementById('walk-stage');
+    let W = (typeof w === 'number' && isFinite(w) && w > 0) ? w : 0;
+    let H = (typeof h === 'number' && isFinite(h) && h > 0) ? h : 0;
+    if ((!W || !H) && stage) {
+      try {
+        if (typeof stage.getBoundingClientRect === 'function') {
+          const r = stage.getBoundingClientRect();
+          if (r && r.width > 0 && !W) W = r.width;
+          if (r && r.height > 0 && !H) H = r.height;
+        }
+      } catch (e) {}
+      if (!W && stage.clientWidth > 0) W = stage.clientWidth;
+      if (!H && stage.clientHeight > 0) H = stage.clientHeight;
+    }
+    return { w: W || 360, h: H || 360 };
+  }
+
+  // background-size: cover + background-position: center bottom 기준으로 원본 1280×640 이 놓이는 배율/가로 오프셋
+  function parkStageMetrics(w, h) {
+    const sz = fountainStageSize(w, h);
+    const scale = Math.max(sz.w / FOUNTAIN_IMG_W, sz.h / FOUNTAIN_IMG_H);
+    return { w: sz.w, h: sz.h, scale: scale, imgW: FOUNTAIN_IMG_W * scale, imgH: FOUNTAIN_IMG_H * scale, offX: (sz.w - FOUNTAIN_IMG_W * scale) / 2 };
+  }
+  // 무대 좌표(왼쪽에서 px, 아래에서 px) → 배경 원본 1280×640 좌표
+  function parkStageToImage(px, bottomPx, w, h) {
+    const m = parkStageMetrics(w, h);
+    return { x: (px - m.offX) / m.scale, y: FOUNTAIN_IMG_H - (bottomPx / m.scale) };
+  }
+  // 배경 원본 좌표 → 무대 좌표(왼쪽에서 px, 아래에서 px)
+  function parkImageToStage(srcX, srcY, w, h) {
+    const m = parkStageMetrics(w, h);
+    return { x: srcX * m.scale + m.offX, bottom: (FOUNTAIN_IMG_H - srcY) * m.scale };
+  }
+  // 무대 안의 한 점(왼쪽에서 px, 아래에서 px)이 분수대 수반(물) 안인가?
+  function isInParkFountain(px, bottomPx, w, h) {
+    const a = Number(px), b = Number(bottomPx);
+    if (!isFinite(a) || !isFinite(b)) return false;
+    const s = parkStageToImage(a, b, w, h);
+    const dx = (s.x - FOUNTAIN_SRC.cx) / FOUNTAIN_SRC.rx;
+    const dy = (s.y - FOUNTAIN_SRC.cy) / FOUNTAIN_SRC.ry;
+    return (dx * dx + dy * dy) <= 1;
+  }
+  // 펫 좌표(left %, bottom px)가 분수대 안인가?
+  function isParkPetInFountain(leftPct, bottomPx, w, h) {
+    const lp = Number(leftPct), bp = Number(bottomPx);
+    if (!isFinite(lp) || !isFinite(bp)) return false;
+    const m = parkStageMetrics(w, h);
+    return isInParkFountain((lp / 100) * m.w, bp, m.w, m.h);
+  }
+
+  function parkFountainSetVar(el, name, val) {
+    if (!el || !el.style) return;
+    try {
+      if (typeof el.style.setProperty === 'function') { el.style.setProperty(name, val); return; }
+    } catch (e) {}
+    try { el.style[name] = val; } catch (e) {}
+  }
+  function fountainRand(min, max, rng) {
+    const r = (typeof rng === 'function') ? Number(rng()) : Math.random();
+    const t = isFinite(r) ? Math.max(0, Math.min(0.999999, r)) : 0;
+    return min + Math.floor(t * (max - min + 1));
+  }
+  function fountainPick(list, rng) {
+    const i = fountainRand(0, list.length - 1, rng);
+    return list[Math.max(0, Math.min(list.length - 1, i))];
+  }
+
+  // 하루 1회 행운의 단추 — 오늘 아직 안 받았으면 +3~10개 지급하고 날짜를 setLS 로 저장해요(→ users/{uid} 동기화)
+  function claimParkFountainBonus(dayKey, rng) {
+    const key = (typeof dayKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dayKey)) ? dayKey : todayKey();
+    let prev = '';
+    try { prev = localStorage.getItem(FOUNTAIN_BONUS_KEY) || ''; } catch (e) { prev = ''; }
+    if (prev === key) return { claimed: false, already: true, amount: 0, today: key };
+    const roll = fountainRand(FOUNTAIN_BONUS_MIN, FOUNTAIN_BONUS_MAX, rng);
+    const amount = Math.max(FOUNTAIN_BONUS_MIN, Math.min(FOUNTAIN_BONUS_MAX, isFinite(roll) ? Math.floor(roll) : FOUNTAIN_BONUS_MIN));
+    if (amount > 0) addCoins(amount);
+    setLS(FOUNTAIN_BONUS_KEY, key);
+    return { claimed: true, already: false, amount: amount, today: key };
+  }
+  function parkFountainBonusDate() {
+    try { return localStorage.getItem(FOUNTAIN_BONUS_KEY) || ''; } catch (e) { return ''; }
+  }
+  function isParkFountainBonusDone(dayKey) {
+    const k = (typeof dayKey === 'string' && dayKey) ? dayKey : todayKey();
+    return parkFountainBonusDate() === k;
+  }
+
+  // 분수대 물보라 DOM: 물결 2~3겹 → 물방울 10~14개 → (보너스 때) 황금 반짝임 5~6개 + '🪙 +N'
+  function parkFountainBuildFx(xPx, bottomPx, opts) {
+    const stage = document.getElementById('walk-stage');
+    if (!stage) return null;
+    const o = opts || {};
+    const rng = (typeof o.rng === 'function') ? o.rng : Math.random;
+    const fx = document.createElement('div');
+    fx.className = 'fountain-fx';
+    fx.__fountainFx = true;
+    if (fx.style) {
+      fx.style.left = (Math.round(xPx * 10) / 10) + 'px';
+      fx.style.bottom = (Math.round(bottomPx * 10) / 10) + 'px';
+    }
+    const counts = { drops: 0, whiteDrops: 0, ripples: 0, sparkles: 0 };
+    // 1) 동심원 물결 2~3겹 (분수대 수반처럼 살짝 납작한 타원)
+    const ringCount = fountainRand(2, 3, rng);
+    for (let i = 0; i < ringCount; i++) {
+      const rw = 64 + i * 30;
+      const rh = Math.round(rw * 0.36);
+      const ring = document.createElement('div');
+      ring.className = 'fountain-ripple';
+      if (ring.style) {
+        ring.style.width = rw + 'px';
+        ring.style.height = rh + 'px';
+        ring.style.left = (-rw / 2) + 'px';
+        ring.style.top = (-rh / 2) + 'px';
+        ring.style.animationDelay = (i * 0.13) + 's';
+      }
+      fx.appendChild(ring);
+      counts.ripples++;
+    }
+    // 2) 첨벙 물방울 10~14개 — 위쪽 반원으로 방사형으로 튀었다가 포물선으로 떨어지며 사라져요
+    const dropCount = fountainRand(10, 14, rng);
+    for (let i = 0; i < dropCount; i++) {
+      const size = fountainRand(4, 8, rng);
+      const drop = document.createElement('div');
+      drop.className = 'fountain-drop' + (i % 3 === 2 ? ' plain' : '');
+      const ang = (-162 + (i / dropCount) * 144 + fountainRand(-7, 7, rng)) * Math.PI / 180;
+      const dist = fountainRand(26, 58, rng);
+      const dx = Math.round(Math.cos(ang) * dist);
+      const peak = -Math.round(Math.abs(Math.sin(ang)) * fountainRand(26, 46, rng) + 10);
+      const end = fountainRand(2, 12, rng);
+      if (drop.style) {
+        drop.style.width = size + 'px';
+        drop.style.height = size + 'px';
+        drop.style.left = Math.round(-size / 2 + fountainRand(-10, 10, rng)) + 'px';
+        drop.style.top = (-size / 2) + 'px';
+        drop.style.animationDelay = (fountainRand(0, 90, rng) / 1000) + 's';
+      }
+      parkFountainSetVar(drop, '--dx', dx + 'px');
+      parkFountainSetVar(drop, '--peak', peak + 'px');
+      parkFountainSetVar(drop, '--end', end + 'px');
+      fx.appendChild(drop);
+      counts.drops++;
+      if (i % 3 === 2) counts.whiteDrops++;
+    }
+    // 3) 행운의 단추 보너스: 황금 반짝임 5~6개 + 떠오르는 '🪙 +N'
+    const bonus = (o.bonus && o.bonus.claimed) ? o.bonus : null;
+    if (bonus) {
+      const spCount = fountainRand(5, 6, rng);
+      for (let i = 0; i < spCount; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'fountain-sparkle';
+        sp.textContent = '✦';
+        if (sp.style) {
+          sp.style.fontSize = fountainRand(9, 14, rng) + 'px';
+          sp.style.left = fountainRand(-46, 40, rng) + 'px';
+          sp.style.top = fountainRand(-48, 6, rng) + 'px';
+          sp.style.animationDelay = (fountainRand(0, 260, rng) / 1000) + 's';
+        }
+        fx.appendChild(sp);
+        counts.sparkles++;
+      }
+      const pop = document.createElement('div');
+      pop.className = 'fountain-bonus-pop';
+      pop.textContent = '🪙 +' + bonus.amount;
+      if (pop.style) {
+        pop.style.left = '-55px';
+        pop.style.bottom = '14px';
+      }
+      fx.appendChild(pop);
+    }
+    stage.appendChild(fx);
+    return { el: fx, counts: counts, bonus: bonus };
+  }
+
+  // 아주 가벼운 첨벙 효과음 (짧은 노이즈 버스트 → Web Audio 가 없으면 조용히 넘어가요)
+  function playFountainSplashSfx(withBonus) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const sr = audioCtx.sampleRate || 44100;
+      const dur = 0.26;
+      const buf = audioCtx.createBuffer(1, Math.floor(sr * dur), sr);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) {
+        const t = i / ch.length;
+        ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.4);
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1500;
+      filter.Q.value = 0.7;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start();
+    } catch (e) {}
+    playTick(withBonus ? 1040 : 860, 0.09);
+    if (withBonus) {
+      try { setTimeout(() => playTick(1320, 0.12), 120); } catch (e) {}
+    }
+  }
+
+  // 분수대에서 첨벙! — 열린 공원일 때만, 0.9초 쿨다운 / 점프 중이면 스킵 / 분수대 밖이면 아무 일도 없어요
+  function parkFountainSplash(opts) {
+    const o = opts || {};
+    const now = (typeof o.now === 'number' && isFinite(o.now)) ? o.now : Date.now();
+    if (parkMode !== 'park') return { fired: false, reason: 'solo' };
+    if (fountainJumping) return { fired: false, reason: 'jumping' };
+    if (now - fountainLastAt < FOUNTAIN_COOLDOWN_MS) return { fired: false, reason: 'cooldown' };
+    const sz = fountainStageSize(o.width, o.height);
+    const xPx = (typeof o.xPx === 'number' && isFinite(o.xPx)) ? o.xPx : (sz.w / 2);
+    const bottomPx = (typeof o.bottomPx === 'number' && isFinite(o.bottomPx)) ? o.bottomPx : Math.round(sz.h * 0.47);
+    if (!isInParkFountain(xPx, bottomPx, sz.w, sz.h)) return { fired: false, reason: 'outside' };
+
+    fountainLastAt = now;
+    fountainJumping = true;
+
+    const bonus = claimParkFountainBonus(o.today, o.rng);
+    const built = parkFountainBuildFx(xPx, bottomPx, { bonus: bonus, rng: o.rng });
+    const fxEl = built ? built.el : null;
+    const counts = built ? built.counts : { drops: 0, whiteDrops: 0, ripples: 0, sparkles: 0 };
+
+    // 펫 폴짝 점프 (flip 은 inner, 점프는 svg 애니메이션이라 서로 충돌 없어요 · 킁킁 오버레이도 끄고 시작)
+    const mover = document.getElementById('walk-pet-mover');
+    const inner = document.getElementById('walk-pet-sprite');
+    if (inner && inner.classList) { inner.classList.remove('sniffing'); inner.classList.remove('walking'); }
+    if (mover && mover.classList) mover.classList.add('fountain-jump');
+    if (fountainJumpTimer) { clearTimeout(fountainJumpTimer); fountainJumpTimer = null; }
+    fountainJumpTimer = setTimeout(() => {
+      fountainJumpTimer = null;
+      fountainJumping = false;
+      if (mover && mover.classList) mover.classList.remove('fountain-jump');
+      if (inner && inner.classList) inner.classList.add('walking');
+      walkBusy = false;
+    }, FOUNTAIN_JUMP_MS);
+
+    // 말풍선: 보너스를 받으면 '행운의 단추 +N개!', 이미 받은 날이면 첨벙 멘트 + 가벼운 안내 토스트
+    const splashLine = fountainPick(FOUNTAIN_SPLASH_LINES, o.rng);
+    let bubble = splashLine;
+    if (bonus.claimed) bubble = '행운의 단추 +' + bonus.amount + '개!';
+    else if (bonus.already) bubble = FOUNTAIN_DONE_BUBBLE;
+    showMyParkBubble(bubble);
+    if (bonus.already) showFriendToast(FOUNTAIN_DONE_LINE);
+
+    playFountainSplashSfx(bonus.claimed);
+
+    // 물보라 DOM 은 잠시 뒤 스스로 치워요 (스테이지에 계속 쌓이지 않게)
+    if (fxEl) {
+      setTimeout(() => {
+        if (fxEl.parentNode && typeof fxEl.parentNode.removeChild === 'function') fxEl.parentNode.removeChild(fxEl);
+        else if (typeof fxEl.remove === 'function') fxEl.remove();
+      }, 1900);
+    }
+    return { fired: true, xPx: xPx, bottomPx: bottomPx, bonus: bonus, counts: counts, bubble: bubble, splashLine: splashLine, fxEl: fxEl };
+  }
+
+  // 펫이 분수대 쪽으로 걸어가면 도착(이동 1.15s)했을 때 첨벙! 이미 분수대 안에서 같은 자리를 다시 누르면 바로!
+  function parkFountainScheduleArrival(xPct, bottomPx, w, h, delayMs) {
+    if (fountainArriveTimer) { clearTimeout(fountainArriveTimer); fountainArriveTimer = null; }
+    const d = (typeof delayMs === 'number' && isFinite(delayMs) && delayMs >= 0) ? delayMs : FOUNTAIN_WALK_ARRIVE_MS;
+    fountainArriveTimer = setTimeout(() => {
+      fountainArriveTimer = null;
+      if (parkMode !== 'park') return;
+      const inner = document.getElementById('walk-pet-sprite');
+      if (inner && inner.classList) { inner.classList.remove('walking'); inner.classList.remove('sniffing'); }
+      const res = parkFountainSplash({ xPx: (xPct / 100) * w, bottomPx: bottomPx, width: w, height: h });
+      if (!res || !res.fired) {
+        // 쿨다운 중이거나 이미 점프 중이면 조용히 넘어가고 걷기 상태만 돌려놔요
+        walkBusy = false;
+        if (inner && inner.classList) inner.classList.add('walking');
+      }
+    }, d);
+  }
+
+  // 공원을 나가거나 혼자 산책으로 돌아가면 분수대 타이머·점프·물보라를 말끔히 정리
+  function parkFountainCleanup() {
+    if (fountainArriveTimer) { clearTimeout(fountainArriveTimer); fountainArriveTimer = null; }
+    if (fountainJumpTimer) { clearTimeout(fountainJumpTimer); fountainJumpTimer = null; }
+    fountainJumping = false;
+    const mover = document.getElementById('walk-pet-mover');
+    if (mover && mover.classList) mover.classList.remove('fountain-jump');
+    const stage = document.getElementById('walk-stage');
+    if (stage && stage.children && typeof stage.children.length === 'number') {
+      for (let i = stage.children.length - 1; i >= 0; i--) {
+        const c = stage.children[i];
+        if (c && c.__fountainFx) {
+          if (c.parentNode && typeof c.parentNode.removeChild === 'function') c.parentNode.removeChild(c);
+          else if (typeof c.remove === 'function') c.remove();
+        }
+      }
+    }
   }
 
   // 방문자 카드 (펫이름 · 집이름 · 코드 + 친구 추가 / 놀러가기)
