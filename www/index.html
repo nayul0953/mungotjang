@@ -1872,7 +1872,7 @@ body {
 }
 .room-decor-bar.show { display: flex; }
 .room-decor-bar input[type="range"] {
-  width: 68px;
+  width: 54px;
   margin: 0 1px;
   accent-color: #dc7780;
 }
@@ -1881,13 +1881,14 @@ body {
   background: #fff;
   color: #4d3527;
   border-radius: 999px;
-  padding: 2px 6px;
-  min-width: 26px;
+  padding: 2px 5px;
+  min-width: 24px;
   font-family: 'Jua', sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   line-height: 1.2;
   cursor: pointer;
 }
+.room-decor-bar { gap: 4px; padding: 4px 6px; font-size: 10px; }
 .draggable-decor.selected-decor {
   outline: 2.5px solid #dc7780 !important;
   outline-offset: 4px;
@@ -3264,11 +3265,14 @@ body {
         <button type="button" class="room-decor-btn" id="btn-decor-mode">꾸미기</button>
         <div class="room-decor-bar" id="room-decor-bar">
           <span id="decor-bar-label">각도 0°</span>
+          <!-- v23: 좌우 각도 미세 조정 — -5° / -1° / 슬라이더(1°씩) / +1° / +5° / 반전 / 0° -->
           <button type="button" id="decor-rot-minus" aria-label="5도 왼쪽으로 돌리기">-5°</button>
-          <input type="range" id="decor-rot-slider" min="-45" max="45" step="1" value="0"/>
+          <button type="button" id="decor-rot-minus1" aria-label="1도 왼쪽으로 돌리기">-1°</button>
+          <input type="range" id="decor-rot-slider" min="-45" max="45" step="1" value="0" aria-label="가구 좌우 각도"/>
+          <button type="button" id="decor-rot-plus1" aria-label="1도 오른쪽으로 돌리기">+1°</button>
           <button type="button" id="decor-rot-plus" aria-label="5도 오른쪽으로 돌리기">+5°</button>
           <button type="button" id="decor-flip-btn">반전</button>
-          <button type="button" id="decor-reset-btn">0°</button>
+          <button type="button" id="decor-reset-btn" aria-label="각도 0도로 되돌리기">0°</button>
         </div>
         <div class="room-rug-custom draggable-decor" id="decor-rug" data-decor="rug" style="left:50%;top:72%;"></div>
         <div class="room-sofa-custom draggable-decor" id="decor-sofa" data-decor="sofa" style="left:76%;top:50%;"></div>
@@ -9167,6 +9171,25 @@ body {
       if (!selectedDecorKey) return;
       nudgeSelectedDecorRot(5);
       playTick(600, 0.04);
+    });
+  }
+  // v23: 1도씩 조금씩 조절하는 미세 조정 버튼
+  const decorRotMinus1Btn = document.getElementById('decor-rot-minus1');
+  const decorRotPlus1Btn = document.getElementById('decor-rot-plus1');
+  if (decorRotMinus1Btn) {
+    decorRotMinus1Btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedDecorKey) return;
+      nudgeSelectedDecorRot(-1);
+      playTick(500, 0.03);
+    });
+  }
+  if (decorRotPlus1Btn) {
+    decorRotPlus1Btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedDecorKey) return;
+      nudgeSelectedDecorRot(1);
+      playTick(580, 0.03);
     });
   }
   if (decorFlipBtn) {
