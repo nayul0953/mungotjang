@@ -786,10 +786,10 @@ body {
 /* v28: 잠자는 펫 머리 위 둥실 Z·z·z — 부모(.boutique-sleep) 회전·눌림을 상쇄해 글자는 반듯하게 */
 .sleep-zzz {
   position: absolute;
-  left: 64%;
-  top: -10%;
-  width: 46%;
-  height: 46%;
+  left: 56%;
+  top: -34%;
+  width: 58%;
+  height: 58%;
   pointer-events: none;
   z-index: 7;
   transform: scaleY(1.3889) rotate(16deg);
@@ -801,14 +801,14 @@ body {
   font-family: 'Jua', sans-serif;
   font-weight: 400;
   line-height: 1;
-  color: #5c4433;
-  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.92), 0 0 4px rgba(255, 255, 255, 0.55);
+  color: #4d3829;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.95), 0 0 4px rgba(255, 255, 255, 0.65);
   opacity: 0;
   animation: floatZzz 2.8s ease-in-out infinite;
 }
-.sleep-zzz i:nth-child(1) { left: 0%;  bottom: 0%;  font-size: 0.95em; animation-delay: 0s; }
-.sleep-zzz i:nth-child(2) { left: 30%; bottom: 36%; font-size: 0.78em; animation-delay: 0.5s; }
-.sleep-zzz i:nth-child(3) { left: 58%; bottom: 70%; font-size: 0.64em; animation-delay: 1s; }
+.sleep-zzz i:nth-child(1) { left: 0%;  bottom: 0%;  font-size: 1em; animation-delay: 0s; }
+.sleep-zzz i:nth-child(2) { left: 34%; bottom: 32%; font-size: 0.82em; animation-delay: 0.5s; }
+.sleep-zzz i:nth-child(3) { left: 62%; bottom: 62%; font-size: 0.68em; animation-delay: 1s; }
 .room-pet-inner.flip .sleep-zzz { transform: scaleY(1.3889) rotate(16deg) scaleX(-1); left: 10%; }
 .room-pet-inner.sniffing img {
   animation: none;
@@ -5439,7 +5439,7 @@ body {
 
   // v28: 수면 중 머리 위로 둥실 떠오르는 Z · z · z 오버레이 (모든 sleep 모드 공통)
   function sleepZzzHTML(sz) {
-    const fs = Math.max(8, Math.round((sz || 36) * 0.34));
+    const fs = Math.max(10, Math.round((sz || 36) * 0.5));
     return `<span class="sleep-zzz" aria-hidden="true" style="font-size:${fs}px;"><i>Z</i><i>z</i><i>z</i></span>`;
   }
 
@@ -11722,7 +11722,7 @@ body {
     const subEl = document.getElementById('treasure-sub');
     if (titleEl) titleEl.textContent = WALK_TREASURE_TITLE;
     if (rewardEl) rewardEl.textContent = `🪙 단추 +${coins}개 + ${snack.name} 1개!`;
-    if (subEl) subEl.textContent = `${snack.name}은(는) 홈의 '간식 주기'에서 바로 줄 수 있어요!`;
+    if (subEl) subEl.textContent = "간식은 홈의 '간식 주기'에서 바로 줄 수 있어요!";
     if (burst) burst.innerHTML = buildTreasureSparksHTML(rng);
     if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
     // 가벼운 보물상자 효과음 (반짝 콜콜)
