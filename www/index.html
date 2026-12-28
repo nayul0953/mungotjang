@@ -1484,6 +1484,28 @@ body {
   gap: 8px;
   min-width: 0;
 }
+.house-name-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 2px;
+}
+.house-name-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2d1b9;
+  background: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.house-name-row input:focus { border-color: var(--coral); }
+.house-name-row input::placeholder { color: #c4ad95; font-size: 13px; }
 .my-code {
   font-family: 'Jua', sans-serif;
   font-size: 30px;
@@ -2029,6 +2051,14 @@ body {
       <p class="subtitle">친구 코드를 주고받으면 서로의 집에 놀러 가고 방명록을 남길 수 있어요</p>
 
       <div class="friend-card my-house-card">
+        <div class="my-house-head">
+          <span class="friend-sec-label">내 집 이름</span>
+        </div>
+        <div class="house-name-row">
+          <input type="text" id="house-name-input" maxlength="14" placeholder="예: 보리의 포근한 집" autocomplete="off" aria-label="내 집 이름"/>
+          <button type="button" id="btn-save-house-name" class="mini-btn coral">저장</button>
+        </div>
+        <div id="house-name-note" class="friend-note">친구가 내 집에 놀러 오면 이 이름이 보여요.</div>
         <div class="my-house-head">
           <span class="friend-sec-label">내 친구 코드</span>
           <span id="friend-conn-badge" class="conn-badge offline">오프라인</span>
@@ -5711,6 +5741,28 @@ body {
   /* ===== 실시간 친구 · 친구 집 놀러가기 · 방명록 (Firebase Firestore) ===== */
   const FRIEND_CODE_KEY = 'mungotjang_friend_code';
   const FRIENDS_KEY = 'mungotjang_friends';
+  const HOUSE_NAME_KEY = 'mungotjang_house_name';
+
+  function getHouseName() {
+    try { return (localStorage.getItem(HOUSE_NAME_KEY) || '').trim().slice(0, 14); }
+    catch (e) { return ''; }
+  }
+  function saveHouseName(name) {
+    const clean = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 14);
+    try {
+      if (clean) localStorage.setItem(HOUSE_NAME_KEY, clean);
+      else localStorage.removeItem(HOUSE_NAME_KEY);
+    } catch (e) {}
+    return clean;
+  }
+  function houseTitle(house) {
+    const d = house || {};
+    const hn = (typeof d.houseName === 'string') ? d.houseName.trim().slice(0, 14) : '';
+    if (hn) return hn;
+    const petDef = PETS.find(p => p.id === d.petId) || PETS[0];
+    const pn = (typeof d.petName === 'string' && d.petName.trim()) ? d.petName.trim() : petDef.name;
+    return pn + '네 집';
+  }
   const FRIEND_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0·O·1·I 제외
   const FRIEND_CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
   const FIREBASE_CONFIG = {
@@ -5839,12 +5891,13 @@ body {
       if (!Array.isArray(raw)) return [];
       const out = [];
       raw.forEach(f => {
-        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', boutiqueEq: {}, decorState: null, decorPos: null });
+        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', houseName: '', boutiqueEq: {}, decorState: null, decorPos: null });
         else if (f && typeof f.code === 'string' && f.code) {
           out.push({
             code: f.code,
             petId: typeof f.petId === 'string' ? f.petId : 'bori',
             petName: typeof f.petName === 'string' ? f.petName : '',
+            houseName: typeof f.houseName === 'string' ? f.houseName : '',
             boutiqueEq: normalizeBoutiqueEq(f.boutiqueEq),
             decorState: (f.decorState && typeof f.decorState === 'object') ? f.decorState : null,
             decorPos: (f.decorPos && typeof f.decorPos === 'object') ? f.decorPos : null
@@ -5864,6 +5917,7 @@ body {
       code: getMyFriendCode(),
       petId: pet.id,
       petName: pet.name,
+      houseName: getHouseName(),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
       decorState: getDecorState(),
       decorPos: getDecorPos(),
@@ -5975,6 +6029,7 @@ body {
         code: raw,
         petId: typeof d.petId === 'string' ? d.petId : 'bori',
         petName: typeof d.petName === 'string' ? d.petName : '',
+        houseName: typeof d.houseName === 'string' ? d.houseName : '',
         boutiqueEq: normalizeBoutiqueEq(d.boutiqueEq),
         decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : null,
         decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : null
@@ -6013,12 +6068,13 @@ body {
 
       const info = document.createElement('div');
       info.className = 'friend-row-info';
+      const houseName = (typeof f.houseName === 'string') ? f.houseName.trim().slice(0, 14) : '';
       const nameEl = document.createElement('span');
       nameEl.className = 'friend-row-name';
-      nameEl.textContent = displayName;
+      nameEl.textContent = houseName ? '🏠 ' + houseName : displayName;
       const codeEl = document.createElement('span');
       codeEl.className = 'friend-row-code';
-      codeEl.textContent = f.code;
+      codeEl.textContent = houseName ? (displayName + ' · ' + f.code) : f.code;
       info.appendChild(nameEl);
       info.appendChild(codeEl);
 
@@ -6067,6 +6123,7 @@ body {
         list[idx] = Object.assign({}, list[idx], {
           petId: typeof d.petId === 'string' ? d.petId : list[idx].petId,
           petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
+          houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
           boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
           decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
           decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
@@ -6211,6 +6268,8 @@ body {
   function enterFriendsScreen() {
     const codeEl = document.getElementById('my-friend-code');
     if (codeEl) codeEl.textContent = getMyFriendCode();
+    const hnInput = document.getElementById('house-name-input');
+    if (hnInput) hnInput.value = getHouseName();
     updateConnBadge();
     renderFriendList();
     attachMyGuestbook();
@@ -6232,7 +6291,7 @@ body {
     const displayName = (typeof data.petName === 'string' && data.petName.trim()) ? data.petName.trim().slice(0, 10) : petDef.name;
 
     const titleEl = document.getElementById('friend-visit-title');
-    if (titleEl) titleEl.textContent = displayName + '네 집';
+    if (titleEl) titleEl.textContent = houseTitle(data);
 
     const spriteEl = document.getElementById('visit-pet-sprite');
     if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq);
@@ -6360,6 +6419,7 @@ body {
           list[idx] = Object.assign({}, list[idx], {
             petId: typeof d.petId === 'string' ? d.petId : list[idx].petId,
             petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
+            houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
             boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
             decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
             decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
@@ -6442,6 +6502,23 @@ body {
   }
 
   function bindFriendsEvents() {
+    const houseInput = document.getElementById('house-name-input');
+    const houseSaveBtn = document.getElementById('btn-save-house-name');
+    if (houseInput) houseInput.value = getHouseName();
+    const saveHouse = () => {
+      const clean = saveHouseName(houseInput ? houseInput.value : '');
+      if (houseInput) houseInput.value = clean;
+      playTick(660, 0.06);
+      setNoteText('house-name-note', clean ? ('내 집 이름을 \'' + clean + '\'(으)로 저장했어요!') : '이름을 비워 두면 \'펫이름네 집\'으로 표시돼요.', false);
+      scheduleHouseSync(0);
+      showFriendToast(clean ? '집 이름을 저장했어요!' : '집 이름을 지웠어요');
+    };
+    if (houseSaveBtn) houseSaveBtn.addEventListener('click', saveHouse);
+    if (houseInput) {
+      houseInput.addEventListener('input', () => { if (houseInput.value.length > 14) houseInput.value = houseInput.value.slice(0, 14); });
+      houseInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveHouse(); } });
+    }
+
     const copyBtn = document.getElementById('btn-copy-code');
     if (copyBtn) copyBtn.addEventListener('click', copyMyFriendCode);
 
