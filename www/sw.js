@@ -8,7 +8,7 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v18';
+const CACHE_VERSION = 'v19';
 const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
@@ -103,11 +103,13 @@ const PRECACHE_URLS = [
   './treat-snack.png',
 ];
 
-/* 설치: 모든 파일을 캐시에 저장하고 바로 새 버전으로 전환 */
+/* 설치: 모든 파일을 캐시에 저장하고 바로 새 버전으로 전환
+   ★ cache: 'reload' — GitHub Pages 의 HTTP 캐시(max-age=600)에 남은 옛 index.html 을 받아 오지 않고
+     항상 네트워크에서 새 파일을 받아 새 버전 캐시를 채워요! */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => cache.addAll(PRECACHE_URLS.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
