@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>_test seed</title></head>
+<body>
+<p id="msg">seeding...</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('reset') === '1') localStorage.clear();
+  function set(k, v) { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }
+
+  if (q.get('pet')) {
+    set('mungotjang_pet', q.get('pet'));
+    set('mungotjang_pet_locked', '1');
+  }
+  if (q.get('xp') !== null) set('mungotjang_xp', String(parseInt(q.get('xp'), 10) || 0));
+  if (q.get('coins') !== null) set('mungotjang_coins', String(parseInt(q.get('coins'), 10) || 0));
+  if (q.get('snacks') !== null) set('mungotjang_snacks', String(parseInt(q.get('snacks'), 10) || 0));
+  if (q.get('ripperextra') !== null) set('mungotjang_ripper_extra', String(parseInt(q.get('ripperextra'), 10) || 0));
+  if (q.get('fabric') === '1') set('mungotjang_unlocked_fabrics', ['cherry_check', 'plain_cotton', 'plain_linen']);
+
+  function item(id, acc, extra) {
+    var it = {
+      id: id, patternId: 'vest', patternName: '체크 조끼', fabricId: 'yellow_check', fabricName: '노랑 체크',
+      fabricColor: '#f7e59d', fabricStripe: '#ebd06b', fabricColorName: '', threadColor: '#c84f58',
+      cutScore: acc, sewScore: acc, accuracy: acc, stitchCount: 120, createdAt: Date.now() - acc
+    };
+    for (var k in (extra || {})) it[k] = extra[k];
+    set('mungotjang_item_' + id, it);
+  }
+  if (q.get('items') === '1') {
+    item('toolive', 100, { fabricColor: '#c9def2', fabricStripe: '#95b8dc', fabricColorName: '하늘' });
+    item('togood', 92, { patternId: 'scarf', patternName: '목도리', fabricId: 'pink_stripe', fabricName: '분홍 스트라이프', fabricColor: '#f8d5d9', fabricStripe: '#eba8b1' });
+    item('tofair', 78, { patternId: 'bandana', patternName: '손수건' });
+    item('torag', 40, { patternId: 'raincoat', patternName: '후드 비옷' });
+    item('tobq', 100, { patternId: 'bq_h01', patternName: '털 곰돌이 모자', boutiqueId: 'h01', fabricId: 'ivory_sherpa', fabricName: '아이보리 뽀글이', fabricColor: '#f4eee2', fabricStripe: '#e2d7c3' });
+  }
+  if (q.get('wear') === '1') { set('mungotjang_wearing', 'toolive'); }
+  if (q.get('wear') === '2') { set('mungotjang_wearing', 'tofair'); }
+  if (q.get('wear') === '3') { set('mungotjang_boutique_eq', { hat: 'h01', top: '', neck: '', acc: '', _last: 'hat' }); }
+  if (q.get('decor') === '1') {
+    set('mungotjang_decor_state', { owned: ['rug_pink', 'sofa_navy', 'decor_plant', 'decor_lamp', 'decor_frame'], rug: 'pink', sofa: 'navy', ball: 'red', plant: true, lamp: true, frame: true });
+    set('mungotjang_decor_pos', {
+      rug: { x: 5, y: 95, flip: false, rot: 0 },
+      sofa: { x: 92, y: 50, flip: false, rot: 0 },
+      plant: { x: 95, y: 90, flip: false, rot: 45 },
+      lamp: { x: 4, y: 8, flip: false, rot: -45 },
+      frame: { x: 96, y: 6, flip: false, rot: 30 }
+    });
+  }
+  if (q.get('friend') === '1') {
+    set('mungotjang_friend_code', 'MINE01');
+    set('mungotjang_friends', [{
+      code: 'TEST01', petId: 'bori', petName: '친구보리', houseName: '테스트 집',
+      boutiqueEq: { hat: 'h01', top: '', neck: '', acc: '', _last: 'hat' }, boutiqueAcc: { hat: 100 },
+      decorState: { owned: ['rug_pink', 'sofa_navy', 'decor_plant', 'decor_lamp', 'decor_frame'], rug: 'pink', sofa: 'navy', ball: 'red', plant: true, lamp: true, frame: true },
+      decorPos: {
+        rug: { x: 5, y: 95, flip: false, rot: 0 },
+        sofa: { x: 92, y: 50, flip: false, rot: 0 },
+        plant: { x: 95, y: 90, flip: false, rot: 45 },
+        lamp: { x: 4, y: 8, flip: false, rot: -45 },
+        frame: { x: 96, y: 6, flip: false, rot: 30 }
+      }
+    }]);
+  }
+  location.replace('index.html?seed=1');
+})();
+</script>
+</body>
+</html>
