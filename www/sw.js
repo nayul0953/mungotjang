@@ -108,7 +108,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-/* 활성화: 예전 버전 캐시(mungotjang-v2 등)는 지우기 */
+/* 활성화: 예전 버전 캐시(mungotjang-v3 등)는 지우기 */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()

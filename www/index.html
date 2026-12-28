@@ -4246,11 +4246,29 @@ body {
     };
     canvas.onpointermove = (e) => {
       if (dragStartX === null) return;
-      const k = canvas.width / canvas.getBoundingClientRect().width;
+      const k = (canvas.width / canvas.getBoundingClientRect().width) * 0.78;
       const dx = (e.clientX - dragStartX) * k;
       const dy = (e.clientY - dragStartY) * k;
-      fabricOffsetX = Math.max(-155, Math.min(155, dragBaseOffsetX + dx));
-      fabricOffsetY = Math.max(-130, Math.min(130, dragBaseOffsetY + dy));
+      let nx = Math.max(-155, Math.min(155, dragBaseOffsetX + dx));
+      let ny = Math.max(-130, Math.min(130, dragBaseOffsetY + dy));
+      // 부드러운 자석 가이드: 바늘이 도안 점선 근처(28px 이내)에 오면 살짝 안착시켜 손 떨림을 덜어 줘요
+      if (typeof sewPts !== 'undefined' && sewPts.length) {
+        const needleX = canvas.width / 2 - nx;
+        const needleY = SEW_NEEDLE_Y - ny;
+        let bestD = 999, bx = needleX, by = needleY;
+        for (let i = 0; i < sewPts.length; i++) {
+          const sp = sewPts[i];
+          const d = Math.hypot(sp.x - needleX, sp.y - needleY);
+          if (d < bestD) { bestD = d; bx = sp.x; by = sp.y; }
+        }
+        if (bestD < 28 && bestD > 0.5) {
+          const pull = (1 - bestD / 28) * 0.42;
+          nx += (needleX - bx) * pull;
+          ny += (needleY - by) * pull;
+        }
+      }
+      fabricOffsetX = Math.max(-155, Math.min(155, nx));
+      fabricOffsetY = Math.max(-130, Math.min(130, ny));
     };
     canvas.onpointerup = () => { dragStartX = null; };
     canvas.onpointercancel = () => { dragStartX = null; };
@@ -4262,7 +4280,7 @@ body {
         const np = sewNeedleLocal();
         const moved = lastStitchFx === null ? 999 : Math.hypot(np.x - lastStitchFx, np.y - lastStitchFy);
         const now = ts || Date.now();
-        if (moved >= 12 && (now - lastStitchAt) >= 28) {
+        if (moved >= 10 && (now - lastStitchAt) >= 24) {
           lastStitchFx = np.x;
           lastStitchFy = np.y;
           lastStitchAt = now;
@@ -4278,7 +4296,7 @@ body {
   function computeSewScore() {
     if (stitches.length === 0) return 0;
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
-    return Math.max(0, Math.min(100, Math.round(100 - avgErr * 2.6)));
+    return Math.max(0, Math.min(100, Math.round(100 - avgErr * 1.9)));
   }
 
   function updateSewUI() {
