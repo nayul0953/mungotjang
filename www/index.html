@@ -4,16 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>멍옷장</title>
-<!-- ↓ 멍옷장 안드로이드/PWA 패키지용 추가 (원본 mini-apps/mungotjang/index.html 에는 없음) -->
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#fff8ee">
-<meta name="description" content="반려견에게 옷을 입혀 보는 힐링 미니앱, 멍옷장">
+<meta name="description" content="한 땀 한 땀, 내 픽셀 펫 옷">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="멍옷장">
+
 <style>
 /*
   세 가지 물건 후보:
@@ -1451,7 +1450,7 @@ body {
           <div class="room-mood-pop" id="home-pet-mood"></div>
           <div class="room-pet-inner pet-avatar resting" id="home-pet-sprite"></div>
         </div>
-        <div class="room-outfit-badge" id="home-pet-badge">보리 · 옷 만들기 대기 중</div>
+        <div class="room-outfit-badge" id="home-pet-badge" role="button" tabindex="0" title="눌러서 이름 바꾸기" style="cursor:pointer;">보리 · 옷 만들기 대기 중</div>
       </div>
       <div class="room-actions-row">
         <button type="button" class="room-act-btn" id="btn-act-ball">공 굴리기</button>
@@ -1662,8 +1661,22 @@ body {
   <div class="result-card" style="max-width:340px;width:90%;border-color:#d8b796;background:#fffaf2;">
     <h3 class="result-title" style="margin-bottom:4px;">누구와 함께 시작할까요?</h3>
     <p style="font-size:12px;color:#8a7260;margin:0 0 14px;line-height:1.45;">한 번 고른 친구는 <strong>바꿀 수 없어요</strong>.<br/>평생 함께 옷 만들어 입힐 친구를 골라 주세요!</p>
-    <div id="pet-start-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;"></div>
+    <div id="pet-start-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;"></div>
+    <input type="text" id="pet-start-name-input" maxlength="10" placeholder="우리 아이 이름 (비우면 기본 이름)" style="width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #e2d1b9;border-radius:14px;background:#fff;font-family:'Pretendard',sans-serif;font-size:14px;color:#4a3326;text-align:center;margin-bottom:12px;outline:none;"/>
     <button type="button" class="btn-primary" id="btn-pet-start-confirm" style="width:100%;">이 친구로 시작하기!</button>
+  </div>
+</div>
+
+<!-- 펫 이름 바꾸기 모달 -->
+<div class="result-overlay" id="pet-rename-overlay" style="z-index:1250;">
+  <div class="result-card" style="max-width:300px;width:86%;border-color:#d8b796;background:#fffaf2;">
+    <h3 class="result-title" style="margin-bottom:4px;">펫 이름 바꾸기</h3>
+    <p style="font-size:12px;color:#8a7260;margin:0 0 12px;">원하는 애칭을 적어 주세요 (최대 10자)</p>
+    <input type="text" id="pet-rename-input" maxlength="10" placeholder="예: 보리, 뭉치, 꼬미" style="width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #e2d1b9;border-radius:14px;background:#fff;font-family:'Pretendard',sans-serif;font-size:15px;color:#4a3326;text-align:center;margin-bottom:12px;outline:none;"/>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="room-act-btn" id="btn-pet-rename-cancel" style="flex:1;">취소</button>
+      <button type="button" class="btn-primary" id="btn-pet-rename-save" style="flex:1.4;min-height:42px;padding:8px 14px;font-size:16px;">저장</button>
+    </div>
   </div>
 </div>
 
@@ -1763,6 +1776,7 @@ body {
   const SPEED_VAL_KEY = 'mungotjang_speed_val';
   const PET_KEY = 'mungotjang_pet';
   const PET_LOCKED_KEY = 'mungotjang_pet_locked';
+  const PET_NAME_KEY = 'mungotjang_pet_name';
   const COINS_KEY = 'mungotjang_coins';
   const CUSTOM_PATTERNS_KEY = 'mungotjang_custom_patterns';
   const DECOR_KEY = 'mungotjang_decor_state';
@@ -1883,8 +1897,14 @@ body {
   let currentPetId = localStorage.getItem(PET_KEY) || 'bori';
   if (!PETS.some(p => p.id === currentPetId)) currentPetId = 'bori';
 
+  function getPetDisplayName(basePet) {
+    const custom = (localStorage.getItem(PET_NAME_KEY) || '').trim();
+    return custom || (basePet ? basePet.name : '보리');
+  }
+
   function getPet() {
-    return PETS.find(p => p.id === currentPetId) || PETS[0];
+    const base = PETS.find(p => p.id === currentPetId) || PETS[0];
+    return { ...base, name: getPetDisplayName(base) };
   }
 
   function sideOutfitSVG(petId, item, sz) {
@@ -2702,9 +2722,15 @@ body {
   function initFirstLaunchPetPicker() {
     const ov = document.getElementById('pet-start-overlay');
     const grid = document.getElementById('pet-start-grid');
+    const nameInput = document.getElementById('pet-start-name-input');
     const confirmBtn = document.getElementById('btn-pet-start-confirm');
     if (!ov || !grid || !confirmBtn || isPetLocked()) return;
     let picked = currentPetId || 'bori';
+    const updateConfirmLabel = () => {
+      const chosen = PETS.find(x => x.id === picked) || PETS[0];
+      const typed = (nameInput && nameInput.value || '').trim();
+      confirmBtn.textContent = `${typed || chosen.name}(이)랑 시작하기!`;
+    };
     const paint = () => {
       grid.innerHTML = '';
       PETS.forEach(p => {
@@ -2716,17 +2742,21 @@ body {
         b.addEventListener('click', () => {
           picked = p.id;
           playTick(540, 0.06);
+          if (nameInput && !nameInput.value.trim()) nameInput.placeholder = `우리 아이 이름 (기본: ${p.name})`;
           paint();
         });
         grid.appendChild(b);
       });
-      const chosen = PETS.find(x => x.id === picked) || PETS[0];
-      confirmBtn.textContent = `${chosen.name}(이)랑 시작하기!`;
+      updateConfirmLabel();
     };
+    if (nameInput) nameInput.addEventListener('input', updateConfirmLabel);
     confirmBtn.addEventListener('click', () => {
       currentPetId = picked;
       localStorage.setItem(PET_KEY, picked);
       localStorage.setItem(PET_LOCKED_KEY, '1');
+      const typed = (nameInput && nameInput.value || '').trim().slice(0, 10);
+      if (typed) localStorage.setItem(PET_NAME_KEY, typed);
+      else localStorage.removeItem(PET_NAME_KEY);
       playTick(680, 0.09);
       setTimeout(() => playTick(880, 0.09), 80);
       ov.classList.remove('show');
@@ -2735,6 +2765,35 @@ body {
     });
     paint();
     ov.classList.add('show');
+  }
+
+  function initPetRenameModal() {
+    const badge = document.getElementById('home-pet-badge');
+    const ov = document.getElementById('pet-rename-overlay');
+    const input = document.getElementById('pet-rename-input');
+    const cancelBtn = document.getElementById('btn-pet-rename-cancel');
+    const saveBtn = document.getElementById('btn-pet-rename-save');
+    if (!badge || !ov || !input || !cancelBtn || !saveBtn) return;
+    const open = () => {
+      input.value = (localStorage.getItem(PET_NAME_KEY) || '').trim() || getPet().name;
+      ov.classList.add('show');
+      setTimeout(() => input.focus(), 60);
+    };
+    const close = () => ov.classList.remove('show');
+    const save = () => {
+      const val = input.value.trim().slice(0, 10);
+      if (val) localStorage.setItem(PET_NAME_KEY, val);
+      else localStorage.removeItem(PET_NAME_KEY);
+      playTick(700, 0.08);
+      close();
+      refreshSummaryViews();
+    };
+    badge.addEventListener('click', open);
+    badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    cancelBtn.addEventListener('click', close);
+    saveBtn.addEventListener('click', save);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
   }
 
   let currentPattern = PATTERNS[2]; // 체크 조끼
@@ -3040,9 +3099,9 @@ body {
     document.getElementById('home-wearing').textContent = comboLabel;
     document.getElementById('room-coins').textContent = `단추 ${getCoins()}`;
     document.getElementById('home-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 36, petPose, wearingAcc, wearingHat);
-    document.getElementById('home-pet-badge').textContent = comboNames.length
+    document.getElementById('home-pet-badge').textContent = (comboNames.length
       ? `${pet.name} · ${comboLabel} 코디 중`
-      : `${pet.name} · 첫 옷을 기다리고 있어요`;
+      : `${pet.name} · 첫 옷을 기다리고 있어요`) + ' ✎';
 
     document.getElementById('closet-title').textContent = `${pet.name}의 옷장`;
     document.getElementById('closet-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 78, 'sit', wearingAcc, wearingHat);
@@ -5175,19 +5234,19 @@ body {
   renderPatternGrid();
   refreshSummaryViews();
   initFirstLaunchPetPicker();
+  initPetRenameModal();
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
   setTimeout(stepWalkRoam, 900);
   setInterval(stepWalkRoam, 3400);
 })();
 </script>
-<!-- 서비스워커 등록: 인터넷이 없어도 앱이 열리도록 파일을 폰에 캐시 -->
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
-  }
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
