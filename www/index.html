@@ -919,6 +919,7 @@ body {
 .walk-stage.is-park .walk-dog-wrap { z-index: auto; }
 .walk-stage.is-park #walk-pet-sprite { z-index: 3; }
 .walk-stage.is-park .walk-dog-wrap.fountain-front #walk-pet-sprite { z-index: 5; }
+/* 내 말풍선은 무대(is-park)의 direct 자식이라 기둥 오버레이(4)와 물보라(6) 위(z7)에 떠요 */
 .walk-stage.is-park .park-my-bubble { z-index: 7; }
 /* v14: 열린 공원 (온라인 산책) */
 .walk-mode-bar {
@@ -3100,8 +3101,8 @@ body {
         <div class="park-fountain-fg" id="park-fountain-fg" aria-hidden="true"></div>
         <div class="walk-dog-wrap" id="walk-pet-mover">
           <div class="room-pet-inner pet-avatar walking" id="walk-pet-sprite"></div>
-          <div class="park-my-bubble" id="walk-my-bubble" aria-live="polite"></div>
         </div>
+        <div class="park-my-bubble" id="walk-my-bubble" aria-live="polite"></div>
         <div class="walk-outfit-badge" id="walk-badge">
           <span class="walk-dot" id="walk-dot" style="background:#f5ebdc"></span>
           <span id="walk-outfit-name">산책 준비 완료!</span>
@@ -7510,6 +7511,7 @@ body {
         walkLastX = leg.x;
         parkOnMyWalkMove();
         parkUpdateFountainDepth();
+        syncWalkBubblePos();
       };
       // v17: 앞↔뒤로 분수대 기둥을 뚫고 지나가지 않게, 필요하면 수반 좌/우 가장자리 경유점을 한 번(또는 두 번) 찍어요
       const walkWayPts = (parkMode === 'park')
@@ -9256,6 +9258,7 @@ body {
     } else if (fromMode === 'park' && toMode !== 'park') {
       mover.style.bottom = parkClampY(parkBottomPxToDocY(cur)) + 'px';
     }
+    syncWalkBubblePos();
   }
 
   function parkSetModeUI(mode) {
@@ -9290,6 +9293,7 @@ body {
     }
     parkUpdateFountainOverlay();   // v17: 분수대 기둥 실루엣 클립을 지금 무대 크기에 맞춰요
     parkUpdateFountainDepth();     // v17: 내 펫이 기둥 앞/뒤 중 어디에 그려질지
+    syncWalkBubblePos();           // v20: 말풍선을 펫 위치에 붙임
   }
 
   function parkUpdateCountBadge(count) {
@@ -9571,9 +9575,20 @@ body {
     else parkSetModeUI('solo');
   }
 
+  // v20: 말풍선(#walk-my-bubble)은 기둥 오버레이에 가리지 않도록 무대의 direct 자식이에요 → 펫 위치에 맞춰 붙여 줘요
+  function syncWalkBubblePos() {
+    const b = document.getElementById('walk-my-bubble');
+    const mover = document.getElementById('walk-pet-mover');
+    if (!b || !b.style || !mover || !mover.style) return;
+    const lp = parseFloat(mover.style.left);
+    const bp = parseFloat(mover.style.bottom);
+    if (isFinite(lp)) b.style.left = lp + '%';
+    if (isFinite(bp)) b.style.bottom = (Math.round((bp + 31) * 10) / 10) + 'px';
+  }
   function showMyParkBubble(text) {
     const b = document.getElementById('walk-my-bubble');
     if (!b) return;
+    syncWalkBubblePos();
     b.textContent = text;
     b.classList.add('show');
     if (parkMyBubbleTimer) clearTimeout(parkMyBubbleTimer);
