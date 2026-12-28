@@ -591,6 +591,41 @@ body {
 .room-pet-inner.walking svg {
   animation: waddle 0.36s ease-in-out infinite;
 }
+/* v22: 네 발로 총총총 아장아장 걷기 — 이동하는 동안에만 .trotting 이 붙어요 (홈·혼자 산책·열린 공원·방문자 펫) */
+@keyframes pawTrot {
+  0%   { transform: translateY(0) rotate(0deg) scaleY(1) scaleX(1); }
+  12%  { transform: translateY(-2.5px) rotate(-3.5deg) scaleY(1.02) scaleX(0.98); }
+  25%  { transform: translateY(0) rotate(-1.5deg) scaleY(0.97) scaleX(1.03); }
+  37%  { transform: translateY(-2.5px) rotate(3.5deg) scaleY(1.02) scaleX(0.98); }
+  50%  { transform: translateY(0) rotate(1.5deg) scaleY(0.97) scaleX(1.03); }
+  62%  { transform: translateY(-2.5px) rotate(-3.5deg) scaleY(1.02) scaleX(0.98); }
+  75%  { transform: translateY(0) rotate(-1.5deg) scaleY(0.96) scaleX(1.04); }
+  87%  { transform: translateY(-2.5px) rotate(3.5deg) scaleY(1.02) scaleX(0.98); }
+  100% { transform: translateY(0) rotate(0deg) scaleY(1) scaleX(1); }
+}
+.room-pet-inner.walking.trotting svg,
+.room-pet-inner.walking.trotting img {
+  animation: pawTrot 0.42s linear infinite;
+  transform-origin: center bottom;
+}
+/* 발밑에 옅게 톡톡 퍼지는 발자국 먼지 퍼프 — pointer-events:none, 자가 제거 */
+.trot-puff {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e9dac2;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  animation: trotPuff 0.7s ease-out infinite;
+}
+@keyframes trotPuff {
+  0%   { transform: translate(-50%, 0) scale(0.55); opacity: 0.72; }
+  100% { transform: translate(calc(-50% + var(--pdx, -5px)), -3px) scale(1.55); opacity: 0; }
+}
 .room-pet-inner.sleeping svg,
 .room-pet-inner.sleeping img {
   animation: breathe 2.6s ease-in-out infinite;
@@ -1060,6 +1095,92 @@ body {
   background: #dcefe1;
   transform: scale(0.96);
 }
+/* v22: 열린 공원 실시간 채팅 — 빠른 인사 버튼 줄 바로 아래, 혼자 산책에선 숨김 */
+.park-chat {
+  display: none;
+  margin: 0 0 12px;
+  padding: 8px 10px 9px;
+  border: 1.5px solid #b9d4bf;
+  border-radius: 16px;
+  background: #f7fbf8;
+  box-shadow: 0 2px 8px rgba(47, 94, 84, 0.08);
+}
+.park-chat.show { display: block; }
+.park-chat-log {
+  max-height: 122px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 7px;
+  padding-right: 2px;
+}
+.park-chat-row {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #3f514b;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.park-chat-row.mine {
+  background: #e6f3ec;
+  color: #245a4d;
+}
+.park-chat-who {
+  font-family: 'Jua', sans-serif;
+  color: #2f5e54;
+  margin-right: 3px;
+}
+.park-chat-row.mine .park-chat-who { color: #c05b66; }
+.park-chat-time {
+  font-size: 10.5px;
+  color: #8a9a94;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.park-chat-empty {
+  font-size: 11.5px;
+  color: #8a9a94;
+  text-align: center;
+  padding: 6px 0 8px;
+}
+.park-chat-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.park-chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  border: 1.5px solid #b9d4bf;
+  border-radius: 999px;
+  background: #fff;
+  padding: 4px 12px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+.park-chat-input:focus { border-color: #6fa98c; }
+.park-chat-send {
+  flex: 0 0 auto;
+  min-height: 36px;
+  border: 1.5px solid #2f5e54;
+  border-radius: 999px;
+  background: #2f5e54;
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.park-chat-send:active { transform: scale(0.96); }
 .park-visitor-overlay {
   z-index: 1250;
 }
@@ -1283,6 +1404,29 @@ body {
   color: var(--ink-muted);
   margin-top: 6px;
 }
+/* v22: 재단 도구바 (가위 / 지우개 / 되돌리기 / 초기화) */
+.cut-tool-bar {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.cut-tool-btn {
+  flex: 1;
+  min-height: 34px;
+  border: 1.5px solid #d5bfa3;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Jua', sans-serif;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.cut-tool-btn.active {
+  background: var(--mint);
+  border-color: var(--mint-dark);
+  color: #fff;
+}
+.cut-tool-btn:active { transform: scale(0.97); }
 
 /* 완성 모달 (페이지 내 시트) */
 .result-overlay {
@@ -1543,6 +1687,7 @@ body {
   top: 0;
   z-index: 15;
   display: flex;
+  flex-wrap: nowrap;
   gap: 6px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1602,6 +1747,8 @@ body {
   font-size: 11px;
   color: var(--ink-muted);
 }
+.shop-item-art { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+.shop-item-own { color: #be5a64; font-weight: 700; }
 .shop-buy-btn {
   width: 100%;
   min-height: 34px;
@@ -1814,6 +1961,177 @@ body {
   z-index: 2;
   display: none;
 }
+/* v22: 새 가구 10종 — 인라인 도트 SVG 로 그리는 방 가구 (드래그/회전/친구 집 동기화 공통) */
+.room-furni {
+  position: absolute;
+  display: none;
+  z-index: 2;
+  pointer-events: auto;
+}
+.room-furni svg { width: 100%; height: 100%; display: block; }
+/* v22: 홈에서 갖고 노는 장난감 · 반응 모션 */
+.room-toy {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  display: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  animation: toyWiggle 0.5s ease-in-out infinite;
+}
+.room-toy.show { display: block; }
+.room-toy svg { width: 100%; height: 100%; }
+@keyframes toyWiggle {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-6deg); }
+  50% { transform: translate(-50%, -50%) rotate(6deg); }
+}
+@keyframes toyHop {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  30% { transform: translateY(-12px) scaleY(1.05); }
+  55% { transform: translateY(0) scaleY(0.9); }
+  75% { transform: translateY(-7px) scaleY(1.02); }
+}
+@keyframes toyBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-5px) rotate(5deg); }
+}
+@keyframes toyShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+}
+.room-pet-inner.toy-hop svg { animation: toyHop 0.55s ease-in-out 2; transform-origin: center bottom; }
+.room-pet-inner.toy-bounce svg { animation: toyBounce 0.4s ease-in-out 3; transform-origin: center bottom; }
+.room-pet-inner.toy-shake svg { animation: toyShake 0.3s ease-in-out 4; transform-origin: center bottom; }
+/* v22: 홈 보유 장난감 · 간식 가로 스프유 바 */
+.home-item-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.home-item-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1.5px solid #e4d4be;
+  border-radius: 999px;
+  background: #fffaf2;
+}
+.home-item-bar::-webkit-scrollbar { display: none; }
+.home-item-label {
+  flex: 0 0 auto;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  color: #6b5140;
+}
+.home-item-hint {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: #a08d7b;
+}
+.home-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 26px;
+  border: 1.5px solid #b9d4bf;
+  border-radius: 999px;
+  background: #f3faf4;
+  color: #2f5e54;
+  font-family: 'Jua', sans-serif;
+  font-size: 11.5px;
+  padding: 2px 8px 2px 4px;
+  cursor: pointer;
+}
+.home-chip:active { transform: scale(0.96); background: #dcefe1; }
+.home-chip svg { flex: 0 0 auto; }
+/* v22: 상단 햄버거 메뉴 버튼 + 드롭다운 시트 */
+.menu-fab {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: max(12px, calc(50% - 260px + 12px));
+  width: 42px;
+  height: 42px;
+  z-index: 1400;
+  border: 2px solid #6b4e37;
+  border-radius: 14px;
+  background: rgba(255, 250, 242, 0.96);
+  color: #4d3527;
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(74, 55, 42, 0.18);
+}
+.menu-fab:active { transform: scale(0.94); }
+.app-menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1390;
+  background: rgba(45, 30, 20, 0.22);
+}
+.app-menu-backdrop.show { display: block; }
+.app-menu {
+  display: none;
+  position: fixed;
+  top: calc(58px + env(safe-area-inset-top, 0px));
+  right: max(12px, calc(50% - 260px + 12px));
+  width: min(300px, calc(100vw - 24px));
+  z-index: 1401;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid #6b4e37;
+  border-radius: 18px;
+  background: #fffaf2;
+  box-shadow: 0 10px 26px rgba(74, 55, 42, 0.28);
+}
+.app-menu.show { display: flex; }
+.app-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid #e4d4be;
+  border-radius: 14px;
+  background: #fffdf9;
+  color: var(--ink);
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.app-menu-item:active { background: #f7ecdb; }
+.app-menu-ico { font-size: 20px; flex: 0 0 auto; }
+.app-menu-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.app-menu-txt strong { font-family: 'Jua', sans-serif; font-size: 14px; font-weight: 400; }
+.app-menu-txt small { font-size: 10.5px; color: var(--ink-muted); }
+.app-menu-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #efe8dd;
+  color: #7a6655;
+  border: 1px solid #dccfbe;
+  white-space: nowrap;
+}
+.app-menu-badge.on { background: #e3f2e7; color: #2f5e54; border-color: #b9d4bf; }
+.friends-top-bar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
 .room-frame {
   position: absolute;
   left: 44%;
@@ -1841,7 +2159,7 @@ body {
   max-width: 520px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 3px;
 }
 .tab-btn {
@@ -2822,6 +3140,55 @@ body {
   border-color: var(--mint-dark);
   box-shadow: 0 2px 0 var(--mint-dark);
 }
+/* ===== v22: 박음질 화면 컴팩트 레이아웃 — 컨트롤 3줄 + 핵심 버튼 3개까지 한 화면에 ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sew-compact { gap: 0; }
+.sew-compact .sew-guide-pill {
+  align-self: stretch;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sew-compact .canvas-box { margin-bottom: 6px; }
+.sew-status-row { display: flex; align-items: center; gap: 6px; margin: 0 1px 6px; white-space: nowrap; }
+.sew-compact .progress-wrap { flex: 1; min-width: 0; margin-bottom: 0; gap: 6px; }
+.sew-compact .progress-bar { height: 9px; }
+.sew-compact .progress-text { font-size: 12px; min-width: 34px; }
+.sew-chip {
+  font-size: 11px;
+  color: var(--ink);
+  background: #fff6e6;
+  border: 1px solid #e6d3b5;
+  border-radius: 999px;
+  padding: 2px 7px;
+  line-height: 1.3;
+  font-family: 'Jua', sans-serif;
+}
+.sew-tool-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 1px 6px; }
+.sew-compact .sew-zoom-row { margin: 0; gap: 5px; flex-wrap: nowrap; }
+.sew-compact .sew-zoom-btn { width: 30px; height: 30px; font-size: 16px; }
+.sew-compact .sew-zoom-label { font-size: 12px; min-width: 38px; }
+.sew-compact .auto-pedal-btn { padding: 4px 10px; font-size: 11.5px; margin: 0; white-space: nowrap; }
+.sew-compact .speed-row { margin: 0 1px 8px; gap: 5px; flex-wrap: nowrap; }
+.sew-compact .speed-label { font-size: 11px; }
+.sew-compact #speed-slider { flex: 1 1 46px; min-width: 44px; max-width: 110px; margin: 0; accent-color: #dc7780; }
+.sew-compact #speed-val { font-size: 12px; min-width: 24px; text-align: right; color: var(--ink); }
+.sew-compact .speed-chips { display: flex; gap: 3px; }
+.sew-compact .speed-btn { min-height: 24px; padding: 1px 7px; font-size: 10.5px; }
+.sew-compact .sew-controls { justify-content: center; gap: 10px; margin-top: 2px; }
+.sew-compact .finish-now-btn { width: 60px; min-height: 56px; font-size: 15px; padding: 2px; }
+.sew-compact .pedal-btn { height: 58px; max-width: 170px; font-size: 22px; }
+.sew-compact .ripper-btn { width: 60px; min-height: 54px; }
+.sew-compact .ripper-ico { width: 30px; height: 30px; }
+.sew-compact .side-ctrl { gap: 2px; }
+.sew-compact .ripper-status { font-size: 10px; }
+.sew-compact .hint-caption.sew-hint-slim { margin-top: 6px; font-size: 10.5px; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -2849,6 +3216,7 @@ body {
         <div class="room-plant draggable-decor" id="decor-plant" data-decor="plant" style="left:16%;top:62%;"></div>
         <div class="room-dish" id="room-dish"></div>
         <div class="room-ball" id="room-ball"></div>
+        <div class="room-toy" id="room-toy" aria-hidden="true"></div>
         <div class="room-coin-pill" id="room-coins">단추 0</div>
         <div class="room-pet-wrap" id="home-pet-mover">
           <div class="room-mood-pop" id="home-pet-mood"></div>
@@ -2867,6 +3235,11 @@ body {
         <button type="button" class="room-act-btn" id="btn-act-ball">공 굴리기</button>
         <button type="button" class="room-act-btn" id="btn-act-snack">간식 주기</button>
         <button type="button" class="room-act-btn" id="btn-act-nap">소파 재우기</button>
+      </div>
+      <!-- v22: 보유 장난감으로 놀기 · 보유 간식 주기 (가로 스프유 스크롤 미니 바) -->
+      <div class="home-item-bars" id="home-item-bars">
+        <div class="home-item-bar" id="home-toy-bar" aria-label="보유 장난감"></div>
+        <div class="home-item-bar" id="home-snack-bar" aria-label="보유 간식"></div>
       </div>
       <div class="pet-picker-row" id="home-pet-picker"></div>
       <div class="home-status-row">
@@ -2940,7 +3313,7 @@ body {
       </div>
       <div class="step-tabs">
         <span class="step-tab active" data-step="1">1 원단</span>
-        <span class="step-tab" data-step="2">2 재단</span>
+        <span class="step-tab" data-step="2">2 본뜨기</span>
         <span class="step-tab" data-step="3">3 박음질</span>
       </div>
 
@@ -2955,13 +3328,13 @@ body {
         <div class="swatch-row" id="fabric-colors"></div>
         <div class="swatch-label">실 색깔 고르기</div>
         <div class="swatch-row" id="thread-swatches"></div>
-        <button class="btn-primary" id="btn-to-cut">이 원단으로 재단하기</button>
+        <button class="btn-primary" id="btn-to-cut">이 원단으로 본뜨기</button>
         <button class="btn-secondary" id="btn-studio-back-bottom" style="width:100%;margin-top:8px;">← 도안 다시 고르기</button>
       </div>
 
       <!-- 2 재단 -->
       <div class="studio-pane" id="pane-2">
-        <div class="guide-pill" id="cut-guide">가위 점선을 따라 섬세하게 잘라 주세요 (재단 점수가 높을수록 좋아요!)</div>
+        <div class="guide-pill" id="cut-guide">초크로 점선을 따라 그리고, 삐끗하면 지우개로! (본뜨기 점수가 높을수록 좋아요!)</div>
         <div class="canvas-box">
           <canvas id="cut-canvas" width="440" height="330"></canvas>
         </div>
@@ -2969,55 +3342,61 @@ body {
           <div class="progress-bar"><div class="progress-fill" id="cut-progress"></div></div>
           <span class="progress-text" id="cut-pct">0%</span>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-muted);margin:-4px 2px 10px;">
-          <span id="cut-score-live">재단 점수: --점</span>
-          <button type="button" id="btn-cut-reset" style="border:none;background:none;color:var(--coral-dark);font-family:'Jua',sans-serif;font-size:14px;cursor:pointer;padding:2px 6px;">다시 자르기</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-muted);margin:-4px 2px 8px;">
+          <span id="cut-score-live">본뜨기 점수: --점</span>
+          <button type="button" id="btn-cut-reset" style="border:none;background:none;color:var(--coral-dark);font-family:'Jua',sans-serif;font-size:14px;cursor:pointer;padding:2px 6px;">다시 본뜨기</button>
         </div>
-        <button class="btn-primary" id="btn-to-sew" disabled style="opacity:0.55">재단 완료 후 박음질하기</button>
+        <!-- v22: 본뜨기 도구바 — 초크 / 지우개(희미한 자국) · 되돌리기 · 초기화 -->
+        <div class="cut-tool-bar" id="cut-tool-bar" role="group" aria-label="본뜨기 도구">
+          <button type="button" class="cut-tool-btn active" id="btn-cut-tool-scissor" data-tool="scissor" aria-pressed="true">🖍 초크</button>
+          <button type="button" class="cut-tool-btn" id="btn-cut-tool-eraser" data-tool="eraser" aria-pressed="false">🧽 지우개</button>
+          <button type="button" class="cut-tool-btn" id="btn-cut-undo">↩︎ 되돌리기</button>
+          <button type="button" class="cut-tool-btn" id="btn-cut-reset-all">초기화</button>
+        </div>
+        <button class="btn-primary" id="btn-to-sew" disabled style="opacity:0.55">본뜨기 완료 후 박음질하기</button>
       </div>
 
-      <!-- 3 박음질 -->
-      <div class="studio-pane" id="pane-3">
-        <div class="guide-pill" id="sew-guide">천을 밀어 도안 점선을 바늘 아래로 가져가요</div>
+      <!-- 3 박음질 (v22: 한 화면에 핵심 버튼 3개까지 — 컴팩트 3줄 레이아웃) -->
+      <div class="studio-pane sew-compact" id="pane-3">
+        <div class="guide-pill sew-guide-pill" id="sew-guide">천을 밀어 도안 점선을 바늘 아래로 가져가요</div>
         <div class="canvas-box" id="sew-canvas-box">
           <canvas id="sew-canvas" width="440" height="320"></canvas>
           <div id="sew-ripper" class="sew-ripper" aria-hidden="true"></div>
           <div id="sew-rip-fx" class="sew-rip-fx" aria-hidden="true"></div>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-bar"><div class="progress-fill" id="sew-progress"></div></div>
-          <span class="progress-text" id="sew-pct">0%</span>
-        </div>
-        <div class="sew-zoom-row">
-          <span class="sew-zoom-title">도안 확대</span>
-          <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-out" aria-label="도안 축소">−</button>
-          <span class="sew-zoom-label" id="sew-zoom-label">100%</span>
-          <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-in" aria-label="도안 확대">+</button>
-          <span class="sew-zoom-hint">확대하면 점선·바늘·땀이 더 크고 선명해 섬세하게 박을 수 있어요</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--ink-muted);margin:-4px 2px 8px;">
-          <span id="sew-cut-badge">재단 --점</span>
-          <span class="sew-guide-badge" id="sew-guide-badge">도안 윤곽 박기</span>
-          <span id="sew-score-live">박음질 --점</span>
-        </div>
-        <div class="speed-row" id="speed-row" style="flex-direction:column;gap:6px;">
-          <div style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;">
-            <span class="speed-label">페달 속도</span>
-            <input type="range" id="speed-slider" min="1.2" max="9.6" step="0.2" value="4.6" style="flex:1;max-width:170px;accent-color:#dc7780;">
-            <strong id="speed-val" style="font-size:13px;min-width:34px;text-align:right;color:var(--ink);">4.6</strong>
+        <!-- 1줄: 진행률 + 점수 -->
+        <div class="sew-status-row">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="sew-progress"></div></div>
+            <span class="progress-text" id="sew-pct">0%</span>
           </div>
-          <div style="display:flex;gap:5px;justify-content:center;">
+          <span class="sew-chip" id="sew-cut-badge">본뜨기 --점</span>
+          <span class="sew-chip" id="sew-score-live">박음질 --점</span>
+        </div>
+        <!-- 2줄: 확대 + 자동 페달 -->
+        <div class="sew-tool-row">
+          <div class="sew-zoom-row">
+            <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-out" aria-label="도안 축소">−</button>
+            <span class="sew-zoom-label" id="sew-zoom-label">100%</span>
+            <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-in" aria-label="도안 확대">+</button>
+          </div>
+          <button type="button" class="auto-pedal-btn locked" id="btn-auto-pedal">🔒 Lv.30 자동</button>
+        </div>
+        <!-- 3줄: 속도 슬라이더 + 미니 칩 -->
+        <div class="speed-row" id="speed-row">
+          <span class="speed-label">속도</span>
+          <input type="range" id="speed-slider" min="1.2" max="9.6" step="0.2" value="4.6" aria-label="페달 속도"/>
+          <strong id="speed-val">4.6</strong>
+          <div class="speed-chips">
             <button type="button" class="speed-btn" data-speed="vslow" data-val="1.8">아주 느림</button>
             <button type="button" class="speed-btn" data-speed="slow" data-val="2.8">느림</button>
             <button type="button" class="speed-btn active" data-speed="normal" data-val="4.6">보통</button>
             <button type="button" class="speed-btn" data-speed="fast" data-val="7.6">빠름</button>
           </div>
         </div>
-        <div class="auto-pedal-row">
-          <button type="button" class="auto-pedal-btn locked" id="btn-auto-pedal">🔒 자동 페달 · Lv.30에 열려요</button>
-        </div>
-        <div class="sew-controls" style="justify-content:center; gap:18px;">
-          <button type="button" class="finish-now-btn" id="btn-sew-finish-now" aria-label="지금 바로 완성">지금 바로<br>완성</button>
+        <!-- 핵심 버튼 3개: 완성 · 페달 · 실뜯개 -->
+        <div class="sew-controls">
+          <button type="button" class="finish-now-btn" id="btn-sew-finish-now" aria-label="완성">완성</button>
           <button class="pedal-btn" id="btn-pedal">페달</button>
           <div class="side-ctrl">
             <button class="ripper-btn" id="btn-rip" type="button" aria-label="실뜯개로 마지막 땀 3개 풀기">
@@ -3027,7 +3406,8 @@ body {
             <span class="lbl ripper-status" id="btn-rip-status">실뜯개 3/3</span>
           </div>
         </div>
-        <p class="hint-caption">천을 위아래·좌우로 밀어 도안 점선을 바늘 아래로 가져가며, 다른 손으로 페달을 꾹 눌러 박음질해요<br><span style="color:#b25660">점선을 한 바퀴 다 따라가면 완성! 실뜯개로 마지막 땀을 톡톡 뜯어 다시 박을 수 있어요.<br>어렵거나 지칠 땐 왼쪽 '지금 바로 완성' 버튼으로 언제든 마무리할 수 있어요.</span></p>
+        <span class="sew-guide-badge sr-only" id="sew-guide-badge">도안 윤곽 박기</span>
+        <p class="hint-caption sew-hint-slim">한 바퀴 다 따라가면 완성! 실뜯개로 마지막 땀을 톡톡 뜯어 다시 박을 수 있어요.</p>
       </div>
     </section>
 
@@ -3059,25 +3439,27 @@ body {
         <button type="button" class="shop-cat-btn" data-cat="pattern">도안</button>
         <button type="button" class="shop-cat-btn" data-cat="fabric">원단</button>
         <button type="button" class="shop-cat-btn" data-cat="feed">사료</button>
+        <button type="button" class="shop-cat-btn" data-cat="snack">간식</button>
+        <button type="button" class="shop-cat-btn" data-cat="toy">장난감</button>
         <button type="button" class="shop-cat-btn" data-cat="decor">가구</button>
         <button type="button" class="shop-cat-btn" data-cat="ripper">실뜯개</button>
       </div>
       <div class="shop-section" id="shop-sec-pattern">
         <div class="shop-section-title">부티크 도안 상점 (모자 · 목소품 · 옷 · 소품 100종)</div>
-        <p class="shop-hint">완성 옷이 아니라 <strong>도안</strong>을 사요! 산 도안으로 원단 고르기 → 재단 → 박음질까지 직접 하면 옷장에 들어와요.</p>
+        <p class="shop-hint">완성 옷이 아니라 <strong>도안</strong>을 사요! 산 도안으로 원단 고르기 → 본뜨기 → 박음질까지 직접 하면 옷장에 들어와요.</p>
         <div id="shop-boutique-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
         <div class="shop-grid" id="shop-boutique"></div>
       </div>
       <div class="shop-section" id="shop-sec-fabric">
-        <div class="shop-section-title">프리미엄 원단 (사면 바로 재단 가능!)</div>
+        <div class="shop-section-title">프리미엄 원단 (사면 바로 본뜨기 가능!)</div>
         <div class="shop-grid" id="shop-fabrics"></div>
       </div>
       <div class="shop-section" id="shop-sec-decor">
-        <div class="shop-section-title">집 꾸미기 (러그 · 소파 · 소품)</div>
+        <div class="shop-section-title" id="shop-decor-title">집 꾸미기 (러그 · 소파 · 가구 · 소품)</div>
         <div class="shop-grid" id="shop-decor"></div>
       </div>
       <div class="shop-section" id="shop-sec-pet">
-        <div class="shop-section-title" id="shop-pet-title">장난감 & 간식</div>
+        <div class="shop-section-title" id="shop-pet-title">장난감 · 간식</div>
         <div class="shop-grid" id="shop-pet"></div>
       </div>
     </section>
@@ -3106,12 +3488,24 @@ body {
         </div>
       </div>
       <div class="park-greetings" id="park-greetings" aria-label="빠른 인사"></div>
+      <!-- v22: 열린 공원 실시간 채팅 (혼자 산책에선 숨김) -->
+      <div class="park-chat" id="park-chat" aria-label="열린 공원 채팅">
+        <div class="park-chat-log" id="park-chat-log" role="log" aria-live="polite"></div>
+        <div class="park-chat-empty" id="park-chat-empty">아직 말이 없어요. 먼저 말을 걸어 보세요!</div>
+        <div class="park-chat-form">
+          <input type="text" id="park-chat-input" class="park-chat-input" maxlength="40" placeholder="공원에 말 걸기… (최대 40자)" autocomplete="off" autocapitalize="off" aria-label="공원 채팅 입력"/>
+          <button type="button" id="park-chat-send" class="park-chat-send">보내기</button>
+        </div>
+      </div>
       <p class="subtitle" id="walk-msg" style="margin-top:0">옷장에서 만든 옷을 입히고 산책해 보세요.</p>
       <button class="btn-secondary" id="btn-walk-make" style="width:100%">새 옷 만들러 가기</button>
     </section>
 
     <!-- 친구 -->
     <section id="screen-friends" class="screen">
+      <div class="friends-top-bar">
+        <button type="button" class="back-btn" id="btn-friends-back">← 돌아가기</button>
+      </div>
       <h1 class="title">친구</h1>
       <p class="subtitle">친구 코드를 주고받으면 서로의 집에 놀러 가고 방명록을 남길 수 있어요</p>
 
@@ -3238,7 +3632,7 @@ body {
     </div>
     <div class="result-actions" id="res-actions-fail" style="display:none">
       <button class="btn-primary" id="btn-res-retry-sew">박음질 다시 도전하기</button>
-      <button class="btn-secondary" id="btn-res-retry-cut">재단부터 다시 하기</button>
+      <button class="btn-secondary" id="btn-res-retry-cut">본뜨기부터 다시 하기</button>
     </div>
   </div>
 </div>
@@ -3344,6 +3738,21 @@ body {
   </div>
 </div>
 
+<!-- v22: 상단 햄버거 메뉴 버튼 (하단 탭에서 빠진 친구·계정은 여기서!) -->
+<button type="button" class="menu-fab" id="btn-menu-fab" aria-label="메뉴" aria-haspopup="true" aria-controls="app-menu" aria-expanded="false">☰</button>
+<div class="app-menu-backdrop" id="app-menu-backdrop"></div>
+<div class="app-menu" id="app-menu" role="menu" aria-label="앱 메뉴">
+  <button type="button" class="app-menu-item" id="btn-menu-friends" role="menuitem">
+    <span class="app-menu-ico">👥</span>
+    <span class="app-menu-txt"><strong>친구 · 내 집 관리</strong><small>내 집 이름 · 친구 코드 · 방명록 · 놀러가기</small></span>
+  </button>
+  <button type="button" class="app-menu-item" id="btn-menu-account" role="menuitem">
+    <span class="app-menu-ico">🔐</span>
+    <span class="app-menu-txt"><strong>계정 연동 · 클라우드 저장</strong><small>이메일 로그인 · 서버 저장</small></span>
+    <span class="app-menu-badge" id="app-menu-account-badge">로그아웃됨</span>
+  </button>
+</div>
+
 <!-- 하단 탭바 -->
 <nav class="tab-bar" id="tab-bar">
   <div class="tab-inner">
@@ -3352,7 +3761,6 @@ body {
     <button class="tab-btn" data-tab="closet">옷장</button>
     <button class="tab-btn" data-tab="shop">상점</button>
     <button class="tab-btn" data-tab="walk">산책</button>
-    <button class="tab-btn" data-tab="friends">친구</button>
   </div>
 </nav>
 
@@ -3532,7 +3940,14 @@ body {
   function getDecorBoxSize(el, key, isVisit) {
     if (el && el.offsetWidth > 0 && el.offsetHeight > 0) return [el.offsetWidth, el.offsetHeight];
     const fb = isVisit ? VISIT_DECOR_FALLBACK_SIZE : DECOR_FALLBACK_SIZE;
-    return fb[key] || [40, 40];
+    if (fb[key]) return fb[key];
+    // v22: 새 가구 10종은 FURNI_DEFS 의 크기(visit 방은 0.62배)로 클램프해요
+    if (typeof FURNI_BY_KEY !== 'undefined' && FURNI_BY_KEY[key]) {
+      const d = FURNI_BY_KEY[key];
+      const s = isVisit ? FURNI_VISIT_SCALE : 1;
+      return [Math.round(d.w * s), Math.round(d.h * s)];
+    }
+    return [40, 40];
   }
   // 회전(rotDeg)·반전을 반영한 가구 전체 박스가 방(roomW×roomH) 안에 들어오도록 중심 좌표(%)를 제한해요.
   // 회전된 사각형의 반폭/반높이 = (w·|cos|+h·|sin|)/2, (w·|sin|+h·|cos|)/2
@@ -3621,6 +4036,46 @@ body {
     if (pl) { pl.style.display = st.plant ? 'block' : 'none'; applyPos(pl, 'plant'); }
     if (lp) { lp.style.display = st.lamp ? 'block' : 'none'; applyPos(lp, 'lamp'); }
     if (fr) { fr.style.display = st.frame ? 'block' : 'none'; applyPos(fr, 'frame'); }
+    // v22: 새 가구 10종 — decorState.furni[key] 가 true 면 방에 배치 (위치·회전은 decorPos[key] 공통)
+    const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
+    FURNI_DEFS.forEach(def => {
+      const el = document.getElementById('decor-' + def.key);
+      if (!el) return;
+      el.style.display = furniOn[def.key] ? 'block' : 'none';
+      applyPos(el, def.key);
+    });
+  }
+
+  // v22: 새 가구 DOM 은 FURNI_DEFS 에서 한 번에 만들어요 (홈 방 · 친구 집 방 둘 다)
+  let furniElsReady = false;
+  function makeFurniElement(key, isVisit) {
+    const def = FURNI_BY_KEY[key];
+    const scale = isVisit ? FURNI_VISIT_SCALE : 1;
+    const el = document.createElement('div');
+    el.className = 'room-furni draggable-decor';
+    el.id = (isVisit ? 'visit-' : 'decor-') + key;
+    if (el.setAttribute) el.setAttribute('data-decor', key);
+    if (el.dataset) el.dataset.decor = key;
+    if (el.style) {
+      el.style.left = def.ax + '%';
+      el.style.top = def.ay + '%';
+      el.style.width = Math.round(def.w * scale) + 'px';
+      el.style.height = Math.round(def.h * scale) + 'px';
+      el.style.zIndex = String(def.z || 2);
+    }
+    el.innerHTML = furniRoomSVG(key);
+    return el;
+  }
+  function ensureFurniElements() {
+    if (furniElsReady) return true;
+    const home = document.getElementById('cozy-room');
+    const visit = document.getElementById('friend-visit-room');
+    FURNI_DEFS.forEach(def => {
+      if (home && typeof home.appendChild === 'function' && !document.getElementById('decor-' + def.key)) home.appendChild(makeFurniElement(def.key, false));
+      if (visit && typeof visit.appendChild === 'function' && !document.getElementById('visit-' + def.key)) visit.appendChild(makeFurniElement(def.key, true));
+    });
+    furniElsReady = true;
+    return true;
   }
 
   const PETS = [
@@ -5293,6 +5748,7 @@ body {
       walkName.textContent = '산책 준비 완료!';
       walkMsg.textContent = '옷장에서 만든 옷을 입히고 산책해 보세요.';
     }
+    try { renderHomeItemBars(); } catch (e) {}   // v22: 보유 장난감 · 간식 바 갱신
   }
 
   // ===== 옷장 큰 미리보기 (입혀보기): 200px 펫에 그 옷 + 현재 다른 슬롯을 함께 입혀 보여 줘요 =====
@@ -5755,6 +6211,124 @@ body {
     draw();
   }
 
+  /* ===== v22: 상점 확장 — 가구 10종 · 장난감 7종 · 간식 7종 (새 PNG 파일 없이 인라인 도트 SVG) ===== */
+  function shopArtWrap(inner, size) {
+    return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true" style="display:block;image-rendering:pixelated;" shape-rendering="crispEdges">${inner}</svg>`;
+  }
+  function furniRoomSVG(key) {
+    return `<svg viewBox="0 0 40 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="width:100%;height:100%;display:block;image-rendering:pixelated;" shape-rendering="crispEdges">${FURNI_ART[key] || ''}</svg>`;
+  }
+
+  const FURNI_ART = {
+    cattower: '<rect x="15" y="32" width="10" height="5" rx="1" fill="#8b5a3c"/><rect x="18" y="12" width="4" height="22" fill="#e3c39c"/><rect x="7" y="28" width="26" height="4" rx="1" fill="#b98255"/><rect x="9" y="16" width="22" height="4" rx="1" fill="#b98255"/><rect x="12" y="5" width="16" height="12" rx="2" fill="#ecd0ab"/><rect x="16" y="10" width="8" height="7" rx="3" fill="#6b4e37"/><circle cx="20" cy="4" r="2" fill="#f3a7a7"/><rect x="7" y="28" width="4" height="4" fill="#9a6a45"/><rect x="29" y="28" width="4" height="4" fill="#9a6a45"/>',
+    cushion: '<ellipse cx="20" cy="22" rx="17" ry="11" fill="#f6c9d0"/><ellipse cx="20" cy="20" rx="15" ry="9" fill="#fbdde2"/><circle cx="20" cy="20" r="2" fill="#dc7780"/><circle cx="12" cy="14" r="1.6" fill="#dc7780"/><circle cx="28" cy="14" r="1.6" fill="#dc7780"/><circle cx="10" cy="26" r="1.6" fill="#dc7780"/><circle cx="30" cy="26" r="1.6" fill="#dc7780"/><path d="M8 20 Q20 15 32 20" stroke="#e9aab3" stroke-width="1.5" fill="none"/>',
+    rattan: '<rect x="12" y="18" width="16" height="18" rx="2" fill="#d9a86b"/><rect x="12" y="24" width="16" height="2" fill="#b98255"/><rect x="12" y="30" width="16" height="2" fill="#b98255"/><rect x="11" y="16" width="18" height="4" rx="2" fill="#c48a52"/><path d="M20 16 C20 10 14 8 12 10 C14 6 20 8 20 14 Z" fill="#6fa462"/><path d="M20 16 C20 9 26 6 29 8 C27 11 22 12 20 16 Z" fill="#8cc47c"/><rect x="19" y="10" width="2" height="8" fill="#4f7f45"/>',
+    checkrug: '<rect x="3" y="10" width="34" height="22" rx="6" fill="#f3dfae"/><rect x="6" y="13" width="6" height="5" fill="#e6c27a"/><rect x="18" y="13" width="6" height="5" fill="#e6c27a"/><rect x="30" y="13" width="4" height="5" fill="#e6c27a"/><rect x="6" y="23" width="6" height="5" fill="#e6c27a"/><rect x="18" y="23" width="6" height="5" fill="#e6c27a"/><rect x="30" y="23" width="4" height="5" fill="#e6c27a"/><rect x="3" y="10" width="34" height="3" fill="#e9cf97" opacity="0.7"/>',
+    bookshelf: '<rect x="9" y="7" width="22" height="30" rx="1.5" fill="#b98255"/><rect x="11" y="9" width="18" height="8" fill="#7b5334"/><rect x="12" y="9" width="3" height="8" fill="#e06c75"/><rect x="16" y="10" width="3" height="7" fill="#6fb3d9"/><rect x="20" y="9" width="3" height="8" fill="#f2c94c"/><rect x="25" y="10" width="3" height="7" fill="#8cc47c"/><rect x="11" y="20" width="18" height="7" fill="#7b5334"/><rect x="12" y="21" width="10" height="5" fill="#f3dfae"/><rect x="24" y="21" width="4" height="5" fill="#dc7780"/><rect x="11" y="29" width="18" height="5" fill="#7b5334"/><rect x="9" y="36" width="22" height="2.5" fill="#8b5a3c"/>',
+    moodlamp: '<rect x="18" y="10" width="4" height="24" fill="#9a7b5c"/><ellipse cx="20" cy="36" rx="9" ry="3" fill="#8b5a3c"/><path d="M12 12 L28 12 L25 4 L15 4 Z" fill="#ffe28a"/><path d="M14 12 L26 12 L24 6 L16 6 Z" fill="#fff3bf"/><circle cx="20" cy="17" r="6" fill="#ffe28a" opacity="0.45"/>',
+    table: '<rect x="6" y="18" width="28" height="4" rx="1.5" fill="#b98255"/><rect x="9" y="22" width="3" height="13" fill="#8b5a3c"/><rect x="28" y="22" width="3" height="13" fill="#8b5a3c"/><rect x="14" y="12" width="8" height="6" rx="1.5" fill="#fffdf9"/><rect x="17" y="12" width="2" height="6" fill="#e9d7bd"/><path d="M24 14 a3 3 0 1 1 0 5" stroke="#e9d7bd" stroke-width="1.5" fill="none"/><rect x="34" y="23" width="2" height="8" fill="#8b5a3c"/>',
+    tent: '<path d="M4 34 L20 6 L36 34 Z" fill="#dfe9c9"/><path d="M11 34 L20 16 L29 34 Z" fill="#6b4e37"/><path d="M20 6 L36 34 L28 34 Z" fill="#c9d7b0" opacity="0.55"/><rect x="19" y="6" width="2" height="3" fill="#b98255"/><circle cx="20" cy="5" r="2" fill="#dc7780"/>',
+    clock: '<circle cx="20" cy="20" r="15" fill="#fffaf2" stroke="#6b4e37" stroke-width="3"/><rect x="19" y="10" width="2" height="11" fill="#6b4e37"/><rect x="20" y="19" width="8" height="2" fill="#6b4e37"/><circle cx="20" cy="20" r="2" fill="#dc7780"/><rect x="14" y="6" width="2" height="2" fill="#6b4e37"/><rect x="24" y="6" width="2" height="2" fill="#6b4e37"/>',
+    famframe: '<rect x="5" y="8" width="30" height="24" rx="2" fill="#6b4e37"/><rect x="8" y="11" width="24" height="18" fill="#f9efd8"/><circle cx="15" cy="20" r="4" fill="#d9a466"/><circle cx="25" cy="21" r="3.4" fill="#b3d4e8"/><path d="M11 29 Q15 24 19 29 Z" fill="#d9a466"/><path d="M21 29 Q25 25 29 29 Z" fill="#b3d4e8"/><rect x="18" y="6" width="4" height="4" fill="#dc7780"/>'
+  };
+  // 가구 정의: 홈 방·친구 집 방에 배치되는 크기(w·h px) · 기본 위치(ax·ay %) · 깊이(z)
+  const FURNI_DEFS = [
+    { key: 'cattower', name: '원목 캣타워', desc: '올라가 앉아 쉬는 원목 타워', price: 45, w: 58, h: 92, ax: 13, ay: 36, z: 2 },
+    { key: 'cushion', name: '포근 쿠션', desc: '구름처럼 폭신한 방석', price: 22, w: 60, h: 38, ax: 32, ay: 78, z: 1 },
+    { key: 'rattan', name: '라탄 화분', desc: '바구니에 담긴 초록 식물', price: 24, w: 40, h: 52, ax: 90, ay: 70, z: 2 },
+    { key: 'checkrug', name: '체크 러그', desc: '아늑한 체크무늬 러그', price: 28, w: 150, h: 86, ax: 50, ay: 76, z: 1 },
+    { key: 'bookshelf', name: '미니 책장', desc: '그림책이 꽂힌 작은 책장', price: 38, w: 48, h: 68, ax: 89, ay: 32, z: 2 },
+    { key: 'moodlamp', name: '무드 스탠드', desc: '노란빛이 은은한 스탠드', price: 26, w: 34, h: 74, ax: 70, ay: 40, z: 2 },
+    { key: 'table', name: '원목 탁자', desc: '머그컵이 올라간 낮은 탁자', price: 34, w: 76, h: 48, ax: 46, ay: 62, z: 2 },
+    { key: 'tent', name: '아늑 텐트하우스', desc: '들어가 쉬는 미니 텐트', price: 42, w: 84, h: 72, ax: 16, ay: 46, z: 2 },
+    { key: 'clock', name: '벽시계', desc: '딸깍딸깍 벽시계', price: 18, w: 34, h: 34, ax: 50, ay: 14, z: 1 },
+    { key: 'famframe', name: '가족 액자', desc: '우리 가족 사진 액자', price: 20, w: 48, h: 40, ax: 68, ay: 16, z: 1 }
+  ];
+  const FURNI_BY_KEY = {};
+  FURNI_DEFS.forEach(f => { FURNI_BY_KEY[f.key] = f; });
+  const FURNI_VISIT_SCALE = 0.62;
+
+  const TOY_ART = {
+    duck: '<ellipse cx="20" cy="26" rx="12" ry="8" fill="#ffd84d"/><circle cx="27" cy="17" r="7" fill="#ffe473"/><rect x="31" y="17" width="6" height="3.5" rx="1.5" fill="#f39a3d"/><circle cx="25" cy="15" r="1.4" fill="#3b281c"/><path d="M10 28 Q6 24 9 22 Q11 26 14 26 Z" fill="#f5c02e"/>',
+    nose: '<rect x="4" y="14" width="32" height="14" rx="4" fill="#7fb3a1"/><rect x="7" y="17" width="6" height="4" fill="#5f9484"/><rect x="27" y="17" width="6" height="4" fill="#5f9484"/><rect x="16" y="21" width="8" height="5" fill="#e9d7bd"/><circle cx="20" cy="20" r="2" fill="#c05b66"/>',
+    feather: '<rect x="5" y="32" width="16" height="2.5" rx="1" fill="#8b5a3c"/><path d="M18 33 L30 10" stroke="#b98255" stroke-width="2"/><path d="M22 20 Q30 6 36 9 Q35 20 25 25 Z" fill="#e6a7c7"/><path d="M23 19 L33 10" stroke="#c27da2" stroke-width="1.2"/><circle cx="34" cy="24" r="3" fill="#f2c94c"/>',
+    tug: '<rect x="6" y="17" width="12" height="6" rx="3" fill="#e06c75"/><rect x="22" y="17" width="12" height="6" rx="3" fill="#6fb3d9"/><rect x="16" y="18" width="8" height="4" fill="#f3dfae"/><rect x="15" y="17" width="2" height="6" fill="#8b5a3c"/><rect x="23" y="17" width="2" height="6" fill="#8b5a3c"/>',
+    tennis: '<circle cx="20" cy="20" r="13" fill="#d4e157"/><path d="M8 16 Q20 22 32 16" stroke="#fffdf9" stroke-width="2.5" fill="none"/><path d="M8 24 Q20 18 32 24" stroke="#fffdf9" stroke-width="2.5" fill="none"/>',
+    carrot: '<path d="M20 36 L11 18 Q20 13 29 18 Z" fill="#f28b30"/><path d="M15 20 L24 26 M24 20 L16 27" stroke="#d96c1e" stroke-width="1.4"/><path d="M17 14 L14 6 L18 10 L20 4 L22 10 L26 6 L23 14 Z" fill="#6fa462"/>',
+    laser: '<rect x="14" y="22" width="14" height="7" rx="2" fill="#555b66"/><rect x="22" y="20" width="8" height="4" rx="2" fill="#3b3f47"/><circle cx="12" cy="12" r="5" fill="#ff5252"/><circle cx="12" cy="12" r="2.2" fill="#ffd1d1"/><path d="M17 17 L12 12" stroke="#ff8a8a" stroke-width="1.5"/>'
+  };
+  // 장난감 정의: act = 반응 모션 클래스 · bubble = 반응 말풍선 · tick = 효과음
+  const TOY_DEFS = [
+    { key: 'duck', name: '삑삑이 오리', desc: '삑삑! 누르면 소리 나는 오리', price: 18, act: 'toy-bounce', bubble: '삑삑!', tick: 860 },
+    { key: 'nose', name: '노즈워크 매트', desc: '간식을 숨겨 찾는 코 놀이', price: 22, act: 'toy-hop', bubble: '킁킁 신난다!', tick: 600 },
+    { key: 'feather', name: '깃털 낚싯대', desc: '사뿐사뿐 깃털을 쫓아요', price: 20, act: 'toy-hop', bubble: '폴짝!', tick: 640 },
+    { key: 'tug', name: '터그 로프', desc: '질겅질겅 당기며 놀아요', price: 16, act: 'toy-shake', bubble: '질겅질겅!', tick: 520 },
+    { key: 'tennis', name: '미니 테니스공', desc: '통통 튀는 공놀이', price: 14, act: 'toy-bounce', bubble: '통통!', tick: 700 },
+    { key: 'carrot', name: '당근 인형', desc: '알록달록 당근 인형', price: 15, act: 'toy-shake', bubble: '흔들흔들!', tick: 560 },
+    { key: 'laser', name: '레이저 포인터', desc: '빨간 점을 따라 달려가요', price: 24, act: 'toy-hop', bubble: '어디 있지?', tick: 760 }
+  ];
+  const TOY_BY_KEY = {};
+  TOY_DEFS.forEach(t => { TOY_BY_KEY[t.key] = t; });
+
+  const SNACK_ART = {
+    milk: '<rect x="10" y="8" width="20" height="26" rx="2" fill="#fffdf9" stroke="#c9d7e8" stroke-width="1.5"/><rect x="12" y="4" width="16" height="5" rx="1" fill="#8ec5e8"/><rect x="14" y="15" width="12" height="10" rx="1" fill="#bfe3f7"/><circle cx="20" cy="20" r="3" fill="#5f9fd1"/>',
+    salmon: '<rect x="8" y="14" width="24" height="12" rx="4" fill="#f28b6b"/><path d="M12 20 L16 17 L20 20 L24 17 L28 20" stroke="#ffd9c9" stroke-width="1.4" fill="none"/><rect x="16" y="10" width="8" height="4" rx="1" fill="#f7b29c"/>',
+    sweetpotato: '<path d="M8 24 Q14 12 30 12 Q36 18 30 26 Q20 32 8 24 Z" fill="#b06a8f"/><path d="M12 22 Q18 15 27 15" stroke="#d49ab8" stroke-width="1.5" fill="none"/><path d="M22 12 L26 8" stroke="#6fa462" stroke-width="2"/>',
+    cheesecube: '<rect x="9" y="12" width="22" height="18" rx="3" fill="#ffd54f"/><rect x="9" y="12" width="22" height="5" rx="2" fill="#ffe07a"/><circle cx="15" cy="22" r="2.2" fill="#f2b90d"/><circle cx="23" cy="19" r="1.6" fill="#f2b90d"/><circle cx="24" cy="25" r="1.4" fill="#f2b90d"/>',
+    dental: '<rect x="6" y="15" width="28" height="10" rx="5" fill="#8cc47c"/><rect x="11" y="18" width="18" height="4" rx="2" fill="#c9e8b8"/><path d="M10 17 Q13 20 10 23 M30 17 Q27 20 30 23" stroke="#5f9c54" stroke-width="1.4" fill="none"/>',
+    jerky: '<rect x="10" y="10" width="6" height="22" rx="3" fill="#c98052"/><rect x="18" y="8" width="6" height="24" rx="3" fill="#b06a3f"/><rect x="26" y="12" width="6" height="20" rx="3" fill="#d18d5f"/><rect x="11" y="14" width="4" height="2" fill="#e9b48a"/><rect x="19" y="12" width="4" height="2" fill="#e9b48a"/>',
+    cupcake: '<path d="M10 20 L30 20 L27 34 L13 34 Z" fill="#f3c98b"/><rect x="12" y="17" width="16" height="2.4" fill="#e0a55e"/><path d="M11 18 Q12 8 20 9 Q28 8 29 18 Z" fill="#f7b6c2"/><circle cx="20" cy="7" r="3" fill="#e06c75"/><rect x="16" y="25" width="2" height="5" fill="#e0a55e"/><rect x="22" y="25" width="2" height="5" fill="#e0a55e"/>'
+  };
+  // 간식 정의: bubble = 전용 말풍선 · xp/coins = 먹으면 소폭 보너스
+  const SNACK_DEFS = [
+    { key: 'milk', name: '펫 밀크', desc: '따끈따끈 우유 한 잔', price: 4, bubble: '우유 짱!', xp: 2, coins: 0 },
+    { key: 'salmon', name: '동결건조 연어', desc: '바삭 고소한 연어 큐브', price: 6, bubble: '바삭바삭!', xp: 3, coins: 0 },
+    { key: 'sweetpotato', name: '고구마 말랭이', desc: '쫀득 달콤 고구마', price: 5, bubble: '달콤해!', xp: 2, coins: 1 },
+    { key: 'cheesecube', name: '치즈 큐브', desc: '작은 치즈 깍둑', price: 5, bubble: '냠냠 고소!', xp: 2, coins: 0 },
+    { key: 'dental', name: '덴탈껌', desc: '이를 깨끗이 씹어요', price: 4, bubble: '오물오물!', xp: 2, coins: 0 },
+    { key: 'jerky', name: '닭가슴살 져키', desc: '포만감 든든 져키', price: 7, bubble: '쫄깃쫄깃!', xp: 4, coins: 0 },
+    { key: 'cupcake', name: '미니 컵케이크', desc: '특별한 날 작은 간식', price: 8, bubble: '달냥달냥!', xp: 4, coins: 2 }
+  ];
+  const SNACK_BY_KEY = {};
+  SNACK_DEFS.forEach(s => { SNACK_BY_KEY[s.key] = s; });
+
+  // v22: 보유 장난감 · 간식 저장 (setLS → users/{uid} 클라우드 동기화에 자동 포함!)
+  const TOYS_OWNED_KEY = 'mungotjang_toys_owned';
+  const SNACKS_OWNED_KEY = 'mungotjang_snacks_owned';
+  function getToysOwned() {
+    try {
+      const a = JSON.parse(localStorage.getItem(TOYS_OWNED_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+  function saveToysOwned(list) {
+    const clean = Array.from(new Set((Array.isArray(list) ? list : []).filter(x => typeof x === 'string')));
+    setLS(TOYS_OWNED_KEY, JSON.stringify(clean));
+    return clean;
+  }
+  function getSnacksOwned() {
+    try {
+      const o = JSON.parse(localStorage.getItem(SNACKS_OWNED_KEY) || '{}');
+      if (!o || typeof o !== 'object') return {};
+      const out = {};
+      Object.keys(o).forEach(k => { const n = Math.max(0, parseInt(o[k], 10) || 0); if (n > 0) out[k] = n; });
+      return out;
+    } catch (e) { return {}; }
+  }
+  function saveSnacksOwned(o) {
+    const out = {};
+    Object.keys(o || {}).forEach(k => { const n = Math.max(0, parseInt(o[k], 10) || 0); if (n > 0) out[k] = n; });
+    setLS(SNACKS_OWNED_KEY, JSON.stringify(out));
+    return out;
+  }
+  function addSnackOwned(key, delta) {
+    if (!SNACK_BY_KEY[key]) return 0;
+    const o = getSnacksOwned();
+    o[key] = Math.max(0, (parseInt(o[key], 10) || 0) + (parseInt(delta, 10) || 0));
+    const saved = saveSnacksOwned(o);
+    return saved[key] || 0;
+  }
+
   /* 단추 상점 (집꾸미기 + 장난감 + 간식) */
   const SHOP_DECOR = [
     { id: 'rug_pink', type: 'rug', val: 'pink', name: '핑크 러그', desc: '포근한 분홍빛 러그', price: 20, img: 'rug-pink.png' },
@@ -5764,14 +6338,22 @@ body {
     { id: 'decor_plant', type: 'toggle', val: 'plant', name: '화분 놓기', desc: '초록 화분 (드래그/탭 회전)', price: 15, img: 'decor-plant.png' },
     { id: 'decor_lamp', type: 'toggle', val: 'lamp', name: '스탠드 조명', desc: '은은한 불빛 (드래그/탭 회전)', price: 25, img: 'decor-lamp.png' },
     { id: 'decor_frame', type: 'toggle', val: 'frame', name: '하트 벽액자', desc: '벽 액자 (드래그/탭 회전)', price: 15, img: 'decor-frame.png' }
-  ];
+  ].concat(FURNI_DEFS.map(f => ({
+    id: 'furni_' + f.key, type: 'furni', val: f.key, name: f.name, desc: f.desc + ' (드래그/회전)', price: f.price, art: FURNI_ART[f.key], artSize: 46
+  })));
   const SHOP_PET = [
     { id: 'ball_yellow', type: 'ball', val: 'yellow', name: '노란 방울공', desc: '통통 튀는 공 장난감', price: 15, img: 'ball-red.png', filter: 'hue-rotate(48deg) brightness(1.12)' },
-    { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 15, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' },
+    { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 15, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' }
+  ].concat(TOY_DEFS.map(t => ({
+    id: 'toy_' + t.key, type: 'toy', val: t.key, name: t.name, desc: t.desc, price: t.price, art: TOY_ART[t.key], artSize: 46
+  }))).concat([
     { id: 'snack_tuna', type: 'snack', val: 3, name: '참치·고구마 특식', desc: '3개입 · 주면 기분 UP!', price: 10, img: 'treat-snack.png' },
-    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' },
+    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' }
+  ]).concat(SNACK_DEFS.map(s => ({
+    id: 'treat_' + s.key, type: 'treat', val: s.key, name: s.name, desc: s.desc, price: s.price, bubble: s.bubble, xp: s.xp, coins: s.coins, art: SNACK_ART[s.key], artSize: 46
+  }))).concat([
     { id: 'ripper_extra', type: 'ripper_extra', val: 3, name: '실뜯개 여분 (+3회)', desc: '박음질 중 다 쓴 실뜯개를 3회 더!', price: 7 }
-  ];
+  ]);
 
   function shopBalanceText() {
     return `보유 단추: ${getCoins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회`;
@@ -5801,30 +6383,49 @@ body {
     setSecShown('shop-sec-pattern', cat === 'all' || cat === 'pattern');
     setSecShown('shop-sec-fabric', cat === 'all' || cat === 'fabric');
     setSecShown('shop-sec-decor', cat === 'all' || cat === 'decor');
-    setSecShown('shop-sec-pet', cat === 'all' || cat === 'feed' || cat === 'ripper');
+    setSecShown('shop-sec-pet', cat === 'all' || cat === 'feed' || cat === 'snack' || cat === 'toy' || cat === 'ripper');
     const shopPetTitle = document.getElementById('shop-pet-title');
-    if (shopPetTitle) shopPetTitle.textContent = cat === 'feed' ? '사료 · 간식' : (cat === 'ripper' ? '실뜯개 여분' : '장난감 & 간식');
+    if (shopPetTitle) shopPetTitle.textContent =
+      cat === 'feed' ? '사료' :
+      (cat === 'snack' ? '간식' :
+      (cat === 'toy' ? '장난감' :
+      (cat === 'ripper' ? '실뜯개 여분' : '장난감 · 간식')));
+    const shopDecorTitle = document.getElementById('shop-decor-title');
+    if (shopDecorTitle) shopDecorTitle.textContent = cat === 'decor' ? '집 꾸미기 가구 (배치 · 이동 · 회전)' : '집 꾸미기 (러그 · 소파 · 가구 · 소품)';
 
     const buildCard = (entry, targetId) => {
       const box = document.getElementById(targetId);
       const isSnack = entry.type === 'snack';
+      const isTreat = entry.type === 'treat';
+      const isToy = entry.type === 'toy';
+      const isFurni = entry.type === 'furni';
       const isRipper = entry.type === 'ripper_extra';
-      const isConsumable = isSnack || isRipper;
-      const owned = !isConsumable && st.owned.includes(entry.id);
+      const isConsumable = isSnack || isTreat || isRipper;
+      const toysOwned = getToysOwned();
+      const snacksOwned = getSnacksOwned();
+      const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
+      const owned = isFurni ? st.owned.includes(entry.id) : (isToy ? toysOwned.includes(entry.id) : (!isConsumable && st.owned.includes(entry.id)));
       const equipped = (entry.type === 'rug' && st.rug === entry.val) ||
                        (entry.type === 'sofa' && st.sofa === entry.val) ||
                        (entry.type === 'ball' && st.ball === entry.val) ||
-                       (entry.type === 'toggle' && st[entry.val]);
+                       (entry.type === 'toggle' && st[entry.val]) ||
+                       (isFurni && !!furniOn[entry.val]);
       const card = document.createElement('div');
       card.className = 'shop-item';
-      const btnText = isConsumable ? `구매 (${entry.price}단추)` : (equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${entry.price}단추)`));
+      let btnText;
+      if (isConsumable) btnText = `구매 (${entry.price}단추)`;
+      else if (isFurni) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${entry.price}단추)`);
+      else if (isToy) btnText = owned ? '보유 중' : `구매 (${entry.price}단추)`;
+      else btnText = equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${entry.price}단추)`);
       const imgTag = isRipper
         ? `<div class="shop-ripper-ico">${ripperSVG('shop')}</div>`
-        : (entry.img ? `<img src="${entry.img}" alt="${entry.name}" style="width:46px;height:46px;object-fit:contain;image-rendering:pixelated;filter:${entry.filter || 'none'};margin-bottom:2px;"/>` : '');
+        : (entry.art ? `<div class="shop-item-art">${shopArtWrap(entry.art, entry.artSize || 46)}</div>`
+        : (entry.img ? `<img src="${entry.img}" alt="${entry.name}" style="width:46px;height:46px;object-fit:contain;image-rendering:pixelated;filter:${entry.filter || 'none'};margin-bottom:2px;"/>` : ''));
+      const countNote = isTreat ? ` <span class="shop-item-own">보유 ${snacksOwned[entry.val] || 0}개</span>` : (isToy && owned ? ' <span class="shop-item-own">보유</span>' : '');
       card.innerHTML = `
         ${imgTag}
         <div class="shop-item-name">${entry.name}</div>
-        <div class="shop-item-desc">${entry.desc}</div>
+        <div class="shop-item-desc">${entry.desc}${countNote}</div>
         <button type="button" class="shop-buy-btn ${equipped ? 'equipped' : (owned ? 'owned' : '')}">${btnText}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
@@ -5844,6 +6445,44 @@ body {
           setSnacks(getSnacks() + entry.val);
           playTick(680, 0.08);
           renderShop();
+          return;
+        }
+        if (isTreat) {
+          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          addCoins(-entry.price);
+          addSnackOwned(entry.val, 1);
+          playTick(680, 0.08);
+          renderShop();
+          renderHomeItemBars();
+          alert_toast(`'${entry.name}' 간식을 샀어요! 홈에서 간식 주기로 줘 보세요`);
+          return;
+        }
+        if (isToy) {
+          if (!owned) {
+            if (getCoins() < entry.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+            addCoins(-entry.price);
+            saveToysOwned(toysOwned.concat([entry.id]));
+            playTick(600, 0.08);
+            renderShop();
+            renderHomeItemBars();
+            alert_toast(`'${entry.name}' 장난감을 샀어요! 홈에서 갖고 놀아 보세요`);
+          } else {
+            alert_toast(`'${entry.name}' 은(는) 홈 화면 아래 '🧸 장난감' 줄에서 갖고 놀 수 있어요`);
+          }
+          return;
+        }
+        if (isFurni) {
+          if (!owned) {
+            if (getCoins() < entry.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+            addCoins(-entry.price);
+            st.owned.push(entry.id);
+          }
+          if (!st.furni || typeof st.furni !== 'object') st.furni = {};
+          st.furni[entry.val] = !st.furni[entry.val];   // 배치 ↔ 치우기 토글
+          saveDecorState(st);
+          playTick(600, 0.08);
+          renderShop();
+          alert_toast(st.furni[entry.val] ? `'${entry.name}' 가구를 방에 배치했어요! 꾸미기로 옮겨 보세요` : `'${entry.name}' 가구를 치워 두었어요`);
           return;
         }
         if (!owned) {
@@ -5889,11 +6528,14 @@ body {
 
     document.getElementById('shop-decor').innerHTML = '';
     document.getElementById('shop-pet').innerHTML = '';
-    SHOP_DECOR.forEach(e => buildCard(e, 'shop-decor'));
-    // '사료'·'실뜯개' 카테고리에서는 그 종류만 보여 줘요
+    if (cat === 'all' || cat === 'decor') SHOP_DECOR.forEach(e => buildCard(e, 'shop-decor'));
+    // 카테고리별 필터: 사료 · 간식 · 장난감 · 실뜯개 · 전체
     SHOP_PET.filter(e => {
       if (cat === 'feed') return e.type === 'snack';
+      if (cat === 'snack') return e.type === 'treat';
+      if (cat === 'toy') return e.type === 'ball' || e.type === 'toy';
       if (cat === 'ripper') return e.type === 'ripper_extra';
+      if (cat === 'pattern' || cat === 'fabric' || cat === 'decor') return false;
       return true;
     }).forEach(e => buildCard(e, 'shop-pet'));
 
@@ -6138,6 +6780,33 @@ body {
   let cutErrCount = 0;
   let cutScore = 0;
   let isCutting = false;
+  /* v22: 본뜨기 도구 — 초크(scissor) / 지우개(eraser) · 되돌리기 · 지운 자국(erasedMarks)
+     - 지우개로 문지르면 반경 20px 안의 본뜬 점이 채점 대상에서 빠지고(done=false),
+       그 점은 cutErased 에 남아 아주 희미한 초크 자국(#A99888 · opacity 0.26)으로 그려져요. */
+  const CUT_ERASE_RADIUS = 20;
+  let cutTool = 'scissor';
+  let cutErased = [];          // [{ x, y, idx, errSum, errCnt }]
+  let cutPointErrs = [];       // 점별 오차 누적 [{ sum, cnt }]
+  let cutHistory = [];         // 되돌리기용 동작 스택
+  let cutStrokeAction = null;  // 지금 그리는 초크 획의 동작 기록
+  let cutEraseAction = null;   // 지금 문지르는 지우개 동작 기록
+
+  function updateCutToolUI() {
+    const sc = document.getElementById('btn-cut-tool-scissor');
+    const er = document.getElementById('btn-cut-tool-eraser');
+    if (sc) { sc.classList.toggle('active', cutTool === 'scissor'); sc.setAttribute('aria-pressed', cutTool === 'scissor' ? 'true' : 'false'); }
+    if (er) { er.classList.toggle('active', cutTool === 'eraser'); er.setAttribute('aria-pressed', cutTool === 'eraser' ? 'true' : 'false'); }
+  }
+  function setCutTool(tool) {
+    cutTool = tool === 'eraser' ? 'eraser' : 'scissor';
+    updateCutToolUI();
+    try {
+      const canvas = document.getElementById('cut-canvas');
+      const ctx = canvas.getContext('2d');
+      drawCutCanvas(ctx, canvas.width, canvas.height, null);
+    } catch (e) {}
+    return cutTool;
+  }
 
   // 부티크 도안의 복잡도(0~1): unlockLevel이 높을수록 굴곡·정점이 많은 복잡한 윤곽
   function boutiqueOutlineComplexity(patternId) {
@@ -6295,6 +6964,14 @@ body {
     cutErrSum = 0;
     cutErrCount = 0;
     cutScore = 0;
+    // v22: 지운 자국·히스토리·도구 상태도 깨끗이 초기화
+    cutErased = [];
+    cutPointErrs = cutPts.map(() => ({ sum: 0, cnt: 0 }));
+    cutHistory = [];
+    cutStrokeAction = null;
+    cutEraseAction = null;
+    cutTool = 'scissor';
+    try { updateCutToolUI(); } catch (e) {}
     updateCutProgress();
     drawCutCanvas(ctx, canvas.width, canvas.height, null);
 
@@ -6308,18 +6985,46 @@ body {
 
     canvas.onpointerdown = (e) => {
       isCutting = true;
+      const pt = toCanvas(e);
+      if (cutTool === 'eraser') {
+        activeStroke = [];
+        cutEraseAction = { type: 'erase', marks: [] };
+        cutHistory.push(cutEraseAction);
+        cutStrokeAction = null;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        handleCutErase(pt, ctx, canvas);
+        return;
+      }
       activeStroke = [];
       cutStrokes.push(activeStroke);
-      canvas.setPointerCapture(e.pointerId);
-      handleCutPoint(toCanvas(e), ctx, canvas);
+      cutStrokeAction = { type: 'cut', idx: [], sum: 0, cnt: 0, stroke: activeStroke };
+      cutHistory.push(cutStrokeAction);
+      cutEraseAction = null;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      handleCutPoint(pt, ctx, canvas);
     };
     canvas.onpointermove = (e) => {
       if (!isCutting) return;
-      handleCutPoint(toCanvas(e), ctx, canvas);
+      const pt = toCanvas(e);
+      if (cutTool === 'eraser') handleCutErase(pt, ctx, canvas);
+      else handleCutPoint(pt, ctx, canvas);
     };
     const endCut = () => {
       isCutting = false;
       activeStroke = null;
+      // 아무것도 바꾸지 않은 빈 동작은 되돌리기 스택에서 뺀다
+      if (cutStrokeAction && !cutStrokeAction.idx.length && !cutStrokeAction.cnt) {
+        const i = cutHistory.indexOf(cutStrokeAction);
+        if (i >= 0) cutHistory.splice(i, 1);
+        const si = cutStrokes.indexOf(cutStrokeAction.stroke);
+        if (si >= 0) cutStrokes.splice(si, 1);
+      }
+      if (cutEraseAction && !cutEraseAction.marks.length) {
+        const i = cutHistory.indexOf(cutEraseAction);
+        if (i >= 0) cutHistory.splice(i, 1);
+      }
+      cutStrokeAction = null;
+      cutEraseAction = null;
     };
     canvas.onpointerup = endCut;
     canvas.onpointercancel = endCut;
@@ -6334,6 +7039,18 @@ body {
         const dOutline = minDistToOutline(pt);
         cutErrSum += dOutline;
         cutErrCount += 1;
+        if (cutStrokeAction) { cutStrokeAction.sum += dOutline; cutStrokeAction.cnt += 1; }
+        // v22: 오차를 가장 가까운 점에 귀속시켜 두면 지우개로 지울 때 그 구간 채점도 함께 빠져요
+        if (cutPts.length) {
+          let ni = 0, nd = Infinity;
+          for (let i = 0; i < cutPts.length; i++) {
+            const dd = Math.hypot(cutPts[i].x - pt.x, cutPts[i].y - pt.y);
+            if (dd < nd) { nd = dd; ni = i; }
+          }
+          if (!cutPointErrs[ni]) cutPointErrs[ni] = { sum: 0, cnt: 0 };
+          cutPointErrs[ni].sum += dOutline;
+          cutPointErrs[ni].cnt += 1;
+        }
       }
     }
 
@@ -6344,6 +7061,9 @@ body {
         if (d < 34) {
           cutDone[idx] = true;
           added = true;
+          if (cutStrokeAction) cutStrokeAction.idx.push(idx);
+          // 다시 본뜬 점의 유령 자국은 지운다
+          if (cutErased.length) cutErased = cutErased.filter(m => m.idx !== idx);
         }
       }
     });
@@ -6354,9 +7074,86 @@ body {
     drawCutCanvas(ctx, canvas.width, canvas.height, pt);
   }
 
+  // v22: 지우개 — 반경 20px 안의 '본뜬 점'을 채점 대상에서 제거하고 희미한 자국으로 남겨요.
+  function handleCutErase(pt, ctx, canvas) {
+    let removed = 0;
+    for (let idx = 0; idx < cutPts.length; idx++) {
+      if (!cutDone[idx]) continue;
+      const p = cutPts[idx];
+      if (Math.hypot(p.x - pt.x, p.y - pt.y) > CUT_ERASE_RADIUS) continue;
+      cutDone[idx] = false;
+      const bucket = cutPointErrs[idx] || { sum: 0, cnt: 0 };
+      cutErrSum = Math.max(0, cutErrSum - bucket.sum);
+      cutErrCount = Math.max(0, cutErrCount - bucket.cnt);
+      cutPointErrs[idx] = { sum: 0, cnt: 0 };
+      const mark = { x: p.x, y: p.y, idx: idx, errSum: bucket.sum, errCnt: bucket.cnt };
+      cutErased.push(mark);
+      if (cutEraseAction) cutEraseAction.marks.push(mark);
+      removed++;
+    }
+    if (removed > 0) playTick(300 + Math.random() * 40, 0.03);
+    updateCutProgress();
+    drawCutCanvas(ctx, canvas.width, canvas.height, pt);
+    return removed;
+  }
+
+  // v22: 되돌리기 — 직전 한 획(초크) 또는 지우개 동작 하나를 취소해요.
+  function undoCutAction() {
+    const action = cutHistory.pop();
+    if (!action) return false;
+    if (action.type === 'cut') {
+      action.idx.forEach(idx => { if (cutDone[idx]) cutDone[idx] = false; });
+      // 이 획에서 쌓인 오차도 함께 되돌려요
+      let sum = 0, cnt = 0;
+      action.idx.forEach(idx => {
+        const b = cutPointErrs[idx];
+        if (b) { sum += b.sum; cnt += b.cnt; cutPointErrs[idx] = { sum: 0, cnt: 0 }; }
+      });
+      cutErrSum = Math.max(0, cutErrSum - sum);
+      cutErrCount = Math.max(0, cutErrCount - cnt);
+      const si = cutStrokes.indexOf(action.stroke);
+      if (si >= 0) cutStrokes.splice(si, 1);
+    } else if (action.type === 'erase') {
+      action.marks.forEach(m => {
+        if (!cutDone[m.idx]) {
+          cutDone[m.idx] = true;
+          const b = cutPointErrs[m.idx] || { sum: 0, cnt: 0 };
+          b.sum += m.errSum; b.cnt += m.errCnt;
+          cutPointErrs[m.idx] = b;
+          cutErrSum += m.errSum;
+          cutErrCount += m.errCnt;
+        }
+        const ei = cutErased.indexOf(m);
+        if (ei >= 0) cutErased.splice(ei, 1);
+      });
+    }
+    updateCutProgress();
+    try {
+      const canvas = document.getElementById('cut-canvas');
+      const ctx = canvas.getContext('2d');
+      drawCutCanvas(ctx, canvas.width, canvas.height, null);
+    } catch (e) {}
+    return true;
+  }
+
+  function cutEraseState() {
+    const done = cutDone.filter(Boolean).length;
+    const total = Math.max(1, cutPts.length);
+    return {
+      tool: cutTool,
+      total: cutPts.length,
+      done: done,
+      pct: Math.min(100, Math.round((done / total) * 100)),
+      erased: cutErased.length,
+      history: cutHistory.length,
+      errCount: cutErrCount,
+      score: cutScore
+    };
+  }
+
   // 재단 채점 (깐깐 모드): 윤곽선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
-  // 0px→100 · 1px→94 · 2px→87 · 3px→81 · 5px→68 · 7px→55(누더기) · 10px→35 · 15.4px↑→0
-  const CUT_ERR_PENALTY = 6.5;
+  // v22: 패널티 5.0 — 0px→100 · 2px→90 · 5px→75 · 10px→50 · 20px↑→0
+  const CUT_ERR_PENALTY = 5.0;
   function computeCutScore() {
     if (cutErrCount === 0) return 0;
     const avgErr = cutErrSum / cutErrCount;
@@ -6371,10 +7168,10 @@ body {
     const liveScoreEl = document.getElementById('cut-score-live');
     if (cutErrCount > 0) {
       cutScore = computeCutScore();
-      liveScoreEl.textContent = `재단 점수: ${cutScore}점`;
+      liveScoreEl.textContent = `본뜨기 점수: ${cutScore}점`;
       liveScoreEl.style.color = cutScore >= 60 ? '#2f5e54' : '#be5a64';
     } else {
-      liveScoreEl.textContent = '재단 점수: --점';
+      liveScoreEl.textContent = '본뜨기 점수: --점';
       liveScoreEl.style.color = 'var(--ink-muted)';
     }
 
@@ -6382,11 +7179,11 @@ body {
     if (pct >= 88) {
       btn.disabled = false;
       btn.style.opacity = '1';
-      btn.textContent = `재단 ${cutScore}점 · 박음질하러 가기 →`;
+      btn.textContent = `본뜨기 ${cutScore}점 · 박음질하러 가기 →`;
     } else {
       btn.disabled = true;
       btn.style.opacity = '0.55';
-      btn.textContent = '재단 완료 후 박음질하기';
+      btn.textContent = '본뜨기 완료 후 박음질하기';
     }
   }
 
@@ -6445,15 +7242,51 @@ body {
     });
     ctx.restore();
 
+    // v22: 지우개로 지운 자리 — 아주 희미한 초크/연필 자국 (opacity 0.26 · #A99888 점선)
+    const ghosts = cutErased.filter(m => !cutDone[m.idx]).slice().sort((a, b) => a.idx - b.idx);
+    if (ghosts.length) {
+      ctx.save();
+      ctx.strokeStyle = '#A99888';
+      ctx.fillStyle = '#A99888';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 4]);
+      ctx.globalAlpha = 0.24;
+      for (let i = 0; i < ghosts.length; i++) {
+        const m = ghosts[i];
+        if (i > 0 && ghosts[i - 1].idx === m.idx - 1) {
+          ctx.beginPath();
+          ctx.moveTo(ghosts[i - 1].x, ghosts[i - 1].y);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     if (cursor) {
       ctx.save();
-      ctx.fillStyle = '#dc7780';
-      ctx.beginPath();
-      ctx.arc(cursor.x, cursor.y, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      if (cutTool === 'eraser') {
+        // v22: 지우개 모드에서만 따라다니는 연분홍 원형 커서 링
+        ctx.beginPath();
+        ctx.arc(cursor.x, cursor.y, CUT_ERASE_RADIUS, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220, 119, 128, 0.12)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(220, 119, 128, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#dc7780';
+        ctx.beginPath();
+        ctx.arc(cursor.x, cursor.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
       ctx.restore();
     }
   }
@@ -6505,7 +7338,7 @@ body {
     btn.classList.toggle('locked', !ok);
     btn.classList.toggle('on', ok && autoPedalOn);
     btn.textContent = !ok
-      ? '🔒 자동 페달 · Lv.30에 열려요'
+      ? '🔒 Lv.30 자동'
       : (autoPedalOn ? '자동 페달 ON · 누르면 끄기' : '자동 페달 OFF · 누르면 켜기');
   }
   function toggleAutoPedalPedal() {
@@ -6555,7 +7388,7 @@ body {
   const SEW_STITCH_MAX_PER_FRAME = 24; // 한 프레임에 이어 박는 최대 땀 수(터치가 크게 튀어도 안전)
   const SEW_MAGNET_RADIUS = 24; // 자석 가이드가 살짝 당기는 반경(px)
   const SEW_MAGNET_PULL = 0.30; // 최대 당김 비율(0~1) — 가까울수록 조금 더, 아주 약하게
-  const SEW_ERR_PENALTY = 6.5;  // 박음질 채점 벌점 배수 (깐깐 모드 · v9에서 5.0→6.5로 30% 강화, 재단과 동일)
+  const SEW_ERR_PENALTY = 5.0;  // 박음질 채점 벌점 배수 (깐깐 모드 · v9에서 5.0→6.5로 30% 강화, 재단과 동일)
 
   function insetPolygon(verts, inset) {
     // 닫힌 도안(first == last)을 중심 쪽으로 inset 만큼 줄여 안쪽 시접 라인을 만들어요
@@ -6789,7 +7622,7 @@ body {
   }
 
   // 박음질 채점 (깐깐 모드): 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
-  // 0px→100 · 1px→94 · 2px→87 · 3px→81 · 5px→68 · 7px→55(누더기) · 10px→35 · 15.4px↑→0
+  // v22: 패널티 5.0 — 0px→100 · 2px→90 · 5px→75 · 10px→50 · 20px↑→0
   function computeSewScore() {
     if (stitches.length === 0) return 0;
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
@@ -6807,7 +7640,7 @@ body {
     const pctEl = document.getElementById('sew-pct');
     if (pctEl && pctEl.textContent !== pctTxt) pctEl.textContent = pctTxt;
     const cutBadge = document.getElementById('sew-cut-badge');
-    const cutTxt = `재단 ${cutScore}점`;
+    const cutTxt = `본뜨기 ${cutScore}점`;
     if (cutBadge && cutBadge.textContent !== cutTxt) cutBadge.textContent = cutTxt;
     const sewLive = document.getElementById('sew-score-live');
     if (sewLive) {
@@ -7117,7 +7950,7 @@ body {
       ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : '') + `</strong>`
       : '';
     meta.innerHTML =
-      `재단 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
+      `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
       `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (단추 +${reward}개 획득!)<br>` +
       `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${estSell}단추</strong><br>` +
       `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
@@ -7152,6 +7985,17 @@ body {
   document.getElementById('btn-to-cut').addEventListener('click', () => setStudioStep(2));
   document.getElementById('btn-to-sew').addEventListener('click', () => setStudioStep(3));
   document.getElementById('btn-cut-reset').addEventListener('click', () => initCutCanvas());
+  // v22: 본뜨기 도구바 — 초크 / 지우개 / 되돌리기 / 초기화
+  (function bindCutToolbar() {
+    const scBtn = document.getElementById('btn-cut-tool-scissor');
+    if (scBtn) scBtn.addEventListener('click', () => { setCutTool('scissor'); playTick(600, 0.04); });
+    const erBtn = document.getElementById('btn-cut-tool-eraser');
+    if (erBtn) erBtn.addEventListener('click', () => { setCutTool('eraser'); playTick(420, 0.04); });
+    const undoBtn = document.getElementById('btn-cut-undo');
+    if (undoBtn) undoBtn.addEventListener('click', () => { undoCutAction(); playTick(480, 0.04); });
+    const resetAllBtn = document.getElementById('btn-cut-reset-all');
+    if (resetAllBtn) resetAllBtn.addEventListener('click', () => { initCutCanvas(); playTick(420, 0.05); });
+  })();
   document.getElementById('btn-res-retry-sew').addEventListener('click', () => {
     document.getElementById('result-overlay').classList.remove('show');
     setStudioStep(3);
@@ -7501,6 +8345,7 @@ body {
       const applyWalkLeg = (leg) => {
         inner.classList.remove('sniffing');
         inner.classList.add('walking');
+        petTrotStart(inner, 0, mover);   // v22: 이동하는 구간 동안 총총총 (도착하면 킁킁·점프 처리가 바로 멈춰요)
         inner.innerHTML = renderPixelPetSVG(getPet(), wearNow, 28, 'walk', accNow, hatNow);
         inner.classList.toggle('flip', leg.x < walkLastX);
         mover.style.left = leg.x + '%';
@@ -7551,6 +8396,7 @@ body {
 
         inner.classList.remove('walking');
         inner.classList.add('sniffing');
+        petTrotStop(inner);   // v22: 냄새 맡기 시작 → 걷기 모션 즉시 중지
         inner.innerHTML = renderPixelPetSVG(getPet(), w, 28, 'sniff', a, h);
         parkOnMyPose('sniff');
         const sniffPop = document.createElement('span');
@@ -7623,6 +8469,66 @@ body {
     moodTimer = setTimeout(() => mood.classList.remove('show'), 1800);
   }
 
+  /* ===== v22: 네 발로 총총총 걷기 모션 =====
+     - 이동하는 동안에만 inner 에 .trotting 을 붙여 pawTrot 애니메이션을 돌려요.
+     - 발밑에는 .trot-puff 먼지 퍼프 2개가 0.35초 간격으로 옅게 톡톡 (pointer-events:none · 멈추면 바로 제거).
+     - 도착·정지·수면·식사·냄새 맡기·점프 순간 바로 멈추고 원래 자세로 깔끔히 복귀해요. */
+  const TROT_HOME_MS = 1800;        // 홈 방 .room-pet-wrap 이동 transition 1.8s
+  const TROT_VISITOR_MS = 1150;     // 방문자 펫 이동 transition 1.15s
+  const TROT_DUST_GAP_S = 0.35;     // 먼지 퍼프 두 개의 애니메이션 딜레이 간격(초)
+
+  function petTrotDustClear(inner) {
+    if (!inner || !inner.__trotPuffs) return;
+    inner.__trotPuffs.forEach(p => { if (p && typeof p.remove === 'function') p.remove(); });
+    inner.__trotPuffs = null;
+  }
+  function petTrotDustBegin(inner) {
+    petTrotDustClear(inner);
+    const host = inner.__trotHost;
+    if (!host || typeof host.appendChild !== 'function') return;
+    inner.__trotPuffs = [];
+    for (let i = 0; i < 2; i++) {
+      const puff = document.createElement('span');
+      puff.className = 'trot-puff';
+      if (puff.setAttribute) puff.setAttribute('aria-hidden', 'true');
+      if (puff.style) {
+        const pdx = (i ? 6 : -6) + 'px';
+        const delay = (i * TROT_DUST_GAP_S) + 's';
+        if (typeof puff.style.setProperty === 'function') {
+          puff.style.setProperty('--pdx', pdx);
+          puff.style.setProperty('animation-delay', delay);
+        } else {
+          puff.style['--pdx'] = pdx;
+          puff.style['animation-delay'] = delay;
+        }
+      }
+      host.appendChild(puff);
+      inner.__trotPuffs.push(puff);
+    }
+  }
+  function petTrotStop(inner) {
+    if (!inner) return;
+    if (inner.classList) inner.classList.remove('trotting');
+    if (inner.__trotTimer) { clearTimeout(inner.__trotTimer); inner.__trotTimer = null; }
+    petTrotDustClear(inner);
+  }
+  // ms > 0 이면 그 시간 뒤 자동으로 멈춰요. ms 를 안 주면(0) 도착 처리(킁킁·점프 등)에서 직접 멈춥니다.
+  function petTrotStart(inner, ms, host) {
+    if (!inner || !inner.classList) return;
+    petTrotStop(inner);
+    inner.classList.add('trotting');
+    if (host) inner.__trotHost = host;
+    else if (!inner.__trotHost) inner.__trotHost = (typeof inner.parentNode !== 'undefined') ? inner.parentNode : null;
+    petTrotDustBegin(inner);
+    if (typeof ms === 'number' && isFinite(ms) && ms > 0) {
+      inner.__trotTimer = setTimeout(() => {
+        inner.__trotTimer = null;
+        if (inner.classList) inner.classList.remove('trotting');
+        petTrotDustClear(inner);
+      }, ms);
+    }
+  }
+
   function setHomePetPose(pose, xPct, yPct, mood, face) {
     petPose = pose;
     const mover = document.getElementById('home-pet-mover');
@@ -7649,6 +8555,9 @@ body {
     inner.classList.toggle('sleeping', pose === 'sleep');
     inner.classList.toggle('resting', pose === 'sit');
     inner.classList.toggle('eating', pose === 'eat');
+    // v22: 홈 방 이동 중에도 네 발로 총총총 — 도착·수면·식사 순간에는 바로 멈춰요
+    if (pose === 'walk') petTrotStart(inner, TROT_HOME_MS, mover);
+    else petTrotStop(inner);
     let wantLeft = null;
     if (pose === 'sleep') {
       wantLeft = Math.random() < 0.5;
@@ -7786,11 +8695,18 @@ body {
     setHomePetPose('walk', spot.x, spot.y, '');
     // 걸어가는 시간(transition 1.8s) 뒤 그릇 앞에 도착하면 그릇 쪽을 바라보고 먹기 시작
     homeEatTimer = setTimeout(() => {
-      if (o.withFood) setHomePetPose('eat', spot.x, spot.y, '냠냠 냠냠 ♥', 'right');
+      if (o.withFood) setHomePetPose('eat', spot.x, spot.y, o.bubble || '냠냠 냠냠 ♥', 'right');
       else setHomePetPose('eat', spot.x, spot.y, '그릇이 비었어요…', 'right');
+      // v22: 간식별 소폭 보너스 (단추 · 경험치)
+      if (o.withFood) {
+        const gainCoins = Number(o.bonusCoins) || 0;
+        const gainXp = Number(o.bonusXp) || 0;
+        if (gainCoins > 0) addCoins(gainCoins);
+        if (gainXp > 0) { try { addXp(gainXp); renderShop(); } catch (e) {} }
+      }
       homeEatTimer = setTimeout(() => {
         const afterMood = o.withFood
-          ? (o.left > 0 ? `배부르다! (${o.left}개 남음)` : '배부르다 ♥')
+          ? (o.afterMood || (o.left > 0 ? `배부르다! (${o.left}개 남음)` : '배부르다 ♥'))
           : '배고파…';
         setHomePetPose('sit', spot.x, spot.y, afterMood, 'right');
         homeEatTimer = setTimeout(() => {
@@ -7799,6 +8715,139 @@ body {
         }, 1100);
       }, eatMs);
     }, 1800);
+  }
+
+  // ===== v22: 보유 장난감으로 홈에서 놀기 · 보유 간식 주기 =====
+  let homeToyTimer = null;
+  let homeToyHideTimer = null;
+  function getRoomToyEl() { return document.getElementById('room-toy'); }
+  function hideRoomToy() {
+    const el = getRoomToyEl();
+    if (el && el.classList) el.classList.remove('show');
+    if (homeToyHideTimer) { clearTimeout(homeToyHideTimer); homeToyHideTimer = null; }
+  }
+  function placeRoomToy(key, xPct, yPct) {
+    const el = getRoomToyEl();
+    if (!el) return;
+    el.innerHTML = shopArtWrap(TOY_ART[key] || '', 34);
+    if (el.setAttribute) el.setAttribute('data-toy', key);
+    if (el.style) { el.style.left = xPct + '%'; el.style.top = yPct + '%'; }
+    if (el.classList) el.classList.add('show');
+    if (homeToyHideTimer) clearTimeout(homeToyHideTimer);
+    homeToyHideTimer = setTimeout(() => { homeToyHideTimer = null; if (el.classList) el.classList.remove('show'); }, 5200);
+  }
+  function playWithToy(key) {
+    const def = TOY_BY_KEY[key];
+    if (!def) return false;
+    if (getToysOwned().indexOf('toy_' + key) < 0) { alert_toast('상점에서 장난감을 먼저 사 주세요!'); return false; }
+    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    if (homeToyTimer) { clearTimeout(homeToyTimer); homeToyTimer = null; }
+    homeSofaRestUntil = 0;
+    homeEatRestUntil = Date.now() + 5200;
+    const tx = 30 + Math.random() * 34;
+    const ty = 54 + Math.random() * 14;
+    const px = Math.max(18, Math.min(82, tx - 8));
+    placeRoomToy(key, tx, ty);
+    setHomePetPose('walk', px, ty, '');
+    homeToyTimer = setTimeout(() => {
+      homeToyTimer = null;
+      const inner = document.getElementById('home-pet-sprite');
+      setHomePetPose('walk', px, ty, def.bubble);
+      petTrotStop(inner);
+      if (inner && inner.classList) {
+        inner.classList.remove('toy-hop', 'toy-bounce', 'toy-shake');
+        inner.classList.add(def.act);
+      }
+      playTick(def.tick || 640, 0.07);
+      homeToyTimer = setTimeout(() => {
+        homeToyTimer = null;
+        if (inner && inner.classList) inner.classList.remove('toy-hop', 'toy-bounce', 'toy-shake');
+        setHomePetPose('sit', px, ty, '아, 즐거웠다!');
+        homeEatRestUntil = 0;
+      }, 1400);
+    }, 1800);
+    return true;
+  }
+  function feedSnack(key) {
+    const def = SNACK_BY_KEY[key];
+    if (!def) return false;
+    const owned = getSnacksOwned();
+    const count = parseInt(owned[key], 10) || 0;
+    if (count <= 0) { alert_toast(`'${def.name}' 간식이 없어요! 상점에서 사 주세요`); return false; }
+    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    if (homeToyTimer) { clearTimeout(homeToyTimer); homeToyTimer = null; }
+    homeSofaRestUntil = 0;
+    homeEatRestUntil = Date.now() + 1800 + 2400 + 1200;
+    owned[key] = count - 1;
+    saveSnacksOwned(owned);
+    renderHomeItemBars();
+    walkPetToDish(2400, {
+      withFood: true, left: count - 1, snackName: def.name,
+      bubble: def.bubble, afterMood: (count - 1 > 0 ? `${def.bubble} (${count - 1}개 남음)` : `${def.bubble} 또 줘!`),
+      bonusXp: def.xp, bonusCoins: def.coins
+    });
+    playTick(680, 0.07);
+    return true;
+  }
+  function renderHomeItemBars() {
+    const toyBar = document.getElementById('home-toy-bar');
+    const snackBar = document.getElementById('home-snack-bar');
+    if (toyBar) {
+      toyBar.innerHTML = '';
+      const lbl = document.createElement('span');
+      lbl.className = 'home-item-label';
+      lbl.textContent = '🧸 장난감';
+      toyBar.appendChild(lbl);
+      const ownedToys = getToysOwned();
+      const list = TOY_DEFS.filter(t => ownedToys.indexOf('toy_' + t.key) >= 0);
+      if (!list.length) {
+        const hint = document.createElement('span');
+        hint.className = 'home-item-hint';
+        hint.textContent = '보유 장난감 없음 · 상점에서 사요';
+        toyBar.appendChild(hint);
+      }
+      list.forEach(t => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'home-chip';
+        if (chip.setAttribute) chip.setAttribute('data-toy', t.key);
+        chip.innerHTML = shopArtWrap(TOY_ART[t.key], 20) + `<span>${t.name}</span>`;
+        chip.addEventListener('click', (ev) => {
+          if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+          playWithToy(t.key);
+        });
+        toyBar.appendChild(chip);
+      });
+    }
+    if (snackBar) {
+      snackBar.innerHTML = '';
+      const lbl = document.createElement('span');
+      lbl.className = 'home-item-label';
+      lbl.textContent = '🦴 간식';
+      snackBar.appendChild(lbl);
+      const owned = getSnacksOwned();
+      const list = SNACK_DEFS.filter(s => (parseInt(owned[s.key], 10) || 0) > 0);
+      if (!list.length) {
+        const hint = document.createElement('span');
+        hint.className = 'home-item-hint';
+        hint.textContent = '보유 간식 없음 · 상점에서 사요';
+        snackBar.appendChild(hint);
+      }
+      list.forEach(s => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'home-chip';
+        if (chip.setAttribute) chip.setAttribute('data-snack', s.key);
+        chip.innerHTML = shopArtWrap(SNACK_ART[s.key], 20) + `<span>${s.name} ×${owned[s.key]}</span>`;
+        chip.addEventListener('click', (ev) => {
+          if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+          feedSnack(s.key);
+        });
+        snackBar.appendChild(chip);
+      });
+    }
   }
 
   document.getElementById('cozy-room').addEventListener('click', (e) => {
@@ -8003,6 +9052,8 @@ body {
   const decorBtn = document.getElementById('btn-decor-mode');
   const roomBox = document.getElementById('cozy-room');
   if (decorBtn && roomBox) {
+    // v22: 새 가구 10종 DOM 을 먼저 만들어 .draggable-decor 드래그·회전 리스너가 함께 붙게 해요
+    try { ensureFurniElements(); } catch (e) {}
     decorBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       decorMode = !decorMode;
@@ -8464,10 +9515,11 @@ body {
       const houseName = (typeof f.houseName === 'string') ? f.houseName.trim().slice(0, 14) : '';
       const nameEl = document.createElement('span');
       nameEl.className = 'friend-row-name';
-      nameEl.textContent = houseName ? '🏠 ' + houseName : displayName;
+      // v22: 친구는 자기 집 이름이 메인 제목! (집 이름이 없으면 houseTitle 폴백)
+      nameEl.textContent = houseName ? '🏠 ' + houseName : '🏠 ' + houseTitle(f);
       const codeEl = document.createElement('span');
       codeEl.className = 'friend-row-code';
-      codeEl.textContent = houseName ? (displayName + ' · ' + f.code) : f.code;
+      codeEl.textContent = houseName ? (displayName + ' · ' + f.code) : (displayName + ' · ' + f.code);
       info.appendChild(nameEl);
       info.appendChild(codeEl);
 
@@ -8686,7 +9738,7 @@ body {
     const displayName = (typeof data.petName === 'string' && data.petName.trim()) ? data.petName.trim().slice(0, 10) : petDef.name;
 
     const titleEl = document.getElementById('friend-visit-title');
-    if (titleEl) titleEl.textContent = houseTitle(data);
+    if (titleEl) titleEl.textContent = '🏠 ' + houseTitle(data);
 
     const spriteEl = document.getElementById('visit-pet-sprite');
     if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq, data.boutiqueAcc || null);
@@ -8709,6 +9761,8 @@ body {
     );
     const pos = (data.decorPos && typeof data.decorPos === 'object') ? data.decorPos : {};
     const anchors = { rug: [50, 72], sofa: [76, 50], frame: [44, 22], lamp: [86, 42], plant: [16, 62] };
+    FURNI_DEFS.forEach(def => { anchors[def.key] = [def.ax, def.ay]; });
+    try { ensureFurniElements(); } catch (e) {}
     const visitRoomEl = document.getElementById('friend-visit-room');
     const applyPos = (el, key) => {
       if (!el) return;
@@ -8759,6 +9813,14 @@ body {
       ballEl.style.left = '34%';
       ballEl.style.top = '66%';
     }
+    // v22: 친구 집에도 새 가구 10종을 같은 규칙(decorState.furni · decorPos)으로 그려요
+    const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
+    FURNI_DEFS.forEach(def => {
+      const el = document.getElementById('visit-' + def.key);
+      if (!el) return;
+      el.style.display = furniOn[def.key] ? 'block' : 'none';
+      applyPos(el, def.key);
+    });
   }
 
   function detachVisitListeners() {
@@ -8994,6 +10056,64 @@ body {
     window.addEventListener('offline', () => {
       updateConnBadge();
     });
+  }
+
+  /* ===== v22: 상단햄버거(☰) 메뉴 — 하단 탭에서 빠진 친구·계정을 여기서 열어요 ===== */
+  var lastScreenBeforeFriends = 'home';
+  function setMenuOpen(open) {
+    const menu = document.getElementById('app-menu');
+    const bd = document.getElementById('app-menu-backdrop');
+    const fab = document.getElementById('btn-menu-fab');
+    if (menu) menu.classList.toggle('show', !!open);
+    if (bd) bd.classList.toggle('show', !!open);
+    if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function isMenuOpen() {
+    const m = document.getElementById('app-menu');
+    return !!(m && m.classList && m.classList.contains('show'));
+  }
+  function updateMenuAccountBadge() {
+    const badge = document.getElementById('app-menu-account-badge');
+    if (!badge) return;
+    const on = !!cloudUser;
+    badge.textContent = on ? '연동됨' : '로그아웃됨';
+    badge.classList.toggle('on', on);
+  }
+  function openFriendsFromMenu() {
+    setMenuOpen(false);
+    if (currentScreenName !== 'friends') lastScreenBeforeFriends = currentScreenName;
+    showScreen('friends');
+    try {
+      const sc = document.getElementById('screen-friends');
+      if (sc && typeof sc.scrollIntoView === 'function') sc.scrollIntoView({ block: 'start' });
+    } catch (e) {}
+  }
+  function openAccountFromMenu() {
+    setMenuOpen(false);
+    if (currentScreenName !== 'friends') lastScreenBeforeFriends = currentScreenName;
+    showScreen('friends');
+    try { setAccountExpanded(true); } catch (e) {}
+    try {
+      const card = document.getElementById('account-card');
+      if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } catch (e) {}
+  }
+  function initAppMenu() {
+    const fab = document.getElementById('btn-menu-fab');
+    const bd = document.getElementById('app-menu-backdrop');
+    const fBtn = document.getElementById('btn-menu-friends');
+    const aBtn = document.getElementById('btn-menu-account');
+    const back = document.getElementById('btn-friends-back');
+    if (fab) fab.addEventListener('click', () => { playTick(620, 0.05); updateMenuAccountBadge(); setMenuOpen(!isMenuOpen()); });
+    if (bd) bd.addEventListener('click', () => setMenuOpen(false));
+    if (fBtn) fBtn.addEventListener('click', () => { playTick(560, 0.05); openFriendsFromMenu(); });
+    if (aBtn) aBtn.addEventListener('click', () => { playTick(560, 0.05); openAccountFromMenu(); });
+    if (back) back.addEventListener('click', () => {
+      playTick(480, 0.05);
+      const go = (lastScreenBeforeFriends && lastScreenBeforeFriends !== 'friends') ? lastScreenBeforeFriends : 'home';
+      showScreen(go);
+    });
+    window.addEventListener('keydown', (e) => { if (e && e.key === 'Escape' && isMenuOpen()) setMenuOpen(false); });
   }
 
   /* ===== v14: 열린 공원 (온라인 산책 · Firestore park/{code}) =====
@@ -9273,6 +10393,9 @@ body {
     }
     const greet = document.getElementById('park-greetings');
     if (greet) greet.classList.toggle('show', parkMode === 'park');
+    // v22: 공원 채팅 입력줄도 열린 공원에서만 보여요 (혼자 산책에선 숨김)
+    const chatBox = document.getElementById('park-chat');
+    if (chatBox) chatBox.classList.toggle('show', parkMode === 'park');
     // v15: 열린 공원이면 넓은 잔디 무대(is-park) + 지금 시각에 맞는 배경(새벽/낮/밤)
     const stage = document.getElementById('walk-stage');
     if (stage && stage.classList) {
@@ -9284,6 +10407,7 @@ body {
     if (parkMode === 'solo') {
       const bubble = document.getElementById('walk-my-bubble');
       if (bubble) bubble.classList.remove('show');
+      petTrotStop(document.getElementById('walk-pet-sprite'));   // v22: 산책 화면을 떠나면 걷기 모션도 바로 멈춰요
       parkFountainCleanup();   // v16: 혼자 산책에서는 분수대 효과·타이머를 모두 정리
     } else {
       parkClampMoverOutOfPillar();   // v17: 혼자 산책에서 넘어온 위치가 분수대 꼭대기/기둥이면 옆으로 비켜 세워요
@@ -9353,6 +10477,7 @@ body {
   function parkRemoveVisitor(code) {
     const entry = parkVisitors.get(code);
     if (!entry) return;
+    if (entry.inner) petTrotStop(entry.inner);
     if (entry.bubbleTimer) { clearTimeout(entry.bubbleTimer); entry.bubbleTimer = null; }
     if (entry.el) {
       if (entry.el.parentNode && typeof entry.el.parentNode.removeChild === 'function') entry.el.parentNode.removeChild(entry.el);
@@ -9394,6 +10519,7 @@ body {
     }
     const prevData = entry.data || v;
     // 1) 이동 + 바라보는 방향 (prevX보다 왼쪽으로 가면 뒤집어요)
+    const movedPos = (v.x !== prevData.x) || (v.y !== prevData.y);
     if (v.x !== prevData.x) {
       entry.faceLeft = v.x < entry.prevX;
       entry.prevX = v.x;
@@ -9402,6 +10528,8 @@ body {
       entry.el.style.left = v.x + '%';
       entry.el.style.bottom = parkDocYToBottomPx(v.y) + 'px';   // v15: y(46..138) → 넓은 잔디 시각 px(26..185)
     }
+    // v22: 방문자 펫도 위치가 바뀔 때만 잠깐 네 발로 총총총 걷기 모션 (1.15s 뒤 리셋)
+    if (movedPos && v.pose === 'walk') petTrotStart(entry.inner, TROT_VISITOR_MS, entry.el);
     // 2) 코디·자세가 바뀌었을 때만 도트를 다시 그려요 (eqOverride → 내 착장과 분리!)
     const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
     const sig = JSON.stringify([v.petId, v.pose, v.wearing, v.wearingAcc, v.wearingHat, eq, v.boutiqueAcc]);
@@ -9410,6 +10538,7 @@ body {
       entry.inner.innerHTML = renderPixelPetSVG(petDef, v.wearing, 28, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
       entry.inner.classList.toggle('walking', v.pose === 'walk');
       entry.inner.classList.toggle('sniffing', v.pose === 'sniff');
+      if (v.pose !== 'walk') petTrotStop(entry.inner);
       entry.sig = sig;
       entry.natLeft = elFacesLeft(entry.inner);
     }
@@ -9501,6 +10630,7 @@ body {
     Array.from(parkVisitors.keys()).forEach(k => parkRemoveVisitor(k));
     if (parkMyBubbleTimer) { clearTimeout(parkMyBubbleTimer); parkMyBubbleTimer = null; }
     parkFountainCleanup();   // v16: 분수대 타이머·점프·물보라 정리
+    parkChatClear();         // v22: 채팅 구독 해제·로그 비우기
     const bubble = document.getElementById('walk-my-bubble');
     if (bubble) bubble.classList.remove('show');
     parkMsg = '';
@@ -9543,6 +10673,7 @@ body {
     parkSavePref('park');
     parkUpdateCountBadge(1);
     parkSubscribe();
+    parkChatSubscribe();   // v22: 공원 채팅 실시간 구독
     parkWriteNow('walk');
     parkHeartbeatTimer = setInterval(() => {
       if (!parkJoined) return;
@@ -9593,13 +10724,173 @@ body {
   }
 
   function parkSendGreeting(text) {
-    const clean = parkCleanMsg(text);
-    if (!clean || !parkJoined) return;
-    parkMsg = clean;
-    parkMsgAt = Date.now();
-    showMyParkBubble(clean);
+    return parkChatSend(text);
+  }
+
+  /* ===== v22: 열린 공원 실시간 채팅 (park_chat) =====
+     - 빠른 인사 버튼과 자유 입력 채팅 모두 같은 길로 보내요:
+       ① 머리 위 말풍선(park/{code}.msg, 최대 24자 — 보안 규칙 호환!) ② park_chat 컬렉션에 채팅 한 줄.
+     - 최근 30개(orderBy createdAt desc · limit 30)를 onSnapshot 으로 실시간 구독하고, 공원을 나갈 때 해제해요.
+     - 원격 문자열은 전부 createElement + textContent 로만 그려 XSS 를 막아요. */
+  const PARK_CHAT_COLLECTION = 'park_chat';
+  const PARK_CHAT_MAX = 40;
+  const PARK_CHAT_LIMIT = 30;
+  const PARK_CHAT_COOLDOWN_MS = 1000;
+  const PARK_CHAT_STALE_MS = 30 * 60 * 1000;
+  let parkChatUnsub = null;
+  let parkChatMessages = [];
+  let parkChatLastSentAt = 0;
+  let parkChatAvailable = true;
+
+  function parkCleanChatText(v) { return parkCleanText(v, PARK_CHAT_MAX); }
+
+  function normalizeParkChatMessage(id, data) {
+    const d = (data && typeof data === 'object') ? data : {};
+    const text = parkCleanChatText(d.text);
+    if (!text) return null;
+    const created = (typeof d.createdAt === 'number' && isFinite(d.createdAt)) ? d.createdAt : 0;
+    if (!created) return null;
+    const petDef = PETS.find(p => p.id === d.petId) || PETS[0];
+    const rawCode = String(d.code == null ? '' : d.code).toUpperCase();
+    return {
+      id: String(id == null ? '' : id),
+      code: FRIEND_CODE_RE.test(rawCode) ? rawCode : '',
+      petId: petDef.id,
+      petName: parkCleanText(d.petName, 10) || petDef.name,
+      text: text,
+      createdAt: created
+    };
+  }
+
+  function parkChatTimeLabel(ts) {
+    const d = new Date(ts);
+    if (isNaN(d.getTime())) return '';
+    const pad2 = n => (n < 10 ? '0' + n : '' + n);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function renderParkChatLog() {
+    const logEl = document.getElementById('park-chat-log');
+    const emptyEl = document.getElementById('park-chat-empty');
+    if (!logEl) return;
+    logEl.innerHTML = '';
+    const myCode = getMyFriendCode();
+    const now = Date.now();
+    const list = parkChatMessages.filter(m => m && m.text && (now - m.createdAt) <= PARK_CHAT_STALE_MS).slice(0, PARK_CHAT_LIMIT);
+    if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
+    list.forEach(m => {
+      const row = document.createElement('div');
+      row.className = 'park-chat-row' + (myCode && m.code === myCode ? ' mine' : '');
+      const who = document.createElement('span');
+      who.className = 'park-chat-who';
+      who.textContent = '[' + m.petName + ']';
+      const text = document.createElement('span');
+      text.className = 'park-chat-text';
+      text.textContent = m.text;
+      const time = document.createElement('span');
+      time.className = 'park-chat-time';
+      time.textContent = '· ' + parkChatTimeLabel(m.createdAt);
+      row.appendChild(who);
+      row.appendChild(text);
+      row.appendChild(time);
+      logEl.appendChild(row);
+    });
+  }
+
+  function parkChatUnsubscribe() {
+    if (parkChatUnsub) { try { parkChatUnsub(); } catch (e) {} parkChatUnsub = null; }
+  }
+
+  function parkChatClear() {
+    parkChatUnsubscribe();
+    parkChatMessages = [];
+    parkChatAvailable = true;
+    const logEl = document.getElementById('park-chat-log');
+    if (logEl) logEl.innerHTML = '';
+    const emptyEl = document.getElementById('park-chat-empty');
+    if (emptyEl) { emptyEl.style.display = 'block'; emptyEl.textContent = '아직 말이 없어요. 먼저 말을 걸어 보세요!'; }
+    const input = document.getElementById('park-chat-input');
+    if (input) input.value = '';
+  }
+
+  function parkChatSubscribe() {
+    if (!fbReady) return;
+    parkChatUnsubscribe();
+    try {
+      parkChatUnsub = fbDb.collection(PARK_CHAT_COLLECTION).orderBy('createdAt', 'desc').limit(PARK_CHAT_LIMIT).onSnapshot(snap => {
+        if (!parkJoined) return;
+        const now = Date.now();
+        const list = [];
+        snap.forEach(doc => {
+          const m = normalizeParkChatMessage(doc.id, doc.data() || {});
+          if (!m) return;
+          if ((now - m.createdAt) > PARK_CHAT_STALE_MS) return;
+          list.push(m);
+        });
+        list.sort((a, b) => b.createdAt - a.createdAt);
+        parkChatMessages = list.slice(0, PARK_CHAT_LIMIT);
+        parkChatAvailable = true;
+        renderParkChatLog();
+      }, err => {
+        // 채팅 규칙(park_chat)이 아직 게시되지 않았어도 공원 산책은 계속돼요!
+        parkChatAvailable = false;
+        parkChatMessages = [];
+        renderParkChatLog();
+        const emptyEl = document.getElementById('park-chat-empty');
+        if (emptyEl) { emptyEl.style.display = 'block'; emptyEl.textContent = '채팅을 불러올 수 없어요. (보안 규칙 확인)'; }
+      });
+    } catch (e) { parkChatAvailable = false; }
+  }
+
+  function parkChatInputValue() {
+    const input = document.getElementById('park-chat-input');
+    return input && typeof input.value === 'string' ? input.value : '';
+  }
+
+  // 말풍선(24자) + 채팅 로그(40자)를 한 번에 보내요. 1초 쿨다운 · 빈 문자열 무시.
+  function parkChatSend(text, opts) {
+    if (!parkJoined) return false;
+    const clean = parkCleanChatText(text);
+    if (!clean) return false;
+    const now = Date.now();
+    const o = opts || {};
+    if (!o.force && parkChatLastSentAt && (now - parkChatLastSentAt) < PARK_CHAT_COOLDOWN_MS) return false;
+    parkChatLastSentAt = now;
+    const bubbleText = parkCleanMsg(clean);   // park/{code}.msg <= 24자 규칙 호환
+    parkMsg = bubbleText;
+    parkMsgAt = now;
+    showMyParkBubble(bubbleText);
     playTick(620, 0.07);
     parkWriteNow(parkPose);
+    if (fbReady) {
+      const myCode = getMyFriendCode();
+      const pet = getPet();
+      const id = (myCode || 'PARK') + '_' + now.toString(36) + '_' + Math.floor(Math.random() * 1679616).toString(36);
+      const payload = {
+        code: myCode,
+        petId: pet.id,
+        petName: parkCleanText(pet.name, 10) || pet.name,
+        text: clean,
+        createdAt: now
+      };
+      try {
+        const p = fbDb.collection(PARK_CHAT_COLLECTION).doc(id).set(payload);
+        if (p && typeof p.catch === 'function') p.catch(err => { console.warn('park_chat write', err); });
+      } catch (e) {}
+      parkChatMessages = [Object.assign({ id: id }, payload)].concat(parkChatMessages.filter(m => m.id !== id)).slice(0, PARK_CHAT_LIMIT);
+      renderParkChatLog();
+    }
+    return true;
+  }
+
+  function parkChatSubmitInput() {
+    const val = parkChatInputValue();
+    const ok = parkChatSend(val);
+    if (ok) {
+      const input = document.getElementById('park-chat-input');
+      if (input) input.value = '';
+    }
+    return ok;
   }
 
   function renderParkGreetingButtons() {
@@ -9884,7 +11175,7 @@ body {
     // 펫 폴짝 점프 (flip 은 inner, 점프는 svg 애니메이션이라 서로 충돌 없어요 · 킁킁 오버레이도 끄고 시작)
     const mover = document.getElementById('walk-pet-mover');
     const inner = document.getElementById('walk-pet-sprite');
-    if (inner && inner.classList) { inner.classList.remove('sniffing'); inner.classList.remove('walking'); }
+    if (inner && inner.classList) { inner.classList.remove('sniffing'); inner.classList.remove('walking'); petTrotStop(inner); }
     if (mover && mover.classList) mover.classList.add('fountain-jump');
     if (fountainJumpTimer) { clearTimeout(fountainJumpTimer); fountainJumpTimer = null; }
     fountainJumpTimer = setTimeout(() => {
@@ -9923,7 +11214,7 @@ body {
       fountainArriveTimer = null;
       if (parkMode !== 'park') return;
       const inner = document.getElementById('walk-pet-sprite');
-      if (inner && inner.classList) { inner.classList.remove('walking'); inner.classList.remove('sniffing'); }
+      if (inner && inner.classList) { inner.classList.remove('walking'); inner.classList.remove('sniffing'); petTrotStop(inner); }
       const res = parkFountainSplash({ xPx: (xPct / 100) * w, bottomPx: bottomPx, width: w, height: h });
       if (!res || !res.fired) {
         // 쿨다운 중이거나 이미 점프 중이면 조용히 넘어가고 걷기 상태만 돌려놔요
@@ -10233,6 +11524,16 @@ body {
       if (!parkJoined) return;
       if (document.visibilityState === 'visible') parkWriteNow(parkPose);
     });
+    // v22: 공원 채팅 — 보내기 버튼 + Enter 전송 (한글 IME 조합 중 Enter 중복 전송 방지)
+    const chatSendBtn = document.getElementById('park-chat-send');
+    if (chatSendBtn) chatSendBtn.addEventListener('click', () => { parkChatSubmitInput(); });
+    const chatInputEl = document.getElementById('park-chat-input');
+    if (chatInputEl) chatInputEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.keyCode !== 13) return;
+      if (e.isComposing || e.keyCode === 229) return;   // IME 조합 중 Enter 는 무시
+      if (typeof e.preventDefault === 'function') e.preventDefault();
+      parkChatSubmitInput();
+    });
   }
 
   /* ===== v15: 이메일 계정 연동 · 클라우드 저장 (Firebase Auth + Firestore users/{uid}) =====
@@ -10452,6 +11753,7 @@ body {
 
   function renderAccountUI() {
     const signedIn = !!(cloudUser && cloudUser.uid);
+    try { updateMenuAccountBadge(); } catch (e) {}
     const outBox = document.getElementById('account-signed-out');
     const inBox = document.getElementById('account-signed-in');
     if (outBox) outBox.style.display = signedIn ? 'none' : 'flex';
@@ -10868,6 +12170,7 @@ body {
   initFirstLaunchPetPicker();
   initPetRenameModal();
   initFriendsFeature();
+  initAppMenu();
   initAccountCloudFeature();
   initOpenParkFeature();
   setTimeout(stepHomeRoam, 1200);
