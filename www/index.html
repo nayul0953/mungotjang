@@ -5660,7 +5660,7 @@ body {
   const SEW_STITCH_MAX_PER_FRAME = 24; // 한 프레임에 이어 박는 최대 땀 수(터치가 크게 튀어도 안전)
   const SEW_MAGNET_RADIUS = 24; // 자석 가이드가 살짝 당기는 반경(px)
   const SEW_MAGNET_PULL = 0.30; // 최대 당김 비율(0~1) — 가까울수록 조금 더, 아주 약하게
-  const SEW_ERR_PENALTY = 5.0;  // 박음질 채점 벌점 배수 (깐깐 모드)
+  const SEW_ERR_PENALTY = 6.5;  // 박음질 채점 벌점 배수 (깐깐 모드 · v9에서 5.0→6.5로 30% 강화, 재단과 동일)
 
   function insetPolygon(verts, inset) {
     // 닫힌 도안(first == last)을 중심 쪽으로 inset 만큼 줄여 안쪽 시접 라인을 만들어요
@@ -5883,7 +5883,7 @@ body {
   }
 
   // 박음질 채점 (깐깐 모드): 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
-  // 0px→100 · 1px→95 · 2px→90 · 4px→80 · 6px→70 · 8px→60 · 10px→50(누더기) · 15px→25 · 20px↑→0
+  // 0px→100 · 1px→94 · 2px→87 · 3px→81 · 5px→68 · 7px→55(누더기) · 10px→35 · 15.4px↑→0
   function computeSewScore() {
     if (stitches.length === 0) return 0;
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
@@ -5916,8 +5916,8 @@ body {
         guideTxt = '마지막 한 땀까지 완성했어요!';
       } else if (pedalHeld) {
         const err = minDistToSewLine(sewNeedleLocal());
-        guideTxt = err < 4 ? '완벽해요! 그대로 계속 밀어요'
-          : err < 10 ? '좋아요! 점선에 조금 더 바짝 붙여요'
+        guideTxt = err < 3 ? '완벽해요! 그대로 계속 밀어요'
+          : err < 8 ? '좋아요! 점선에 조금 더 바짝 붙여요'
           : '점선이 바늘 아래 오게 천을 밀어 주세요';
       } else {
         guideTxt = '천을 위아래·좌우로 밀어 도안 점선을 바늘 아래로 가져가요';
