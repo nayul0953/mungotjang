@@ -5789,11 +5789,14 @@ body {
   // v10: 박음질은 "시접선을 완전히 다 박아야" 끝나요!
   // 예전에는 시접 점 간격(~22px)보다 큰 26px 반경을 '박은 것'으로 쳐서, 선을 다 따라가기도 전에
   // 끝에서 60px(약 11%)나 남은 채로 완성되는 일이 있었어요.
-  const SEW_PT_STEP = 8;       // 시접 점선 샘플 점 간격(px) — 촘촘히 찍어 "덜 박은 틈"이 남지 않게
-  const SEW_SEW_RADIUS = 12;   // 점에서 이 반경 안에 땀이 들어와야 그 자리를 박은 걸로! (점 간격 8px의 1.5배)
+  // v11: 시접 점 22px→5px, 감지 반경 26px→6px로 촘촘하게! 진행률은 내림(floor)이고
+  //      커버리지 99.5%(995/1000) 이상이면 완성돼요(빈 틈이 아주 조금 남아도 99.5%에서 끝!).
+  const SEW_PT_STEP = 5;       // 시접 점선 샘플 점 간격(px) — v11: 8→5px, 촘촘히 찍어 "덜 박은 틈"이 남지 않게
+  const SEW_SEW_RADIUS = 6;    // 점에서 이 반경 안에 땀이 들어와야 그 자리를 박은 걸로! (v11: 12→6px · 점 간격 5px보다 커서 선이 끊기지 않음)
+  const SEW_DONE_MIN = 995;    // 완성 기준 커버리지(‰, SEW_TOTAL=1000 기준) — 99.5% 이상이면 완성!
   const SEW_ERR_RADIUS = 46;   // 이 밖에서 박은 땀은 도안을 벗어난 땀
   const SEW_INSET = 12;        // 재단선에서 안쪽으로 들어온 시접 라인 간격(px)
-  const SEW_STITCH_STEP = 7;   // 땀 사이 간격(px) — 빠르게 밀어도 이 간격으로 중간 땀을 이어 박아 끊김 없음
+  const SEW_STITCH_STEP = 5;   // 땀 사이 간격(px) — v11: 7→5px, 감지 반경 6px보다 촘촘히 놓아 모서리에서도 원이 빈틈없이 겹치게! (빠르게 밀어도 끊김 없음)
   const SEW_STITCH_MAX_PER_FRAME = 24; // 한 프레임에 이어 박는 최대 땀 수(터치가 크게 튀어도 안전)
   const SEW_MAGNET_RADIUS = 24; // 자석 가이드가 살짝 당기는 반경(px)
   const SEW_MAGNET_PULL = 0.30; // 최대 당김 비율(0~1) — 가까울수록 조금 더, 아주 약하게
@@ -5846,7 +5849,12 @@ body {
   }
   function refreshSewProgress() {
     // 내림(floor)으로 계산해 마지막 땀을 박기 전에는 100%로 올라가지 않게 해요!
-    sewProgress = sewPts.length ? Math.floor((sewDoneCount / sewPts.length) * 1000) : 0;
+    // v11: (done*1000)/total 정수 나눗셈을 내림 → 99.5%(995) 같은 경계값도 부동소수 오차 없이 정확해요.
+    sewProgress = sewPts.length ? Math.floor((sewDoneCount * SEW_TOTAL) / sewPts.length) : 0;
+  }
+  function isSewComplete() {
+    // v11: 모든 점을 다 박지 않아도 커버리지 99.5% 이상이면 완성! (내림한 sewProgress로는 995 이상)
+    return sewPts.length > 0 && sewDoneCount * SEW_TOTAL >= SEW_DONE_MIN * sewPts.length;
   }
   function placeStitch(nx, ny, opts) {
     const o = opts || {};
@@ -5868,13 +5876,15 @@ body {
       refreshSewProgress();
       updateSewUI();
     }
-    if (sewDoneCount >= sewPts.length && !finishedOnce) {
+    if (isSewComplete() && !finishedOnce) {
       finishedOnce = true;
       pedalHeld = false;
       autoPedalOn = false;
       updateAutoPedalUI();
       const pb = document.getElementById('btn-pedal');
       if (pb) pb.classList.remove('pressed');
+      refreshSewProgress();
+      updateSewUI();
       finishSewing();
     }
   }
@@ -6030,9 +6040,9 @@ body {
 
   function updateSewUI() {
     refreshSewProgress();
-    const allSewn = sewPts.length > 0 && sewDoneCount >= sewPts.length;
-    // 모든 시접 점을 정말 다 박았을 때(allSewn)만 100%! 그 전에는 반올림해도 최대 99%
-    const pct = allSewn ? 100 : Math.min(99, Math.floor((sewProgress / SEW_TOTAL) * 100));
+    // v11: 커버리지 99.5% 이상(완성)일 때만 100%! 그 전에는 내림(floor)으로 최대 99%
+    const allSewn = isSewComplete();
+    const pct = allSewn ? 100 : Math.min(99, Math.floor((sewProgress * 100) / SEW_TOTAL));
     const pctTxt = pct + '%';
     const bar = document.getElementById('sew-progress');
     if (bar && bar.style.width !== pctTxt) bar.style.width = pctTxt;
@@ -6144,7 +6154,7 @@ body {
       ctx.save();
       applyZoom();
       ctx.lineCap = 'round';
-      const half = 7.5 / 2;
+      const half = (SEW_STITCH_STEP + 0.5) / 2; // v11: 땀 간격(5px)에 맞춰 대시 길이 5.5px (예전 7px 간격일 때 7.5px처럼 0.5px만 살짝 겹쳐 선명한 땀 모양 유지)
       const segs = new Array(stitches.length * 4);
       let prevSx = 0, prevSy = 0;
       for (let i = 0; i < stitches.length; i++) {
