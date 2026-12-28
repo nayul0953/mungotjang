@@ -8,7 +8,7 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
@@ -127,8 +127,18 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
 
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;   // 외부 사이트 요청은 건드리지 않음
+  let url;
+  try { url = new URL(request.url); } catch (e) { return; }
+
+  // Firebase / Firestore / Google API 요청(firebase, firestore, googleapis.com, gstatic.com)은
+  // 서비스워커 캐시를 거치지 않고 네트워크로 바로 보내요! (실시간 연결이 끊기지 않게)
+  const hostAndPath = url.hostname + url.pathname;
+  if (/firebase|firestore|googleapis\.com|gstatic\.com/i.test(hostAndPath) ||
+      /firebase|firestore|googleapis\.com|gstatic\.com/i.test(request.url || '')) {
+    return;   // respondWith를 하지 않아 브라우저가 네트워크로 직접 요청해요
+  }
+
+  if (url.origin !== self.location.origin) return;   // 그 밖의 외부 사이트 요청도 건드리지 않아요
 
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {

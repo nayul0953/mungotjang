@@ -1399,17 +1399,20 @@ body {
   max-width: 520px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
 }
 .tab-btn {
-  min-height: 48px;
+  min-height: 46px;
+  padding: 0 2px;
   border: none;
-  border-radius: 16px;
+  border-radius: 14px;
   background: transparent;
   color: var(--ink-muted);
   font-family: 'Jua', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.1;
+  white-space: nowrap;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1420,6 +1423,373 @@ body {
   color: #fff;
   box-shadow: 0 3px 0 var(--coral-dark);
 }
+@media (max-width: 380px) {
+  .tab-inner { gap: 2px; }
+  .tab-btn { font-size: 12px; min-height: 44px; border-radius: 12px; }
+}
+
+/* ===== 친구 탭 ===== */
+.friend-card {
+  background: var(--paper);
+  border: 2px solid #e5d5bf;
+  border-radius: 20px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.my-house-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.friend-sec-label {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.friend-count {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.conn-badge {
+  font-family: 'Jua', sans-serif;
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1.5px solid #cdbfae;
+  background: #f1e9dc;
+  color: #7c6857;
+  white-space: nowrap;
+}
+.conn-badge.online {
+  background: #dcefe6;
+  border-color: #9cc7b4;
+  color: #2f5e54;
+}
+.conn-badge.online::before { content: '● '; font-size: 9px; color: #4fa383; }
+.conn-badge.offline::before { content: '○ '; font-size: 9px; }
+.my-code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.my-code {
+  font-family: 'Jua', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--coral-dark);
+  background: #fff5f2;
+  border: 2px dashed #e6b3b8;
+  border-radius: 14px;
+  padding: 4px 10px 5px 16px;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.mini-btn {
+  flex-shrink: 0;
+  border: 1.5px solid #d7c3a8;
+  background: #fffdf9;
+  color: var(--ink);
+  border-radius: 999px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  min-height: 38px;
+  padding: 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-btn:active { transform: scale(0.96); }
+.mini-btn:disabled { opacity: 0.55; }
+.mini-btn.coral {
+  background: var(--coral);
+  border-color: var(--coral-dark);
+  color: #fff;
+}
+.mini-btn.wide {
+  width: 100%;
+  min-height: 40px;
+}
+.friend-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.friend-note.error { color: #be5a64; }
+.friend-note.ok { color: #3f7d6e; }
+.friend-add-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.friend-add-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2d1b9;
+  background: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.friend-add-row input:focus { border-color: var(--coral); }
+.friend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffaf2;
+  border: 1.5px solid #eadcc8;
+  border-radius: 16px;
+  padding: 6px 8px;
+}
+.friend-pet-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #f7ecdb;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.friend-pet-icon > div {
+  width: 40px;
+  height: 40px;
+}
+.friend-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.friend-row-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.friend-row-code {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+.friend-row .mini-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.friend-del-btn {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid #e6c3c7;
+  background: #fff5f6;
+  color: #b44c57;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.guestbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.guestbook-item {
+  background: #fffaf2;
+  border: 1.5px solid #eadcc8;
+  border-radius: 14px;
+  padding: 7px 10px;
+}
+.guestbook-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.guestbook-author {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guestbook-code {
+  font-size: 10px;
+  color: #a08a76;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.guestbook-time {
+  margin-left: auto;
+  font-size: 10px;
+  color: #a08a76;
+  white-space: nowrap;
+}
+.guestbook-del {
+  border: none;
+  background: none;
+  color: #c06a73;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.guestbook-msg {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.45;
+  margin-top: 3px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ===== 친구 집 놀러가기 모달 ===== */
+.friend-visit-overlay {
+  z-index: 1300;
+  padding: 10px;
+}
+.friend-visit-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--linen-soft);
+  border: 3px dashed var(--mint);
+  border-radius: 24px;
+  padding: 12px 12px 14px;
+  text-align: left;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+}
+.friend-visit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.friend-visit-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.visit-room {
+  height: 236px;
+  margin-bottom: 10px;
+  cursor: default;
+  touch-action: auto;
+}
+.visit-room .room-rug-custom { width: 118px; height: 68px; }
+.visit-room .room-sofa-custom { width: 82px; height: 54px; }
+.visit-room .room-frame { width: 34px; height: 26px; border-width: 2.5px; }
+.visit-room .room-frame::after { font-size: 12px; }
+.visit-room .room-lamp { width: 24px; height: 50px; }
+.visit-room .room-plant { width: 30px; height: 36px; }
+.visit-room .room-dish { right: 16px; bottom: 14px; width: 22px; height: 18px; }
+.visit-room .room-ball { width: 12px; height: 12px; }
+.visit-pet-wrap {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 64%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.visit-pet-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: bob 2.8s ease-in-out infinite;
+}
+.visit-room .room-outfit-badge {
+  font-size: 11px;
+  padding: 1px 10px;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visit-guestbook-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 2px 4px;
+}
+.visit-guestbook-list {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.guestbook-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+}
+.guestbook-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2d1b9;
+  background: #fff;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.guestbook-form input:focus { border-color: var(--coral); }
 </style>
 </head>
 <body>
@@ -1653,6 +2023,47 @@ body {
       <button class="btn-secondary" id="btn-walk-make" style="width:100%">새 옷 만들러 가기</button>
     </section>
 
+    <!-- 친구 -->
+    <section id="screen-friends" class="screen">
+      <h1 class="title">친구</h1>
+      <p class="subtitle">친구 코드를 주고받으면 서로의 집에 놀러 가고 방명록을 남길 수 있어요</p>
+
+      <div class="friend-card my-house-card">
+        <div class="my-house-head">
+          <span class="friend-sec-label">내 친구 코드</span>
+          <span id="friend-conn-badge" class="conn-badge offline">오프라인</span>
+        </div>
+        <div class="my-code-row">
+          <strong id="my-friend-code" class="my-code">------</strong>
+          <button type="button" id="btn-copy-code" class="mini-btn">복사</button>
+        </div>
+        <button type="button" id="btn-sync-house" class="mini-btn wide">지금 상태 올리기</button>
+        <div id="my-house-status" class="friend-note">앱을 열면 내 집 상태가 자동으로 올라가요.</div>
+      </div>
+
+      <div class="friend-card">
+        <div class="friend-sec-label">친구 추가</div>
+        <div class="friend-add-row">
+          <input type="text" id="friend-code-input" maxlength="6" placeholder="6자리 코드" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="친구 코드 6자리"/>
+          <button type="button" id="btn-add-friend" class="mini-btn coral">추가</button>
+        </div>
+        <div id="friend-add-msg" class="friend-note"></div>
+      </div>
+
+      <div class="friend-card">
+        <div class="friend-sec-label">내 친구 목록 <span id="friend-count" class="friend-count"></span></div>
+        <div id="friend-list" class="friend-list"></div>
+        <div id="friend-empty" class="friend-note">아직 추가한 친구가 없어요. 친구에게 받은 6자리 코드를 넣어 보세요!</div>
+      </div>
+
+      <div class="friend-card">
+        <div class="friend-sec-label">내 집 방명록</div>
+        <div id="my-guestbook-list" class="guestbook-list"></div>
+        <div id="my-guestbook-empty" class="friend-note">아직 방명록이 없어요. 친구에게 내 코드를 알려 주세요!</div>
+        <div id="my-guestbook-note" class="friend-note"></div>
+      </div>
+    </section>
+
   </div>
 </div>
 
@@ -1709,6 +2120,39 @@ body {
   </div>
 </div>
 
+<!-- 친구 집 놀러가기 -->
+<div class="result-overlay friend-visit-overlay" id="friend-visit-overlay">
+  <div class="friend-visit-card">
+    <div class="friend-visit-head">
+      <h3 class="friend-visit-title" id="friend-visit-title">친구네 집</h3>
+      <button type="button" class="back-btn" id="btn-visit-back">돌아가기</button>
+    </div>
+    <div class="cozy-room visit-room" id="friend-visit-room">
+      <div class="room-rug-custom draggable-decor" id="visit-rug" style="left:50%;top:72%;"></div>
+      <div class="room-sofa-custom draggable-decor" id="visit-sofa" style="left:76%;top:50%;"></div>
+      <div class="room-frame draggable-decor" id="visit-frame" style="left:44%;top:22%;"></div>
+      <div class="room-lamp draggable-decor" id="visit-lamp" style="left:86%;top:42%;"></div>
+      <div class="room-plant draggable-decor" id="visit-plant" style="left:16%;top:62%;"></div>
+      <div class="room-dish"></div>
+      <div class="room-ball" id="visit-ball"></div>
+      <div class="visit-pet-wrap">
+        <div class="visit-pet-inner pet-avatar" id="visit-pet-sprite"></div>
+      </div>
+      <div class="room-outfit-badge" id="visit-pet-badge">친구 펫</div>
+    </div>
+    <div class="friend-visit-body">
+      <div class="friend-sec-label visit-guestbook-head">방명록 <span id="visit-guestbook-count" class="friend-count"></span></div>
+      <div id="visit-guestbook-list" class="guestbook-list visit-guestbook-list"></div>
+      <div id="visit-guestbook-empty" class="friend-note">아직 방명록이 없어요. 첫 번째로 한마디 남겨 보세요!</div>
+      <div class="guestbook-form">
+        <input type="text" id="visit-guestbook-input" maxlength="100" placeholder="방명록 한마디 (최대 100자)" autocomplete="off" aria-label="방명록 메시지"/>
+        <button type="button" id="btn-visit-guestbook-send" class="mini-btn coral">남기기</button>
+      </div>
+      <div id="visit-guestbook-note" class="friend-note"></div>
+    </div>
+  </div>
+</div>
+
 <!-- 하단 탭바 -->
 <nav class="tab-bar" id="tab-bar">
   <div class="tab-inner">
@@ -1717,8 +2161,13 @@ body {
     <button class="tab-btn" data-tab="closet">옷장</button>
     <button class="tab-btn" data-tab="shop">상점</button>
     <button class="tab-btn" data-tab="walk">산책</button>
+    <button class="tab-btn" data-tab="friends">친구</button>
   </div>
 </nav>
+
+<!-- Firebase compat SDK (Firestore 실시간 친구·방명록용) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
 (function() {
@@ -1823,6 +2272,7 @@ body {
   function saveDecorState(st) {
     localStorage.setItem(DECOR_KEY, JSON.stringify(st));
     applyRoomDecor();
+    scheduleHouseSync();
   }
   const DECOR_POS_KEY = 'mungotjang_decor_pos';
   function getDecorPos() {
@@ -1831,6 +2281,7 @@ body {
   }
   function saveDecorPos(pos) {
     localStorage.setItem(DECOR_POS_KEY, JSON.stringify(pos));
+    scheduleHouseSync();
   }
 
   function applyRoomDecor() {
@@ -2073,6 +2524,7 @@ body {
   }
   function saveBoutiqueEq(eq) {
     localStorage.setItem(BOUTIQUE_EQ_KEY, JSON.stringify(eq));
+    scheduleHouseSync();
   }
 
   // [id, slot, shape, name, color1, color2, price] — 총 100종!
@@ -2480,11 +2932,12 @@ body {
     }
   };
 
-  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique) {
+  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
-    const eq = getBoutiqueEq();
+    // eqOverride: 친구 집 펫처럼 '내 집 상태(getBoutiqueEq)'를 건드리지 않고 다른 코디로 그릴 때만 넘겨요!
+    const eq = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
     const realPick = !skipBoutique ? pickBoutiqueRealSprite(p.id, eq) : null;
     const realId = realPick ? realPick.id : '';
     const realSlot = realPick ? realPick.slot : '';
@@ -2714,6 +3167,7 @@ body {
         playTick(540, 0.06);
         renderPetPicker();
         refreshSummaryViews();
+        scheduleHouseSync();
       });
       row.appendChild(btn);
     });
@@ -2762,6 +3216,7 @@ body {
       ov.classList.remove('show');
       renderPetPicker();
       refreshSummaryViews();
+      scheduleHouseSync(0);
     });
     paint();
     ov.classList.add('show');
@@ -2787,6 +3242,7 @@ body {
       playTick(700, 0.08);
       close();
       refreshSummaryViews();
+      scheduleHouseSync(0);
     };
     badge.addEventListener('click', open);
     badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -3227,6 +3683,10 @@ body {
     if (name === 'patterns') renderPatternGrid();
     if (name === 'shop') renderShop();
     if (name === 'creator') initCreatorCanvas();
+    const prevScreen = currentScreenName;
+    currentScreenName = name;
+    if (prevScreen === 'friends' && name !== 'friends') leaveFriendsScreen();
+    if (name === 'friends') enterFriendsScreen();
   }
 
   function setStudioStep(step) {
@@ -5161,6 +5621,7 @@ body {
       if (!decorMode) {
         selectedDecorKey = null;
         document.querySelectorAll('.draggable-decor').forEach(d => d.classList.remove('selected-decor'));
+        scheduleHouseSync(0);
       }
       syncDecorBar();
       playTick(decorMode ? 620 : 480, 0.06);
@@ -5247,12 +5708,820 @@ body {
   }
   setInterval(triggerPetBlink, 3400);
 
+  /* ===== 실시간 친구 · 친구 집 놀러가기 · 방명록 (Firebase Firestore) ===== */
+  const FRIEND_CODE_KEY = 'mungotjang_friend_code';
+  const FRIENDS_KEY = 'mungotjang_friends';
+  const FRIEND_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0·O·1·I 제외
+  const FRIEND_CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+  const FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDpuOJmmnHvr8ChyzFhEaYlIqyoanz-dIw',
+    authDomain: 'mungotjang.firebaseapp.com',
+    projectId: 'mungotjang',
+    storageBucket: 'mungotjang.firebasestorage.app',
+    messagingSenderId: '1006903745953',
+    appId: '1:1006903745953:web:54691dec432b5ba4dbbfe0',
+    measurementId: 'G-M8Z64RJN4E'
+  };
+  let fbDb = null;
+  let fbReady = false;
+  let myFriendCode = '';
+  let houseSyncTimer = null;
+  let myGuestbookUnsub = null;
+  let visitHouseUnsub = null;
+  let visitGuestbookUnsub = null;
+  let visitFriendCode = '';
+  var currentScreenName = 'home';
+
+  function generateFriendCode() {
+    let code = '';
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(6);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < 6; i++) code += FRIEND_CODE_CHARS[arr[i] % FRIEND_CODE_CHARS.length];
+      } else {
+        throw new Error('no-crypto');
+      }
+    } catch (e) {
+      code = '';
+      for (let i = 0; i < 6; i++) code += FRIEND_CODE_CHARS[Math.floor(Math.random() * FRIEND_CODE_CHARS.length)];
+    }
+    return code;
+  }
+
+  function getMyFriendCode() {
+    if (myFriendCode) return myFriendCode;
+    let saved = '';
+    try { saved = String(localStorage.getItem(FRIEND_CODE_KEY) || '').trim().toUpperCase(); } catch (e) { saved = ''; }
+    if (!FRIEND_CODE_RE.test(saved)) {
+      saved = generateFriendCode();
+      try { localStorage.setItem(FRIEND_CODE_KEY, saved); } catch (e) {}
+    }
+    myFriendCode = saved;
+    return myFriendCode;
+  }
+
+  function initFirebase() {
+    if (fbReady) return true;
+    try {
+      if (typeof firebase === 'undefined' || !firebase.initializeApp || !firebase.firestore) return false;
+      if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbDb = firebase.firestore();
+      fbReady = true;
+      return true;
+    } catch (e) {
+      fbReady = false;
+      fbDb = null;
+      return false;
+    }
+  }
+
+  function friendlyError(err) {
+    const code = (err && err.code) ? String(err.code) : '';
+    if (/permission-denied|unauthenticated/i.test(code)) return '지금은 서버가 접근을 막고 있어요. 잠시 후 다시 시도해 주세요.';
+    if (/unavailable|deadline-exceeded|network-request-failed|aborted/i.test(code)) return '인터넷 연결이 불안정해요. 연결을 확인한 뒤 다시 시도해 주세요.';
+    if (/not-found/i.test(code)) return '찾을 수 없는 정보예요.';
+    if (/invalid-argument/i.test(code)) return '입력한 내용을 다시 확인해 주세요.';
+    if (/resource-exhausted|quota/i.test(code)) return '오늘 사용할 수 있는 양을 넘었어요. 내일 다시 시도해 주세요.';
+    try { if (navigator.onLine === false) return '오프라인 상태예요. 인터넷이 연결되면 다시 시도해 주세요.'; } catch (e) {}
+    return '연결에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
+  }
+
+  function normalizeBoutiqueEq(eq) {
+    const src = (eq && typeof eq === 'object') ? eq : {};
+    return {
+      hat: typeof src.hat === 'string' ? src.hat : '',
+      neck: typeof src.neck === 'string' ? src.neck : '',
+      top: typeof src.top === 'string' ? src.top : '',
+      acc: typeof src.acc === 'string' ? src.acc : '',
+      _last: typeof src._last === 'string' ? src._last : ''
+    };
+  }
+
+  function showFriendToast(msg) {
+    let t = document.getElementById('friend-float-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'friend-float-toast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:rgba(74,51,38,0.94);color:#fff8ee;padding:10px 16px;border-radius:999px;font-family:\'Jua\',sans-serif;font-size:13px;z-index:9999;box-shadow:0 4px 14px rgba(0,0,0,0.22);max-width:88vw;text-align:center;pointer-events:none;transition:opacity 0.2s;opacity:1;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(window._friendToastTimer);
+    window._friendToastTimer = setTimeout(() => { if (t) t.style.opacity = '0'; }, 2200);
+  }
+
+  function setNoteText(id, text, isErr) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('error', !!isErr);
+    el.classList.toggle('ok', !!text && !isErr);
+  }
+  function setHouseStatus(text, isErr) { setNoteText('my-house-status', text, isErr); }
+  function setAddMsg(text, isErr) { setNoteText('friend-add-msg', text, isErr); }
+  function setMyGuestbookNote(text, isErr) { setNoteText('my-guestbook-note', text, isErr); }
+  function setVisitNote(text, isErr) { setNoteText('visit-guestbook-note', text, isErr); }
+
+  function updateConnBadge() {
+    const el = document.getElementById('friend-conn-badge');
+    if (!el) return;
+    const online = (navigator.onLine !== false) && fbReady;
+    el.textContent = online ? '온라인' : '오프라인';
+    el.classList.toggle('online', online);
+    el.classList.toggle('offline', !online);
+  }
+
+  function getFriends() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(FRIENDS_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      const out = [];
+      raw.forEach(f => {
+        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', boutiqueEq: {}, decorState: null, decorPos: null });
+        else if (f && typeof f.code === 'string' && f.code) {
+          out.push({
+            code: f.code,
+            petId: typeof f.petId === 'string' ? f.petId : 'bori',
+            petName: typeof f.petName === 'string' ? f.petName : '',
+            boutiqueEq: normalizeBoutiqueEq(f.boutiqueEq),
+            decorState: (f.decorState && typeof f.decorState === 'object') ? f.decorState : null,
+            decorPos: (f.decorPos && typeof f.decorPos === 'object') ? f.decorPos : null
+          });
+        }
+      });
+      return out;
+    } catch (e) { return []; }
+  }
+  function saveFriends(list) {
+    try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function buildHousePayload() {
+    const pet = getPet();
+    return {
+      code: getMyFriendCode(),
+      petId: pet.id,
+      petName: pet.name,
+      boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
+      decorState: getDecorState(),
+      decorPos: getDecorPos(),
+      updatedAt: Date.now()
+    };
+  }
+
+  function syncMyHouse(opts) {
+    const silent = !!(opts && opts.silent);
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setHouseStatus('오프라인 상태예요. 인터넷이 연결되면 상태를 올릴 수 있어요.', true);
+      if (!silent) showFriendToast('오프라인 상태예요');
+      return Promise.resolve(false);
+    }
+    const code = getMyFriendCode();
+    if (!code) return Promise.resolve(false);
+    if (!silent) setHouseStatus('내 집 상태를 올리는 중...', false);
+    let p;
+    try {
+      p = fbDb.collection('houses').doc(code).set(buildHousePayload(), { merge: true });
+    } catch (e) {
+      setHouseStatus(friendlyError(e), true);
+      if (!silent) showFriendToast('상태를 올리지 못했어요');
+      return Promise.resolve(false);
+    }
+    return p.then(() => {
+      const now = new Date();
+      const pad = n => (n < 10 ? '0' + n : '' + n);
+      setHouseStatus('내 집 상태를 올렸어요! (' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ')', false);
+      return true;
+    }).catch(err => {
+      setHouseStatus(friendlyError(err), true);
+      if (!silent) showFriendToast('상태를 올리지 못했어요');
+      return false;
+    });
+  }
+
+  // 펫 이름·코디·가구 배치가 바뀌를 때 잠깐 모였다가 조용히 자동 동기화
+  function scheduleHouseSync(delay) {
+    if (!fbReady) return;
+    clearTimeout(houseSyncTimer);
+    houseSyncTimer = setTimeout(() => {
+      houseSyncTimer = null;
+      syncMyHouse({ silent: true });
+    }, typeof delay === 'number' ? delay : 700);
+  }
+
+  function copyMyFriendCode() {
+    const code = getMyFriendCode();
+    const doneToast = () => showFriendToast('친구 코드를 복사했어요!');
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, code.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showFriendToast(ok ? '친구 코드를 복사했어요!' : '복사가 안 되면 코드를 길게 눌러 복사해 주세요');
+      } catch (e) {
+        showFriendToast('복사가 안 되면 코드를 길게 눌러 복사해 주세요');
+      }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(doneToast).catch(fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+    if (typeof playTick === 'function') playTick(640, 0.06);
+  }
+
+  function addFriendByCode() {
+    const input = document.getElementById('friend-code-input');
+    const raw = (input && input.value) ? String(input.value).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+    if (raw.length !== 6) { setAddMsg('친구 코드는 영문 대문자와 숫자 6자리예요.', true); return; }
+    if (raw === getMyFriendCode()) { setAddMsg('그건 내 친구 코드예요! 친구에게 받은 코드를 넣어 주세요.', true); return; }
+    if (getFriends().some(f => f.code === raw)) { setAddMsg('이미 추가된 친구예요.', false); return; }
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setAddMsg('오프라인 상태예요. 인터넷이 연결되면 친구를 추가할 수 있어요.', true);
+      return;
+    }
+    const btn = document.getElementById('btn-add-friend');
+    if (btn) btn.disabled = true;
+    setAddMsg('친구 집을 찾아보는 중...', false);
+    let p;
+    try {
+      p = fbDb.collection('houses').doc(raw).get();
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      setAddMsg(friendlyError(e), true);
+      return;
+    }
+    p.then(doc => {
+      if (btn) btn.disabled = false;
+      if (!doc.exists) {
+        setAddMsg('찾을 수 없는 코드예요. 코드를 다시 확인해 주세요.', true);
+        return;
+      }
+      const d = doc.data() || {};
+      const entry = {
+        code: raw,
+        petId: typeof d.petId === 'string' ? d.petId : 'bori',
+        petName: typeof d.petName === 'string' ? d.petName : '',
+        boutiqueEq: normalizeBoutiqueEq(d.boutiqueEq),
+        decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : null,
+        decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : null
+      };
+      const next = getFriends();
+      if (!next.some(f => f.code === raw)) next.push(entry);
+      saveFriends(next);
+      if (input) input.value = '';
+      setAddMsg('친구를 추가했어요! 놀러가기를 눌러 구경해 보세요.', false);
+      showFriendToast('친구 추가 완료!');
+      renderFriendList();
+    }).catch(err => {
+      if (btn) btn.disabled = false;
+      setAddMsg(friendlyError(err), true);
+    });
+  }
+
+  function renderFriendList() {
+    const listEl = document.getElementById('friend-list');
+    const emptyEl = document.getElementById('friend-empty');
+    const countEl = document.getElementById('friend-count');
+    if (!listEl) return;
+    const friends = getFriends();
+    if (countEl) countEl.textContent = friends.length ? friends.length + '명' : '';
+    if (emptyEl) emptyEl.style.display = friends.length ? 'none' : 'block';
+    listEl.innerHTML = '';
+    friends.forEach(f => {
+      const petDef = PETS.find(p => p.id === f.petId) || PETS[0];
+      const displayName = (typeof f.petName === 'string' && f.petName.trim()) ? f.petName.trim() : petDef.name;
+      const row = document.createElement('div');
+      row.className = 'friend-row';
+
+      const icon = document.createElement('div');
+      icon.className = 'friend-pet-icon';
+      icon.innerHTML = renderPixelPetSVG(petDef, null, 38, 'sit', null, null, false, normalizeBoutiqueEq(f.boutiqueEq));
+
+      const info = document.createElement('div');
+      info.className = 'friend-row-info';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'friend-row-name';
+      nameEl.textContent = displayName;
+      const codeEl = document.createElement('span');
+      codeEl.className = 'friend-row-code';
+      codeEl.textContent = f.code;
+      info.appendChild(nameEl);
+      info.appendChild(codeEl);
+
+      const visitBtn = document.createElement('button');
+      visitBtn.type = 'button';
+      visitBtn.className = 'mini-btn coral';
+      visitBtn.textContent = '놀러가기';
+      visitBtn.addEventListener('click', () => {
+        playTick(620, 0.06);
+        openFriendVisit(f.code);
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'friend-del-btn';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', displayName + ' 친구 삭제');
+      delBtn.addEventListener('click', () => {
+        saveFriends(getFriends().filter(x => x.code !== f.code));
+        renderFriendList();
+        showFriendToast('친구를 삭제했어요');
+      });
+
+      row.appendChild(icon);
+      row.appendChild(info);
+      row.appendChild(visitBtn);
+      row.appendChild(delBtn);
+      listEl.appendChild(row);
+    });
+  }
+
+  // 친구 목록에 저장된 펫·코디·집 상태를 최신으로 조용히 갱신
+  function refreshFriendsInfo() {
+    if (!fbReady || (navigator.onLine === false)) return;
+    const friends = getFriends();
+    if (!friends.length) return;
+    friends.forEach(f => {
+      let p;
+      try { p = fbDb.collection('houses').doc(f.code).get(); } catch (e) { return; }
+      p.then(doc => {
+        if (!doc.exists) return;
+        const d = doc.data() || {};
+        const list = getFriends();
+        const idx = list.findIndex(x => x.code === f.code);
+        if (idx < 0) return;
+        list[idx] = Object.assign({}, list[idx], {
+          petId: typeof d.petId === 'string' ? d.petId : list[idx].petId,
+          petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
+          boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
+          decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
+          decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
+        });
+        saveFriends(list);
+        if (currentScreenName === 'friends') renderFriendList();
+      }).catch(() => {});
+    });
+  }
+
+  function tsToDate(ts) {
+    if (typeof ts === 'number' && isFinite(ts)) return new Date(ts);
+    if (typeof ts === 'string') { const n = Date.parse(ts); if (!isNaN(n)) return new Date(n); }
+    if (ts && typeof ts.toDate === 'function') { try { return ts.toDate(); } catch (e) {} }
+    if (ts && typeof ts.seconds === 'number') return new Date(ts.seconds * 1000);
+    return null;
+  }
+  function formatTimeLabel(ts) {
+    const d = tsToDate(ts);
+    if (!d) return '';
+    const now = new Date();
+    const diff = now.getTime() - d.getTime();
+    if (diff >= 0 && diff < 60000) return '방금 전';
+    if (diff >= 0 && diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+    const pad = n => (n < 10 ? '0' + n : '' + n);
+    const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    if (sameDay) return hm;
+    const y = new Date(now.getTime() - 86400000);
+    if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return '어제 ' + hm;
+    if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm;
+    return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + hm;
+  }
+
+  // 방명록은 모두 createElement + textContent로 그려요 (HTML 삽입 없음 → XSS 확실히 막아요)
+  function renderGuestbookEntries(listEl, emptyEl, entries, opts) {
+    if (!listEl) return;
+    const options = opts || {};
+    listEl.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = entries.length ? 'none' : 'block';
+    entries.forEach(e => {
+      const item = document.createElement('div');
+      item.className = 'guestbook-item';
+
+      const top = document.createElement('div');
+      top.className = 'guestbook-top';
+
+      const author = document.createElement('span');
+      author.className = 'guestbook-author';
+      author.textContent = (typeof e.authorName === 'string' && e.authorName.trim()) ? e.authorName.trim() : '익명';
+      top.appendChild(author);
+
+      if (typeof e.authorCode === 'string' && e.authorCode) {
+        const codeEl = document.createElement('span');
+        codeEl.className = 'guestbook-code';
+        codeEl.textContent = e.authorCode;
+        top.appendChild(codeEl);
+      }
+
+      const time = document.createElement('span');
+      time.className = 'guestbook-time';
+      time.textContent = formatTimeLabel(e.createdAt);
+      top.appendChild(time);
+
+      if (options.canDelete) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'guestbook-del';
+        del.textContent = '×';
+        del.setAttribute('aria-label', '방명록 삭제');
+        del.addEventListener('click', () => {
+          if (typeof options.onDelete === 'function') options.onDelete(e.id);
+        });
+        top.appendChild(del);
+      }
+
+      const msg = document.createElement('div');
+      msg.className = 'guestbook-msg';
+      msg.textContent = typeof e.message === 'string' ? e.message : '';
+
+      item.appendChild(top);
+      item.appendChild(msg);
+      listEl.appendChild(item);
+    });
+  }
+
+  function deleteMyGuestbookEntry(id) {
+    const code = getMyFriendCode();
+    if (!id || !code) return;
+    if (!fbReady && !initFirebase()) { showFriendToast('오프라인 상태예요'); return; }
+    let p;
+    try {
+      p = fbDb.collection('houses').doc(code).collection('guestbook').doc(id).delete();
+    } catch (e) {
+      setMyGuestbookNote(friendlyError(e), true);
+      return;
+    }
+    p.then(() => {
+      showFriendToast('방명록을 지웠어요');
+    }).catch(err => {
+      setMyGuestbookNote(friendlyError(err), true);
+      showFriendToast('삭제하지 못했어요');
+    });
+  }
+
+  function attachMyGuestbook() {
+    if (myGuestbookUnsub) {
+      try { myGuestbookUnsub(); } catch (e) {}
+      myGuestbookUnsub = null;
+    }
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setMyGuestbookNote('오프라인 상태예요. 인터넷이 연결되면 방명록이 보여요.', false);
+      return;
+    }
+    const code = getMyFriendCode();
+    setMyGuestbookNote('', false);
+    try {
+      myGuestbookUnsub = fbDb.collection('houses').doc(code).collection('guestbook')
+        .orderBy('createdAt', 'desc').limit(30)
+        .onSnapshot(snap => {
+          const entries = [];
+          snap.forEach(doc => {
+            const data = doc.data() || {};
+            entries.push({ id: doc.id, authorName: data.authorName, authorCode: data.authorCode, message: data.message, createdAt: data.createdAt });
+          });
+          renderGuestbookEntries(
+            document.getElementById('my-guestbook-list'),
+            document.getElementById('my-guestbook-empty'),
+            entries,
+            { canDelete: true, onDelete: deleteMyGuestbookEntry }
+          );
+          setMyGuestbookNote('', false);
+        }, err => {
+          setMyGuestbookNote(friendlyError(err), true);
+        });
+    } catch (e) {
+      setMyGuestbookNote(friendlyError(e), true);
+    }
+  }
+
+  function enterFriendsScreen() {
+    const codeEl = document.getElementById('my-friend-code');
+    if (codeEl) codeEl.textContent = getMyFriendCode();
+    updateConnBadge();
+    renderFriendList();
+    attachMyGuestbook();
+    refreshFriendsInfo();
+  }
+
+  function leaveFriendsScreen() {
+    if (myGuestbookUnsub) {
+      try { myGuestbookUnsub(); } catch (e) {}
+      myGuestbookUnsub = null;
+    }
+  }
+
+  // ===== 친구 집 놀러가기 =====
+  function applyVisitHouse(house) {
+    const data = house || {};
+    const petDef = PETS.find(p => p.id === data.petId) || PETS[0];
+    const eq = normalizeBoutiqueEq(data.boutiqueEq);
+    const displayName = (typeof data.petName === 'string' && data.petName.trim()) ? data.petName.trim().slice(0, 10) : petDef.name;
+
+    const titleEl = document.getElementById('friend-visit-title');
+    if (titleEl) titleEl.textContent = displayName + '네 집';
+
+    const spriteEl = document.getElementById('visit-pet-sprite');
+    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq);
+
+    const badgeEl = document.getElementById('visit-pet-badge');
+    if (badgeEl) {
+      const names = [];
+      ['top', 'hat', 'neck', 'acc'].forEach(sl => {
+        const id = eq[sl];
+        if (!id) return;
+        const it = boutiqueItemById(id);
+        if (it) names.push(it.name);
+      });
+      badgeEl.textContent = names.length ? (displayName + ' · ' + names.join(' + ')) : displayName;
+    }
+
+    const st = Object.assign(
+      { owned: [], rug: 'blue', sofa: 'red', ball: 'red', plant: false, lamp: false, frame: false },
+      (data.decorState && typeof data.decorState === 'object') ? data.decorState : {}
+    );
+    const pos = (data.decorPos && typeof data.decorPos === 'object') ? data.decorPos : {};
+    const anchors = { rug: [50, 72], sofa: [76, 50], frame: [44, 22], lamp: [86, 42], plant: [16, 62] };
+    const applyPos = (el, key) => {
+      if (!el) return;
+      const d = anchors[key] || [50, 50];
+      const p = pos[key];
+      const x = (p && typeof p.x === 'number') ? p.x : d[0];
+      const y = (p && typeof p.y === 'number') ? p.y : d[1];
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      const flipped = !!(p && p.flip);
+      const rot = (p && typeof p.rot === 'number') ? p.rot : 0;
+      el.style.transform = 'translate(-50%, -50%) rotate(' + rot + 'deg)' + (flipped ? ' scaleX(-1)' : '');
+    };
+
+    const rugEl = document.getElementById('visit-rug');
+    if (rugEl) {
+      if (st.rug === 'pink' || st.rug === 'mint') {
+        rugEl.style.display = 'block';
+        rugEl.style.backgroundImage = "url('rug-" + st.rug + ".png')";
+      } else {
+        rugEl.style.display = 'none';
+      }
+      applyPos(rugEl, 'rug');
+    }
+
+    const sofaEl = document.getElementById('visit-sofa');
+    if (sofaEl) {
+      if (st.sofa === 'mustard' || st.sofa === 'navy') {
+        sofaEl.style.display = 'block';
+        sofaEl.style.backgroundImage = "url('sofa-" + st.sofa + ".png')";
+      } else {
+        sofaEl.style.display = 'none';
+      }
+      applyPos(sofaEl, 'sofa');
+    }
+
+    const pl = document.getElementById('visit-plant');
+    const lp = document.getElementById('visit-lamp');
+    const fr = document.getElementById('visit-frame');
+    if (pl) { pl.style.display = st.plant ? 'block' : 'none'; applyPos(pl, 'plant'); }
+    if (lp) { lp.style.display = st.lamp ? 'block' : 'none'; applyPos(lp, 'lamp'); }
+    if (fr) { fr.style.display = st.frame ? 'block' : 'none'; applyPos(fr, 'frame'); }
+
+    const ballEl = document.getElementById('visit-ball');
+    if (ballEl) {
+      const filters = { red: 'none', yellow: 'hue-rotate(48deg) brightness(1.12)', mint: 'hue-rotate(155deg) brightness(1.06)' };
+      ballEl.style.filter = filters[st.ball] || 'none';
+      ballEl.style.left = '34%';
+      ballEl.style.top = '66%';
+    }
+  }
+
+  function detachVisitListeners() {
+    if (visitHouseUnsub) { try { visitHouseUnsub(); } catch (e) {} visitHouseUnsub = null; }
+    if (visitGuestbookUnsub) { try { visitGuestbookUnsub(); } catch (e) {} visitGuestbookUnsub = null; }
+  }
+
+  function openFriendVisit(code) {
+    const friend = getFriends().find(f => f.code === code);
+    if (!friend) return;
+    visitFriendCode = code;
+    setVisitNote('', false);
+    const input = document.getElementById('visit-guestbook-input');
+    if (input) input.value = '';
+    const countEl = document.getElementById('visit-guestbook-count');
+    if (countEl) countEl.textContent = '';
+    const listEl = document.getElementById('visit-guestbook-list');
+    if (listEl) listEl.innerHTML = '';
+    const emptyEl = document.getElementById('visit-guestbook-empty');
+    if (emptyEl) { emptyEl.style.display = 'block'; emptyEl.textContent = '방명록을 불러오는 중...'; }
+    applyVisitHouse(Object.assign({ code: code }, friend));
+    const ov = document.getElementById('friend-visit-overlay');
+    if (ov) ov.classList.add('show');
+    attachVisitListeners(code);
+  }
+
+  function closeFriendVisit() {
+    detachVisitListeners();
+    visitFriendCode = '';
+    const ov = document.getElementById('friend-visit-overlay');
+    if (ov) ov.classList.remove('show');
+  }
+
+  function attachVisitListeners(code) {
+    detachVisitListeners();
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setVisitNote('오프라인 상태예요. 저장해 둔 친구 집 모습을 보여 드려요.', false);
+      const emptyEl = document.getElementById('visit-guestbook-empty');
+      if (emptyEl) { emptyEl.style.display = 'block'; emptyEl.textContent = '인터넷이 연결되면 방명록을 불러와요.'; }
+      return;
+    }
+    try {
+      visitHouseUnsub = fbDb.collection('houses').doc(code).onSnapshot(doc => {
+        if (visitFriendCode !== code) return;
+        if (!doc.exists) {
+          setVisitNote('친구 집을 찾을 수 없어요. 친구가 코드를 새로 만들었을 수 있어요.', true);
+          return;
+        }
+        const d = doc.data() || {};
+        const list = getFriends();
+        const idx = list.findIndex(x => x.code === code);
+        if (idx >= 0) {
+          list[idx] = Object.assign({}, list[idx], {
+            petId: typeof d.petId === 'string' ? d.petId : list[idx].petId,
+            petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
+            boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
+            decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
+            decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
+          });
+          saveFriends(list);
+        }
+        applyVisitHouse(d);
+      }, err => {
+        setVisitNote(friendlyError(err), true);
+      });
+
+      visitGuestbookUnsub = fbDb.collection('houses').doc(code).collection('guestbook')
+        .orderBy('createdAt', 'desc').limit(30)
+        .onSnapshot(snap => {
+          if (visitFriendCode !== code) return;
+          const entries = [];
+          snap.forEach(doc => {
+            const data = doc.data() || {};
+            entries.push({ id: doc.id, authorName: data.authorName, authorCode: data.authorCode, message: data.message, createdAt: data.createdAt });
+          });
+          const emptyEl = document.getElementById('visit-guestbook-empty');
+          if (emptyEl) emptyEl.textContent = '아직 방명록이 없어요. 첫 번째로 한마디 남겨 보세요!';
+          renderGuestbookEntries(
+            document.getElementById('visit-guestbook-list'),
+            emptyEl,
+            entries,
+            { canDelete: false }
+          );
+          const countEl = document.getElementById('visit-guestbook-count');
+          if (countEl) countEl.textContent = entries.length ? entries.length + '개' : '';
+        }, err => {
+          setVisitNote(friendlyError(err), true);
+        });
+    } catch (e) {
+      setVisitNote(friendlyError(e), true);
+    }
+  }
+
+  function sendVisitGuestbook() {
+    const input = document.getElementById('visit-guestbook-input');
+    const btn = document.getElementById('btn-visit-guestbook-send');
+    const raw = (input && input.value) ? String(input.value).replace(/\s+/g, ' ').trim() : '';
+    if (!raw) { setVisitNote('방명록에 남길 한마디를 적어 주세요.', true); return; }
+    if (!visitFriendCode) return;
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setVisitNote('오프라인 상태예요. 인터넷이 연결되면 남길 수 있어요.', true);
+      return;
+    }
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
+    setVisitNote('방명록을 남기는 중...', false);
+    const message = raw.slice(0, 100);
+    const code = visitFriendCode;
+    const pet = getPet();
+    let p;
+    try {
+      p = fbDb.collection('houses').doc(code).collection('guestbook').add({
+        authorCode: getMyFriendCode(),
+        authorName: pet.name,
+        message: message,
+        createdAt: Date.now()
+      });
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      setVisitNote(friendlyError(e), true);
+      return;
+    }
+    p.then(() => {
+      if (btn) btn.disabled = false;
+      if (visitFriendCode === code) {
+        if (input) input.value = '';
+        setVisitNote('방명록을 남겼어요!', false);
+      }
+      playTick(680, 0.07);
+    }).catch(err => {
+      if (btn) btn.disabled = false;
+      setVisitNote(friendlyError(err), true);
+    });
+  }
+
+  function bindFriendsEvents() {
+    const copyBtn = document.getElementById('btn-copy-code');
+    if (copyBtn) copyBtn.addEventListener('click', copyMyFriendCode);
+
+    const syncBtn = document.getElementById('btn-sync-house');
+    if (syncBtn) syncBtn.addEventListener('click', () => {
+      playTick(620, 0.06);
+      syncMyHouse({ silent: false }).then(ok => {
+        if (ok) showFriendToast('내 집 상태를 올렸어요!');
+      });
+    });
+
+    const addBtn = document.getElementById('btn-add-friend');
+    if (addBtn) addBtn.addEventListener('click', addFriendByCode);
+
+    const input = document.getElementById('friend-code-input');
+    if (input) {
+      input.addEventListener('input', () => {
+        const clean = String(input.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        if (clean !== input.value) input.value = clean;
+      });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); addFriendByCode(); }
+      });
+    }
+
+    const backBtn = document.getElementById('btn-visit-back');
+    if (backBtn) backBtn.addEventListener('click', () => { playTick(480, 0.05); closeFriendVisit(); });
+
+    const visitOv = document.getElementById('friend-visit-overlay');
+    if (visitOv) visitOv.addEventListener('click', e => { if (e.target === visitOv) closeFriendVisit(); });
+
+    const sendBtn = document.getElementById('btn-visit-guestbook-send');
+    if (sendBtn) sendBtn.addEventListener('click', sendVisitGuestbook);
+
+    const gbInput = document.getElementById('visit-guestbook-input');
+    if (gbInput) {
+      gbInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); sendVisitGuestbook(); }
+      });
+    }
+  }
+
+  function initFriendsFeature() {
+    const code = getMyFriendCode();
+    const codeEl = document.getElementById('my-friend-code');
+    if (codeEl) codeEl.textContent = code;
+    initFirebase();
+    updateConnBadge();
+    bindFriendsEvents();
+    renderFriendList();
+    if (fbReady) {
+      // 앱 로드 시 내 집 상태 자동 올리기 (첫 실행 펫 선택 전에는 선택을 마친 뒤 올려요)
+      let hasPet = false;
+      try { hasPet = isPetLocked() || !!localStorage.getItem(PET_KEY); } catch (e) {}
+      if (hasPet) syncMyHouse({ silent: true });
+    }
+    window.addEventListener('online', () => {
+      updateConnBadge();
+      if (!fbReady) return;
+      if (isPetLocked() || (function () { try { return !!localStorage.getItem(PET_KEY); } catch (e) { return false; } })()) {
+        syncMyHouse({ silent: true });
+      }
+      if (currentScreenName === 'friends') {
+        attachMyGuestbook();
+        refreshFriendsInfo();
+      }
+      if (visitFriendCode) attachVisitListeners(visitFriendCode);
+    });
+    window.addEventListener('offline', () => {
+      updateConnBadge();
+    });
+  }
+
   applyRoomDecor();
   renderPetPicker();
   renderPatternGrid();
   refreshSummaryViews();
   initFirstLaunchPetPicker();
   initPetRenameModal();
+  initFriendsFeature();
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
   setTimeout(stepWalkRoam, 900);
