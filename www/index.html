@@ -1495,16 +1495,48 @@ body {
 .closet-hero-info {
   flex: 1;
   min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .closet-hero-title {
   font-family: 'Jua', sans-serif;
   font-size: 19px;
   margin: 0 0 4px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .closet-hero-sub {
   font-size: 13px;
   color: var(--ink-muted);
   margin: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+/* v25: 옷장 인라인 라이브 피팅 바 (미리보기 중에만 표시) */
+.closet-fit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+.closet-fit-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b0525c;
+  word-break: keep-all;
+  line-height: 1.3;
+}
+.closet-fit-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.closet-fit-actions .mini-btn {
+  flex: 1 1 auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 .closet-grid {
   display: grid;
@@ -1545,14 +1577,41 @@ body {
   font-size: 14px;
   cursor: pointer;
 }
+/* v25: 좁은 2열 카드에서도 '입히기/벗기'가 세로로 찌그러지지 않게 2줄 구성 + nowrap */
 .closet-actions {
   display: flex;
-  gap: 6px;
+  flex-direction: column;
+  gap: 5px;
   width: 100%;
 }
 .closet-actions .wear-btn {
-  flex: 1;
+  width: 100%;
+  white-space: nowrap;
+  min-height: 36px;
 }
+.closet-sub-actions {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+}
+.closet-sub-actions .sell-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+.closet-sub-actions .del-btn {
+  flex: 0 0 auto;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 0 8px;
+}
+.wear-btn, .sell-btn, .del-btn, .closet-item-name, .closet-sell-hint {
+  word-break: keep-all;
+}
+.wear-btn, .sell-btn, .del-btn { white-space: nowrap; }
 .del-btn {
   min-width: 44px;
   min-height: 38px;
@@ -2009,6 +2068,33 @@ body {
 .room-pet-inner.toy-hop svg { animation: toyHop 0.55s ease-in-out 2; transform-origin: center bottom; }
 .room-pet-inner.toy-bounce svg { animation: toyBounce 0.4s ease-in-out 3; transform-origin: center bottom; }
 .room-pet-inner.toy-shake svg { animation: toyShake 0.3s ease-in-out 4; transform-origin: center bottom; }
+/* v25: 장난감을 20번 넘게 연속으로 놀면 지친 모션 — 주저앉아 혀를 내밀고 헉헉(빠른 숨쉬기) + 땀방울 */
+@keyframes petPant {
+  0%, 100% { transform: translateY(0) scaleY(1) rotate(-5deg); }
+  50% { transform: translateY(1.5px) scaleY(0.9) rotate(-4deg); }
+}
+@keyframes petSweat {
+  0% { opacity: 0; transform: translateY(-2px) scale(0.8); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(9px) scale(1.06); }
+}
+.room-pet-inner.pet-tired svg,
+.room-pet-inner.pet-tired img {
+  animation: petPant 0.32s ease-in-out infinite;
+  transform-origin: center bottom;
+  filter: saturate(0.86) brightness(0.97);
+}
+.room-pet-inner.pet-tired::before,
+.room-pet-inner.pet-tired::after {
+  content: '💦';
+  position: absolute;
+  pointer-events: none;
+  line-height: 1;
+  z-index: 5;
+  animation: petSweat 0.95s ease-in infinite;
+}
+.room-pet-inner.pet-tired::before { left: -5px; top: 4px; font-size: 9px; }
+.room-pet-inner.pet-tired::after { right: -5px; top: 1px; font-size: 11px; animation-delay: 0.35s; }
 /* v22: 홈 보유 장난감 · 간식 가로 스프유 바 */
 .home-item-bars {
   display: flex;
@@ -3486,6 +3572,14 @@ body {
         <div class="closet-hero-info">
           <p class="closet-hero-title" id="closet-hero-title">아직 만든 옷이 없어요</p>
           <p class="closet-hero-sub" id="closet-hero-sub">도안에서 첫 옷을 만들어 입혀 주세요!</p>
+          <!-- v25: 옷장 카드 톡 → 위 큰 펫에 바로 임시 착장(인라인 라이브 피팅) + 확정/되돌리기 -->
+          <div class="closet-fit-bar" id="closet-fit-bar" style="display:none;">
+            <span class="closet-fit-status" id="closet-fit-status"></span>
+            <div class="closet-fit-actions">
+              <button type="button" class="mini-btn coral" id="btn-closet-fit-wear">이대로 입기</button>
+              <button type="button" class="mini-btn" id="btn-closet-fit-revert">원래대로</button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="closet-legacy-eq"></div>
@@ -5123,17 +5217,50 @@ body {
     if (p.id === 'bori') {
       if (mode === 'sit') {
         const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
-        const src = BORI_SIT[comboKey] || (mainBody ? (BORI_COMBOS[comboKey] || BORI_OUTFITS[mainBody.patternId] || p.sprite) : BORI_SIT.plain);
-        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${src}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+        // v25: 전용 앉기 그림(맨몸·비옷+목도리)이 있으면 그 그림 그대로
+        const dedicatedSit = BORI_SIT[comboKey] || ((!mainBody && !neckAcc) ? BORI_SIT.plain : '');
+        if (dedicatedSit) {
+          return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+            <img src="${dedicatedSit}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          </div>`;
+        }
+        // v25: 전용 앉기 그림이 없는 모든 DIY 옷(패딩·체크 조끼 등)은 입은 도트 그대로 .boutique-sit(살짝 낮게 웅크린 앉기)!
+        const sitComboSrc = (mainBody && neckAcc && BORI_COMBOS[comboKey]) ? BORI_COMBOS[comboKey] : '';
+        const sitOutfitSrc = sitComboSrc || (mainBody && BORI_OUTFITS[mainBody.patternId]) || (!mainBody && neckAcc && BORI_OUTFITS[neckAcc.patternId]) || '';
+        if (sitOutfitSrc) {
+          const sitAccLayer = (neckAcc && !sitComboSrc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
+          return `<div class="boutique-sit" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+            <img src="${sitOutfitSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            ${sitAccLayer}
+          </div>`;
+        }
+        return `<div class="boutique-sit" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+          <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          ${mainBody ? sideOutfitSVG(p.id, mainBody, sz) : ''}${neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : ''}
         </div>`;
       }
       if (mode === 'sleep') {
         const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
-        const src = BORI_SLEEP[comboKey] || (mainBody ? (BORI_COMBOS[comboKey] || BORI_OUTFITS[mainBody.patternId] || p.sprite) : BORI_SLEEP.plain);
-        const fallbackTilt = BORI_SLEEP[comboKey] || !mainBody ? '' : sleepStyle;
-        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${fallbackTilt}">
-          <img src="${src}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+        // v25: 전용 수면 그림(맨몸·비옷+목도리)이 있으면 그 그림 그대로
+        const dedicatedSleep = BORI_SLEEP[comboKey] || ((!mainBody && !neckAcc) ? BORI_SLEEP.plain : '');
+        if (dedicatedSleep) {
+          return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+            <img src="${dedicatedSleep}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          </div>`;
+        }
+        // v25: 전용 수면 그림이 없어도 .boutique-sleep 으로 편하게 기대 눕고 sleepBreathe 숨쉬기!
+        const sleepComboSrc = (mainBody && neckAcc && BORI_COMBOS[comboKey]) ? BORI_COMBOS[comboKey] : '';
+        const sleepOutfitSrc = sleepComboSrc || (mainBody && BORI_OUTFITS[mainBody.patternId]) || (!mainBody && neckAcc && BORI_OUTFITS[neckAcc.patternId]) || '';
+        if (sleepOutfitSrc) {
+          const sleepAccLayer = (neckAcc && !sleepComboSrc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
+          return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+            <img src="${sleepOutfitSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            ${sleepAccLayer}
+          </div>`;
+        }
+        return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+          <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          ${mainBody ? sideOutfitSVG(p.id, mainBody, sz) : ''}${neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : ''}
         </div>`;
       }
       if (mode === 'sniff') {
@@ -5223,15 +5350,17 @@ body {
           </div>`;
         }
       }
+      // v25: 전용 앉기/수면 그림이 없는 다른 펫(까미·두부·치즈)도 poseClass 로 일관된 앉기·수면 모션
+      const petPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : '');
       if (comboKey && PET_COMBOS[p.id] && PET_COMBOS[p.id][comboKey]) {
-        const poseStyle = mode === 'sleep' ? sleepStyle : (mode === 'sniff' ? sniffStyle : '');
-        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
+        const poseStyle = mode === 'sniff' ? sniffStyle : '';
+        return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
           <img src="${PET_COMBOS[p.id][comboKey]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (targetItem && petSet[targetItem.patternId]) {
-        const poseStyle = mode === 'sleep' ? sleepStyle : (mode === 'sniff' ? sniffStyle : '');
-        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
+        const poseStyle = mode === 'sniff' ? sniffStyle : '';
+        return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
           <img src="${petSet[targetItem.patternId]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
@@ -5245,13 +5374,14 @@ body {
           <img src="${PET_SLEEP[p.id]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
-      return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
+      return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
         <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
       </div>`;
     }
     const wearLayer = mainBody ? sideOutfitSVG(p.id, mainBody, sz) : '';
     const accLayer = neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '';
-    return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${mode === 'sniff' ? sniffStyle : sleepStyle}">
+    const lastPoseCls = mode === 'sniff' ? '' : (mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : ''));
+    return `<div${lastPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${mode === 'sniff' ? sniffStyle : ''}">
       <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
       ${wearLayer}${accLayer}
     </div>`;
@@ -5772,18 +5902,20 @@ body {
           ? `<div role="img" aria-label="${item.patternName}" style="width:68px;height:68px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}"></div>`
           : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId, item.fabricStripe);
         const thumbHoles = (tier && tier.key === 'q50') ? qualityFxHTML('q50', pet.id, 68, { spots: TEAR_SPOTS_THUMB, boost: 0.9 }) : '';
-        const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="눌러서 크게 입혀보기">${rawPreview}${thumbHoles}</div>`;
+        const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}</div>`;
         card.innerHTML = `
           ${itemPreview}
-          <div class="closet-item-name" title="눌러서 크게 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
+          <div class="closet-item-name" title="톡 눌러서 바로 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
           ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
           <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''} · <strong>${item.accuracy}점</strong></div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
-            <button class="sell-btn" type="button">팔기+${sellPrice}</button>
-            <button class="del-btn" type="button" style="min-width:36px;padding:0 7px">×</button>
+            <div class="closet-sub-actions">
+              <button class="sell-btn" type="button">팔기 +${sellPrice}</button>
+              <button class="del-btn" type="button">×</button>
+            </div>
           </div>
-          <div class="closet-preview-hint">🔍 눌러서 크게 입혀보기</div>
+          <div class="closet-preview-hint">👆 톡 눌러서 바로 입혀보기</div>
         `;
         card.querySelector('.closet-thumb').addEventListener('click', () => openClosetPreview(item));
         card.querySelector('.closet-item-name').addEventListener('click', () => openClosetPreview(item));
@@ -5829,9 +5961,10 @@ body {
       walkMsg.textContent = '옷장에서 만든 옷을 입히고 산책해 보세요.';
     }
     try { renderHomeItemBars(); } catch (e) {}   // v22: 보유 장난감 · 간식 바 갱신
+    if (previewItem) renderClosetInlinePreview();   // v25: 미리보기 중이면 위 큰 펫에 임시 착장을 다시 입혀요
   }
 
-  // ===== 옷장 큰 미리보기 (입혀보기): 200px 펫에 그 옷 + 현재 다른 슬롯을 함께 입혀 보여 줘요 =====
+  // ===== 옷장 인라인 라이브 피팅 (v25): 모달 대신 상단 #closet-pet-sprite 에 바로 임시 착장해 조합을 보여 줘요 =====
   let previewItem = null;
   let previewTryOn = false;
   function isItemWorn(item) {
@@ -5889,13 +6022,68 @@ body {
       wearBtn.classList.toggle('btn-secondary', wornNow);
     }
   }
+  // v25: 미리보기 조합 계산 (현재 입고 있는 다른 슬롯 + 이 옷)
+  function computeClosetPreviewCombo(item) {
+    const pet = getPet();
+    const items = loadCloset();
+    const wearRaw = items.find(x => x.id === getWearingId()) || null;
+    const accRaw = items.find(x => x.id === getWearingAccId()) || null;
+    const hatRaw = items.find(x => x.id === getWearingHatId()) || null;
+    let wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+    let wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+    let wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, getBoutiqueEq());
+    const wornNow = isItemWorn(item);
+    if (previewTryOn || wornNow) {
+      const sl = getItemSlot(item);
+      if (item.boutiqueId) {
+        eq[sl] = item.boutiqueId;
+        if (sl === 'top') wearing = null;
+        else if (sl === 'neck') wearingAcc = null;
+        else if (sl === 'hat') wearingHat = null;
+      } else {
+        eq[sl] = '';
+        if (sl === 'hat') wearingHat = item;
+        else if (sl === 'neck') wearingAcc = item;
+        else wearing = item;
+      }
+    }
+    return { pet: pet, wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat, eq: eq, wornNow: wornNow };
+  }
+
+  // 상단 큰 펫(#closet-pet-sprite)에 그 옷을 즉시 임시 착장 + 상태/확정/되돌리기 바 표시
+  function renderClosetInlinePreview() {
+    const item = previewItem;
+    if (!item) {
+      const bar0 = document.getElementById('closet-fit-bar');
+      if (bar0) bar0.style.display = 'none';
+      return false;
+    }
+    const c = computeClosetPreviewCombo(item);
+    const sprite = document.getElementById('closet-pet-sprite');
+    if (sprite) sprite.innerHTML = renderPixelPetSVG(c.pet, c.wearing, 136, 'sit', c.wearingAcc, c.wearingHat, false, c.eq);
+    const title = document.getElementById('closet-hero-title');
+    if (title) title.textContent = c.wornNow ? `${item.patternName} 입고 있는 중!` : `${item.patternName} 미리 입혀 보기`;
+    const sub = document.getElementById('closet-hero-sub');
+    if (sub) sub.textContent = c.wornNow
+      ? '지금 이 옷을 입고 있어요. 다른 옷을 톡 눌러 바로 조합해 보세요!'
+      : '톡 누르면 위 큰 펫에 바로 입혀 조합을 볼 수 있어요!';
+    const bar = document.getElementById('closet-fit-bar');
+    if (bar) bar.style.display = 'flex';
+    const st = document.getElementById('closet-fit-status');
+    if (st) st.textContent = `${item.patternName} · ${item.accuracy}점 ${c.wornNow ? '· 지금 입고 있음' : '· 미리보기 중'}`;
+    const wear = document.getElementById('btn-closet-fit-wear');
+    if (wear) wear.textContent = c.wornNow ? '벗기' : '이대로 입기';
+    return true;
+  }
+
   function openClosetPreview(item) {
     if (!item) return;
     previewItem = item;
     previewTryOn = !isItemWorn(item); // 안 입고 있으면 입혀 본 모습으로 먼저 보여 줘요
-    renderClosetPreview();
     const ov = document.getElementById('closet-preview-overlay');
-    if (ov) ov.classList.add('show');
+    if (ov) ov.classList.remove('show');   // v25: 팝업 모달은 더 이상 열지 않아요 (인라인 피팅)
+    renderClosetInlinePreview();
     playTick(560, 0.06);
   }
   function closeClosetPreview() {
@@ -5903,8 +6091,30 @@ body {
     previewTryOn = false;
     const ov = document.getElementById('closet-preview-overlay');
     if (ov) ov.classList.remove('show');
+    const bar = document.getElementById('closet-fit-bar');
+    if (bar) bar.style.display = 'none';
+  }
+  // [이대로 입기]/[벗기] 확정 → 실제 착장 저장 후 미리보기 종료
+  function confirmClosetPreview() {
+    if (!previewItem) return false;
+    const item = previewItem;
+    toggleWearItem(item);   // refreshSummaryViews()가 홈·산책·히어로까지 갱신
+    closeClosetPreview();
+    refreshSummaryViews();
+    return true;
+  }
+  // [원래대로] 미리보기 취소 → 원래 착장 그대로
+  function revertClosetPreview() {
+    closeClosetPreview();
+    refreshSummaryViews();
+    return true;
   }
   (function bindClosetPreview() {
+    // v25: 인라인 피팅 바 버튼
+    const fitWear = document.getElementById('btn-closet-fit-wear');
+    if (fitWear) fitWear.addEventListener('click', () => { playTick(640, 0.07); confirmClosetPreview(); });
+    const fitRevert = document.getElementById('btn-closet-fit-revert');
+    if (fitRevert) fitRevert.addEventListener('click', () => { playTick(480, 0.05); revertClosetPreview(); });
     const wearBtn = document.getElementById('btn-closet-preview-wear');
     if (wearBtn) wearBtn.addEventListener('click', () => {
       if (!previewItem) return;
@@ -5933,6 +6143,7 @@ body {
     if (name === 'creator') initCreatorCanvas();
     const prevScreen = currentScreenName;
     currentScreenName = name;
+    if (prevScreen === 'closet' && name !== 'closet') closeClosetPreview();   // v25: 다른 탭으로 나가면 임시 미리보기 자동 해제
     if (prevScreen === 'friends' && name !== 'friends') leaveFriendsScreen();
     if (name === 'friends') enterFriendsScreen();
     // v14: 열린 공원 — 산책 탭을 떠날 때 공원에서 나가고, 들어올 때 기억한 모드로 다시 입장
@@ -8713,6 +8924,7 @@ body {
   }
 
   function rollBallTo(bx, by) {
+    if (noteToyPlay()) return;   // v25: 공 굴리기도 연속 놀이에 포함
     if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     homeEatRestUntil = 0;
     const ball = document.getElementById('room-ball');
@@ -8816,10 +9028,69 @@ body {
     if (homeToyHideTimer) clearTimeout(homeToyHideTimer);
     homeToyHideTimer = setTimeout(() => { homeToyHideTimer = null; if (el.classList) el.classList.remove('show'); }, 5200);
   }
+  /* v25: 장난감·공 연속 놀이 스트릭 — 20회 넘게 연속으로 놀면 지친 모션(.pet-tired) + 헉헉 숨쉬기,
+     10초 휴식 뒤 자동 회복 · 간식 주기/소파 재우기로 즉시 회복! */
+  let homeToyStreak = 0;
+  let homeToyLastAt = 0;
+  let homeToyTired = false;
+  let homeToyTiredTimer = null;
+  const TOY_TIRED_STREAK = 20;
+  const TOY_STREAK_RESET_MS = 20000;   // 20초 이상 쉬면 스트릭 리셋
+  const TOY_TIRED_REST_MS = 10000;     // 지친 상태 10초 휴식 후 자동 회복
+  function clearToyTired() {
+    homeToyTired = false;
+    if (homeToyTiredTimer) { clearTimeout(homeToyTiredTimer); homeToyTiredTimer = null; }
+    const inner = document.getElementById('home-pet-sprite');
+    if (inner && inner.classList) inner.classList.remove('pet-tired');
+  }
+  function noteToyPlay() {
+    const now = Date.now();
+    if (homeToyTired) return true;
+    if (!homeToyLastAt || (now - homeToyLastAt) > TOY_STREAK_RESET_MS) homeToyStreak = 0;
+    homeToyStreak += 1;
+    homeToyLastAt = now;
+    if (homeToyStreak >= TOY_TIRED_STREAK) {
+      homeToyTired = true;
+      if (homeToyTimer) { clearTimeout(homeToyTimer); homeToyTimer = null; }
+      if (homeToyHideTimer) { clearTimeout(homeToyHideTimer); homeToyHideTimer = null; }
+      const inner = document.getElementById('home-pet-sprite');
+      if (inner && inner.classList) {
+        inner.classList.remove('toy-hop', 'toy-bounce', 'toy-shake');
+        inner.classList.add('pet-tired');
+      }
+      petTrotStop(inner);
+      setHomePetPose('sit', undefined, undefined, '헉헉… 잠깐만 쉬자! 💦');
+      if (inner && inner.classList) inner.classList.add('pet-tired');
+      showHomeMood('헉헉… 잠깐만 쉬자! 💦');
+      playTick(260, 0.07);
+      homeEatRestUntil = now + TOY_TIRED_REST_MS;
+      if (homeToyTiredTimer) clearTimeout(homeToyTiredTimer);
+      homeToyTiredTimer = setTimeout(() => {
+        homeToyTiredTimer = null;
+        clearToyTired();
+        homeToyStreak = 0;
+        homeToyLastAt = 0;
+        homeEatRestUntil = 0;
+        setHomePetPose('sit', undefined, undefined, '쉬었으니 다시 놀자! 🐾');
+      }, TOY_TIRED_REST_MS);
+      return true;
+    }
+    return false;
+  }
+  function recoverToyTired(text) {
+    if (!homeToyTired) return false;
+    clearToyTired();
+    homeToyStreak = 0;
+    homeToyLastAt = 0;
+    homeEatRestUntil = 0;
+    showHomeMood(text || '회복 완료! ✨');
+    return true;
+  }
   function playWithToy(key) {
     const def = TOY_BY_KEY[key];
     if (!def) return false;
     if (getToysOwned().indexOf('toy_' + key) < 0) { alert_toast('상점에서 장난감을 먼저 사 주세요!'); return false; }
+    if (noteToyPlay()) return true;   // v25: 연속 20회 → 지친 모션
     if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
     if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     if (homeToyTimer) { clearTimeout(homeToyTimer); homeToyTimer = null; }
@@ -8852,6 +9123,7 @@ body {
   function feedSnack(key) {
     const def = SNACK_BY_KEY[key];
     if (!def) return false;
+    recoverToyTired('회복 완료! ✨');   // v25: 간식 주기 → 지친 상태 즉시 회복
     const owned = getSnacksOwned();
     const count = parseInt(owned[key], 10) || 0;
     if (count <= 0) { alert_toast(`'${def.name}' 간식이 없어요! 상점에서 사 주세요`); return false; }
@@ -9009,6 +9281,7 @@ body {
     });
   }
   function openSnackPicker() {
+    recoverToyTired('회복 완료! ✨');   // v25: 간식 주기 → 지친 상태 즉시 회복
     renderSnackPicker();
     const ov = document.getElementById('snack-picker-overlay');
     if (ov) ov.classList.add('show');
@@ -9025,6 +9298,7 @@ body {
   }
   function chooseSnackChoice(key) {
     closeSnackPicker();
+    recoverToyTired('회복 완료! ✨');
     if (key === 'default') {
       if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
       if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
@@ -9095,6 +9369,7 @@ body {
     homeEatRestUntil = 0;
     homeSofaRestUntil = 0;
     setHomePetPose('sleep', 82, 34, '쿨쿨 zZ');
+    if (homeToyTired) recoverToyTired('회복 완료! ✨');   // v25: 소파 재우기 → 지친 상태 즉시 회복
     playTick(320, 0.09);
   });
 
