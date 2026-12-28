@@ -2318,7 +2318,7 @@ body {
 
       <!-- 2 재단 -->
       <div class="studio-pane" id="pane-2">
-        <div class="guide-pill" id="cut-guide">가위 점선을 따라 섬세하게 잘라 주세요 (65점 이상 합격)</div>
+        <div class="guide-pill" id="cut-guide">가위 점선을 따라 섬세하게 잘라 주세요 (재단 점수가 높을수록 좋아요!)</div>
         <div class="canvas-box">
           <canvas id="cut-canvas" width="440" height="330"></canvas>
         </div>
@@ -2392,7 +2392,7 @@ body {
     <section id="screen-closet" class="screen">
       <h1 class="title" id="closet-title">보리의 옷장</h1>
       <p class="subtitle">직접 만든 옷만 차곡차곡 쌓여요 · 산 도안은 도안 탭에서 만들어요</p>
-      <p class="closet-sell-hint">💡 완성도 점수가 100점에 가까울수록 옷을 더 비싸게 팔 수 있어요!<br><small>등급 · 100점 ✨명품 / 90점↑ ✦훌륭 / 60점↑ 양호 / 50점 이하 🪡누더기</small></p>
+      <p class="closet-sell-hint">💡 완성도 점수가 100점에 가까울수록 옷을 더 비싸게 팔 수 있어요!<br><small>등급 · 100점 ✨명품 / 90점↑ ✦훌륭 / 60점↑ 양호 / 60점 미만 🪡누더기</small></p>
       <div class="closet-hero">
         <div class="pet-avatar" style="width:136px;height:136px;" id="closet-pet-sprite"></div>
         <div class="closet-hero-info">
@@ -3229,14 +3229,16 @@ body {
     const next = LEVEL_CUTS[level];
     return { level, total, base, next, need: next - base, cur: total - base, pct: Math.max(0, Math.min(100, ((total - base) / (next - base)) * 100)), isMax: false };
   }
-  // 완성도 점수(75~100) → 판매 단추: 100점에 가까울수록 확 오르는 곡선 (75→14, 85→24, 95→42, 100→55)
+  // 완성도 점수(0~100) → 판매 단추: 100점에 가까울수록 확 오르는 곡선 (60 이하→10, 75→14, 85→24, 95→42, 100→55)
   function sellPriceForAccuracy(accuracy) {
     const acc = Number(accuracy) || 0;
     return Math.max(10, Math.round(10 + Math.pow(Math.max(0, acc - 60) / 40, 2.5) * 45));
   }
-  // 옷 완성(통과) 1벌당 경험치: 75점 15XP / 85점 25XP / 100점 40XP
+  // 옷 완성 1벌당 경험치(합격선 없음): 75점 이상은 15 + (점수-75), 그 미만은 최소 5XP (Math.max(5, round(점수/5)))
+  // 0~25→5 / 30→6 / 50→10 / 59→12 / 60→12 / 74→15 / 75→15 / 90→30 / 100→40 XP
   function xpForScore(finalScore) {
-    return 15 + Math.max(0, Math.round(Number(finalScore) || 0) - 75);
+    const s = Math.max(0, Math.min(100, Math.round(Number(finalScore) || 0)));
+    return s >= 75 ? 15 + (s - 75) : Math.max(5, Math.round(s / 5));
   }
   // 현재 레벨 이하의 도안을 모두 보유 도안에 추가(무료 잠금 해제). 새로 열린 도안 id 배열을 돌려줘요.
   function grantPatternsUpToLevel(level) {
@@ -3304,15 +3306,15 @@ body {
     updateAutoPedalUI();
   }
 
-  /* ===== 완성도 4단계 등급: 100 명품 · 90 훌륭 · 60 양호 · 50 이하 누더기 ===== */
+  /* ===== 완성도 4단계 등급: 100 명품 · 90~99 훌륭 · 60~89 양호 · 60 미만 누더기 ===== */
   function qualityTier(accuracy) {
     if (accuracy === null || accuracy === undefined || accuracy === '') return null;
     const a = Number(accuracy);
     if (!isFinite(a)) return null;
     if (a >= 100) return { key: 'q100', label: '100% 명품', icon: '✨', stars: '★★★' };
-    if (a >= 90) return { key: 'q90', label: '90% 훌륭', icon: '✦', stars: '★★' };
-    if (a >= 60) return { key: 'q60', label: '60% 양호', icon: '✓', stars: '★' };
-    return { key: 'q50', label: '50% 이하 · 누더기', icon: '🪡', stars: '☆' };
+    if (a >= 90) return { key: 'q90', label: '90% 이상 · 훌륭', icon: '✦', stars: '★★' };
+    if (a >= 60) return { key: 'q60', label: '60% 이상 · 양호', icon: '✓', stars: '★' };
+    return { key: 'q50', label: '60% 미만 · 누더기', icon: '🪡', stars: '☆' };
   }
   function qualityFxHTML(key) {
     const spark = (cls) => '<span class="q-spark ' + cls + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"/></svg></span>';
@@ -5473,9 +5475,7 @@ body {
     if (pct >= 88) {
       btn.disabled = false;
       btn.style.opacity = '1';
-      btn.textContent = cutScore >= 65
-        ? `재단 ${cutScore}점 · 박음질하러 가기 →`
-        : `재단 ${cutScore}점 (위험!) 박음질하러 가기 →`;
+      btn.textContent = `재단 ${cutScore}점 · 박음질하러 가기 →`;
     } else {
       btn.disabled = true;
       btn.style.opacity = '0.55';
@@ -5995,7 +5995,6 @@ body {
   function finishSewing() {
     const sewScore = computeSewScore();
     const finalScore = Math.round((cutScore + sewScore) / 2);
-    const passed = finalScore >= 75;
 
     const card = document.getElementById('result-card');
     const spriteWrap = document.getElementById('res-pet-sprite');
@@ -6005,86 +6004,71 @@ body {
     const failActions = document.getElementById('res-actions-fail');
     const pet = getPet();
 
-    if (passed) {
-      const af = getActiveFabric();
-      const colorName = getSelectedColorName();
-      const item = {
-        id: Date.now().toString(36),
-        patternId: currentPattern.isBoutique ? currentPattern.basePattern : currentPattern.id,
-        patternName: currentPattern.name,
-        boutiqueId: currentPattern.isBoutique ? currentPattern.boutiqueId : undefined,
-        fabricId: currentFabric.id,
-        fabricName: currentFabric.name,
-        fabricColor: af.base,
-        fabricStripe: af.stripe,
-        fabricColorName: colorName,
-        threadColor: currentThread.color,
-        cutScore,
-        sewScore,
-        accuracy: finalScore,
-        stitchCount: stitches.length,
-        createdAt: Date.now()
-      };
-      saveOutfit(item);
-      const reward = finalScore >= 85 ? 25 : 15;
-      addCoins(reward);
-      // 경험치 + 레벨 (레벨이 오르면 그 이하 레벨 도안이 자동으로 열려요)
-      const xpGain = xpForScore(finalScore);
-      const xpRes = addXp(xpGain);
-      const estSell = sellPriceForAccuracy(finalScore);
-      const tier = qualityTier(finalScore);
-      if (xpRes.leveledUp) {
-        renderShop();
-        renderPatternGrid();
-        alert_toast(`🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : ''));
-      }
-      lastSavedItem = item;
-      playTick(523, 0.12);
-      setTimeout(() => playTick(659, 0.15), 110);
-
-      card.style.borderColor = '#74b2a5';
-      const itemSlotDone = getItemSlot(item);
-      if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
-        spriteWrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
-        spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore);
-      } else {
-        spriteWrap.innerHTML = renderPixelPetSVG(
-          pet,
-          itemSlotDone === 'top' ? item : null,
-          128,
-          'sit',
-          itemSlotDone === 'neck' ? item : null,
-          itemSlotDone === 'hat' ? item : null
-        );
-      }
-      title.textContent = `${item.patternName} 완성!`;
-      const levelLine = xpRes.leveledUp
-        ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : '') + `</strong>`
-        : '';
-      meta.innerHTML =
-        `재단 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
-        `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (단추 +${reward}개 획득!)<br>` +
-        `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${estSell}단추</strong><br>` +
-        `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
-        levelLine +
-        (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
-      passActions.style.display = 'flex';
-      failActions.style.display = 'none';
-    } else {
-      lastSavedItem = null;
-      playTick(220, 0.18);
-      setTimeout(() => playTick(170, 0.22), 140);
-
-      card.style.borderColor = '#dc7780';
-      spriteWrap.innerHTML = renderPixelPetSVG(pet, null, 130);
-      title.textContent = '아쉽게도 실패했어요';
-      meta.innerHTML =
-        `재단 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
-        `최종 <strong style="color:#be5a64;font-size:17px">${finalScore}점</strong> (75점 이상이어야 완성돼요!)<br>` +
-        `조금 더 천천히 점선을 따라가 볼까요?`;
-      passActions.style.display = 'none';
-      failActions.style.display = 'flex';
+    // 합격선 없음: 0~100점 모든 완성 옷을 옷장에 저장하고 완성도 등급(명품~누더기)으로 보여 줘요.
+    const af = getActiveFabric();
+    const colorName = getSelectedColorName();
+    const item = {
+      id: Date.now().toString(36),
+      patternId: currentPattern.isBoutique ? currentPattern.basePattern : currentPattern.id,
+      patternName: currentPattern.name,
+      boutiqueId: currentPattern.isBoutique ? currentPattern.boutiqueId : undefined,
+      fabricId: currentFabric.id,
+      fabricName: currentFabric.name,
+      fabricColor: af.base,
+      fabricStripe: af.stripe,
+      fabricColorName: colorName,
+      threadColor: currentThread.color,
+      cutScore,
+      sewScore,
+      accuracy: finalScore,
+      stitchCount: stitches.length,
+      createdAt: Date.now()
+    };
+    saveOutfit(item);
+    const reward = finalScore >= 85 ? 25 : 15;
+    addCoins(reward);
+    // 경험치 + 레벨 (레벨이 오르면 그 이하 레벨 도안이 자동으로 열려요)
+    const xpGain = xpForScore(finalScore);
+    const xpRes = addXp(xpGain);
+    const estSell = sellPriceForAccuracy(finalScore);
+    const tier = qualityTier(finalScore);
+    if (xpRes.leveledUp) {
+      renderShop();
+      renderPatternGrid();
+      alert_toast(`🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : ''));
     }
+    lastSavedItem = item;
+    playTick(523, 0.12);
+    setTimeout(() => playTick(659, 0.15), 110);
+
+    card.style.borderColor = '#74b2a5';
+    const itemSlotDone = getItemSlot(item);
+    if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
+      spriteWrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
+      spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore);
+    } else {
+      spriteWrap.innerHTML = renderPixelPetSVG(
+        pet,
+        itemSlotDone === 'top' ? item : null,
+        128,
+        'sit',
+        itemSlotDone === 'neck' ? item : null,
+        itemSlotDone === 'hat' ? item : null
+      );
+    }
+    title.textContent = `${item.patternName} 완성!`;
+    const levelLine = xpRes.leveledUp
+      ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : '') + `</strong>`
+      : '';
+    meta.innerHTML =
+      `재단 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
+      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (단추 +${reward}개 획득!)<br>` +
+      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${estSell}단추</strong><br>` +
+      `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
+      levelLine +
+      (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
+    passActions.style.display = 'flex';
+    failActions.style.display = 'none';
     document.getElementById('result-overlay').classList.add('show');
   }
 
