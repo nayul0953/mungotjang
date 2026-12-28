@@ -9,7 +9,7 @@
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
 const CACHE_VERSION = 'v28';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v28 refresh: 수면 Z·z·z 크기/위치 미세 조정 반영
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
