@@ -4340,7 +4340,14 @@ body {
     raincoat_scarf: 'bori-sniff-raincoat-scarf.png',
     overalls_scarf: 'bori-sniff-overalls-scarf.png',
     // v14: 멜빵바지 단독 착용 전용 킁킁 도트 (멜빵바지+목도리는 위의 overalls_scarf 도트)
-    overalls: 'bori-sniff-overalls.png'
+    overalls: 'bori-sniff-overalls.png',
+    // v27: 모든 DIY 옷에 전용 킁킁 도트 — 단독 착용 6종 추가 (네 발 고정 · 고개 푹 숙임)
+    padding: 'bori-sniff-padding.png',
+    vest: 'bori-sniff-vest.png',
+    raincoat: 'bori-sniff-raincoat.png',
+    scarf: 'bori-sniff-scarf.png',
+    bandana: 'bori-sniff-bandana.png',
+    vest_bandana: 'bori-sniff-vest-bandana.png'
   };
   const BORI_SIT = {
     plain: 'bori-sit.png',
@@ -5267,13 +5274,21 @@ body {
       }
       if (mode === 'sniff') {
         const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
-        // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 멜빵바지 단독 / 옷 조합 *_sniff)
-        const dedicated = BORI_SNIFF[comboKey]
-          || ((!mainBody && !neckAcc) ? BORI_SNIFF.plain : '')
-          || ((mainBody && !neckAcc) ? BORI_SNIFF[mainBody.patternId] : '');
-        if (dedicated) {
+        // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 맨옷 단독·조합 / 목소품 단독 / 옷 조합 *_sniff)
+        const dedicatedCombo = comboKey ? BORI_SNIFF[comboKey] : '';
+        if (dedicatedCombo) {
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${dedicated}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${dedicatedCombo}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          </div>`;
+        }
+        // v27: 상의 단독 · 목소품 단독 · 조합(전용 조합 도트가 없는 경우)에도 전용 킁킁 도트를 우선 사용해요
+        const dedicatedSingle = (!mainBody && !neckAcc) ? BORI_SNIFF.plain
+          : (mainBody ? (BORI_SNIFF[mainBody.patternId] || '') : (neckAcc ? (BORI_SNIFF[neckAcc.patternId] || '') : ''));
+        if (dedicatedSingle) {
+          const sniffAccLayer2 = (mainBody && neckAcc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
+          return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+            <img src="${dedicatedSingle}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            ${sniffAccLayer2}
           </div>`;
         }
         // 2) 전용 sniff 이미지가 없는 옷(vest·padding·scarf·bandana 등)은 옷 입은 모습 그대로 고개를 푹 숙여 냄새를 맡아요
@@ -8576,6 +8591,8 @@ body {
     'bori-wear-raincoat-scarf.png', 'bori-wear-overalls-scarf.png',
     'bori-sniff.png', 'bori-sniff-vest-scarf.png',
     'bori-sniff-raincoat-scarf.png', 'bori-sniff-overalls-scarf.png', 'bori-sniff-overalls.png',
+    'bori-sniff-padding.png', 'bori-sniff-vest.png', 'bori-sniff-raincoat.png',
+    'bori-sniff-scarf.png', 'bori-sniff-bandana.png', 'bori-sniff-vest-bandana.png',
     'bori-sleep.png', 'bori-sit.png', 'bori-sit-raincoat-scarf.png', 'bori-sleep-raincoat-scarf.png',
     'bori-blink-raincoat-scarf.png', 'bori-sit-blink-raincoat-scarf.png',
     'bori-blink.png', 'kkami-blink.png', 'dubu-blink.png', 'cheese-blink.png',
