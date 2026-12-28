@@ -3443,14 +3443,15 @@ body {
     const o = opts || {};
     const pal = TEAR_PALETTES[petId] || TEAR_PALETTES.bori;
     const spots = o.spots || TEAR_SPOTS[petId] || TEAR_SPOTS.bori;
-    const boost = o.boost || 1; // 28~48px의 작은 크기에서는 선을 조금 굵게
+    const boost = o.boost || 1; // 28~52px의 작은 크기에서는 선을 조금 굵게, 구멍은 살짝 작게
+    const rs = o.rScale || 1;
     const sw = (1.7 * boost).toFixed(2);
     const tw = (0.8 * boost).toFixed(2);
     const twf = (0.55 * boost).toFixed(2);
     const fw = (0.5 * boost).toFixed(2);
     const out = [];
     spots.forEach(sp => {
-      const x = sp.x, y = sp.y, r = sp.r, s = sp.s;
+      const x = sp.x, y = sp.y, r = sp.r * rs, s = sp.s;
       const P = (u, v) => (x + u * r).toFixed(2) + ',' + (y + v * r).toFixed(2);
       const sh = TEAR_SHAPES[s % TEAR_SHAPES.length];
       // 0) 옷 위에 드리우는 구멍 그늘
@@ -3482,7 +3483,8 @@ body {
     if (key === 'q90') return '<div class="quality-fx" aria-hidden="true">' + spark('q-s1') + spark('q-s2') + '</div>';
     if (key === 'q50') {
       const o = Object.assign({}, opts || {});
-      if (o.boost === undefined) o.boost = (sz && sz <= 48) ? 1.4 : 1;
+      if (o.boost === undefined) o.boost = (sz && sz <= 52) ? 1.35 : 1;
+      if (o.rScale === undefined) o.rScale = (sz && sz <= 52) ? 0.84 : 1;
       return '<div class="quality-fx tear-fx" aria-hidden="true">' + tearHolesSVG(petId, o) + '</div>';
     }
     return '';
