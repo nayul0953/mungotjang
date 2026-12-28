@@ -2057,6 +2057,67 @@ body {
   cursor: pointer;
 }
 .home-chip:active { transform: scale(0.96); background: #dcefe1; }
+/* v23: 보유한 간식 고르기 시트 (홈 '간식 주기') */
+.snack-picker-card {
+  max-width: 336px;
+  border-color: #b9d4bf;
+  background: #fffaf2;
+  padding: 14px 14px 12px;
+}
+.snack-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.snack-picker-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.snack-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.snack-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1.5px solid #d9e6d6;
+  border-radius: 14px;
+  background: #fff;
+  padding: 6px 8px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+.snack-choice:active { background: #eaf5ec; transform: scale(0.985); }
+.snack-choice.empty { opacity: 0.55; }
+.snack-choice-ico { flex: 0 0 34px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+.snack-choice-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.snack-choice-txt strong { font-family: 'Jua', sans-serif; font-size: 14px; font-weight: 400; }
+.snack-choice-txt small { font-size: 11px; color: var(--ink-muted); line-height: 1.3; }
+.snack-choice-count {
+  flex: 0 0 auto;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: #2f5e54;
+  background: #e7f2ea;
+  border: 1px solid #b9d4bf;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.snack-picker-shop { width: 100%; }
 .home-chip svg { flex: 0 0 auto; }
 /* v22: 상단 햄버거 메뉴 버튼 + 드롭다운 시트 */
 .menu-fab {
@@ -3705,6 +3766,19 @@ body {
   </div>
 </div>
 
+<!-- v23: 홈 '간식 주기' — 보유한 간식 고르기 시트 -->
+<div class="result-overlay snack-picker-overlay" id="snack-picker-overlay" style="z-index:1250;">
+  <div class="result-card snack-picker-card">
+    <div class="snack-picker-head">
+      <h3 class="result-title" style="margin:0;font-size:22px;">보유한 간식 고르기</h3>
+      <button type="button" class="back-btn" id="btn-snack-picker-close" aria-label="간식 고르기 닫기">×</button>
+    </div>
+    <p class="snack-picker-sub" id="snack-picker-sub">갖고 있는 간식을 골라 주세요. 펫이 그릇 앞으로 걸어가 냠냠 먹어요!</p>
+    <div class="snack-picker-list" id="snack-picker-list"></div>
+    <button type="button" class="btn-secondary snack-picker-shop" id="btn-snack-picker-shop">🛒 상점에서 새 간식 사러 가기</button>
+  </div>
+</div>
+
 <!-- 옷장 큰 미리보기 (입혀보기) -->
 <div class="result-overlay" id="closet-preview-overlay" style="z-index:1350;">
   <div class="result-card" style="max-width:336px;border-color:#d8b796;background:#fffaf2;">
@@ -3970,7 +4044,9 @@ body {
   function placeDecorInRoom(roomEl, el, key, xPct, yPct, rotDeg, flipped) {
     const isVisit = !!(roomEl && roomEl.classList.contains('visit-room'));
     const rot = Number(rotDeg) || 0;
-    el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)${flipped ? ' scaleX(-1)' : ''}`;
+    // v23: 가구 각도는 바닥에 붙은 채 좌우로 돌아가는 원근 회전 — perspective(260px) rotateY(rot)
+    // 좌우 반전(flip)과도 자연스럽게 곱해져요: scaleX(-1) perspective(260px) rotateY(...)
+    el.style.transform = `translate(-50%, -50%) ${flipped ? 'scaleX(-1) ' : ''}perspective(260px) rotateY(${rot}deg)`;
     if (!roomEl) return { x: xPct, y: yPct };
     const roomW = roomEl.clientWidth;
     const roomH = roomEl.clientHeight;
@@ -8865,21 +8941,118 @@ body {
     homeEatRestUntil = 0;
     rollBallTo(20 + Math.random() * 58, 52 + Math.random() * 24);
   });
-  document.getElementById('btn-act-snack').addEventListener('click', () => {
-    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
-    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
-    homeSofaRestUntil = 0;
-    homeEatRestUntil = 0;
-    const s = getSnacks();
-    if (s > 0) {
-      setSnacks(s - 1);
-      walkPetToDish(2400, { withFood: true, left: s - 1 });
-      playTick(680, 0.07);
-    } else {
+  /* v23: '간식 주기' → 바로 먹이지 않고 보유한 간식 고르기 시트를 열어요.
+     - 기본 사료(getSnacks) + 상점에서 산 간식(getSnacksOwned, ×N)을 아이콘·이름·효과·남은 개수와 함께 보여 줘요.
+     - 고르면 시트가 닫히고 수량 -1 → 그릇 앞으로 걸어가 먹는 모션 + 그 간식 전용 말풍선·보너스 발동! */
+  function snackPickerChoices() {
+    const owned = getSnacksOwned();
+    const rows = [{
+      key: 'default', kind: 'default', name: '기본 사료 · 특식', desc: '그릇에 담긴 사료 한 끼 · 말풍선 냠냠 ♥',
+      count: getSnacks(), badge: getSnacks() + '개', img: 'dish-kibble.png', art: null
+    }];
+    SNACK_DEFS.forEach(s => {
+      const n = parseInt(owned[s.key], 10) || 0;
+      if (n <= 0) return;
+      rows.push({
+        key: s.key, kind: 'treat', name: s.name,
+        desc: s.bubble + ' · 경험치 +' + s.xp + (s.coins ? ' · 단추 +' + s.coins : ''),
+        count: n, badge: '×' + n, art: SNACK_ART[s.key], img: null
+      });
+    });
+    return rows;
+  }
+  function renderSnackPicker() {
+    const list = document.getElementById('snack-picker-list');
+    const sub = document.getElementById('snack-picker-sub');
+    if (!list) return;
+    list.innerHTML = '';
+    const rows = snackPickerChoices();
+    const ownedKinds = rows.length - 1;
+    if (sub) {
+      sub.textContent = ownedKinds > 0
+        ? '갖고 있는 간식 ' + ownedKinds + '종이 있어요. 골라 주면 펫이 그릇 앞으로 걸어가 냠냠 먹어요!'
+        : '아직 상점에서 산 간식은 없어요. 기본 사료는 ' + getSnacks() + '개 남아 있어요.';
+    }
+    rows.forEach(r => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'snack-choice' + (r.count <= 0 ? ' empty' : '');
+      if (row.setAttribute) row.setAttribute('data-snack-choice', r.key);
+      const icon = document.createElement('span');
+      icon.className = 'snack-choice-ico';
+      icon.innerHTML = r.art
+        ? shopArtWrap(r.art, 32)
+        : `<img src="${r.img}" alt="" style="width:32px;height:32px;object-fit:contain;image-rendering:pixelated;"/>`;
+      const txt = document.createElement('span');
+      txt.className = 'snack-choice-txt';
+      const nm = document.createElement('strong');
+      nm.textContent = r.name;
+      const ds = document.createElement('small');
+      ds.textContent = r.desc;
+      txt.appendChild(nm);
+      txt.appendChild(ds);
+      const cnt = document.createElement('span');
+      cnt.className = 'snack-choice-count';
+      cnt.textContent = r.badge;
+      row.appendChild(icon);
+      row.appendChild(txt);
+      row.appendChild(cnt);
+      row.addEventListener('click', (ev) => {
+        if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+        chooseSnackChoice(r.key);
+      });
+      list.appendChild(row);
+    });
+  }
+  function openSnackPicker() {
+    renderSnackPicker();
+    const ov = document.getElementById('snack-picker-overlay');
+    if (ov) ov.classList.add('show');
+  }
+  function closeSnackPicker() {
+    const ov = document.getElementById('snack-picker-overlay');
+    if (ov) ov.classList.remove('show');
+  }
+  function snackPickerGoShop() {
+    closeSnackPicker();
+    shopCat = 'snack';
+    showScreen('shop');
+    playTick(560, 0.05);
+  }
+  function chooseSnackChoice(key) {
+    closeSnackPicker();
+    if (key === 'default') {
+      if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+      if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+      homeSofaRestUntil = 0;
+      homeEatRestUntil = 0;
+      const s = getSnacks();
+      if (s > 0) {
+        setSnacks(s - 1);
+        walkPetToDish(2400, { withFood: true, left: s - 1 });
+        playTick(680, 0.07);
+        return true;
+      }
       walkPetToDish(1700, { withFood: false });
       alert_toast('사료 그릇이 비었어요! 상점에서 간식을 사 주세요');
       playTick(300, 0.09);
+      return false;
     }
+    return feedSnack(key);
+  }
+  document.getElementById('btn-act-snack').addEventListener('click', () => {
+    playTick(620, 0.06);
+    openSnackPicker();
+  });
+  document.getElementById('btn-snack-picker-close').addEventListener('click', () => {
+    closeSnackPicker();
+    playTick(480, 0.05);
+  });
+  document.getElementById('snack-picker-overlay').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeSnackPicker();
+  });
+  document.getElementById('btn-snack-picker-shop').addEventListener('click', () => {
+    snackPickerGoShop();
   });
   document.getElementById('btn-open-creator').addEventListener('click', () => showScreen('creator'));
   document.getElementById('btn-creator-back').addEventListener('click', () => showScreen('patterns'));
