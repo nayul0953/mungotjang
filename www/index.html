@@ -681,9 +681,10 @@ body {
   75% { transform: translateY(5px) rotate(16deg); }
 }
 @keyframes sniffNod {
-  0%, 100% { transform: rotate(10deg) translateY(2px); }
-  35% { transform: rotate(17deg) translateY(4px); }
-  70% { transform: rotate(8deg) translateY(1px); }
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(2px) rotate(8deg); }
+  60% { transform: translateY(1px) rotate(3deg); }
+  80% { transform: translateY(3px) rotate(11deg); }
 }
 @keyframes sniffGentle {
   0%, 100% { transform: translateY(0) scaleY(1); }
@@ -703,7 +704,7 @@ body {
 }
 .sniff-gentle {
   transform-origin: center bottom;
-  animation: sniffGentle 0.6s ease-in-out infinite;
+  animation: sniffNod 0.5s ease-in-out infinite;
 }
 /* 부티크 실제 도트 입은 펫도 소파에서 앉기/웅크려 자기 자세가 되도록! */
 .boutique-sit {
@@ -1144,6 +1145,42 @@ body {
   margin: 12px 0 6px;
   color: var(--ink);
 }
+/* 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) */
+.shop-cat-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 8px;
+  margin-bottom: 2px;
+  scrollbar-width: none;
+}
+.shop-cat-tabs::-webkit-scrollbar { display: none; }
+.shop-cat-btn {
+  flex: 0 0 auto;
+  border: 1.5px solid #e2cbb0;
+  background: #fffaf1;
+  color: #6b5140;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  padding: 8px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shop-cat-btn.active {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--coral-dark);
+}
+.shop-cat-empty {
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 26px 10px;
+}
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1279,18 +1316,20 @@ body {
   z-index: 7;
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  max-width: calc(100% - 10px);
   background: rgba(255, 250, 240, 0.96);
   border: 2px solid #593827;
   border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
+  padding: 4px 8px;
+  font-size: 11px;
   color: #4d3527;
   white-space: nowrap;
 }
 .room-decor-bar.show { display: flex; }
 .room-decor-bar input[type="range"] {
-  width: 96px;
+  width: 68px;
+  margin: 0 1px;
   accent-color: #dc7780;
 }
 .room-decor-bar button {
@@ -1298,9 +1337,11 @@ body {
   background: #fff;
   color: #4d3527;
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 2px 6px;
+  min-width: 26px;
   font-family: 'Jua', sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.2;
   cursor: pointer;
 }
 .draggable-decor.selected-decor {
@@ -2032,17 +2073,30 @@ body {
 .shop-ripper-ico { width: 42px; height: 42px; transform: rotate(-28deg); }
 .shop-ripper-ico svg { width: 100%; height: 100%; display: block; }
 
-/* ===== 사료 먹는 모션 ===== */
+/* ===== 사료 먹는 모션 =====
+   밥그릇은 펫 오른쪽에 있고 펫은 오른쪽을 보고 먹어요. 고개를 그릇 쪽(시계 방향, +deg)으로
+   까딱까닥 숙여야 냠냠처럼 보여요. 단, .flip으로 좌우 반전된 도트(원래 왼쪽을 보고 그린
+   bori-sit*.png 등)는 반전 좌표계라 회전 부호가 뒤집혀 보이므로 munchFlip을 따로 써요! */
 .room-pet-inner.eating svg,
 .room-pet-inner.eating img {
   transform-origin: center bottom;
   animation: munch 0.52s ease-in-out infinite;
 }
+.room-pet-inner.flip.eating svg,
+.room-pet-inner.flip.eating img {
+  animation-name: munchFlip;
+}
 @keyframes munch {
-  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
-  30% { transform: translateY(2px) rotate(-7deg) scaleY(0.92); }
-  60% { transform: translateY(1px) rotate(3deg) scaleY(0.97); }
-  80% { transform: translateY(3px) rotate(-2deg) scaleY(0.9); }
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  30% { transform: translate(1px, 2px) rotate(7deg) scaleY(0.92); }
+  60% { transform: translate(0, 1px) rotate(2deg) scaleY(0.97); }
+  80% { transform: translate(1px, 3px) rotate(5deg) scaleY(0.9); }
+}
+@keyframes munchFlip {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scaleY(1); }
+  30% { transform: translate(-1px, 2px) rotate(-7deg) scaleY(0.92); }
+  60% { transform: translate(0, 1px) rotate(-2deg) scaleY(0.97); }
+  80% { transform: translate(-1px, 3px) rotate(-5deg) scaleY(0.9); }
 }
 
 /* ===== 완성도 등급 효과 (입었을 때) ===== */
@@ -2200,7 +2254,9 @@ body {
         <button type="button" class="room-decor-btn" id="btn-decor-mode">꾸미기</button>
         <div class="room-decor-bar" id="room-decor-bar">
           <span id="decor-bar-label">각도 0°</span>
+          <button type="button" id="decor-rot-minus" aria-label="5도 왼쪽으로 돌리기">-5°</button>
           <input type="range" id="decor-rot-slider" min="-45" max="45" step="1" value="0"/>
+          <button type="button" id="decor-rot-plus" aria-label="5도 오른쪽으로 돌리기">+5°</button>
           <button type="button" id="decor-flip-btn">반전</button>
           <button type="button" id="decor-reset-btn">0°</button>
         </div>
@@ -2262,9 +2318,9 @@ body {
     <!-- 내 도안 직접 만들기 -->
     <section id="screen-creator" class="screen">
       <div class="studio-header">
-        <button class="back-btn" id="btn-creator-back">도안</button>
+        <button class="back-btn" id="btn-creator-back" aria-label="도안 목록으로 돌아가기">← 뒤로</button>
         <h2 class="studio-title">내 도안 그리기</h2>
-        <div style="width:52px"></div>
+        <div style="width:66px"></div>
       </div>
       <div class="guide-pill">왼쪽 반쪽만 쓱쓱 그리면 자동으로 완성돼요!</div>
       <input type="text" id="custom-pattern-name" placeholder="도안 이름 (예: 곰돌이 모자)" maxlength="12" style="width:100%;padding:10px 14px;border-radius:14px;border:2px solid #dfd0ba;font-family:'Jua',sans-serif;font-size:16px;margin-bottom:8px;background:#fffdf9;color:var(--ink);">
@@ -2296,9 +2352,9 @@ body {
     <!-- 옷 만들기 스튜디오 -->
     <section id="screen-studio" class="screen">
       <div class="studio-header">
-        <button class="back-btn" id="btn-studio-back">도안</button>
+        <button class="back-btn" id="btn-studio-back" aria-label="도안 목록으로 돌아가기">← 뒤로</button>
         <h2 class="studio-title" id="studio-title">체크 조끼</h2>
-        <div style="width:52px"></div>
+        <div style="width:66px"></div>
       </div>
       <div class="step-tabs">
         <span class="step-tab active" data-step="1">1 원단</span>
@@ -2318,6 +2374,7 @@ body {
         <div class="swatch-label">실 색깔 고르기</div>
         <div class="swatch-row" id="thread-swatches"></div>
         <button class="btn-primary" id="btn-to-cut">이 원단으로 재단하기</button>
+        <button class="btn-secondary" id="btn-studio-back-bottom" style="width:100%;margin-top:8px;">← 도안 다시 고르기</button>
       </div>
 
       <!-- 2 재단 -->
@@ -2415,16 +2472,32 @@ body {
     <section id="screen-shop" class="screen">
       <h1 class="title">단추 상점</h1>
       <p class="subtitle" id="shop-balance">보유 단추: 0개 · 간식 0개</p>
-      <div class="shop-section-title">부티크 도안 상점 (모자 · 목소품 · 옷 · 소품 100종)</div>
-      <p class="shop-hint">완성 옷이 아니라 <strong>도안</strong>을 사요! 산 도안으로 원단 고르기 → 재단 → 박음질까지 직접 하면 옷장에 들어와요.</p>
-      <div id="shop-boutique-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
-      <div class="shop-grid" id="shop-boutique"></div>
-      <div class="shop-section-title">프리미엄 원단 (사면 바로 재단 가능!)</div>
-      <div class="shop-grid" id="shop-fabrics"></div>
-      <div class="shop-section-title">집 꾸미기 (러그 · 소파 · 소품)</div>
-      <div class="shop-grid" id="shop-decor"></div>
-      <div class="shop-section-title">장난감 & 간식</div>
-      <div class="shop-grid" id="shop-pet"></div>
+      <div class="shop-cat-tabs" id="shop-cat-tabs">
+        <button type="button" class="shop-cat-btn active" data-cat="all">전체</button>
+        <button type="button" class="shop-cat-btn" data-cat="pattern">도안</button>
+        <button type="button" class="shop-cat-btn" data-cat="fabric">원단</button>
+        <button type="button" class="shop-cat-btn" data-cat="feed">사료</button>
+        <button type="button" class="shop-cat-btn" data-cat="decor">가구</button>
+        <button type="button" class="shop-cat-btn" data-cat="ripper">실뜯개</button>
+      </div>
+      <div class="shop-section" id="shop-sec-pattern">
+        <div class="shop-section-title">부티크 도안 상점 (모자 · 목소품 · 옷 · 소품 100종)</div>
+        <p class="shop-hint">완성 옷이 아니라 <strong>도안</strong>을 사요! 산 도안으로 원단 고르기 → 재단 → 박음질까지 직접 하면 옷장에 들어와요.</p>
+        <div id="shop-boutique-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+        <div class="shop-grid" id="shop-boutique"></div>
+      </div>
+      <div class="shop-section" id="shop-sec-fabric">
+        <div class="shop-section-title">프리미엄 원단 (사면 바로 재단 가능!)</div>
+        <div class="shop-grid" id="shop-fabrics"></div>
+      </div>
+      <div class="shop-section" id="shop-sec-decor">
+        <div class="shop-section-title">집 꾸미기 (러그 · 소파 · 소품)</div>
+        <div class="shop-grid" id="shop-decor"></div>
+      </div>
+      <div class="shop-section" id="shop-sec-pet">
+        <div class="shop-section-title" id="shop-pet-title">장난감 & 간식</div>
+        <div class="shop-grid" id="shop-pet"></div>
+      </div>
     </section>
 
     <!-- 산책 -->
@@ -3047,6 +3120,7 @@ body {
   const BOUTIQUE_OWNED_KEY = 'mungotjang_boutique_owned';
   const BOUTIQUE_EQ_KEY = 'mungotjang_boutique_eq';
   let boutiqueFilter = 'all';
+  let shopCat = 'all'; // 상점 카테고리 탭: all | pattern | fabric | feed | decor | ripper
 
   function getBoutiqueOwned() {
     try { return JSON.parse(localStorage.getItem(BOUTIQUE_OWNED_KEY) || '[]'); }
@@ -3641,6 +3715,35 @@ body {
     }
   };
 
+  // ⚠️ 도트 대부분은 오른쪽을 보고 그려졌어요. 그런데 '앉기' 전용 도트(bori-sit*.png)만 왼쪽을 보고 그려졌어요!
+  // 그래서 좌우 반전(flip)은 "화면에서 어느 쪽을 볼지"와 "이 도트가 원래 어느 쪽을 보는지"를 비교해서 정해요.
+  // (아래 목록의 도트가 그려진 실제 방향을 반영 · 새 도트가 왼쪽을 보면 여기에 추가!)
+  const NAT_FACE_LEFT_SPRITES = ['bori-sit.png', 'bori-sit-raincoat-scarf.png', 'bori-sit-blink-raincoat-scarf.png'];
+  function htmlUsesLeftFacingSprite(html) {
+    const re = /<img\b[^>]*\bsrc="([^"]+)"/g;
+    let m;
+    while ((m = re.exec(html || '')) !== null) {
+      const src = m[1].split('?')[0].replace(/^\.\//, '');
+      if (NAT_FACE_LEFT_SPRITES.indexOf(src) >= 0) return true;
+    }
+    return false;
+  }
+  function tagNatFace(html) {
+    if (!html || !htmlUsesLeftFacingSprite(html)) return html;
+    return html.replace(/^(\s*)<div\b/, '$1<div data-nat-face="left"');
+  }
+  function elFacesLeft(rootEl) {
+    if (!rootEl) return false;
+    const tagged = rootEl.querySelector('[data-nat-face]');
+    if (tagged) return tagged.getAttribute('data-nat-face') === 'left';
+    const img = rootEl.querySelector('img');
+    if (img) {
+      const src = (img.getAttribute('src') || '').split('?')[0].replace(/^\.\//, '');
+      if (NAT_FACE_LEFT_SPRITES.indexOf(src) >= 0) return true;
+    }
+    return false;
+  }
+
   function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
@@ -3676,7 +3779,7 @@ body {
     }
     let base;
     if (comboHit) {
-      const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : '');
+      const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : (mode === 'sniff' ? ' class="sniff-gentle"' : ''));
       const src = mode === 'sniff' ? comboHit.sniff : comboHit.normal;
       coveredSlots = comboHit.covered;
       base = `<div${bqPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
@@ -3687,7 +3790,7 @@ body {
       // 부티크 실제 도트도 '앉기'/'자기' 자세가 되도록 포즈 클래스를 입혀요 (옷은 그대로 유지!)
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : '');
       if (sniffCell) {
-        base = `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+        base = `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <div role="img" aria-label="${p.name}" style="width:100%;height:100%;${sniffSpriteStyle(p.id, realId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>
           </div>`;
       } else {
@@ -3700,7 +3803,7 @@ body {
     } else {
       base = renderPixelPetBaseHTML(pet, item, size, pose, accItem);
     }
-    if (skipBoutique) return wrapPetQuality(base, sz, bestAcc);
+    if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc));
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
     const bqParts = [];
     if (realId) {
@@ -3719,7 +3822,7 @@ body {
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : ''
     ].filter(Boolean).join('');
     const withOverlays = overlays ? base.replace(/<\/div>\s*$/, `${overlays}</div>`) : base;
-    return wrapPetQuality(withOverlays, sz, bestAcc);
+    return tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc));
   }
 
   function renderPixelPetBaseHTML(pet, item, size, pose, accItem) {
@@ -3727,7 +3830,7 @@ body {
     const sz = size || 72;
     const mode = pose || 'sit';
     const sleepStyle = mode === 'sleep' ? 'transform:rotate(-8deg) scaleY(0.82) translateY(6px);filter:brightness(0.95);' : '';
-    const sniffStyle = mode === 'sniff' ? 'transform-origin:center bottom;animation:sniffGentle 0.6s ease-in-out infinite;' : '';
+    const sniffStyle = mode === 'sniff' ? 'transform-origin:center bottom;animation:sniffNod 0.5s ease-in-out infinite;' : '';
     const mainBody = item && !isNeckAcc(item) ? item : null;
     const neckAcc = accItem || (item && isNeckAcc(item) ? item : null);
 
@@ -3752,7 +3855,7 @@ body {
         // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 옷 조합 *_sniff)
         const dedicated = BORI_SNIFF[comboKey] || ((!mainBody && !neckAcc) ? BORI_SNIFF.plain : '');
         if (dedicated) {
-          return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+          return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${dedicated}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
@@ -3818,7 +3921,7 @@ body {
         const sMap = PET_SNIFF_CLAD[p.id] || {};
         const sniffSrc = (comboKey && sMap[comboKey]) || (targetItem && sMap[targetItem.patternId]);
         if (sniffSrc) {
-          return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+          return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${sniffSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
@@ -3847,7 +3950,7 @@ body {
         </div>`;
       }
       if (mode === 'sniff' && PET_SNIFF[p.id]) {
-        return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+        return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
           <img src="${PET_SNIFF[p.id]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
@@ -4311,6 +4414,9 @@ body {
     const homeMoverEl = document.getElementById('home-pet-mover');
     if (homeMoverEl) { homeMoverEl.style.width = homeSpriteSize + 'px'; homeMoverEl.style.height = homeSpriteSize + 'px'; }
     document.getElementById('home-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, homeSpriteSize, (petPose === 'eat' ? 'sit' : petPose), wearingAcc, wearingHat);
+    // 옷·펫이 바뀌면 그려지는 도트의 원래 방향(bori-sit*.png는 왼쪽)이 달라질 수 있어 화면 방향(flip)을 다시 맞춰요
+    const homeSpriteElNow = document.getElementById('home-pet-sprite');
+    homeSpriteElNow.classList.toggle('flip', homeFaceLeft !== elFacesLeft(homeSpriteElNow));
     document.getElementById('home-pet-badge').textContent = (comboNames.length
       ? `${pet.name} · ${comboLabel} 코디 중`
       : `${pet.name} · 첫 옷을 기다리고 있어요`) + ' ✎';
@@ -4922,6 +5028,28 @@ body {
     document.getElementById('shop-balance').textContent = shopBalanceText();
     const st = getDecorState();
 
+    // ===== 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) =====
+    const cat = shopCat || 'all';
+    const catTabs = document.getElementById('shop-cat-tabs');
+    if (catTabs) {
+      catTabs.querySelectorAll('.shop-cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+        btn.onclick = () => {
+          if (shopCat === btn.dataset.cat) return;
+          shopCat = btn.dataset.cat;
+          playTick(560, 0.05);
+          renderShop();
+        };
+      });
+    }
+    const setSecShown = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
+    setSecShown('shop-sec-pattern', cat === 'all' || cat === 'pattern');
+    setSecShown('shop-sec-fabric', cat === 'all' || cat === 'fabric');
+    setSecShown('shop-sec-decor', cat === 'all' || cat === 'decor');
+    setSecShown('shop-sec-pet', cat === 'all' || cat === 'feed' || cat === 'ripper');
+    const shopPetTitle = document.getElementById('shop-pet-title');
+    if (shopPetTitle) shopPetTitle.textContent = cat === 'feed' ? '사료 · 간식' : (cat === 'ripper' ? '실뜯개 여분' : '장난감 & 간식');
+
     const buildCard = (entry, targetId) => {
       const box = document.getElementById(targetId);
       const isSnack = entry.type === 'snack';
@@ -5007,7 +5135,12 @@ body {
     document.getElementById('shop-decor').innerHTML = '';
     document.getElementById('shop-pet').innerHTML = '';
     SHOP_DECOR.forEach(e => buildCard(e, 'shop-decor'));
-    SHOP_PET.forEach(e => buildCard(e, 'shop-pet'));
+    // '사료'·'실뜯개' 카테고리에서는 그 종류만 보여 줘요
+    SHOP_PET.filter(e => {
+      if (cat === 'feed') return e.type === 'snack';
+      if (cat === 'ripper') return e.type === 'ripper_extra';
+      return true;
+    }).forEach(e => buildCard(e, 'shop-pet'));
 
     // 부티크 100종 '도안' 상점 필터 탭 + 그리드 (완성 옷이 아니라 도안을 사서 직접 만들어요!)
     const tabsBox = document.getElementById('shop-boutique-tabs');
@@ -5359,9 +5492,9 @@ body {
     return verts;
   }
 
-  function buildCutPointsFromVertices(verts) {
+  function buildCutPointsFromVertices(verts, segLenOverride) {
     const pts = [];
-    const segLen = 22;
+    const segLen = segLenOverride || 22;
     for (let i = 0; i < verts.length - 1; i++) {
       const [x1, y1] = verts[i];
       const [x2, y2] = verts[i + 1];
@@ -5653,7 +5786,11 @@ body {
   let sewUiPaintAt = 0;        // 마지막으로 진행바·점수 글자를 갱신한 시각(ms)
   let sewTickAt = 0;           // 마지막 땀 소리를 낸 시각(ms)
   const SEW_NEEDLE_Y = 178;
-  const SEW_SEW_RADIUS = 26;   // 바늘 반경 안에 점선 점이 들어오면 그 자리를 박은 걸로!
+  // v10: 박음질은 "시접선을 완전히 다 박아야" 끝나요!
+  // 예전에는 시접 점 간격(~22px)보다 큰 26px 반경을 '박은 것'으로 쳐서, 선을 다 따라가기도 전에
+  // 끝에서 60px(약 11%)나 남은 채로 완성되는 일이 있었어요.
+  const SEW_PT_STEP = 8;       // 시접 점선 샘플 점 간격(px) — 촘촘히 찍어 "덜 박은 틈"이 남지 않게
+  const SEW_SEW_RADIUS = 12;   // 점에서 이 반경 안에 땀이 들어와야 그 자리를 박은 걸로! (점 간격 8px의 1.5배)
   const SEW_ERR_RADIUS = 46;   // 이 밖에서 박은 땀은 도안을 벗어난 땀
   const SEW_INSET = 12;        // 재단선에서 안쪽으로 들어온 시접 라인 간격(px)
   const SEW_STITCH_STEP = 7;   // 땀 사이 간격(px) — 빠르게 밀어도 이 간격으로 중간 땀을 이어 박아 끊김 없음
@@ -5679,7 +5816,7 @@ body {
     sewOutline = verts.map(p => [p[0], p[1]]);
     const inner = insetPolygon(verts, SEW_INSET);
     inner.push([inner[0][0], inner[0][1]]);
-    sewPts = buildCutPointsFromVertices(inner);
+    sewPts = buildCutPointsFromVertices(inner, SEW_PT_STEP);
     sewDone = new Array(sewPts.length).fill(false);
     sewHits = new Array(sewPts.length).fill(0);
     sewDoneCount = 0;
@@ -5708,7 +5845,8 @@ body {
     return nearestPointOnSewLine(pt).d;
   }
   function refreshSewProgress() {
-    sewProgress = sewPts.length ? Math.round((sewDoneCount / sewPts.length) * 1000) : 0;
+    // 내림(floor)으로 계산해 마지막 땀을 박기 전에는 100%로 올라가지 않게 해요!
+    sewProgress = sewPts.length ? Math.floor((sewDoneCount / sewPts.length) * 1000) : 0;
   }
   function placeStitch(nx, ny, opts) {
     const o = opts || {};
@@ -5892,7 +6030,9 @@ body {
 
   function updateSewUI() {
     refreshSewProgress();
-    const pct = Math.min(100, Math.round((sewProgress / SEW_TOTAL) * 100));
+    const allSewn = sewPts.length > 0 && sewDoneCount >= sewPts.length;
+    // 모든 시접 점을 정말 다 박았을 때(allSewn)만 100%! 그 전에는 반올림해도 최대 99%
+    const pct = allSewn ? 100 : Math.min(99, Math.floor((sewProgress / SEW_TOTAL) * 100));
     const pctTxt = pct + '%';
     const bar = document.getElementById('sew-progress');
     if (bar && bar.style.width !== pctTxt) bar.style.width = pctTxt;
@@ -6216,6 +6356,14 @@ body {
     pedalHeld = false;
     showScreen('patterns');
   });
+  // 원단·색상 고르는 화면 아래에도 "다른 도안 고르기" 뒤로가기 버튼을 둬요
+  (function () {
+    const backBottom = document.getElementById('btn-studio-back-bottom');
+    if (backBottom) backBottom.addEventListener('click', () => {
+      pedalHeld = false;
+      showScreen('patterns');
+    });
+  })();
   document.getElementById('btn-to-cut').addEventListener('click', () => setStudioStep(2));
   document.getElementById('btn-to-sew').addEventListener('click', () => setStudioStep(3));
   document.getElementById('btn-cut-reset').addEventListener('click', () => initCutCanvas());
@@ -6602,6 +6750,7 @@ body {
 
   // Autonomous cozy room roaming & park walking loops
   let homeLastX = 50;
+  let homeFaceLeft = false; // 홈 방 펫이 화면에서 바라보는 방향(왼쪽=true) — 도트 원래 방향과 헷갈리지 않게 분리
   let walkLastX = 50;
   let moodTimer = null;
   function showHomeMood(text) {
@@ -6631,29 +6780,32 @@ body {
     const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
     const petObj = getPet();
     const homeSize = petObj.kind === 'cat' ? 50 : 36;
-    // 'eat' 포즈는 앉은 자세 그대로 + 냠냠 고개 까딱임(munch) CSS 애니메이션으로 보여 줘요
+    // 'eat' 포즈는 앉은 자세 그대로 + 냠냠 고개 까닥임(munch) CSS 애니메이션으로 보여 줘요
     const renderPose = pose === 'eat' ? 'sit' : pose;
     inner.innerHTML = renderPixelPetSVG(petObj, wearing, homeSize, renderPose, wearingAcc, wearingHat);
+    const natFacesLeft = elFacesLeft(inner); // 이번에 그려진 도트가 원래 왼쪽을 보고 그려졌는지(bori-sit*.png)
     inner.classList.toggle('walking', pose === 'walk');
     inner.classList.toggle('sleeping', pose === 'sleep');
     inner.classList.toggle('resting', pose === 'sit');
     inner.classList.toggle('eating', pose === 'eat');
+    let wantLeft = null;
     if (pose === 'sleep') {
-      inner.classList.toggle('flip', Math.random() < 0.5);
+      wantLeft = Math.random() < 0.5;
     } else if (face === 'left' || face === 'right') {
-      // 얼굴 방향을 직접 지정(밥그릇 쪽 보기 등): 도트는 오른쪽이 정면이라 flip = 왼쪽 보기
-      inner.classList.toggle('flip', face === 'left');
+      // 얼굴 방향을 직접 지정(밥그릇 쪽 보기 등): 화면 기준으로 왼쪽/오른쪽을 정해요
+      wantLeft = face === 'left';
       if (typeof xPct === 'number') {
         mover.style.left = xPct + '%';
         homeLastX = xPct;
       }
     } else if (typeof xPct === 'number') {
-      if (Math.abs(xPct - homeLastX) > 2) {
-        inner.classList.toggle('flip', xPct < homeLastX);
-      }
+      if (Math.abs(xPct - homeLastX) > 2) wantLeft = xPct < homeLastX;
       mover.style.left = xPct + '%';
       homeLastX = xPct;
     }
+    if (wantLeft !== null) homeFaceLeft = wantLeft;
+    // 도트가 원래 보는 쪽(natFacesLeft)과 화면에서 볼 쪽(homeFaceLeft)이 다를 때만 좌우 반전!
+    inner.classList.toggle('flip', homeFaceLeft !== natFacesLeft);
     if (pose === 'sleep' && typeof xPct === 'number') {
       mover.style.left = xPct + '%';
       homeLastX = xPct;
@@ -6885,22 +7037,52 @@ body {
     decorBar.classList.add('show');
     document.querySelectorAll('.draggable-decor').forEach(d => d.classList.toggle('selected-decor', d.dataset.decor === selectedDecorKey));
   }
+  const decorRotMinusBtn = document.getElementById('decor-rot-minus');
+  const decorRotPlusBtn = document.getElementById('decor-rot-plus');
+  // 선택한 가구의 각도를 바꾸는 공통 처리: [-45°, +45°]로 제한 → 저장(집 상태 동기화 포함) → 방 재배치(방 안 클램프) → 라벨·슬라이더 갱신
+  function setSelectedDecorRot(nextRot) {
+    if (!selectedDecorKey) return;
+    const rot = Math.max(-45, Math.min(45, Math.round(Number(nextRot) || 0)));
+    const pos = getDecorPos();
+    const el = document.querySelector(`.draggable-decor[data-decor="${selectedDecorKey}"]`);
+    pos[selectedDecorKey] = {
+      x: pos[selectedDecorKey] && typeof pos[selectedDecorKey].x === 'number' ? pos[selectedDecorKey].x : (el ? parseFloat(el.style.left) : 50),
+      y: pos[selectedDecorKey] && typeof pos[selectedDecorKey].y === 'number' ? pos[selectedDecorKey].y : (el ? parseFloat(el.style.top) : 50),
+      flip: !!(pos[selectedDecorKey] && pos[selectedDecorKey].flip),
+      rot
+    };
+    saveDecorPos(pos);
+    applyRoomDecor();
+    if (decorRotSlider) decorRotSlider.value = String(rot);
+    if (decorBarLabel) decorBarLabel.textContent = `각도 ${rot}°`;
+  }
+  function nudgeSelectedDecorRot(delta) {
+    if (!selectedDecorKey) return;
+    const cur = getDecorPos()[selectedDecorKey];
+    const curRot = cur && typeof cur.rot === 'number' ? cur.rot : 0;
+    setSelectedDecorRot(curRot + delta);
+  }
   if (decorRotSlider) {
     decorRotSlider.addEventListener('input', (e) => {
       e.stopPropagation();
       if (!selectedDecorKey) return;
-      const rot = parseInt(decorRotSlider.value, 10) || 0;
-      const pos = getDecorPos();
-      const el = document.querySelector(`.draggable-decor[data-decor="${selectedDecorKey}"]`);
-      pos[selectedDecorKey] = {
-        x: pos[selectedDecorKey] && typeof pos[selectedDecorKey].x === 'number' ? pos[selectedDecorKey].x : (el ? parseFloat(el.style.left) : 50),
-        y: pos[selectedDecorKey] && typeof pos[selectedDecorKey].y === 'number' ? pos[selectedDecorKey].y : (el ? parseFloat(el.style.top) : 50),
-        flip: !!(pos[selectedDecorKey] && pos[selectedDecorKey].flip),
-        rot
-      };
-      saveDecorPos(pos);
-      applyRoomDecor();
-      decorBarLabel.textContent = `각도 ${rot}°`;
+      setSelectedDecorRot(parseInt(decorRotSlider.value, 10) || 0);
+    });
+  }
+  if (decorRotMinusBtn) {
+    decorRotMinusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedDecorKey) return;
+      nudgeSelectedDecorRot(-5);
+      playTick(520, 0.04);
+    });
+  }
+  if (decorRotPlusBtn) {
+    decorRotPlusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedDecorKey) return;
+      nudgeSelectedDecorRot(5);
+      playTick(600, 0.04);
     });
   }
   if (decorFlipBtn) {
