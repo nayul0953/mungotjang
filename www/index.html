@@ -914,12 +914,9 @@ body {
 .walk-dog-wrap.fountain-front { z-index: 5; }
 .park-visitor.fountain-front { z-index: 5; }
 .fountain-fx { z-index: 6; }
-/* 열린 공원: 무대 안에서 펫 도트와 말풍선의 깊이를 따로 관리해요 —
-   말풍선은 기둥 오버레이(z4) 위(z7)에 떠서 가려지지 않고, 펫 도트만 앞(front, z5)/뒤(z3)로 갈려요 */
-.walk-stage.is-park .walk-dog-wrap { z-index: auto; }
-.walk-stage.is-park #walk-pet-sprite { z-index: 3; }
-.walk-stage.is-park .walk-dog-wrap.fountain-front #walk-pet-sprite { z-index: 5; }
-/* 내 말풍선은 무대(is-park)의 direct 자식이라 기둥 오버레이(4)와 물보라(6) 위(z7)에 떠요 */
+/* 열린 공원 깊이: .walk-dog-wrap 은 transform(translateX(-50%)) 때문에 자체 stacking context 라서
+   펫 전체(.walk-dog-wrap.fountain-front)의 z-index 로 앞(5)/뒤(기본 3)를 정해요.
+   내 말풍선은 무대(is-park)의 direct 자식이라 기둥 오버레이(4)와 물보라(6) 위(z7)에 떠요 */
 .walk-stage.is-park .park-my-bubble { z-index: 7; }
 /* v14: 열린 공원 (온라인 산책) */
 .walk-mode-bar {
