@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>_seed (temporary v13 test state seeder)</title></head>
+<body>
+<p id="msg">seeding...</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  localStorage.clear();
+  var pet = q.get('pet') || 'bori';
+  localStorage.setItem('mungotjang_pet', pet);
+  localStorage.setItem('mungotjang_pet_locked', '1');
+  localStorage.setItem('mungotjang_coins', '250');
+  localStorage.setItem('mungotjang_xp', '400');
+  function item(id, pid, name, acc, fab, fabName, color, stripe, colorName) {
+    var it = {
+      id: id, patternId: pid, patternName: name,
+      fabricId: fab, fabricName: fabName, fabricColor: color, fabricStripe: stripe, fabricColorName: colorName || '',
+      threadColor: '#c84f58', cutScore: acc, sewScore: acc, accuracy: acc,
+      stitchCount: Math.round(acc * 1.2), createdAt: Date.now() - acc
+    };
+    localStorage.setItem('mungotjang_item_' + id, JSON.stringify(it));
+  }
+  item('qOv', 'overalls', '멜빵바지', 35, 'denim', '데님 블루', '#6f8fb0', '#567594', '');
+  item('qVest', 'vest', '체크 조끼', 28, 'yellow_check', '노랑 체크', '#f7e59d', '#ebd06b', '레몬');
+  item('qRain', 'raincoat', '후드 비옷', 45, 'mint_check', '민트 체크', '#cfe8e1', '#a3d3c6', '');
+  item('qPad', 'padding', '패딩 점퍼', 52, 'plain_fleece', '무지 기모', '#f2ded0', '#dfc2ac', '');
+  item('gScarf', 'scarf', '목도리', 96, 'pink_stripe', '분홍 스트라이프', '#f8d5d9', '#eba8b1', '');
+  localStorage.setItem('mungotjang_wearing', 'qOv');
+  location.replace('index.html?seed=1');
+})();
+</script>
+</body>
+</html>
