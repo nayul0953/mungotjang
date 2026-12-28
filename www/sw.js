@@ -8,7 +8,7 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v14';
+const CACHE_VERSION = 'v15';
 const CACHE_NAME = 'mungotjang-' + CACHE_VERSION;
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
@@ -84,6 +84,9 @@ const PRECACHE_URLS = [
   './kkami-wear-scarf.png',
   './kkami-wear-vest.png',
   './park-bg.png',
+  './park-open-dawn.png',
+  './park-open-day.png',
+  './park-open-night.png',
   './pet-bori.png',
   './pet-cheese.png',
   './pet-dubu.png',
@@ -131,11 +134,12 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(request.url); } catch (e) { return; }
 
-  // Firebase / Firestore / Google API 요청(firebase, firestore, googleapis.com, gstatic.com)은
-  // 서비스워커 캐시를 거치지 않고 네트워크로 바로 보내요! (실시간 연결이 끊기지 않게)
+  // Firebase Auth(identitytoolkit.googleapis.com · securetoken.googleapis.com) / Firestore /
+  // Google API 요청(firebase, firestore, googleapis.com, gstatic.com)은 서비스워커 캐시를
+  // 거치지 않고 항상 네트워크로만 보내요! (로그인 토큰·실시간 연결은 절대 캐시하지 않아요)
   const hostAndPath = url.hostname + url.pathname;
-  if (/firebase|firestore|googleapis\.com|gstatic\.com/i.test(hostAndPath) ||
-      /firebase|firestore|googleapis\.com|gstatic\.com/i.test(request.url || '')) {
+  const NETWORK_ONLY_RE = /identitytoolkit\.googleapis\.com|securetoken\.googleapis\.com|firebase|firestore|googleapis\.com|gstatic\.com/i;
+  if (NETWORK_ONLY_RE.test(hostAndPath) || NETWORK_ONLY_RE.test(request.url || '')) {
     return;   // respondWith를 하지 않아 브라우저가 네트워크로 직접 요청해요
   }
 

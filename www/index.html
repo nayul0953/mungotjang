@@ -735,6 +735,62 @@ body {
   z-index: 3;
 }
 
+/* v15: 열린 공원 — 넓고 높은 잔디 광장 전용 무대 (시간대별 배경 자동 전환) */
+.walk-stage.is-park {
+  height: 360px;
+  margin-left: -12px;
+  margin-right: -12px;
+  border-color: #5f7d55;
+  background-color: #f3d9a8;
+  background-image: url('park-open-day.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 20px;
+}
+@media (min-width: 768px) {
+  .walk-stage.is-park {
+    margin-left: -24px;
+    margin-right: -24px;
+  }
+}
+/* 혼자 산책 무대(350px)와 확실히 다른 넓은 잔디 광장 — 새벽/낮/밤 배경 */
+.walk-stage.is-park.park-dawn { background-image: url('park-open-dawn.png'); background-color: #b9a6cf; }
+.walk-stage.is-park.park-day { background-image: url('park-open-day.png'); background-color: #f3d9a8; }
+.walk-stage.is-park.park-night { background-image: url('park-open-night.png'); background-color: #1e2747; }
+.walk-stage.is-park .walk-sun,
+.walk-stage.is-park .walk-path { display: none; }
+.park-tod-badge {
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.92);
+  border: 1.5px solid rgba(107, 78, 55, 0.55);
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.walk-stage.is-park .park-tod-badge { display: inline-flex; }
+.walk-stage.is-park.park-night .park-tod-badge {
+  background: rgba(36, 44, 78, 0.88);
+  border-color: rgba(214, 224, 255, 0.55);
+  color: #edf1ff;
+}
+.walk-stage.is-park .walk-outfit-badge {
+  background: rgba(255, 250, 242, 0.94);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
 /* v14: 열린 공원 (온라인 산책) */
 .walk-mode-bar {
   display: flex;
@@ -1962,6 +2018,203 @@ body {
   -webkit-user-select: text;
 }
 
+/* ===== v15: 이메일 계정 연동 · 클라우드 저장 ===== */
+.account-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.account-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.account-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.account-status-pill {
+  font-family: 'Jua', sans-serif;
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1.5px solid #cdbfae;
+  background: #f1e9dc;
+  color: #7c6857;
+  white-space: nowrap;
+}
+.account-status-pill.on {
+  background: #dcefe6;
+  border-color: #9cc7b4;
+  color: #2f5e54;
+}
+.account-status-pill.on::before { content: '● '; font-size: 9px; color: #4fa383; }
+.account-chevron {
+  font-size: 12px;
+  color: var(--ink-muted);
+  width: 12px;
+  text-align: center;
+}
+.account-card.collapsed .account-body { display: none; }
+.account-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 14px 14px;
+  min-width: 0;
+}
+.account-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.account-intro {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #fff6ea;
+  border: 1.5px dashed #e6c9a8;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b4b2a;
+  word-break: keep-all;
+}
+.account-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.account-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+.account-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #e2d1b9;
+  background: #fff;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.account-input:focus { border-color: var(--coral); }
+.account-input::placeholder { color: #c4ad95; font-size: 13px; }
+.account-btn-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.account-btn-row .mini-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  font-size: 14px;
+}
+.account-link {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  padding: 5px 8px;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: 12px;
+  color: #8a5a44;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.account-link:disabled { opacity: 0.55; }
+.account-me-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fffaf2;
+  border: 1.5px solid #eadcc8;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+.account-me-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.account-email {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.account-sync-status {
+  font-size: 12px;
+  color: #3f7d6e;
+  text-align: center;
+  min-height: 16px;
+}
+.account-sync-status.saving { color: var(--ink-muted); }
+.account-logout {
+  width: 100%;
+  min-height: 40px;
+  color: #9a5a60;
+  border-color: #e6c3c7;
+  background: #fff7f7;
+}
+.cloud-compare-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+.cloud-compare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fffaf2;
+  border: 1.5px solid #eadcc8;
+  border-radius: 14px;
+  padding: 9px 12px;
+}
+.cloud-compare-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cloud-compare-value {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
 /* ===== 친구 집 놀러가기 모달 ===== */
 .friend-visit-overlay {
   z-index: 1300;
@@ -2713,6 +2966,7 @@ body {
       <div class="walk-stage" id="walk-stage">
         <div class="walk-sun"></div>
         <div class="walk-path"></div>
+        <div class="park-tod-badge" id="park-tod-badge">☀️ 낮</div>
         <div class="park-visitors" id="park-visitors"></div>
         <div class="walk-dog-wrap" id="walk-pet-mover">
           <div class="room-pet-inner pet-avatar walking" id="walk-pet-sprite"></div>
@@ -2732,6 +2986,46 @@ body {
     <section id="screen-friends" class="screen">
       <h1 class="title">친구</h1>
       <p class="subtitle">친구 코드를 주고받으면 서로의 집에 놀러 가고 방명록을 남길 수 있어요</p>
+
+      <!-- v15: 이메일 계정 연동 · 클라우드 저장 (접기/펴기 가능한 카드) -->
+      <div class="friend-card account-card" id="account-card">
+        <button type="button" class="account-head" id="btn-account-toggle" aria-expanded="true" aria-controls="account-body">
+          <span class="friend-sec-label">🔐 계정 연동 · 클라우드 저장</span>
+          <span class="account-head-right">
+            <span id="account-head-status" class="account-status-pill">로그아웃됨</span>
+            <span class="account-chevron" id="account-chevron">▾</span>
+          </span>
+        </button>
+        <div class="account-body" id="account-body">
+          <div class="account-panel" id="account-signed-out">
+            <p class="account-intro">이메일로 로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫·단추·레벨·옷장·가구·친구가 그대로 유지돼요!</p>
+            <div class="account-fields">
+              <label class="account-field-label" for="account-email-input">이메일</label>
+              <input type="email" id="account-email-input" class="account-input" placeholder="example@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"/>
+              <label class="account-field-label" for="account-password-input">비밀번호 (6자 이상)</label>
+              <input type="password" id="account-password-input" class="account-input" placeholder="6자 이상" autocomplete="current-password" maxlength="64"/>
+            </div>
+            <div class="account-btn-row">
+              <button type="button" id="btn-account-login" class="mini-btn coral">로그인</button>
+              <button type="button" id="btn-account-signup" class="mini-btn">회원가입</button>
+            </div>
+            <button type="button" id="btn-account-reset" class="account-link">비밀번호 재설정 메일 보내기</button>
+          </div>
+          <div class="account-panel" id="account-signed-in" style="display:none;">
+            <div class="account-me-row">
+              <span class="account-me-label">로그인한 이메일</span>
+              <strong class="account-email" id="account-email">-</strong>
+            </div>
+            <div class="account-sync-status" id="account-sync-status">아직 저장 전</div>
+            <div class="account-btn-row">
+              <button type="button" id="btn-account-save" class="mini-btn coral">지금 저장</button>
+              <button type="button" id="btn-account-load" class="mini-btn">서버에서 불러오기</button>
+            </div>
+            <button type="button" id="btn-account-logout" class="mini-btn account-logout">로그아웃</button>
+          </div>
+          <div id="account-note" class="friend-note"></div>
+        </div>
+      </div>
 
       <div class="friend-card my-house-card">
         <div class="my-house-head">
@@ -2833,6 +3127,29 @@ body {
   </div>
 </div>
 
+<!-- v15: 클라우드 기록 불러오기 / 현재 기기로 덮어쓰기 선택 -->
+<div class="result-overlay" id="cloud-conflict-overlay" style="z-index:1320;">
+  <div class="result-card" id="cloud-conflict-card" style="max-width:336px;width:90%;border-color:#d8b796;background:#fffaf2;">
+    <h3 class="result-title" style="margin-bottom:4px;font-size:22px;">서버에 저장된 기록이 있어요</h3>
+    <p style="font-size:12px;color:#8a7260;margin:0 0 10px;line-height:1.45;">어느 쪽을 이 기기에 쓸까요?</p>
+    <div class="cloud-compare-box">
+      <div class="cloud-compare-row">
+        <span class="cloud-compare-label">☁️ 서버</span>
+        <strong class="cloud-compare-value" id="cloud-conflict-server">-</strong>
+      </div>
+      <div class="cloud-compare-row">
+        <span class="cloud-compare-label">📱 현재 기기</span>
+        <strong class="cloud-compare-value" id="cloud-conflict-local">-</strong>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn-primary" id="btn-cloud-conflict-load">서버 데이터 불러오기</button>
+      <button type="button" class="btn-secondary" id="btn-cloud-conflict-overwrite">현재 기기 데이터로 덮어쓰기</button>
+    </div>
+    <div class="friend-note" id="cloud-conflict-note" style="margin-top:8px;"></div>
+  </div>
+</div>
+
 <!-- 친구 집 놀러가기 -->
 <div class="result-overlay friend-visit-overlay" id="friend-visit-overlay">
   <div class="friend-visit-card">
@@ -2911,8 +3228,9 @@ body {
   </div>
 </nav>
 
-<!-- Firebase compat SDK (Firestore 실시간 친구·방명록용) -->
+<!-- Firebase compat SDK (인증 계정 연동 + Firestore 실시간 친구·방명록용) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
@@ -3037,7 +3355,7 @@ body {
   }
   function addCoins(n) {
     const next = Math.max(0, getCoins() + n);
-    localStorage.setItem(COINS_KEY, String(next));
+    setLS(COINS_KEY, String(next));
     const el = document.getElementById('room-coins');
     if (el) el.textContent = `단추 ${next}`;
     return next;
@@ -3046,7 +3364,7 @@ body {
     return parseInt(localStorage.getItem(SNACK_KEY) || '0', 10) || 0;
   }
   function setSnacks(n) {
-    localStorage.setItem(SNACK_KEY, String(Math.max(0, n)));
+    setLS(SNACK_KEY, String(Math.max(0, n)));
   }
   function getCustomPatterns() {
     try { return JSON.parse(localStorage.getItem(CUSTOM_PATTERNS_KEY) || '[]'); }
@@ -3064,7 +3382,7 @@ body {
     }
   }
   function saveDecorState(st) {
-    localStorage.setItem(DECOR_KEY, JSON.stringify(st));
+    setLS(DECOR_KEY, JSON.stringify(st));
     applyRoomDecor();
     scheduleHouseSync();
   }
@@ -3074,7 +3392,7 @@ body {
     catch (e) { return {}; }
   }
   function saveDecorPos(pos) {
-    localStorage.setItem(DECOR_POS_KEY, JSON.stringify(pos));
+    setLS(DECOR_POS_KEY, JSON.stringify(pos));
     scheduleHouseSync();
   }
 
@@ -3364,7 +3682,7 @@ body {
     }
   }
   function saveBoutiqueEq(eq) {
-    localStorage.setItem(BOUTIQUE_EQ_KEY, JSON.stringify(eq));
+    setLS(BOUTIQUE_EQ_KEY, JSON.stringify(eq));
     scheduleHouseSync();
   }
 
@@ -3554,19 +3872,19 @@ body {
     SHOP_BOUTIQUE.forEach(it => {
       if (it.unlockLevel <= level && !owned.includes(it.id)) { owned.push(it.id); added.push(it.id); }
     });
-    if (added.length) localStorage.setItem(BOUTIQUE_OWNED_KEY, JSON.stringify(owned));
+    if (added.length) setLS(BOUTIQUE_OWNED_KEY, JSON.stringify(owned));
     const prev = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
-    if (level > prev) localStorage.setItem(LEVEL_GRANTED_KEY, String(level));
+    if (level > prev) setLS(LEVEL_GRANTED_KEY, String(level));
     return added;
   }
   // 앱을 열 때: XP 키가 없으면 0으로, 이번 레벨까지 열려야 할 도안이 아직 없으면 자동 지급(기존 사용자 마이그레이션 포함)
   function ensureLevelState() {
-    if (localStorage.getItem(XP_KEY) === null) localStorage.setItem(XP_KEY, '0');
+    if (localStorage.getItem(XP_KEY) === null) setLS(XP_KEY, '0');
     const lv = getLevel();
     const granted = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
     if (granted < lv || localStorage.getItem(LEVEL_GRANTED_KEY) === null) {
       grantPatternsUpToLevel(lv);
-      localStorage.setItem(LEVEL_GRANTED_KEY, String(Math.max(granted, lv)));
+      setLS(LEVEL_GRANTED_KEY, String(Math.max(granted, lv)));
     }
     refreshLevelUI();
   }
@@ -3575,7 +3893,7 @@ body {
     const before = getXp();
     const lvBefore = levelFromXp(before);
     const after = before + g;
-    localStorage.setItem(XP_KEY, String(after));
+    setLS(XP_KEY, String(after));
     const lvAfter = levelFromXp(after);
     let opened = [];
     const granted = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
@@ -4297,7 +4615,7 @@ body {
       btn.innerHTML = `${renderPixelPetSVG(p, null, 44, 'sit', null, null, true)}<span>${p.name}</span>`;
       btn.addEventListener('click', () => {
         currentPetId = p.id;
-        localStorage.setItem(PET_KEY, p.id);
+        setLS(PET_KEY, p.id);
         playTick(540, 0.06);
         renderPetPicker();
         refreshSummaryViews();
@@ -4340,11 +4658,11 @@ body {
     if (nameInput) nameInput.addEventListener('input', updateConfirmLabel);
     confirmBtn.addEventListener('click', () => {
       currentPetId = picked;
-      localStorage.setItem(PET_KEY, picked);
-      localStorage.setItem(PET_LOCKED_KEY, '1');
+      setLS(PET_KEY, picked);
+      setLS(PET_LOCKED_KEY, '1');
       const typed = (nameInput && nameInput.value || '').trim().slice(0, 10);
-      if (typed) localStorage.setItem(PET_NAME_KEY, typed);
-      else localStorage.removeItem(PET_NAME_KEY);
+      if (typed) setLS(PET_NAME_KEY, typed);
+      else removeLS(PET_NAME_KEY);
       playTick(680, 0.09);
       setTimeout(() => playTick(880, 0.09), 80);
       ov.classList.remove('show');
@@ -4371,8 +4689,8 @@ body {
     const close = () => ov.classList.remove('show');
     const save = () => {
       const val = input.value.trim().slice(0, 10);
-      if (val) localStorage.setItem(PET_NAME_KEY, val);
-      else localStorage.removeItem(PET_NAME_KEY);
+      if (val) setLS(PET_NAME_KEY, val);
+      else removeLS(PET_NAME_KEY);
       playTick(700, 0.08);
       close();
       refreshSummaryViews();
@@ -4594,9 +4912,9 @@ body {
   }
   function performDelete() {
     if (!pendingDeleteItem) return;
-    localStorage.removeItem(ITEM_PREFIX + pendingDeleteItem.id);
+    removeLS(ITEM_PREFIX + pendingDeleteItem.id);
     if (getWearingId() === pendingDeleteItem.id) {
-      localStorage.removeItem(WEARING_KEY);
+      removeLS(WEARING_KEY);
     }
     if (pendingDeleteItem.boutiqueId) clearBoutiqueEqForItem(pendingDeleteItem);
     pendingDeleteItem = null;
@@ -4606,7 +4924,7 @@ body {
   }
 
   function saveOutfit(item) {
-    localStorage.setItem(ITEM_PREFIX + item.id, JSON.stringify(item));
+    setLS(ITEM_PREFIX + item.id, JSON.stringify(item));
   }
 
   function getWearingId() {
@@ -4636,14 +4954,14 @@ body {
     const curEqReg = getBoutiqueEq();
     if (curEqReg[slot]) { applyBoutiqueEquip(curEqReg, getPet().id, slot, ''); saveBoutiqueEq(curEqReg); }
     if (slot === 'hat') {
-      if (getWearingHatId() === item.id) localStorage.removeItem(WEARING_HAT_KEY);
-      else localStorage.setItem(WEARING_HAT_KEY, item.id);
+      if (getWearingHatId() === item.id) removeLS(WEARING_HAT_KEY);
+      else setLS(WEARING_HAT_KEY, item.id);
     } else if (slot === 'neck') {
-      if (getWearingAccId() === item.id) localStorage.removeItem(WEARING_ACC_KEY);
-      else localStorage.setItem(WEARING_ACC_KEY, item.id);
+      if (getWearingAccId() === item.id) removeLS(WEARING_ACC_KEY);
+      else setLS(WEARING_ACC_KEY, item.id);
     } else {
-      if (getWearingId() === item.id) localStorage.removeItem(WEARING_KEY);
-      else localStorage.setItem(WEARING_KEY, item.id);
+      if (getWearingId() === item.id) removeLS(WEARING_KEY);
+      else setLS(WEARING_KEY, item.id);
     }
     refreshSummaryViews();
   }
@@ -4661,9 +4979,9 @@ body {
     const slot = getItemSlot(item);
     const curEqReg2 = getBoutiqueEq();
     if (curEqReg2[slot]) { applyBoutiqueEquip(curEqReg2, getPet().id, slot, ''); saveBoutiqueEq(curEqReg2); }
-    if (slot === 'hat') localStorage.setItem(WEARING_HAT_KEY, item.id);
-    else if (slot === 'neck') localStorage.setItem(WEARING_ACC_KEY, item.id);
-    else localStorage.setItem(WEARING_KEY, item.id);
+    if (slot === 'hat') setLS(WEARING_HAT_KEY, item.id);
+    else if (slot === 'neck') setLS(WEARING_ACC_KEY, item.id);
+    else setLS(WEARING_KEY, item.id);
     refreshSummaryViews();
   }
 
@@ -4671,7 +4989,7 @@ body {
     const item = loadCloset().find(x => x.id === id);
     if (item) equipItemBySlot(item);
     else {
-      localStorage.setItem(WEARING_KEY, id);
+      setLS(WEARING_KEY, id);
       refreshSummaryViews();
     }
   }
@@ -4812,10 +5130,10 @@ body {
           playTick(520, 0.08);
         });
         card.querySelector('.sell-btn').addEventListener('click', () => {
-          localStorage.removeItem(ITEM_PREFIX + item.id);
-          if (getWearingId() === item.id) localStorage.removeItem(WEARING_KEY);
-          if (getWearingAccId() === item.id) localStorage.removeItem(WEARING_ACC_KEY);
-          if (getWearingHatId() === item.id) localStorage.removeItem(WEARING_HAT_KEY);
+          removeLS(ITEM_PREFIX + item.id);
+          if (getWearingId() === item.id) removeLS(WEARING_KEY);
+          if (getWearingAccId() === item.id) removeLS(WEARING_ACC_KEY);
+          if (getWearingHatId() === item.id) removeLS(WEARING_HAT_KEY);
           if (item.boutiqueId) clearBoutiqueEqForItem(item);
           if (previewItem && previewItem.id === item.id) closeClosetPreview();
           addCoins(sellPrice);
@@ -5079,7 +5397,7 @@ body {
           }
           if (resetTimer) clearTimeout(resetTimer);
           const next = getCustomPatterns().filter(x => x.id !== p.id);
-          localStorage.setItem(CUSTOM_PATTERNS_KEY, JSON.stringify(next));
+          setLS(CUSTOM_PATTERNS_KEY, JSON.stringify(next));
           playTick(320, 0.08);
           renderPatternGrid();
         });
@@ -5433,7 +5751,7 @@ body {
         addCoins(-f.price);
         const next = getUnlockedFabrics();
         if (!next.includes(f.id)) next.push(f.id);
-        localStorage.setItem(UNLOCKED_FABRICS_KEY, JSON.stringify(next));
+        setLS(UNLOCKED_FABRICS_KEY, JSON.stringify(next));
         playTick(680, 0.08);
         setTimeout(() => playTick(880, 0.08), 90);
         renderShop();
@@ -5544,7 +5862,7 @@ body {
           addCoins(-it.price);
           const nextOwned = getBoutiqueOwned();
           if (!nextOwned.includes(it.id)) nextOwned.push(it.id);
-          localStorage.setItem(BOUTIQUE_OWNED_KEY, JSON.stringify(nextOwned));
+          setLS(BOUTIQUE_OWNED_KEY, JSON.stringify(nextOwned));
           playTick(700, 0.08);
           setTimeout(() => playTick(880, 0.08), 80);
           refreshSummaryViews();
@@ -6825,7 +7143,7 @@ body {
     return (isNaN(n) || n < 0) ? 0 : n;
   }
   function setRipperExtra(n) {
-    localStorage.setItem(RIPPER_EXTRA_KEY, String(Math.max(0, Math.round(Number(n) || 0))));
+    setLS(RIPPER_EXTRA_KEY, String(Math.max(0, Math.round(Number(n) || 0))));
     updateRipperUI();
   }
   function updateRipperUI() {
@@ -7003,7 +7321,8 @@ body {
     'boutique-sheet-bori.png', 'boutique-sheet-kkami.png', 'boutique-sheet-dubu.png', 'boutique-sheet-cheese.png',
     'sniff-sheet-bori.png', 'sniff-sheet-kkami.png', 'sniff-sheet-dubu.png', 'sniff-sheet-cheese.png',
     'rug-pink.png', 'rug-mint.png', 'decor-frame.png',
-    'sofa-mustard.png', 'sofa-navy.png', 'decor-plant.png', 'decor-lamp.png'
+    'sofa-mustard.png', 'sofa-navy.png', 'decor-plant.png', 'decor-lamp.png',
+    'park-open-dawn.png', 'park-open-day.png', 'park-open-night.png'
   ].forEach(src => { const img = new Image(); img.src = src; });
 
   let walkSniffTimer = null;
@@ -7016,7 +7335,12 @@ body {
     const relX = ((e.clientX - rect.left) / rect.width) * 100;
     const relYFromBottom = rect.height - (e.clientY - rect.top);
     const targetX = Math.max(12, Math.min(88, relX));
-    const targetBottom = Math.max(46, Math.min(138, relYFromBottom - 10));
+    // v15: 열린 공원(넓은 잔디 무대)에서는 탭한 시각 위치 그대로(26..185px)로 걷고,
+    //      공원 문서에는 parkCurrentXY 가 y(46..138)로 되돌려 저장해요. 혼자 산책은 기존 그대로.
+    const tapBottom = relYFromBottom - 10;
+    const targetBottom = (parkMode === 'park')
+      ? Math.max(PARK_LAWN_MIN_PX, Math.min(PARK_LAWN_MAX_PX, tapBottom))
+      : Math.max(46, Math.min(138, tapBottom));
 
     const mover = document.getElementById('walk-pet-mover');
     const inner = document.getElementById('walk-pet-sprite');
@@ -7095,7 +7419,7 @@ body {
   if (speedSlider) {
     speedSlider.addEventListener('input', () => {
       pedalSpeedVal = parseFloat(speedSlider.value);
-      localStorage.setItem(SPEED_VAL_KEY, String(pedalSpeedVal));
+      setLS(SPEED_VAL_KEY, String(pedalSpeedVal));
       syncSpeedButtons();
     });
   }
@@ -7103,8 +7427,8 @@ body {
     btn.addEventListener('click', () => {
       pedalSpeed = btn.dataset.speed;
       pedalSpeedVal = parseFloat(btn.dataset.val || SPEEDS[pedalSpeed] || 4.6);
-      localStorage.setItem(SPEED_KEY, pedalSpeed);
-      localStorage.setItem(SPEED_VAL_KEY, String(pedalSpeedVal));
+      setLS(SPEED_KEY, pedalSpeed);
+      setLS(SPEED_VAL_KEY, String(pedalSpeedVal));
       syncSpeedButtons();
       playTick(pedalSpeed === 'fast' ? 680 : (pedalSpeed === 'slow' || pedalSpeed === 'vslow') ? 320 : 480, 0.06);
     });
@@ -7359,7 +7683,7 @@ body {
       vertices: verts,
       previewSvg
     });
-    localStorage.setItem(CUSTOM_PATTERNS_KEY, JSON.stringify(customList));
+    setLS(CUSTOM_PATTERNS_KEY, JSON.stringify(customList));
     document.getElementById('custom-pattern-name').value = '';
     renderPatternGrid();
     playTick(620, 0.09);
@@ -7621,8 +7945,8 @@ body {
   function saveHouseName(name) {
     const clean = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 14);
     try {
-      if (clean) localStorage.setItem(HOUSE_NAME_KEY, clean);
-      else localStorage.removeItem(HOUSE_NAME_KEY);
+      if (clean) setLS(HOUSE_NAME_KEY, clean);
+      else removeLS(HOUSE_NAME_KEY);
     } catch (e) {}
     return clean;
   }
@@ -7646,6 +7970,7 @@ body {
     measurementId: 'G-M8Z64RJN4E'
   };
   let fbDb = null;
+  let fbAuth = null;
   let fbReady = false;
   let myFriendCode = '';
   let houseSyncTimer = null;
@@ -7678,7 +8003,7 @@ body {
     try { saved = String(localStorage.getItem(FRIEND_CODE_KEY) || '').trim().toUpperCase(); } catch (e) { saved = ''; }
     if (!FRIEND_CODE_RE.test(saved)) {
       saved = generateFriendCode();
-      try { localStorage.setItem(FRIEND_CODE_KEY, saved); } catch (e) {}
+      try { setLS(FRIEND_CODE_KEY, saved); } catch (e) {}
     }
     myFriendCode = saved;
     return myFriendCode;
@@ -7690,6 +8015,7 @@ body {
       if (typeof firebase === 'undefined' || !firebase.initializeApp || !firebase.firestore) return false;
       if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       fbDb = firebase.firestore();
+      try { fbAuth = (typeof firebase.auth === 'function') ? firebase.auth() : null; } catch (e) { fbAuth = null; }
       fbReady = true;
       return true;
     } catch (e) {
@@ -7780,7 +8106,7 @@ body {
     } catch (e) { return []; }
   }
   function saveFriends(list) {
-    try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(list)); } catch (e) {}
+    try { setLS(FRIENDS_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
   function buildHousePayload() {
@@ -8168,6 +8494,7 @@ body {
     renderFriendList();
     attachMyGuestbook();
     refreshFriendsInfo();
+    renderAccountUI();
   }
 
   function leaveFriendsScreen() {
@@ -8584,6 +8911,51 @@ body {
     return Math.round(Math.max(46, Math.min(138, n)) * 10) / 10;
   }
 
+  /* v15: 열린 공원 전용 넓은 잔디 무대
+     - Firestore park/{code} 의 x(12..88) · y(46..138) 스키마는 그대로예요 (보안 규칙 100% 호환!).
+     - 화면에서는 무대가 넓어졌으니 y 를 시각적 bottom(26..185px)으로 매핑해서 보여 주고,
+       탭한 위치는 반대로 y(46..138)로 되돌려 저장해요. */
+  const PARK_SCHEMA_Y_MIN = 46;
+  const PARK_SCHEMA_Y_MAX = 138;
+  const PARK_LAWN_MIN_PX = 26;
+  const PARK_LAWN_MAX_PX = 185;
+  function parkDocYToBottomPx(docY) {
+    const y = parkClampY(docY);
+    const px = PARK_LAWN_MIN_PX + ((y - PARK_SCHEMA_Y_MIN) / (PARK_SCHEMA_Y_MAX - PARK_SCHEMA_Y_MIN)) * (PARK_LAWN_MAX_PX - PARK_LAWN_MIN_PX);
+    return Math.round(px * 10) / 10;
+  }
+  function parkBottomPxToDocY(px) {
+    const n = Number(px);
+    if (!isFinite(n)) return 58;
+    const docY = PARK_SCHEMA_Y_MIN + ((n - PARK_LAWN_MIN_PX) / (PARK_LAWN_MAX_PX - PARK_LAWN_MIN_PX)) * (PARK_SCHEMA_Y_MAX - PARK_SCHEMA_Y_MIN);
+    return parkClampY(docY);
+  }
+
+  // v15: 열린 공원 시간대 배경 — 새벽(04:00~07:59) / 낮(08:00~16:59) / 밤(17:00~03:59)
+  const PARK_TOD_IMAGES = { dawn: 'park-open-dawn.png', day: 'park-open-day.png', night: 'park-open-night.png' };
+  const PARK_TOD_BADGES = { dawn: '🌅 새벽', day: '☀️ 낮', night: '🌙 밤' };
+  let parkTod = 'day';
+  let parkTodTimer = null;
+  function parkTimeOfDay(hour) {
+    const h = (typeof hour === 'number' && isFinite(hour)) ? (((Math.floor(hour) % 24) + 24) % 24) : new Date().getHours();
+    if (h >= 4 && h < 8) return 'dawn';
+    if (h >= 8 && h < 17) return 'day';
+    return 'night';
+  }
+  function parkTodBadgeText(tod) { return PARK_TOD_BADGES[tod] || PARK_TOD_BADGES.day; }
+  function applyParkTimeOfDay(hour) {
+    const tod = parkTimeOfDay(hour);
+    parkTod = tod;
+    const stage = document.getElementById('walk-stage');
+    if (stage && stage.classList) {
+      stage.classList.remove('park-dawn', 'park-day', 'park-night');
+      if (stage.classList.contains('is-park')) stage.classList.add('park-' + tod);
+    }
+    const badge = document.getElementById('park-tod-badge');
+    if (badge) badge.textContent = parkTodBadgeText(tod);
+    return tod;
+  }
+
   // Firestore park/{code} 문서 — 순수 함수라 단위 테스트하기 쉬워요
   function buildParkPayload(input) {
     const src = (input && typeof input === 'object') ? input : {};
@@ -8663,7 +9035,8 @@ body {
       const lx = parseFloat(mover.style.left);
       const by = parseFloat(mover.style.bottom);
       if (isFinite(lx)) x = lx;
-      if (isFinite(by)) y = by;
+      // v15: 열린 공원 무대는 넓은 시각적 bottom(26..185px) → 저장용 y(46..138)로 되돌려요
+      if (isFinite(by)) y = (parkMode === 'park') ? parkBottomPxToDocY(by) : by;
     }
     return { x: parkClampX(x), y: parkClampY(y) };
   }
@@ -8693,10 +9066,25 @@ body {
 
   function parkSavePref(mode) {
     parkPref = mode === 'park' ? 'park' : 'solo';
-    try { localStorage.setItem(PARK_MODE_KEY, parkPref); } catch (e) {}
+    try { setLS(PARK_MODE_KEY, parkPref); } catch (e) {}
+  }
+
+  // 무대 모드가 바뀔 때 내 펫의 bottom 위치를 두 좌표계(혼자 산책 px ↔ 열린 공원 시각 px) 사이에서 바꿔요
+  function parkRemapMoverBottom(fromMode, toMode) {
+    if (fromMode === toMode) return;
+    const mover = document.getElementById('walk-pet-mover');
+    if (!mover || !mover.style) return;
+    const raw = parseFloat(mover.style.bottom);
+    const cur = isFinite(raw) ? raw : 58;   // 인라인 값이 없으면 CSS 기본값(58px = 혼자 산책 좌표)
+    if (fromMode !== 'park' && toMode === 'park') {
+      mover.style.bottom = parkDocYToBottomPx(cur) + 'px';
+    } else if (fromMode === 'park' && toMode !== 'park') {
+      mover.style.bottom = parkClampY(parkBottomPxToDocY(cur)) + 'px';
+    }
   }
 
   function parkSetModeUI(mode) {
+    const prevMode = parkMode;
     parkMode = mode === 'park' ? 'park' : 'solo';
     const soloBtn = document.getElementById('btn-walk-solo');
     const parkBtn = document.getElementById('btn-walk-park');
@@ -8710,6 +9098,14 @@ body {
     }
     const greet = document.getElementById('park-greetings');
     if (greet) greet.classList.toggle('show', parkMode === 'park');
+    // v15: 열린 공원이면 넓은 잔디 무대(is-park) + 지금 시각에 맞는 배경(새벽/낮/밤)
+    const stage = document.getElementById('walk-stage');
+    if (stage && stage.classList) {
+      stage.classList.toggle('is-park', parkMode === 'park');
+      if (parkMode === 'park') applyParkTimeOfDay();
+      else stage.classList.remove('park-dawn', 'park-day', 'park-night');
+    }
+    parkRemapMoverBottom(prevMode, parkMode);
     if (parkMode === 'solo') {
       const bubble = document.getElementById('walk-my-bubble');
       if (bubble) bubble.classList.remove('show');
@@ -8805,7 +9201,7 @@ body {
       el.appendChild(inner);
       el.appendChild(nameEl);
       el.style.left = v.x + '%';
-      el.style.bottom = v.y + 'px';
+      el.style.bottom = parkDocYToBottomPx(v.y) + 'px';   // v15: y(46..138) → 넓은 잔디 시각 px(26..185)
       el.addEventListener('click', (ev) => {
         if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
         const cur = parkVisitors.get(code);
@@ -8823,7 +9219,7 @@ body {
     }
     if (entry.el.style) {
       entry.el.style.left = v.x + '%';
-      entry.el.style.bottom = v.y + 'px';
+      entry.el.style.bottom = parkDocYToBottomPx(v.y) + 'px';   // v15: y(46..138) → 넓은 잔디 시각 px(26..185)
     }
     // 2) 코디·자세가 바뀌었을 때만 도트를 다시 그려요 (eqOverride → 내 착장과 분리!)
     const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
@@ -8910,6 +9306,7 @@ body {
     if (parkUnsub) { try { parkUnsub(); } catch (e) {} parkUnsub = null; }
     if (parkHeartbeatTimer) { clearInterval(parkHeartbeatTimer); parkHeartbeatTimer = null; }
     if (parkSweepTimer) { clearInterval(parkSweepTimer); parkSweepTimer = null; }
+    if (parkTodTimer) { clearInterval(parkTodTimer); parkTodTimer = null; }
     if (parkWriteTimer) { clearTimeout(parkWriteTimer); parkWriteTimer = null; }
     Array.from(parkVisitors.keys()).forEach(k => parkRemoveVisitor(k));
     if (parkMyBubbleTimer) { clearTimeout(parkMyBubbleTimer); parkMyBubbleTimer = null; }
@@ -8962,6 +9359,9 @@ body {
       parkWriteNow(parkPose);
     }, PARK_HEARTBEAT_MS);
     parkSweepTimer = setInterval(() => { if (parkJoined) parkSweepStale(); }, 10000);
+    // v15: 열린 공원에 있는 동안 1분마다 시간대 배경(새벽/낮/밤)을 조용히 다시 확인해요
+    if (parkTodTimer) { clearInterval(parkTodTimer); parkTodTimer = null; }
+    parkTodTimer = setInterval(() => { if (parkJoined) applyParkTimeOfDay(); }, 60000);
     if (!o.silent) showFriendToast('🌳 열린 공원에 들어왔어요!');
   }
 
@@ -9128,6 +9528,7 @@ body {
 
   function initOpenParkFeature() {
     parkSetModeUI('solo');
+    applyParkTimeOfDay();   // v15: 배지/시간대 텍스트를 시작할 때 현재 시각으로 맞춰 둬요 (혼자 산책에서는 CSS로 숨김)
     renderParkGreetingButtons();
     parkUpdateCountBadge(0);
     const soloBtn = document.getElementById('btn-walk-solo');
@@ -9160,6 +9561,621 @@ body {
     });
   }
 
+  /* ===== v15: 이메일 계정 연동 · 클라우드 저장 (Firebase Auth + Firestore users/{uid}) =====
+     - 이메일/비밀번호 로그인만 사용해요. 비밀번호는 localStorage·Firestore·로그 어디에도 저장하지 않아요.
+     - 이 기기의 mungotjang_* 게임 데이터를 전부 모아 users/{uid}.data 맵에 저장하고,
+       다른 기기에서는 같은 기록을 불러와 이어서 할 수 있어요.
+     - 서버에 이미 저장된 기록이 있으면 덮어쓰기 사고를 막기 위해 비교 카드로 먼저 물어봐요.
+     - 로그인 중에는 게임 데이터가 바뀌면 4초 뒤 자동 저장(디바운스)하고, 앱을 숨기거나 닫을 때 바로 저장해요. */
+  const CLOUD_USERS_COLLECTION = 'users';
+  const CLOUD_SCHEMA_VERSION = 1;
+  const CLOUD_AUTOSAVE_DEBOUNCE_MS = 4000;
+  const CLOUD_MIN_WRITE_GAP_MS = 5000;
+  const CLOUD_META_KEY = 'mungotjang_cloud_meta';
+  let cloudUser = null;
+  let cloudAutoSaveTimer = null;
+  let cloudApplying = false;
+  let cloudPendingConflict = null;
+  let cloudLastUploadSig = '';
+  let cloudLastUploadAt = 0;
+  let cloudBusy = false;
+  let cloudAuthAction = null;
+  let cloudHadUser = false;
+  let cloudMeta = { email: '', lastSyncAt: 0, pendingConflictUid: '' };
+  var accountExpanded = true;
+
+  function isCloudSyncKey(k) {
+    if (typeof k !== 'string') return false;
+    if (k.indexOf('mungotjang_') !== 0) return false;
+    if (k === 'mungotjang_walk_mode') return false;          // 산책 모드 기억은 기기별 UI 설정이라 제외
+    if (k.indexOf('mungotjang_cloud_') === 0) return false;  // 클라우드 동기화 자체의 메모는 제외
+    if (/password|passwd|secret/i.test(k)) return false;     // 방어: 비밀번호 같은 키는 절대 올리지 않아요
+    return true;
+  }
+
+  // 게임 데이터를 쓰는 곳은 모두 이 래퍼를 지나가요 → 로그인 중이면 자동 저장 예약
+  function setLS(k, v) {
+    let ok = false;
+    try { localStorage.setItem(k, v); ok = true; } catch (e) { ok = false; }
+    if (ok) noteLocalStateChanged(k);
+    return ok;
+  }
+  function removeLS(k) {
+    try { localStorage.removeItem(k); } catch (e) {}
+    noteLocalStateChanged(k);
+  }
+  function noteLocalStateChanged(k) {
+    if (cloudApplying) return;
+    if (!isCloudSyncKey(k)) return;
+    scheduleCloudAutoSave();
+  }
+
+  function loadCloudMeta() {
+    try {
+      const m = JSON.parse(localStorage.getItem(CLOUD_META_KEY) || '{}') || {};
+      cloudMeta = {
+        email: typeof m.email === 'string' ? m.email : '',
+        lastSyncAt: Number(m.lastSyncAt) || 0,
+        pendingConflictUid: typeof m.pendingConflictUid === 'string' ? m.pendingConflictUid : ''
+      };
+    } catch (e) { cloudMeta = { email: '', lastSyncAt: 0, pendingConflictUid: '' }; }
+    return cloudMeta;
+  }
+  function saveCloudMeta() {
+    try { localStorage.setItem(CLOUD_META_KEY, JSON.stringify(cloudMeta)); } catch (e) {}
+  }
+
+  // 이 기기의 mungotjang_* 게임 데이터 전부 (문자열 그대로). 비밀번호류 키는 절대 포함되지 않아요.
+  function collectCloudData() {
+    const data = {};
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (isCloudSyncKey(k)) keys.push(k);
+      }
+      keys.sort();
+      for (let j = 0; j < keys.length; j++) {
+        const v = localStorage.getItem(keys[j]);
+        if (typeof v === 'string') data[keys[j]] = v;
+      }
+    } catch (e) {}
+    return data;
+  }
+
+  // users/{uid} 문서 본문 — email(표시용) · data(게임 데이터 맵) · updatedAt(ms) · version: 1
+  function buildCloudPayload(email, now) {
+    const ts = (typeof now === 'number' && isFinite(now)) ? Math.floor(now) : Date.now();
+    return {
+      email: String(email || '').trim().slice(0, 200),
+      data: collectCloudData(),
+      updatedAt: ts,
+      version: CLOUD_SCHEMA_VERSION
+    };
+  }
+
+  function summarizeCloudData(data) {
+    const d = (data && typeof data === 'object') ? data : {};
+    const xpRaw = parseInt(d['mungotjang_xp'] || '0', 10);
+    const xp = (isNaN(xpRaw) || xpRaw < 0) ? 0 : xpRaw;
+    let clothes = 0;
+    Object.keys(d).forEach(k => { if (k.indexOf('mungotjang_item_') === 0) clothes++; });
+    const coinsRaw = parseInt(d['mungotjang_coins'] || '0', 10);
+    const coins = (isNaN(coinsRaw) || coinsRaw < 0) ? 0 : coinsRaw;
+    return { level: levelFromXp(xp), clothes: clothes, coins: coins };
+  }
+  function cloudSummaryText(data) {
+    const s = summarizeCloudData(data);
+    return 'Lv.' + s.level + ' · 옷 ' + s.clothes + '벌 · 단추 ' + s.coins;
+  }
+
+  // 아직 아무것도 안 한 새 기기인지 (첫 실행 펫 선택 전 · 옷 0벌 · XP/단추 0)
+  function isLocalStateEmpty() {
+    try {
+      if (localStorage.getItem('mungotjang_pet_locked') || localStorage.getItem('mungotjang_pet')) return false;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('mungotjang_item_') === 0) return false;
+      }
+      const xp = parseInt(localStorage.getItem('mungotjang_xp') || '0', 10) || 0;
+      if (xp > 0) return false;
+      const coins = parseInt(localStorage.getItem('mungotjang_coins') || '0', 10) || 0;
+      if (coins > 0) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // 서버 데이터를 이 기기에 그대로 적용해요 (서버에 없는 내 옛 게임 키는 지워요)
+  function applyCloudData(dataMap) {
+    const src = (dataMap && typeof dataMap === 'object') ? dataMap : {};
+    cloudApplying = true;
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (isCloudSyncKey(k) && !Object.prototype.hasOwnProperty.call(src, k)) toRemove.push(k);
+      }
+      toRemove.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      let count = 0;
+      Object.keys(src).forEach(k => {
+        if (!isCloudSyncKey(k)) return;
+        const v = src[k];
+        if (typeof v !== 'string') return;
+        try { localStorage.setItem(k, v); count++; } catch (e) {}
+      });
+      // 메모리에 캐시해 둔 값도 새 데이터로 다시 읽어요
+      myFriendCode = '';
+      currentPetId = localStorage.getItem(PET_KEY) || 'bori';
+      if (!PETS.some(p => p.id === currentPetId)) currentPetId = 'bori';
+      pedalSpeed = localStorage.getItem(SPEED_KEY) || 'normal';
+      pedalSpeedVal = parseFloat(localStorage.getItem(SPEED_VAL_KEY) || '');
+      if (isNaN(pedalSpeedVal) || pedalSpeedVal < 1.2 || pedalSpeedVal > 9.6) pedalSpeedVal = SPEEDS[pedalSpeed] || 4.6;
+      return count;
+    } finally {
+      cloudApplying = false;
+    }
+  }
+
+  function refreshAllAfterCloudRestore() {
+    try { refreshSummaryViews(); } catch (e) {}
+    try { renderPatternGrid(); } catch (e) {}
+    try { renderShop(); } catch (e) {}
+    try { applyRoomDecor(); } catch (e) {}
+    try { updateRipperUI(); } catch (e) {}
+    try { renderFriendList(); } catch (e) {}
+    try { renderParkGreetingButtons(); } catch (e) {}
+    try {
+      const codeEl = document.getElementById('my-friend-code');
+      if (codeEl) codeEl.textContent = getMyFriendCode();
+      const hnInput = document.getElementById('house-name-input');
+      if (hnInput) hnInput.value = getHouseName();
+    } catch (e) {}
+    renderAccountUI();
+  }
+
+  function authErrorMessage(err) {
+    const code = (err && err.code) ? String(err.code) : '';
+    if (code === 'auth/invalid-email') return '이메일 형식이 올바르지 않아요.';
+    if (code === 'auth/missing-password') return '비밀번호를 입력해 주세요.';
+    if (code === 'auth/weak-password') return '비밀번호는 6자 이상으로 정해 주세요.';
+    if (code === 'auth/email-already-in-use') return '이미 가입된 이메일이에요. 로그인을 눌러 주세요.';
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/invalid-login-credentials') return '이메일이나 비밀번호가 맞지 않아요.';
+    if (code === 'auth/user-not-found') return '가입된 적 없는 이메일이에요. 회원가입을 눌러 주세요.';
+    if (code === 'auth/too-many-requests') return '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    if (code === 'auth/network-request-failed') return '인터넷 연결이 불안정해요. 연결을 확인한 뒤 다시 시도해 주세요.';
+    if (code === 'auth/user-disabled') return '지금은 사용할 수 없는 계정이에요.';
+    if (code === 'auth/operation-not-allowed') return '지금은 이메일 로그인이 꺼져 있어요. 잠시 후 다시 시도해 주세요.';
+    if (code === 'auth/missing-email') return '이메일을 입력해 주세요.';
+    return friendlyError(err);
+  }
+
+  function formatCloudSyncStatus(ts) {
+    const n = Number(ts) || 0;
+    if (!(n > 0)) return '아직 저장 전';
+    const now = Date.now();
+    const diff = now - n;
+    if (diff >= 0 && diff < 60000) return '방금 저장됨';
+    const d = new Date(n);
+    const pad = x => (x < 10 ? '0' + x : '' + x);
+    const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const nd = new Date(now);
+    const sameDay = d.getFullYear() === nd.getFullYear() && d.getMonth() === nd.getMonth() && d.getDate() === nd.getDate();
+    if (sameDay) return hm + ' 저장됨';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm + ' 저장됨';
+  }
+
+  function setAccountNote(text, isErr) { setNoteText('account-note', text, isErr); }
+
+  function setAccountExpanded(open) {
+    accountExpanded = !!open;
+    const card = document.getElementById('account-card');
+    if (card) card.classList.toggle('collapsed', !accountExpanded);
+    const btn = document.getElementById('btn-account-toggle');
+    if (btn) btn.setAttribute('aria-expanded', accountExpanded ? 'true' : 'false');
+    const chev = document.getElementById('account-chevron');
+    if (chev) chev.textContent = accountExpanded ? '▾' : '▸';
+  }
+
+  function renderAccountUI() {
+    const signedIn = !!(cloudUser && cloudUser.uid);
+    const outBox = document.getElementById('account-signed-out');
+    const inBox = document.getElementById('account-signed-in');
+    if (outBox) outBox.style.display = signedIn ? 'none' : 'flex';
+    if (inBox) inBox.style.display = signedIn ? 'flex' : 'none';
+    const pill = document.getElementById('account-head-status');
+    if (pill) {
+      pill.textContent = signedIn ? '연동됨' : '로그아웃됨';
+      pill.classList.toggle('on', signedIn);
+    }
+    const emailEl = document.getElementById('account-email');
+    if (emailEl) emailEl.textContent = signedIn ? (cloudUser.email || '') : '';
+    const syncEl = document.getElementById('account-sync-status');
+    if (syncEl) {
+      if (!signedIn) syncEl.textContent = '';
+      else if (cloudBusy) syncEl.textContent = '저장하는 중...';
+      else syncEl.textContent = formatCloudSyncStatus(cloudMeta.lastSyncAt);
+      syncEl.classList.toggle('saving', !!cloudBusy);
+    }
+    setAccountExpanded(accountExpanded);
+  }
+
+  function setCloudAuthButtonsDisabled(disabled) {
+    ['btn-account-login', 'btn-account-signup', 'btn-account-reset'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = !!disabled;
+    });
+  }
+
+  function validateAccountForm(kind) {
+    const emailEl = document.getElementById('account-email-input');
+    const pwEl = document.getElementById('account-password-input');
+    const email = String(emailEl ? emailEl.value : '').trim();
+    const password = String(pwEl ? pwEl.value : '');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { ok: false, error: '이메일을 올바르게 입력해 주세요.' };
+    }
+    if (kind === 'reset') return { ok: true, email: email, password: password };
+    if (password.length < 6) return { ok: false, error: '비밀번호는 6자 이상으로 정해 주세요.' };
+    return { ok: true, email: email, password: password };
+  }
+
+  // 로그인 · 회원가입 · 비밀번호 재설정 메일 — 비밀번호는 Firebase 로만 보내고 어디에도 저장하지 않아요
+  function cloudAuthDo(kind) {
+    const v = validateAccountForm(kind);
+    if (!v.ok) { setAccountNote(v.error, true); return Promise.resolve(false); }
+    if (!initFirebase() || !fbAuth) {
+      updateConnBadge();
+      setAccountNote('오프라인 상태예요. 인터넷이 연결되면 로그인할 수 있어요.', true);
+      return Promise.resolve(false);
+    }
+    if (typeof playTick === 'function') playTick(640, 0.06);
+    setAccountNote(kind === 'signup' ? '새 계정을 만드는 중...' : (kind === 'reset' ? '재설정 메일을 보내는 중...' : '로그인하는 중...'), false);
+    setCloudAuthButtonsDisabled(true);
+    let p;
+    try {
+      if (kind === 'signup') { cloudAuthAction = 'signup'; p = fbAuth.createUserWithEmailAndPassword(v.email, v.password); }
+      else if (kind === 'reset') { p = fbAuth.sendPasswordResetEmail(v.email); }
+      else { cloudAuthAction = 'login'; p = fbAuth.signInWithEmailAndPassword(v.email, v.password); }
+    } catch (err) {
+      cloudAuthAction = null;
+      setCloudAuthButtonsDisabled(false);
+      setAccountNote(authErrorMessage(err), true);
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(p).then(() => {
+      setCloudAuthButtonsDisabled(false);
+      const pwEl = document.getElementById('account-password-input');
+      if (pwEl) pwEl.value = '';   // 비밀번호는 화면에서도 바로 지워요 (어디에도 저장하지 않아요)
+      if (kind === 'reset') {
+        setAccountNote('비밀번호 재설정 메일을 보냈어요! 메일함을 확인해 주세요.', false);
+        return true;
+      }
+      return true;
+    }).catch(err => {
+      if (cloudAuthAction === kind) cloudAuthAction = null;
+      setCloudAuthButtonsDisabled(false);
+      setAccountNote(authErrorMessage(err), true);
+      return false;
+    });
+  }
+
+  // 로그인 상태가 바뀔 때 (로그인 버튼 / 회원가입 버튼 / 앱 다시 열었을 때 세션 복원)
+  function onCloudAuthState(user) {
+    if (user && user.uid) {
+      cloudUser = user;
+      cloudHadUser = true;
+      const src = cloudAuthAction;
+      cloudAuthAction = null;
+      // 아직 고르지 않은 비교(충돌)가 있으면 그대로 두고, handleCloudSignedIn 이 다시 물어봐요 (토큰 갱신 등으로 같은 유저가 다시 와도 덮어쓰지 않게)
+      handleCloudSignedIn(user, src || 'restore');
+      return;
+    }
+    const wasSignedIn = cloudHadUser;
+    cloudUser = null;
+    cloudHadUser = false;
+    if (cloudAutoSaveTimer) { clearTimeout(cloudAutoSaveTimer); cloudAutoSaveTimer = null; }
+    if (cloudPendingConflict) closeCloudConflict();
+    if (cloudMeta.pendingConflictUid) { cloudMeta.pendingConflictUid = ''; saveCloudMeta(); }
+    cloudLastUploadSig = '';
+    renderAccountUI();
+    if (wasSignedIn) setAccountNote('로그아웃했어요. 이 기기의 기록은 그대로 남아 있어요.', false);
+  }
+
+  function handleCloudSignedIn(user, source) {
+    if (!user || !user.uid) return Promise.resolve(false);
+    cloudUser = user;
+    cloudLastUploadSig = '';
+    loadCloudMeta();
+    renderAccountUI();
+    const uid = String(user.uid);
+    const email = user.email || '';
+    if (!initFirebase() || !fbDb) {
+      setAccountNote('클라우드에 연결하지 못했어요. 인터넷을 확인한 뒤 다시 시도해 주세요.', true);
+      return Promise.resolve(false);
+    }
+    setAccountNote('클라우드 기록을 확인하는 중...', false);
+    let p;
+    try { p = fbDb.collection(CLOUD_USERS_COLLECTION).doc(uid).get(); }
+    catch (err) { setAccountNote(friendlyError(err), true); return Promise.resolve(false); }
+    return Promise.resolve(p).then(doc => {
+      if (!cloudUser || String(cloudUser.uid) !== uid) return false;  // 그새 로그아웃했으면 무시
+      const exists = !!(doc && doc.exists);
+      if (exists) {
+        const d = (doc.data && doc.data()) || {};
+        const serverData = (d.data && typeof d.data === 'object') ? d.data : {};
+        const hadPending = cloudMeta.pendingConflictUid === uid || !!(cloudPendingConflict && String(cloudPendingConflict.uid) === uid);
+        if (source === 'restore' && !hadPending && !isLocalStateEmpty()) {
+          // 같은 기기에서 다시 연 경우: 묻지 않고 자동 저장만 이어서 켜요
+          cloudLastUploadSig = JSON.stringify(collectCloudData());
+          if (!cloudMeta.lastSyncAt) {
+            cloudMeta.lastSyncAt = Number(d.updatedAt) || Date.now();
+            cloudMeta.email = email;
+            saveCloudMeta();
+          }
+          renderAccountUI();
+          setAccountNote('클라우드 저장이 켜져 있어요. 바뀐 내용은 잠시 뒤 자동으로 저장돼요.', false);
+          return true;
+        }
+        // 서버 기록이 있으면 비교 카드로 먼저 물어봐요 (새 기기가 서버 기록을 덮어쓰지 않게!)
+        openCloudConflict(serverData, source, Number(d.updatedAt) || 0, uid);
+        return false;
+      }
+      // 서버에 저장된 기록이 아직 없어요 → 지금 이 기기의 기록을 자동으로 올려요
+      cloudMeta.email = email;
+      if (cloudPendingConflict) closeCloudConflict();   // 이전 유저의 충돌 선택이 남아 있으면 정리
+      if (isLocalStateEmpty()) {
+        saveCloudMeta();
+        renderAccountUI();
+        setAccountNote('로그인했어요! 옷을 만들면 잠시 뒤 자동으로 클라우드에 저장돼요.', false);
+        return true;
+      }
+      setAccountNote('로그인했어요! 이 기기 기록을 클라우드에 저장하는 중...', false);
+      return saveCloudNow({ source: 'first', silent: true }).then(ok => {
+        if (ok) setAccountNote('로그인했어요! 이 기기의 기록을 클라우드에 안전하게 저장했어요.', false);
+        return ok;
+      });
+    }).catch(err => {
+      setAccountNote(friendlyError(err), true);
+      return false;
+    });
+  }
+
+  function openCloudConflict(serverData, source, serverUpdatedAt, uid) {
+    cloudPendingConflict = {
+      serverData: (serverData && typeof serverData === 'object') ? serverData : {},
+      source: source || 'login',
+      serverUpdatedAt: Number(serverUpdatedAt) || 0,
+      uid: uid || (cloudUser && cloudUser.uid) || ''
+    };
+    if (cloudPendingConflict.uid) {
+      cloudMeta.pendingConflictUid = String(cloudPendingConflict.uid);
+      saveCloudMeta();
+    }
+    const serverEl = document.getElementById('cloud-conflict-server');
+    const localEl = document.getElementById('cloud-conflict-local');
+    const noteEl = document.getElementById('cloud-conflict-note');
+    const overwriteBtn = document.getElementById('btn-cloud-conflict-overwrite');
+    const loadBtn = document.getElementById('btn-cloud-conflict-load');
+    if (serverEl) serverEl.textContent = '서버: ' + cloudSummaryText(cloudPendingConflict.serverData);
+    if (localEl) localEl.textContent = '현재 기기: ' + cloudSummaryText(collectCloudData());
+    const manual = cloudPendingConflict.source === 'manual';
+    if (loadBtn) loadBtn.textContent = '서버 데이터 불러오기';
+    if (overwriteBtn) overwriteBtn.textContent = manual ? '취소' : '현재 기기 데이터로 덮어쓰기';
+    if (noteEl) {
+      noteEl.textContent = manual
+        ? '불러오면 이 기기의 지금 기록은 서버 기록으로 바뀌어요.'
+        : '서버 기록을 불러오면 이 기기의 지금 기록은 서버 기록으로 바뀌어요. 덮어쓰면 되돌릴 수 없어요.';
+      noteEl.classList.remove('error', 'ok');
+    }
+    const ov = document.getElementById('cloud-conflict-overlay');
+    if (ov) ov.classList.add('show');
+    setAccountNote('서버 기록과 현재 기기 기록 중 어느 쪽을 쓸지 골라 주세요.', false);
+    if (typeof playTick === 'function') playTick(560, 0.06);
+  }
+
+  function closeCloudConflict() {
+    cloudPendingConflict = null;
+    if (cloudMeta.pendingConflictUid) { cloudMeta.pendingConflictUid = ''; saveCloudMeta(); }
+    const ov = document.getElementById('cloud-conflict-overlay');
+    if (ov) ov.classList.remove('show');
+  }
+
+  function cloudConflictLoad() {
+    const pc = cloudPendingConflict;
+    if (!pc) { closeCloudConflict(); return false; }
+    const count = applyCloudData(pc.serverData || {});
+    closeCloudConflict();
+    cloudLastUploadSig = JSON.stringify(collectCloudData());
+    cloudMeta.email = (cloudUser && cloudUser.email) || cloudMeta.email || '';
+    cloudMeta.lastSyncAt = pc.serverUpdatedAt || Date.now();
+    saveCloudMeta();
+    refreshAllAfterCloudRestore();
+    setAccountNote('서버 기록을 이 기기로 불러왔어요! (' + count + '개 항목)', false);
+    showFriendToast('서버에서 기록을 불러왔어요!');
+    if (typeof playTick === 'function') playTick(680, 0.07);
+    return true;
+  }
+
+  function cloudConflictOverwrite() {
+    const pc = cloudPendingConflict;
+    if (pc && pc.source === 'manual') {
+      closeCloudConflict();
+      setAccountNote('불러오기를 취소했어요.', false);
+      return Promise.resolve(false);
+    }
+    closeCloudConflict();
+    setAccountNote('현재 기기 기록을 클라우드에 저장하는 중...', false);
+    return saveCloudNow({ source: 'overwrite', silent: true, force: true }).then(ok => {
+      if (ok) {
+        setAccountNote('현재 기기 기록으로 덮어썼어요!', false);
+        showFriendToast('현재 기기 기록으로 저장했어요!');
+      }
+      return ok;
+    });
+  }
+
+  // users/{uid} 문서에 저장. force 아니면 바뀐 게 없을 때 안 써요 (Firestore 쓰기 아끼기)
+  function saveCloudNow(opts) {
+    const o = opts || {};
+    if (!cloudUser || !cloudUser.uid) return Promise.resolve(false);
+    if (!initFirebase() || !fbDb) {
+      setAccountNote('오프라인 상태예요. 인터넷이 연결되면 다시 저장해 주세요.', true);
+      return Promise.resolve(false);
+    }
+    const uid = String(cloudUser.uid);
+    const email = cloudUser.email || cloudMeta.email || '';
+    const payload = buildCloudPayload(email, Date.now());
+    const sig = JSON.stringify(payload.data);
+    if (!o.force && sig === cloudLastUploadSig) {
+      if (!o.silent) setAccountNote('이미 클라우드와 같은 상태예요!', false);
+      return Promise.resolve(true);
+    }
+    cloudBusy = true;
+    renderAccountUI();
+    let p;
+    try { p = fbDb.collection(CLOUD_USERS_COLLECTION).doc(uid).set(payload); }
+    catch (err) {
+      cloudBusy = false; renderAccountUI();
+      setAccountNote(friendlyError(err), true);
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(p).then(() => {
+      if (!cloudUser || String(cloudUser.uid) !== uid) { cloudBusy = false; renderAccountUI(); return false; }
+      cloudBusy = false;
+      cloudLastUploadAt = Date.now();
+      cloudLastUploadSig = sig;
+      cloudMeta.email = email;
+      cloudMeta.lastSyncAt = payload.updatedAt;
+      saveCloudMeta();
+      renderAccountUI();
+      if (!o.silent) setAccountNote('클라우드에 저장했어요!', false);
+      return true;
+    }).catch(err => {
+      cloudBusy = false;
+      renderAccountUI();
+      setAccountNote(friendlyError(err), true);
+      return false;
+    });
+  }
+
+  // 게임 데이터가 바뀌면 4초 뒤 한 번만 저장 (연속으로 바뀌면 타이머를 다시 잡아요) + 최소 쓰기 간격 유지
+  function scheduleCloudAutoSave(delayMs) {
+    if (!cloudUser || !cloudUser.uid) return;
+    if (cloudPendingConflict) return;
+    if (cloudAutoSaveTimer) { clearTimeout(cloudAutoSaveTimer); cloudAutoSaveTimer = null; }
+    const base = (typeof delayMs === 'number' && delayMs >= 0) ? delayMs : CLOUD_AUTOSAVE_DEBOUNCE_MS;
+    const since = Date.now() - cloudLastUploadAt;
+    const wait = Math.max(base, CLOUD_MIN_WRITE_GAP_MS - since);
+    cloudAutoSaveTimer = setTimeout(() => {
+      cloudAutoSaveTimer = null;
+      if (!cloudUser || !cloudUser.uid || cloudPendingConflict) return;
+      saveCloudNow({ source: 'auto', silent: true });
+    }, wait);
+  }
+
+  // 앱이 화면에서 숨거나 닫힐 때, 아직 저장 안 된 변경이 있으면 바로 저장
+  function flushCloudOnHide() {
+    if (!cloudUser || !cloudUser.uid) return;
+    if (cloudPendingConflict) return;
+    if (!cloudAutoSaveTimer) return;
+    clearTimeout(cloudAutoSaveTimer);
+    cloudAutoSaveTimer = null;
+    saveCloudNow({ source: 'hide', silent: true });
+  }
+
+  function cloudLoadFromServer() {
+    if (!cloudUser || !cloudUser.uid) { setAccountNote('먼저 로그인해 주세요.', true); return Promise.resolve(false); }
+    if (!initFirebase() || !fbDb) { setAccountNote('오프라인 상태예요. 인터넷이 연결되면 다시 시도해 주세요.', true); return Promise.resolve(false); }
+    const uid = String(cloudUser.uid);
+    setAccountNote('서버 기록을 확인하는 중...', false);
+    let p;
+    try { p = fbDb.collection(CLOUD_USERS_COLLECTION).doc(uid).get(); }
+    catch (err) { setAccountNote(friendlyError(err), true); return Promise.resolve(false); }
+    return Promise.resolve(p).then(doc => {
+      if (!cloudUser || String(cloudUser.uid) !== uid) return false;
+      if (!doc || !doc.exists) {
+        setAccountNote('서버에 저장된 기록이 아직 없어요. [지금 저장]을 눌러 올려 주세요.', false);
+        return false;
+      }
+      const d = (doc.data && doc.data()) || {};
+      openCloudConflict((d.data && typeof d.data === 'object') ? d.data : {}, 'manual', Number(d.updatedAt) || 0, uid);
+      return true;
+    }).catch(err => { setAccountNote(friendlyError(err), true); return false; });
+  }
+
+  function cloudSignOut() {
+    if (!fbAuth) { cloudUser = null; renderAccountUI(); return Promise.resolve(false); }
+    const hadPending = !!cloudAutoSaveTimer;
+    if (cloudAutoSaveTimer) { clearTimeout(cloudAutoSaveTimer); cloudAutoSaveTimer = null; }
+    const finish = () => Promise.resolve(fbAuth.signOut()).then(() => true).catch(err => { setAccountNote(authErrorMessage(err), true); return false; });
+    if (cloudUser && cloudUser.uid && hadPending && !cloudPendingConflict) {
+      // 로그아웃 직전에 아직 저장 안 된 변경이 있으면 한 번 더 저장하고 나가요
+      setAccountNote('로그아웃하는 중...', false);
+      return saveCloudNow({ source: 'logout', silent: true }).then(finish);
+    }
+    if (cloudPendingConflict) closeCloudConflict();
+    return finish();
+  }
+
+  function bindAccountEvents() {
+    const toggle = document.getElementById('btn-account-toggle');
+    if (toggle) toggle.addEventListener('click', () => {
+      setAccountExpanded(!accountExpanded);
+      if (typeof playTick === 'function') playTick(520, 0.05);
+    });
+    const loginBtn = document.getElementById('btn-account-login');
+    if (loginBtn) loginBtn.addEventListener('click', () => cloudAuthDo('login'));
+    const signupBtn = document.getElementById('btn-account-signup');
+    if (signupBtn) signupBtn.addEventListener('click', () => cloudAuthDo('signup'));
+    const resetBtn = document.getElementById('btn-account-reset');
+    if (resetBtn) resetBtn.addEventListener('click', () => cloudAuthDo('reset'));
+    const pwInput = document.getElementById('account-password-input');
+    if (pwInput) pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cloudAuthDo('login'); } });
+    const emailInput = document.getElementById('account-email-input');
+    if (emailInput) emailInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (pwInput && !String(pwInput.value || '')) pwInput.focus(); else cloudAuthDo('login'); }
+    });
+    const saveBtn = document.getElementById('btn-account-save');
+    if (saveBtn) saveBtn.addEventListener('click', () => {
+      if (typeof playTick === 'function') playTick(660, 0.06);
+      setAccountNote('클라우드에 저장하는 중...', false);
+      saveCloudNow({ source: 'manual', silent: false });
+    });
+    const loadBtn = document.getElementById('btn-account-load');
+    if (loadBtn) loadBtn.addEventListener('click', () => {
+      if (typeof playTick === 'function') playTick(620, 0.06);
+      cloudLoadFromServer();
+    });
+    const logoutBtn = document.getElementById('btn-account-logout');
+    if (logoutBtn) logoutBtn.addEventListener('click', () => {
+      if (typeof playTick === 'function') playTick(480, 0.05);
+      cloudSignOut();
+    });
+    const conflictLoad = document.getElementById('btn-cloud-conflict-load');
+    if (conflictLoad) conflictLoad.addEventListener('click', () => cloudConflictLoad());
+    const conflictOverwrite = document.getElementById('btn-cloud-conflict-overwrite');
+    if (conflictOverwrite) conflictOverwrite.addEventListener('click', () => cloudConflictOverwrite());
+    const cov = document.getElementById('cloud-conflict-overlay');
+    if (cov) cov.addEventListener('click', e => {
+      if (e.target === cov && cloudPendingConflict && cloudPendingConflict.source === 'manual') closeCloudConflict();
+    });
+  }
+
+  function initAccountCloudFeature() {
+    loadCloudMeta();
+    renderAccountUI();
+    bindAccountEvents();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushCloudOnHide();
+    });
+    window.addEventListener('pagehide', flushCloudOnHide);
+    if (!initFirebase() || !fbAuth) {
+      // 오프라인이거나 Auth SDK를 못 읽어도 카드는 그대로 보여요. 로그인을 누르면 안내해요.
+      return;
+    }
+    try { fbAuth.onAuthStateChanged(onCloudAuthState); } catch (e) {}
+  }
+
   // 화면 크기가 바뀌면(회전 등) 가구가 다시 방 밖으로 잘리지 않게 재배치
   window.addEventListener('resize', () => {
     applyRoomDecor();
@@ -9178,6 +10194,7 @@ body {
   initFirstLaunchPetPicker();
   initPetRenameModal();
   initFriendsFeature();
+  initAccountCloudFeature();
   initOpenParkFeature();
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
