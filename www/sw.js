@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v28';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v28 refresh: 수면 Z·z·z 크기/위치 미세 조정 반영
+const CACHE_VERSION = 'v29';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v29: 진짜 수면 도트(두부 수면 도트 추가) · 클라우드 복원 병합 · 산책 게이지 완만 조정
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
@@ -68,6 +68,7 @@ const PRECACHE_URLS = [
   './decor-plant.png',
   './dish-kibble.png',
   './dubu-blink.png',
+  './dubu-sleep.png',
   './dubu-sniff-raincoat.png',
   './dubu-sniff.png',
   './dubu-wear-bandana.png',
