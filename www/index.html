@@ -1812,6 +1812,376 @@ body {
   -webkit-user-select: text;
 }
 .guestbook-form input:focus { border-color: var(--coral); }
+
+/* ===== 레벨(경험치) 카드 (홈·도안 탭) ===== */
+.level-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1.5px solid #e4d4be;
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+  min-width: 0;
+}
+.level-badge {
+  flex: 0 0 auto;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(135deg, #f0b85c, #dc7780);
+  border: 2px solid #b2555e;
+  border-radius: 999px;
+  padding: 6px 11px;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #b2555e;
+}
+.level-card.max .level-badge {
+  background: linear-gradient(135deg, #f4d87c, #e8a94a);
+  border-color: #b9862e;
+  box-shadow: 0 2px 0 #b9862e;
+}
+.level-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.level-text {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  min-width: 0;
+}
+.level-text small {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.level-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #f1e5d2;
+  overflow: hidden;
+}
+.level-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f4d87c, #dc7780);
+  transition: width 0.45s cubic-bezier(.22,.8,.36,1);
+}
+.level-card.max .level-bar > i { background: linear-gradient(90deg, #f4d87c, #e8a94a); }
+.level-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--paper);
+  border: 1.5px solid #e4d4be;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+.level-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.level-summary-row .lv-chip {
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #f0b85c, #dc7780);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.level-summary.max .lv-chip { background: linear-gradient(135deg, #f4d87c, #e8a94a); }
+.level-summary-row .xp-num { color: var(--ink-muted); font-size: 12px; }
+.level-summary .level-bar { height: 8px; }
+
+/* ===== 상점 잠금 도안 ===== */
+.shop-card.locked { background: #f4efe6; border-style: dashed; }
+.shop-card.locked .shop-name { color: #8b7a69; }
+.shop-badge.locked { background: #ece4d8; color: #7a6655; border: 1px solid #d4c5b2; }
+.shop-buy-btn.locked { background: #e7ded1; color: #7a6655; }
+
+/* ===== 옷장 안내 / 등급 뱃지 ===== */
+.closet-sell-hint {
+  font-size: 12px;
+  color: #8a6a3a;
+  background: #fdf3d5;
+  border: 1.5px dashed #e2cb8b;
+  border-radius: 14px;
+  padding: 7px 12px;
+  margin: 0 0 10px;
+  line-height: 1.45;
+  text-align: center;
+}
+.closet-sell-hint small { display: block; font-size: 11px; color: #96794c; margin-top: 2px; }
+.quality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: 'Jua', sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.quality-badge.q100 { background: linear-gradient(135deg, #fff3c4, #ffd76a); color: #7a4a12; border-color: #e2b04a; box-shadow: 0 0 6px rgba(255, 200, 80, 0.55); }
+.quality-badge.q90 { background: #f1eeff; color: #574a86; border-color: #c9bde8; }
+.quality-badge.q60 { background: #e9f4ef; color: #2f5e54; border-color: #a9d2c7; }
+.quality-badge.q50 { background: #efe9e0; color: #6f5b49; border-color: #cbb8a2; text-decoration: line-through wavy rgba(150, 90, 70, 0.5); }
+.closet-thumb { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.closet-thumb.q100 { filter: drop-shadow(0 0 4px rgba(255, 200, 70, 0.9)); }
+.closet-thumb.q90 { filter: drop-shadow(0 0 3px rgba(255, 232, 160, 0.85)); }
+.closet-thumb.q50 { filter: saturate(0.62) brightness(0.94); }
+.closet-item-name { cursor: pointer; }
+.closet-preview-hint { font-size: 10.5px; color: #a08972; margin-top: -2px; cursor: pointer; }
+
+/* ===== 옷장 큰 미리보기 (입혀보기) ===== */
+.closet-preview-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 8px;
+  word-break: keep-all;
+}
+.closet-preview-stage {
+  position: relative;
+  height: 222px;
+  border-radius: 18px;
+  border: 2px solid #e4d4be;
+  background: #f3e6d2 url('room-bg.png') center / cover no-repeat;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  image-rendering: pixelated;
+}
+.closet-preview-meta {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+/* ===== 원단 색상 팔레트 ===== */
+.color-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition: transform 0.08s ease;
+}
+.color-btn.selected {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  transform: scale(1.06);
+}
+.swatch-label .color-now {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+/* ===== 실뜯개 사용 횟수 / 상점 여분 ===== */
+.ripper-status {
+  font-family: 'Jua', sans-serif;
+  font-size: 10.5px;
+  color: #8a5a1e;
+  background: #fff3d6;
+  border: 1px solid #e6c88b;
+  border-radius: 10px;
+  padding: 1px 5px;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 74px;
+  white-space: normal;
+}
+.ripper-btn.depleted { opacity: 0.45; filter: grayscale(0.65); }
+.shop-ripper-ico { width: 42px; height: 42px; transform: rotate(-28deg); }
+.shop-ripper-ico svg { width: 100%; height: 100%; display: block; }
+
+/* ===== 사료 먹는 모션 ===== */
+.room-pet-inner.eating svg,
+.room-pet-inner.eating img {
+  transform-origin: center bottom;
+  animation: munch 0.52s ease-in-out infinite;
+}
+@keyframes munch {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  30% { transform: translateY(2px) rotate(-7deg) scaleY(0.92); }
+  60% { transform: translateY(1px) rotate(3deg) scaleY(0.97); }
+  80% { transform: translateY(3px) rotate(-2deg) scaleY(0.9); }
+}
+
+/* ===== 완성도 등급 효과 (입었을 때) ===== */
+.pet-quality {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pet-quality.q100 {
+  filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.95)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.6));
+}
+.pet-quality.q90 {
+  filter: drop-shadow(0 0 3px rgba(255, 240, 190, 0.9));
+}
+.pet-quality.q50 {
+  filter: saturate(0.6) brightness(0.93);
+}
+.quality-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.q-spark {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  opacity: 0;
+  animation: qTwinkle 1.9s ease-in-out infinite;
+}
+.q-spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.q100 .q-s1 { left: 0%; top: 4%; }
+.q100 .q-s2 { right: -2%; top: 30%; width: 20%; height: 20%; animation-delay: 0.65s; }
+.q100 .q-s3 { right: 14%; top: -4%; width: 16%; height: 16%; animation-delay: 1.25s; }
+.q90 .q-s1 { left: 4%; top: 10%; width: 18%; height: 18%; animation-delay: 0.2s; }
+.q90 .q-s2 { right: 4%; top: 34%; width: 14%; height: 14%; animation-delay: 1.0s; }
+@keyframes qTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.45) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1) rotate(22deg); }
+  62% { opacity: 0.85; transform: scale(0.85) rotate(32deg); }
+}
+.q-spark path { fill: #ffe680; }
+.q90 .q-spark path { fill: #fff6d6; }
+.q-hole {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 36%, #4a382c 0%, #2b1e17 70%);
+  box-shadow: 0 0 0 1.5px rgba(255, 248, 236, 0.45), 0 0 3px rgba(40, 25, 15, 0.35);
+  opacity: 0.82;
+  animation: qFray 2.6s ease-in-out infinite;
+}
+.q-h1 { width: 13%; height: 10%; left: 29%; top: 42%; }
+.q-h2 { width: 9%; height: 8%; right: 20%; top: 55%; animation-delay: 0.8s; }
+.q-h3 { width: 7%; height: 8%; left: 46%; top: 68%; animation-delay: 1.5s; }
+.q-stitch-line {
+  position: absolute;
+  left: 20%;
+  top: 36%;
+  width: 44%;
+  height: 24%;
+  border: 1.6px dashed rgba(190, 90, 100, 0.62);
+  border-radius: 6px;
+  transform: rotate(-9deg);
+}
+@keyframes qFray {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* ===== 박음질 도안 확대(줌) / 자동 페달 ===== */
+.sew-zoom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -2px 0 8px;
+  flex-wrap: wrap;
+}
+.sew-zoom-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.sew-zoom-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid #d5bfa3;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.sew-zoom-btn:active { background: var(--mint-soft); }
+.sew-zoom-btn.disabled, .sew-zoom-btn:disabled { opacity: 0.4; }
+.sew-zoom-label {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  min-width: 46px;
+  text-align: center;
+}
+.sew-zoom-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-basis: 100%;
+  text-align: center;
+  line-height: 1.3;
+}
+.auto-pedal-row {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0 8px;
+}
+.auto-pedal-btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  border: 1.5px solid #d5bfa3;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.auto-pedal-btn.locked {
+  background: #f1e9dc;
+  color: #8b7a69;
+  border-style: dashed;
+}
+.auto-pedal-btn.on {
+  background: var(--mint);
+  color: #fff;
+  border-color: var(--mint-dark);
+  box-shadow: 0 2px 0 var(--mint-dark);
+}
 </style>
 </head>
 <body>
@@ -1844,6 +2214,13 @@ body {
         </div>
         <div class="room-outfit-badge" id="home-pet-badge" role="button" tabindex="0" title="눌러서 이름 바꾸기" style="cursor:pointer;">보리 · 옷 만들기 대기 중</div>
       </div>
+      <div class="level-card" id="home-level-card">
+        <span class="level-badge" id="home-level-badge">Lv.1</span>
+        <div class="level-info">
+          <div class="level-text"><span id="home-level-text">0 / 50 XP</span><small id="home-level-sub">옷을 만들면 경험치가 쌓여요</small></div>
+          <div class="level-bar"><i id="home-level-fill"></i></div>
+        </div>
+      </div>
       <div class="room-actions-row">
         <button type="button" class="room-act-btn" id="btn-act-ball">공 굴리기</button>
         <button type="button" class="room-act-btn" id="btn-act-snack">간식 주기</button>
@@ -1867,6 +2244,13 @@ body {
     <section id="screen-patterns" class="screen">
       <h1 class="title">도안 목록</h1>
       <p class="subtitle">만들고 싶은 옷을 골라 보세요 · 도안 상점에서 산 부티크 도안도 여기서 만들어요!</p>
+      <div class="level-summary" id="patterns-level-summary">
+        <div class="level-summary-row">
+          <span class="lv-chip" id="patterns-level-badge">Lv.1</span>
+          <span class="xp-num" id="patterns-level-text">0 / 50 XP</span>
+        </div>
+        <div class="level-bar"><i id="patterns-level-fill"></i></div>
+      </div>
       <button type="button" class="btn-secondary" id="btn-open-creator" style="display:none;">+ 내 도안 직접 만들기</button>
       <div class="pattern-grid" id="pattern-grid"></div>
     </section>
@@ -1925,6 +2309,8 @@ body {
         </div>
         <div class="swatch-label">원단 고르기</div>
         <div class="swatch-row" id="fabric-swatches"></div>
+        <div class="swatch-label">색상 고르기<span class="color-now" id="fabric-color-now"></span></div>
+        <div class="swatch-row" id="fabric-colors"></div>
         <div class="swatch-label">실 색깔 고르기</div>
         <div class="swatch-row" id="thread-swatches"></div>
         <button class="btn-primary" id="btn-to-cut">이 원단으로 재단하기</button>
@@ -1959,6 +2345,13 @@ body {
           <div class="progress-bar"><div class="progress-fill" id="sew-progress"></div></div>
           <span class="progress-text" id="sew-pct">0%</span>
         </div>
+        <div class="sew-zoom-row">
+          <span class="sew-zoom-title">도안 확대</span>
+          <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-out" aria-label="도안 축소">−</button>
+          <span class="sew-zoom-label" id="sew-zoom-label">100%</span>
+          <button type="button" class="sew-zoom-btn" id="btn-sew-zoom-in" aria-label="도안 확대">+</button>
+          <span class="sew-zoom-hint">확대하면 점선·바늘·땀이 더 크고 선명해 섬세하게 박을 수 있어요</span>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;color:var(--ink-muted);margin:-4px 2px 8px;">
           <span id="sew-cut-badge">재단 --점</span>
           <span class="sew-guide-badge" id="sew-guide-badge">도안 윤곽 박기</span>
@@ -1977,6 +2370,9 @@ body {
             <button type="button" class="speed-btn" data-speed="fast" data-val="7.6">빠름</button>
           </div>
         </div>
+        <div class="auto-pedal-row">
+          <button type="button" class="auto-pedal-btn locked" id="btn-auto-pedal">🔒 자동 페달 · Lv.30에 열려요</button>
+        </div>
         <div class="sew-controls" style="justify-content:center; gap:18px;">
           <div style="width:68px"></div>
           <button class="pedal-btn" id="btn-pedal">페달</button>
@@ -1985,7 +2381,7 @@ body {
               <span class="ripper-ico" id="btn-rip-ico"></span>
               <span class="ripper-lbl">실뜯개</span>
             </button>
-            <span class="lbl" style="font-size:11px;color:var(--ink-muted)">실 풀기</span>
+            <span class="lbl ripper-status" id="btn-rip-status">실뜯개 3/3</span>
           </div>
         </div>
         <p class="hint-caption">천을 위아래·좌우로 밀어 도안 점선을 바늘 아래로 가져가며, 다른 손으로 페달을 꾹 눌러 박음질해요<br><span style="color:#b25660">점선을 한 바퀴 다 따라가면 완성! 실뜯개로 마지막 땀을 톡톡 뜯어 다시 박을 수 있어요.</span></p>
@@ -1996,8 +2392,9 @@ body {
     <section id="screen-closet" class="screen">
       <h1 class="title" id="closet-title">보리의 옷장</h1>
       <p class="subtitle">직접 만든 옷만 차곡차곡 쌓여요 · 산 도안은 도안 탭에서 만들어요</p>
+      <p class="closet-sell-hint">💡 완성도 점수가 100점에 가까울수록 옷을 더 비싸게 팔 수 있어요!<br><small>등급 · 100점 ✨명품 / 90점↑ ✦훌륭 / 60점↑ 양호 / 50점 이하 🪡누더기</small></p>
       <div class="closet-hero">
-        <div class="pet-avatar" style="width:98px;height:98px;" id="closet-pet-sprite"></div>
+        <div class="pet-avatar" style="width:136px;height:136px;" id="closet-pet-sprite"></div>
         <div class="closet-hero-info">
           <p class="closet-hero-title" id="closet-hero-title">아직 만든 옷이 없어요</p>
           <p class="closet-hero-sub" id="closet-hero-sub">도안에서 첫 옷을 만들어 입혀 주세요!</p>
@@ -2183,6 +2580,21 @@ body {
   </div>
 </div>
 
+<!-- 옷장 큰 미리보기 (입혀보기) -->
+<div class="result-overlay" id="closet-preview-overlay" style="z-index:1350;">
+  <div class="result-card" style="max-width:336px;border-color:#d8b796;background:#fffaf2;">
+    <h3 class="closet-preview-title" id="closet-preview-name">옷 이름</h3>
+    <div class="closet-preview-stage">
+      <div class="pet-avatar" id="closet-preview-pet" style="width:200px;height:200px;"></div>
+    </div>
+    <div class="closet-preview-meta" id="closet-preview-meta"></div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btn-closet-preview-wear" type="button">입히기</button>
+      <button class="btn-secondary" id="btn-closet-preview-close" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 하단 탭바 -->
 <nav class="tab-bar" id="tab-bar">
   <div class="tab-inner">
@@ -2222,8 +2634,55 @@ body {
     { id: 'sage_stripe', name: '세이지 스트라이프', base: '#dce8da', stripe: '#678f69', type: 'stripe', price: 14 },
     { id: 'camel_cord', name: '카멜 코듀로이', base: '#d9b382', stripe: '#9c7143', type: 'stripe', price: 16 },
     { id: 'black_denim', name: '블랙 데님', base: '#494a52', stripe: '#2c2d33', type: 'denim', price: 18 },
-    { id: 'berry_velvet', name: '베리 벨벳', base: '#9c435a', stripe: '#6e273a', type: 'dots', price: 22 }
+    { id: 'berry_velvet', name: '베리 벨벳', base: '#9c435a', stripe: '#6e273a', type: 'dots', price: 22 },
+    // 무지(단색) 원단 — 원하는 색을 골라 입혀요!
+    { id: 'plain_cotton', name: '무지 코튼', base: '#f6efe2', stripe: '#e4d6bf', type: 'plain', price: 12 },
+    { id: 'plain_linen', name: '무지 린넨', base: '#e8dcc8', stripe: '#d2c0a4', type: 'plain', price: 14 },
+    { id: 'plain_fleece', name: '무지 기모', base: '#f2ded0', stripe: '#dfc2ac', type: 'plain', price: 18 },
+    { id: 'plain_velvet', name: '무지 벨벳', base: '#8a4a66', stripe: '#693650', type: 'plain', price: 20 }
   ];
+  // 모든 원단에 입힐 수 있는 색상 팔레트 (stripe = base보다 살짝 진한 톤 — 체크·스트라이프·도트 무늬에 사용)
+  const FABRIC_COLORS = [
+    { id: 'cream', name: '크림', base: '#fff6e6', stripe: '#ead7b8' },
+    { id: 'peach', name: '복숭아', base: '#ffd6bf', stripe: '#ecae8e' },
+    { id: 'lemon', name: '레몬', base: '#fbe58f', stripe: '#dfc15a' },
+    { id: 'mint', name: '민트', base: '#cfe8df', stripe: '#9ccfbf' },
+    { id: 'sky', name: '하늘', base: '#c9def2', stripe: '#95b8dc' },
+    { id: 'lavender', name: '라벤더', base: '#e0d3f2', stripe: '#b49bd9' },
+    { id: 'rose', name: '로즈핑크', base: '#f7c0cb', stripe: '#de8a9c' },
+    { id: 'choco', name: '초코', base: '#b98a63', stripe: '#8d6240' },
+    { id: 'navy', name: '네이비', base: '#4d6088', stripe: '#33456a' },
+    { id: 'charcoal', name: '차콜', base: '#5a5b63', stripe: '#3a3b42' }
+  ];
+  function darkenHex(hex, amt) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return hex;
+    const n = parseInt(m[1], 16);
+    const r = Math.max(0, Math.round(((n >> 16) & 255) * (1 - amt)));
+    const g = Math.max(0, Math.round(((n >> 8) & 255) * (1 - amt)));
+    const b = Math.max(0, Math.round((n & 255) * (1 - amt)));
+    return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  // 원단 + 고른 색상(baseColor/stripeColor)을 합쳐 실제 그리기용 원단 객체로 만들어요.
+  // 기존 옷(fabricColor만 있고 fabricStripe 없음)은 원단 기본 stripe, 없으면 base를 살짝 진하게 만든 톤을 써요.
+  function fabricWithColor(fabricId, baseColor, stripeColor) {
+    const f = (fabricId ? FABRICS.find(x => x.id === fabricId) : null) || FABRICS.find(x => x.base === baseColor) || null;
+    if (!f) {
+      if (!baseColor) return null;
+      return { id: 'custom', name: '', base: baseColor, stripe: stripeColor || darkenHex(baseColor, 0.18), type: 'plain' };
+    }
+    if (!baseColor) return f;
+    const out = Object.assign({}, f);
+    out.base = baseColor;
+    out.stripe = stripeColor || (baseColor === f.base ? f.stripe : darkenHex(baseColor, 0.18));
+    return out;
+  }
+  // 원단 하나에 고를 수 있는 색 목록: [원단 기본색, ...공용 10색]
+  function getFabricPalette(f) {
+    const list = [{ id: 'original', name: '원단 기본색', base: f.base, stripe: f.stripe }];
+    FABRIC_COLORS.forEach(c => list.push(c));
+    return list;
+  }
   const UNLOCKED_FABRICS_KEY = 'mungotjang_unlocked_fabrics';
   function getUnlockedFabrics() {
     try { return JSON.parse(localStorage.getItem(UNLOCKED_FABRICS_KEY) || '[]'); }
@@ -2236,6 +2695,7 @@ body {
     if (f.type === 'check') return `repeating-conic-gradient(${f.base} 0% 25%, ${f.stripe} 0% 50%) 50% / 14px 14px`;
     if (f.type === 'stripe') return `repeating-linear-gradient(90deg, ${f.base} 0 7px, ${f.stripe} 7px 14px)`;
     if (f.type === 'dots') return `radial-gradient(${f.stripe} 2.2px, transparent 2.3px) 0 0 / 12px 12px, ${f.base}`;
+    if (f.type === 'plain') return `repeating-linear-gradient(45deg, ${f.base} 0 4px, ${f.stripe} 4px 4.6px)`;
     return `repeating-linear-gradient(180deg, ${f.base} 0 4px, ${f.stripe} 4px 5px)`;
   }
 
@@ -2314,18 +2774,62 @@ body {
     scheduleHouseSync();
   }
 
+  // ===== 가구가 방 밖으로 잘려 보이지 않게: 회전된 바운딩 박스 기준으로 방 안에 맞춰 넣기 =====
+  // 홈 방(.cozy-room 410px)과 친구 집 방(.visit-room 236px)의 크기·가구 비율이 달라서
+  // 저장된 left/top % + translate(-50%,-50%) + 회전만 쓰면 가장자리 가구가 방 밖으로 넘쳐 잘려 보여요.
+  const DECOR_FALLBACK_SIZE = { rug: [170, 98], sofa: [112, 74], frame: [44, 34], lamp: [34, 72], plant: [44, 52] };
+  const VISIT_DECOR_FALLBACK_SIZE = { rug: [118, 68], sofa: [82, 54], frame: [34, 26], lamp: [24, 50], plant: [30, 36] };
+  function getDecorBoxSize(el, key, isVisit) {
+    if (el && el.offsetWidth > 0 && el.offsetHeight > 0) return [el.offsetWidth, el.offsetHeight];
+    const fb = isVisit ? VISIT_DECOR_FALLBACK_SIZE : DECOR_FALLBACK_SIZE;
+    return fb[key] || [40, 40];
+  }
+  // 회전(rotDeg)·반전을 반영한 가구 전체 박스가 방(roomW×roomH) 안에 들어오도록 중심 좌표(%)를 제한해요.
+  // 회전된 사각형의 반폭/반높이 = (w·|cos|+h·|sin|)/2, (w·|sin|+h·|cos|)/2
+  function clampDecorPct(roomW, roomH, elW, elH, xPct, yPct, rotDeg) {
+    if (!(roomW > 0) || !(roomH > 0) || !(elW > 0) || !(elH > 0)) return { x: xPct, y: yPct };
+    const rad = (Number(rotDeg) || 0) * Math.PI / 180;
+    const ac = Math.abs(Math.cos(rad));
+    const as = Math.abs(Math.sin(rad));
+    const halfW = (elW * ac + elH * as) / 2;
+    const halfH = (elW * as + elH * ac) / 2;
+    let cx = (Number(xPct) || 0) / 100 * roomW;
+    let cy = (Number(yPct) || 0) / 100 * roomH;
+    if (halfW * 2 >= roomW) cx = roomW / 2;
+    else cx = Math.max(halfW, Math.min(roomW - halfW, cx));
+    if (halfH * 2 >= roomH) cy = roomH / 2;
+    else cy = Math.max(halfH, Math.min(roomH - halfH, cy));
+    return { x: cx / roomW * 100, y: cy / roomH * 100 };
+  }
+  // 가구 하나를 방 안에 맞춰 배치(위치 % + 회전 transform). 방이 아직 안 보일 때(display:none)는 좌표를 건드리지 않아요.
+  function placeDecorInRoom(roomEl, el, key, xPct, yPct, rotDeg, flipped) {
+    const isVisit = !!(roomEl && roomEl.classList.contains('visit-room'));
+    const rot = Number(rotDeg) || 0;
+    el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)${flipped ? ' scaleX(-1)' : ''}`;
+    if (!roomEl) return { x: xPct, y: yPct };
+    const roomW = roomEl.clientWidth;
+    const roomH = roomEl.clientHeight;
+    if (!(roomW > 0) || !(roomH > 0)) return { x: xPct, y: yPct };
+    const sz = getDecorBoxSize(el, key, isVisit);
+    const c = clampDecorPct(roomW, roomH, sz[0], sz[1], xPct, yPct, rot);
+    el.style.left = c.x + '%';
+    el.style.top = c.y + '%';
+    return c;
+  }
+
   function applyRoomDecor() {
     const st = getDecorState();
     const pos = getDecorPos();
+    const roomEl = document.getElementById('cozy-room');
     const applyPos = (el, key) => {
       if (!el) return;
-      if (pos[key] && typeof pos[key].x === 'number' && typeof pos[key].y === 'number') {
-        el.style.left = pos[key].x + '%';
-        el.style.top = pos[key].y + '%';
-      }
-      const flipped = !!(pos[key] && pos[key].flip);
-      const rot = pos[key] && typeof pos[key].rot === 'number' ? pos[key].rot : 0;
-      el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)${flipped ? ' scaleX(-1)' : ''}`;
+      const p = pos[key];
+      const hasPos = p && typeof p.x === 'number' && typeof p.y === 'number';
+      const x = hasPos ? p.x : (parseFloat(el.style.left) || 50);
+      const y = hasPos ? p.y : (parseFloat(el.style.top) || 50);
+      const flipped = !!(p && p.flip);
+      const rot = p && typeof p.rot === 'number' ? p.rot : 0;
+      placeDecorInRoom(roomEl, el, key, x, y, rot, flipped);
     };
 
     const rugEl = document.getElementById('decor-rug');
@@ -2390,7 +2894,7 @@ body {
 
   function sideOutfitSVG(petId, item, sz) {
     const isCat = petId === 'kkami' || petId === 'cheese';
-    const fObj = item.fabricId ? FABRICS.find(x => x.id === item.fabricId) : FABRICS.find(x => x.base === item.fabricColor);
+    const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe);
     const { defs, fill } = getFabricFillDef(fObj, item.fabricColor || '#f7e59d');
     const st = '#4a3326';
     const pid = item.patternId || 'vest';
@@ -2525,7 +3029,7 @@ body {
       else { top += 16; }
     }
     const pxW = Math.max(14, Math.round(sz * (widthPct / 100)));
-    let svg = garmentSVG(item.patternId, item.fabricColor, item.threadColor, pxW, item.fabricId);
+    let svg = garmentSVG(item.patternId, item.fabricColor, item.threadColor, pxW, item.fabricId, item.fabricStripe);
     // Auto-fit: crop viewBox tightly around the actual drawn strokes so any drawing size fits perfectly!
     const tightVB = getTightSvgViewBox(svg);
     if (tightVB) {
@@ -2672,6 +3176,175 @@ body {
     id, slot, shape, name, c1, c2, price,
     slotLabel: slot === 'hat' ? '모자' : slot === 'neck' ? '목소품' : slot === 'top' ? '옷' : '소품'
   }));
+
+  /* ===== 레벨(경험치): 최대 Lv.30 · 레벨이 오를수록 복잡한 도안이 열려요 ===== */
+  const XP_KEY = 'mungotjang_xp';
+  const LEVEL_GRANTED_KEY = 'mungotjang_level_granted';
+  const LEVEL_MAX = 30;
+  // 레벨 n → n+1 에 필요한 XP: 30 + (n-1)*4 (Lv.1→2 30XP … Lv.29→30 142XP, 누적 Lv.30 = 2494XP ≈ 옷 80~110벌)
+  function xpNeedForLevel(level) { return 30 + (level - 1) * 4; }
+  const LEVEL_CUTS = (function () {
+    const cuts = [0];
+    for (let l = 1; l < LEVEL_MAX; l++) cuts.push(cuts[cuts.length - 1] + xpNeedForLevel(l));
+    return cuts; // LEVEL_CUTS[level-1] = 그 레벨에 도달하는 누적 XP
+  })();
+  // 도안 모양별 복잡도(낮을수록 단순) — 가격과 함께 레벨 배분 기준
+  const SHAPE_COMPLEXITY = {
+    pin: 0, socks: 1, bib: 1, tie: 2, bow: 2, collar: 2, pearl: 2, glasses: 2,
+    beanie: 2, cap: 2, bucket: 2, beret: 2, pom_hat: 3, ear_hat: 3, party: 3, straw_hat: 3, bear_hat: 3, bunny_hat: 4, crown: 4, gat: 4,
+    dino: 5, lion: 5, scarf: 2, cape: 4, vest: 3, tee: 2, sweater: 4, hoodie: 5, coat: 5, dress: 5, hanbok: 6,
+    bag: 3, wings: 5
+  };
+  // Lv.1 10개 + Lv.2~27 3개씩(78) + Lv.28~30 4개씩(12) = 100개
+  (function assignBoutiqueUnlockLevels() {
+    const order = SHOP_BOUTIQUE.map((it, idx) => ({
+      it, idx,
+      score: it.price * 10 + (SHAPE_COMPLEXITY[it.shape] === undefined ? 3 : SHAPE_COMPLEXITY[it.shape]) + (it.slot === 'top' ? 2 : (it.slot === 'hat' ? 0 : 1))
+    })).sort((a, b) => (a.score - b.score) || (a.it.price - b.it.price) || (a.idx - b.idx));
+    const quota = [];
+    for (let lv = 1; lv <= LEVEL_MAX; lv++) quota.push(lv === 1 ? 10 : (lv >= LEVEL_MAX - 2 ? 4 : 3));
+    let rank = 0;
+    for (let lv = 1; lv <= LEVEL_MAX; lv++) {
+      for (let k = 0; k < quota[lv - 1] && rank < order.length; k++) order[rank++].it.unlockLevel = lv;
+    }
+    while (rank < order.length) order[rank++].it.unlockLevel = LEVEL_MAX;
+  })();
+  function getXp() {
+    const n = parseInt(localStorage.getItem(XP_KEY) || '0', 10);
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function levelFromXp(xp) {
+    let lv = 1;
+    for (let i = 0; i < LEVEL_CUTS.length; i++) { if (xp >= LEVEL_CUTS[i]) lv = i + 1; }
+    return Math.min(lv, LEVEL_MAX);
+  }
+  function getLevel() { return levelFromXp(getXp()); }
+  function getLevelInfo(xp) {
+    const total = (typeof xp === 'number') ? xp : getXp();
+    const level = levelFromXp(total);
+    if (level >= LEVEL_MAX) {
+      return { level, total, base: LEVEL_CUTS[LEVEL_MAX - 1], next: null, need: 0, cur: total - LEVEL_CUTS[LEVEL_MAX - 1], pct: 100, isMax: true };
+    }
+    const base = LEVEL_CUTS[level - 1];
+    const next = LEVEL_CUTS[level];
+    return { level, total, base, next, need: next - base, cur: total - base, pct: Math.max(0, Math.min(100, ((total - base) / (next - base)) * 100)), isMax: false };
+  }
+  // 완성도 점수(75~100) → 판매 단추: 100점에 가까울수록 확 오르는 곡선 (75→14, 85→24, 95→42, 100→55)
+  function sellPriceForAccuracy(accuracy) {
+    const acc = Number(accuracy) || 0;
+    return Math.max(10, Math.round(10 + Math.pow(Math.max(0, acc - 60) / 40, 2.5) * 45));
+  }
+  // 옷 완성(통과) 1벌당 경험치: 75점 15XP / 85점 25XP / 100점 40XP
+  function xpForScore(finalScore) {
+    return 15 + Math.max(0, Math.round(Number(finalScore) || 0) - 75);
+  }
+  // 현재 레벨 이하의 도안을 모두 보유 도안에 추가(무료 잠금 해제). 새로 열린 도안 id 배열을 돌려줘요.
+  function grantPatternsUpToLevel(level) {
+    const owned = getBoutiqueOwned();
+    const added = [];
+    SHOP_BOUTIQUE.forEach(it => {
+      if (it.unlockLevel <= level && !owned.includes(it.id)) { owned.push(it.id); added.push(it.id); }
+    });
+    if (added.length) localStorage.setItem(BOUTIQUE_OWNED_KEY, JSON.stringify(owned));
+    const prev = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
+    if (level > prev) localStorage.setItem(LEVEL_GRANTED_KEY, String(level));
+    return added;
+  }
+  // 앱을 열 때: XP 키가 없으면 0으로, 이번 레벨까지 열려야 할 도안이 아직 없으면 자동 지급(기존 사용자 마이그레이션 포함)
+  function ensureLevelState() {
+    if (localStorage.getItem(XP_KEY) === null) localStorage.setItem(XP_KEY, '0');
+    const lv = getLevel();
+    const granted = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
+    if (granted < lv || localStorage.getItem(LEVEL_GRANTED_KEY) === null) {
+      grantPatternsUpToLevel(lv);
+      localStorage.setItem(LEVEL_GRANTED_KEY, String(Math.max(granted, lv)));
+    }
+    refreshLevelUI();
+  }
+  function addXp(gain) {
+    const g = Math.max(0, Math.round(Number(gain) || 0));
+    const before = getXp();
+    const lvBefore = levelFromXp(before);
+    const after = before + g;
+    localStorage.setItem(XP_KEY, String(after));
+    const lvAfter = levelFromXp(after);
+    let opened = [];
+    const granted = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
+    if (lvAfter > granted) opened = grantPatternsUpToLevel(lvAfter);
+    refreshLevelUI();
+    updateAutoPedalUI();
+    return { gain: g, before, after, lvBefore, lvAfter, leveledUp: lvAfter > lvBefore, opened };
+  }
+  function refreshLevelUI() {
+    const info = getLevelInfo();
+    const badgeText = `Lv.${info.level}`;
+    const xpLabel = info.isMax ? `MAX · ${info.total} XP` : `${info.total} / ${info.next} XP`;
+    const card = document.getElementById('home-level-card');
+    if (card) {
+      card.classList.toggle('max', info.isMax);
+      const badge = document.getElementById('home-level-badge');
+      if (badge) badge.textContent = badgeText;
+      const text = document.getElementById('home-level-text');
+      if (text) text.textContent = xpLabel;
+      const sub = document.getElementById('home-level-sub');
+      if (sub) sub.textContent = info.isMax ? '최고 레벨! 모든 도안이 열렸어요' : `다음 레벨까지 ${info.next - info.total} XP`;
+      const fill = document.getElementById('home-level-fill');
+      if (fill) fill.style.width = info.pct.toFixed(1) + '%';
+    }
+    const sum = document.getElementById('patterns-level-summary');
+    if (sum) {
+      sum.classList.toggle('max', info.isMax);
+      const sb = document.getElementById('patterns-level-badge');
+      if (sb) sb.textContent = badgeText;
+      const st = document.getElementById('patterns-level-text');
+      if (st) st.textContent = xpLabel;
+      const sf = document.getElementById('patterns-level-fill');
+      if (sf) sf.style.width = info.pct.toFixed(1) + '%';
+    }
+    updateAutoPedalUI();
+  }
+
+  /* ===== 완성도 4단계 등급: 100 명품 · 90 훌륭 · 60 양호 · 50 이하 누더기 ===== */
+  function qualityTier(accuracy) {
+    if (accuracy === null || accuracy === undefined || accuracy === '') return null;
+    const a = Number(accuracy);
+    if (!isFinite(a)) return null;
+    if (a >= 100) return { key: 'q100', label: '100% 명품', icon: '✨', stars: '★★★' };
+    if (a >= 90) return { key: 'q90', label: '90% 훌륭', icon: '✦', stars: '★★' };
+    if (a >= 60) return { key: 'q60', label: '60% 양호', icon: '✓', stars: '★' };
+    return { key: 'q50', label: '50% 이하 · 누더기', icon: '🪡', stars: '☆' };
+  }
+  function qualityFxHTML(key) {
+    const spark = (cls) => '<span class="q-spark ' + cls + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"/></svg></span>';
+    if (key === 'q100') return '<div class="quality-fx" aria-hidden="true">' + spark('q-s1') + spark('q-s2') + spark('q-s3') + '</div>';
+    if (key === 'q90') return '<div class="quality-fx" aria-hidden="true">' + spark('q-s1') + spark('q-s2') + '</div>';
+    if (key === 'q50') return '<div class="quality-fx" aria-hidden="true"><span class="q-hole q-h1"></span><span class="q-hole q-h2"></span><span class="q-hole q-h3"></span><span class="q-stitch-line"></span></div>';
+    return '';
+  }
+  // 렌더된 펫 HTML을 완성도 등급 효과(반짝임/누더기 구멍)로 감싸요.
+  function wrapPetQuality(html, sz, accuracy) {
+    const tier = qualityTier(accuracy);
+    if (!tier || tier.key === 'q60') return html;
+    return '<div class="pet-quality ' + tier.key + '" style="width:' + sz + 'px;height:' + sz + 'px;">' + html + qualityFxHTML(tier.key) + '</div>';
+  }
+  // 보유 옷 중 그 부티크 도안으로 만든 옷의 완성도 (없으면 null)
+  function getBoutiqueAccuracy(boutiqueId) {
+    if (!boutiqueId) return null;
+    const mine = loadCloset().find(x => x.boutiqueId === boutiqueId);
+    return (mine && typeof mine.accuracy === 'number') ? mine.accuracy : null;
+  }
+  // 내가 지금 부티크 슬롯에 입고 있는 옷들의 완성도 맵(친구 집 방문에 실어 보내 등급 효과를 보여 줘요)
+  function getMyBoutiqueAcc() {
+    const eq = getBoutiqueEq();
+    const out = { top: null, hat: null, neck: null, acc: null };
+    ['top', 'hat', 'neck', 'acc'].forEach(sl => {
+      const bid = eq[sl];
+      if (!bid) return;
+      const acc = getBoutiqueAccuracy(bid);
+      if (typeof acc === 'number') out[sl] = acc;
+    });
+    return out;
+  }
 
   // 12x12 pixel templates ('.' empty, 'O' espresso outline, '1' primary color, '2' accent/highlight, 'W' cream/white)
   const PIXEL_TPL = {
@@ -2962,12 +3635,30 @@ body {
     }
   };
 
-  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride) {
+  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
     // eqOverride: 친구 집 펫처럼 '내 집 상태(getBoutiqueEq)'를 건드리지 않고 다른 코디로 그릴 때만 넘겨요!
     const eq = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
+    // 입은 옷들의 완성도 중 가장 높은 값 → 등급 효과(반짝임/누더기 구멍)
+    let bestAcc = null;
+    [item, accItem, hatItem].forEach(it => {
+      if (it && typeof it.accuracy === 'number' && isFinite(it.accuracy)) {
+        bestAcc = bestAcc === null ? it.accuracy : Math.max(bestAcc, it.accuracy);
+      }
+    });
+    if (!skipBoutique && eq && typeof eq === 'object') {
+      ['top', 'neck', 'hat', 'acc'].forEach(sl => {
+        const bid = eq[sl];
+        if (!bid) return;
+        if ((item && item.boutiqueId === bid) || (accItem && accItem.boutiqueId === bid) || (hatItem && hatItem.boutiqueId === bid)) return;
+        let acc = null;
+        if (eqAccOverride && typeof eqAccOverride === 'object' && typeof eqAccOverride[sl] === 'number') acc = eqAccOverride[sl];
+        else acc = getBoutiqueAccuracy(bid);
+        if (typeof acc === 'number' && isFinite(acc)) bestAcc = bestAcc === null ? acc : Math.max(bestAcc, acc);
+      });
+    }
     const realPick = !skipBoutique ? pickBoutiqueRealSprite(p.id, eq) : null;
     const realId = realPick ? realPick.id : '';
     const realSlot = realPick ? realPick.slot : '';
@@ -3003,9 +3694,8 @@ body {
     } else {
       base = renderPixelPetBaseHTML(pet, item, size, pose, accItem);
     }
-    if (skipBoutique) return base;
+    if (skipBoutique) return wrapPetQuality(base, sz, bestAcc);
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
-    // (같은 래퍼 안이라 sniff 고개 숙임·sleep 웅크림·flip 좌우반전이 파츠까지 함께 따라 움직여요)
     const bqParts = [];
     if (realId) {
       ['hat', 'neck', 'acc', 'top'].forEach(sl => {
@@ -3022,8 +3712,8 @@ body {
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : ''
     ].filter(Boolean).join('');
-    if (!overlays) return base;
-    return base.replace(/<\/div>\s*$/, `${overlays}</div>`);
+    const withOverlays = overlays ? base.replace(/<\/div>\s*$/, `${overlays}</div>`) : base;
+    return wrapPetQuality(withOverlays, sz, bestAcc);
   }
 
   function renderPixelPetBaseHTML(pet, item, size, pose, accItem) {
@@ -3284,8 +3974,20 @@ body {
 
   let currentPattern = PATTERNS[2]; // 체크 조끼
   let currentFabric = FABRICS[0];
+  let currentFabricColor = null; // null = 원단 기본색, 아니면 { id, name, base, stripe }
   let currentThread = THREADS[0];
   let lastSavedItem = null;
+  // 원단 + 고른 색상 → 지금 그리기·재단·박음질에 쓸 실제 원단 객체
+  function getActiveFabric() {
+    if (currentFabricColor && typeof currentFabricColor.base === 'string') {
+      return Object.assign({}, currentFabric, { base: currentFabricColor.base, stripe: currentFabricColor.stripe || currentFabric.stripe });
+    }
+    return currentFabric;
+  }
+  function getSelectedColorName() {
+    if (currentFabricColor && currentFabricColor.id !== 'original') return currentFabricColor.name || '';
+    return '';
+  }
 
   // Audio feedback (guarded for older WebViews)
   let audioCtx = null;
@@ -3342,6 +4044,15 @@ body {
         fill: `url(#${id})`
       };
     }
+    if (f.type === 'plain') {
+      return {
+        defs: `<defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse">
+          <rect width="10" height="10" fill="${f.base}"/>
+          <path d="M0 5 H10 M0 10 H10" stroke="${f.stripe}" stroke-width="0.8" stroke-opacity="0.26"/>
+        </pattern></defs>`,
+        fill: `url(#${id})`
+      };
+    }
     if (f.type === 'denim') {
       return {
         defs: `<defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse">
@@ -3355,14 +4066,14 @@ body {
     return { defs: '', fill: f.base };
   }
 
-  function garmentSVG(patternId, baseColor, strokeColor, size, fabricId) {
+  function garmentSVG(patternId, baseColor, strokeColor, size, fabricId, fabricStripe) {
     const s = strokeColor || '#5e4535';
     const w = size || 76;
     if (isBoutiquePatternId(patternId)) {
       const bqGarmentIt = boutiqueItemById(patternId.slice(BOUTIQUE_PATTERN_PREFIX.length));
       patternId = bqGarmentIt ? boutiqueSlotBase(bqGarmentIt.slot) : 'vest';
     }
-    const fObj = fabricId ? FABRICS.find(x => x.id === fabricId) : FABRICS.find(x => x.base === baseColor);
+    const fObj = fabricWithColor(fabricId, baseColor, fabricStripe);
     const { defs, fill } = getFabricFillDef(fObj, baseColor);
     const customPat = (typeof getCustomPatterns === 'function')
       ? getCustomPatterns().find(p => p.id === patternId)
@@ -3507,6 +4218,9 @@ body {
       return;
     }
     const slot = getItemSlot(item);
+    // 일반 옷을 입히면 같은 슬롯의 부티크 도안 착장은 벗겨요 (입힌 옷이 바로 보이도록)
+    const curEqReg = getBoutiqueEq();
+    if (curEqReg[slot]) { applyBoutiqueEquip(curEqReg, getPet().id, slot, ''); saveBoutiqueEq(curEqReg); }
     if (slot === 'hat') {
       if (getWearingHatId() === item.id) localStorage.removeItem(WEARING_HAT_KEY);
       else localStorage.setItem(WEARING_HAT_KEY, item.id);
@@ -3531,6 +4245,8 @@ body {
       return;
     }
     const slot = getItemSlot(item);
+    const curEqReg2 = getBoutiqueEq();
+    if (curEqReg2[slot]) { applyBoutiqueEquip(curEqReg2, getPet().id, slot, ''); saveBoutiqueEq(curEqReg2); }
     if (slot === 'hat') localStorage.setItem(WEARING_HAT_KEY, item.id);
     else if (slot === 'neck') localStorage.setItem(WEARING_ACC_KEY, item.id);
     else localStorage.setItem(WEARING_KEY, item.id);
@@ -3547,6 +4263,7 @@ body {
   }
 
   function refreshSummaryViews() {
+    refreshLevelUI();
     const items = loadCloset();
     const wearId = getWearingId();
     const accId = getWearingAccId();
@@ -3584,13 +4301,13 @@ body {
     document.getElementById('home-count').textContent = `${totalClosetCount}벌`;
     document.getElementById('home-wearing').textContent = comboLabel;
     document.getElementById('room-coins').textContent = `단추 ${getCoins()}`;
-    document.getElementById('home-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 36, petPose, wearingAcc, wearingHat);
+    document.getElementById('home-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 36, (petPose === 'eat' ? 'sit' : petPose), wearingAcc, wearingHat);
     document.getElementById('home-pet-badge').textContent = (comboNames.length
       ? `${pet.name} · ${comboLabel} 코디 중`
       : `${pet.name} · 첫 옷을 기다리고 있어요`) + ' ✎';
 
     document.getElementById('closet-title').textContent = `${pet.name}의 옷장`;
-    document.getElementById('closet-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 78, 'sit', wearingAcc, wearingHat);
+    document.getElementById('closet-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 136, 'sit', wearingAcc, wearingHat);
     document.getElementById('walk-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, 28, 'walk', wearingAcc, wearingHat);
     document.getElementById('walk-sub').textContent = `${pet.name} · 산책길을 톡 누르면 걸어가서 냄새 맡아요!`;
 
@@ -3648,20 +4365,27 @@ body {
         const slotTag = sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'acc' ? '소품' : '상의'));
         const card = document.createElement('div');
         card.className = 'closet-item' + (isOn ? ' wearing' : '');
-        const sellPrice = Math.max(10, Math.round(item.accuracy * 0.3));
-        const itemPreview = item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)
+        const sellPrice = sellPriceForAccuracy(item.accuracy);
+        const tier = qualityTier(item.accuracy);
+        const rawPreview = item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)
           ? `<div role="img" aria-label="${item.patternName}" style="width:68px;height:68px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}"></div>`
-          : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId);
+          : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId, item.fabricStripe);
+        const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="눌러서 크게 입혀보기">${rawPreview}</div>`;
         card.innerHTML = `
           ${itemPreview}
-          <div class="closet-item-name">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
-          <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName} · <strong>${item.accuracy}점</strong></div>
+          <div class="closet-item-name" title="눌러서 크게 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
+          ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
+          <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''} · <strong>${item.accuracy}점</strong></div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
             <button class="sell-btn" type="button">팔기+${sellPrice}</button>
             <button class="del-btn" type="button" style="min-width:36px;padding:0 7px">×</button>
           </div>
+          <div class="closet-preview-hint">🔍 눌러서 크게 입혀보기</div>
         `;
+        card.querySelector('.closet-thumb').addEventListener('click', () => openClosetPreview(item));
+        card.querySelector('.closet-item-name').addEventListener('click', () => openClosetPreview(item));
+        card.querySelector('.closet-preview-hint').addEventListener('click', () => openClosetPreview(item));
         card.querySelector('.wear-btn').addEventListener('click', () => {
           toggleWearItem(item);
           playTick(520, 0.08);
@@ -3672,6 +4396,7 @@ body {
           if (getWearingAccId() === item.id) localStorage.removeItem(WEARING_ACC_KEY);
           if (getWearingHatId() === item.id) localStorage.removeItem(WEARING_HAT_KEY);
           if (item.boutiqueId) clearBoutiqueEqForItem(item);
+          if (previewItem && previewItem.id === item.id) closeClosetPreview();
           addCoins(sellPrice);
           playTick(680, 0.09);
           setTimeout(() => playTick(880, 0.09), 90);
@@ -3703,6 +4428,95 @@ body {
     }
   }
 
+  // ===== 옷장 큰 미리보기 (입혀보기): 200px 펫에 그 옷 + 현재 다른 슬롯을 함께 입혀 보여 줘요 =====
+  let previewItem = null;
+  let previewTryOn = false;
+  function isItemWorn(item) {
+    if (!item) return false;
+    const sl = getItemSlot(item);
+    if (item.boutiqueId) return getBoutiqueEq()[sl] === item.boutiqueId;
+    if (sl === 'hat') return getWearingHatId() === item.id;
+    if (sl === 'neck') return getWearingAccId() === item.id;
+    return getWearingId() === item.id;
+  }
+  function renderClosetPreview() {
+    const item = previewItem;
+    if (!item) return;
+    const pet = getPet();
+    const items = loadCloset();
+    const wearRaw = items.find(x => x.id === getWearingId()) || null;
+    const accRaw = items.find(x => x.id === getWearingAccId()) || null;
+    const hatRaw = items.find(x => x.id === getWearingHatId()) || null;
+    let wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+    let wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+    let wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, getBoutiqueEq());
+    const wornNow = isItemWorn(item);
+    if (previewTryOn || wornNow) {
+      const sl = getItemSlot(item);
+      if (item.boutiqueId) {
+        eq[sl] = item.boutiqueId;
+        if (sl === 'top') wearing = null;
+        else if (sl === 'neck') wearingAcc = null;
+        else if (sl === 'hat') wearingHat = null;
+      } else {
+        eq[sl] = '';
+        if (sl === 'hat') wearingHat = item;
+        else if (sl === 'neck') wearingAcc = item;
+        else wearing = item;
+      }
+    }
+    const petEl = document.getElementById('closet-preview-pet');
+    if (petEl) petEl.innerHTML = renderPixelPetSVG(pet, wearing, 200, 'sit', wearingAcc, wearingHat, false, eq);
+    const nameEl = document.getElementById('closet-preview-name');
+    if (nameEl) nameEl.textContent = item.patternName;
+    const tier = qualityTier(item.accuracy);
+    const metaEl = document.getElementById('closet-preview-meta');
+    if (metaEl) {
+      metaEl.innerHTML =
+        `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''} <strong>${item.accuracy}점</strong><br>` +
+        `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
+        `팔면 <strong>+${sellPriceForAccuracy(item.accuracy)}단추</strong>` +
+        (wornNow ? '<br><span style="color:#2f5e54;font-weight:700">지금 입고 있어요!</span>' : '');
+    }
+    const wearBtn = document.getElementById('btn-closet-preview-wear');
+    if (wearBtn) {
+      wearBtn.textContent = wornNow ? '벗기기' : '입히기';
+      wearBtn.classList.toggle('btn-primary', !wornNow);
+      wearBtn.classList.toggle('btn-secondary', wornNow);
+    }
+  }
+  function openClosetPreview(item) {
+    if (!item) return;
+    previewItem = item;
+    previewTryOn = !isItemWorn(item); // 안 입고 있으면 입혀 본 모습으로 먼저 보여 줘요
+    renderClosetPreview();
+    const ov = document.getElementById('closet-preview-overlay');
+    if (ov) ov.classList.add('show');
+    playTick(560, 0.06);
+  }
+  function closeClosetPreview() {
+    previewItem = null;
+    previewTryOn = false;
+    const ov = document.getElementById('closet-preview-overlay');
+    if (ov) ov.classList.remove('show');
+  }
+  (function bindClosetPreview() {
+    const wearBtn = document.getElementById('btn-closet-preview-wear');
+    if (wearBtn) wearBtn.addEventListener('click', () => {
+      if (!previewItem) return;
+      const wasWorn = isItemWorn(previewItem);
+      toggleWearItem(previewItem); // refreshSummaryViews()가 히어로·홈·산책을 즉시 갱신해요
+      previewTryOn = false;
+      renderClosetPreview();
+      playTick(wasWorn ? 480 : 640, 0.07);
+    });
+    const closeBtn = document.getElementById('btn-closet-preview-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(480, 0.05); closeClosetPreview(); });
+    const ov = document.getElementById('closet-preview-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeClosetPreview(); });
+  })();
+
   function showScreen(name) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + name).classList.add('active');
@@ -3710,6 +4524,7 @@ body {
       b.classList.toggle('active', b.dataset.tab === name || ((name === 'studio' || name === 'creator') && b.dataset.tab === 'patterns'));
     });
     if (name === 'closet' || name === 'home' || name === 'walk') refreshSummaryViews();
+    if (name === 'home') applyRoomDecor();
     if (name === 'patterns') renderPatternGrid();
     if (name === 'shop') renderShop();
     if (name === 'creator') initCreatorCanvas();
@@ -3734,6 +4549,7 @@ body {
   function openStudio(pattern) {
     currentPattern = pattern;
     currentFabric = FABRICS.find(f => f.id === pattern.defaultFabric) || FABRICS[0];
+    currentFabricColor = null;
     document.getElementById('studio-title').textContent = pattern.name;
     renderSwatches();
     setStudioStep(1);
@@ -4083,27 +4899,36 @@ body {
     { id: 'ball_yellow', type: 'ball', val: 'yellow', name: '노란 방울공', desc: '통통 튀는 공 장난감', price: 15, img: 'ball-red.png', filter: 'hue-rotate(48deg) brightness(1.12)' },
     { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 15, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' },
     { id: 'snack_tuna', type: 'snack', val: 3, name: '참치·고구마 특식', desc: '3개입 · 주면 기분 UP!', price: 10, img: 'treat-snack.png' },
-    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' }
+    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' },
+    { id: 'ripper_extra', type: 'ripper_extra', val: 3, name: '실뜯개 여분 (+3회)', desc: '박음질 중 다 쓴 실뜯개를 3회 더!', price: 7 }
   ];
+
+  function shopBalanceText() {
+    return `보유 단추: ${getCoins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회`;
+  }
 
   function renderShop() {
     const coins = getCoins();
     const snacks = getSnacks();
-    document.getElementById('shop-balance').textContent = `보유 단추: ${coins}개 · 간식 ${snacks}개`;
+    document.getElementById('shop-balance').textContent = shopBalanceText();
     const st = getDecorState();
 
     const buildCard = (entry, targetId) => {
       const box = document.getElementById(targetId);
       const isSnack = entry.type === 'snack';
-      const owned = !isSnack && st.owned.includes(entry.id);
+      const isRipper = entry.type === 'ripper_extra';
+      const isConsumable = isSnack || isRipper;
+      const owned = !isConsumable && st.owned.includes(entry.id);
       const equipped = (entry.type === 'rug' && st.rug === entry.val) ||
                        (entry.type === 'sofa' && st.sofa === entry.val) ||
                        (entry.type === 'ball' && st.ball === entry.val) ||
                        (entry.type === 'toggle' && st[entry.val]);
       const card = document.createElement('div');
       card.className = 'shop-item';
-      const btnText = isSnack ? `구매 (${entry.price}단추)` : (equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${entry.price}단추)`));
-      const imgTag = entry.img ? `<img src="${entry.img}" alt="${entry.name}" style="width:46px;height:46px;object-fit:contain;image-rendering:pixelated;filter:${entry.filter || 'none'};margin-bottom:2px;"/>` : '';
+      const btnText = isConsumable ? `구매 (${entry.price}단추)` : (equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${entry.price}단추)`));
+      const imgTag = isRipper
+        ? `<div class="shop-ripper-ico">${ripperSVG('shop')}</div>`
+        : (entry.img ? `<img src="${entry.img}" alt="${entry.name}" style="width:46px;height:46px;object-fit:contain;image-rendering:pixelated;filter:${entry.filter || 'none'};margin-bottom:2px;"/>` : '');
       card.innerHTML = `
         ${imgTag}
         <div class="shop-item-name">${entry.name}</div>
@@ -4111,6 +4936,16 @@ body {
         <button type="button" class="shop-buy-btn ${equipped ? 'equipped' : (owned ? 'owned' : '')}">${btnText}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
+        if (isRipper) {
+          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          addCoins(-entry.price);
+          setRipperExtra(getRipperExtra() + entry.val);
+          playTick(680, 0.08);
+          setTimeout(() => playTick(880, 0.08), 80);
+          renderShop();
+          alert_toast(`실뜯개 여분 +${entry.val}회를 샀어요! (지금 여분 ${getRipperExtra()}회)`);
+          return;
+        }
         if (isSnack) {
           if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
@@ -4139,7 +4974,7 @@ body {
       const isOwned = unlocked.includes(f.id);
       const card = document.createElement('div');
       card.className = 'shop-item';
-      const patLabel = f.type === 'check' ? '체크' : (f.type === 'stripe' ? '줄무늬' : (f.type === 'dots' ? '도트/벨벳' : '데님'));
+      const patLabel = f.type === 'check' ? '체크' : (f.type === 'stripe' ? '줄무늬' : (f.type === 'dots' ? '도트/벨벳' : (f.type === 'plain' ? '무지' : '데님')));
       card.innerHTML = `
         <div style="width:44px;height:44px;border-radius:12px;border:2px solid #5e4535;background:${fabricSwatchCSS(f)};margin-bottom:2px;"></div>
         <div class="shop-item-name">${f.name}</div>
@@ -4196,6 +5031,7 @@ body {
       bGrid.innerHTML = '';
       const curPetForShop = getPet();
       const curPetReal = BOUTIQUE_REAL_SPRITES[curPetForShop.id] || {};
+      const curLevel = getLevel();
       const list = SHOP_BOUTIQUE.filter(it => {
         if (boutiqueFilter === 'all') return true;
         if (boutiqueFilter === 'owned') return bOwned.includes(it.id);
@@ -4206,31 +5042,41 @@ body {
         const equipped = bEq[it.slot] === it.id;
         const realHere = !!curPetReal[it.id];
         const realPets = boutiqueRealPets(it.id);
+        const locked = !owned && it.unlockLevel > curLevel; // 현재 레벨보다 높은 레벨 도안은 잠금 (이미 산 도안은 항상 사용 가능)
         const card = document.createElement('div');
-        card.className = 'shop-card' + (equipped ? ' equipped' : '') + (realHere ? ' real' : ' soon');
+        card.className = 'shop-card' + (equipped ? ' equipped' : '') + (locked ? ' locked' : (realHere ? ' real' : ' soon'));
         const preview = realHere
           ? `<div role="img" aria-label="${it.name}" style="width:56px;height:56px;${boutiqueSpriteStyle(curPetForShop.id, it.id)}"></div>`
           : `<span style="filter:grayscale(0.25);opacity:0.78;">${renderBoutiquePixelSVG(it, 40)}</span>`;
-        const badge = equipped
-          ? `<span class="shop-badge real">지금 입는 중</span>`
+        const badge = locked
+          ? `<span class="shop-badge locked">🔒 Lv.${it.unlockLevel}에 열려요</span>`
+          : (equipped
+              ? `<span class="shop-badge real">지금 입는 중</span>`
+              : (realHere
+                  ? `<span class="shop-badge real">실제 도트 도안</span>`
+                  : (realPets.length
+                      ? `<span class="shop-badge real">${realPets.map(pid => (PETS.find(p => p.id === pid) || {}).name || pid).join('·')} 도트</span>`
+                      : `<span class="shop-badge soon">도트 제작중</span>`)));
+        const desc = locked
+          ? `${it.slotLabel} · Lv.${it.unlockLevel} 되면 무료로 열려요`
           : (realHere
-              ? `<span class="shop-badge real">실제 도트 도안</span>`
-              : (realPets.length
-                  ? `<span class="shop-badge real">${realPets.map(pid => (PETS.find(p => p.id === pid) || {}).name || pid).join('·')} 도트</span>`
-                  : `<span class="shop-badge soon">도트 제작중</span>`));
-        const desc = realHere
-          ? (owned ? `${it.slotLabel} · 도안 보유 · 만들기 OK!` : `${it.slotLabel} · 도안 사서 직접 만들기`)
-          : `${it.slotLabel} · 홈·산책 도트 제작중`;
-        const btnLabel = !realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (단추 ${it.price})`);
-        const btnClass = !realHere ? 'soon' : (owned ? 'owned' : '');
+              ? (owned ? `${it.slotLabel} · 도안 보유 · 만들기 OK!` : `${it.slotLabel} · 도안 사서 직접 만들기`)
+              : `${it.slotLabel} · 홈·산책 도트 제작중`);
+        const btnLabel = locked ? '🔒 잠긴 도안' : (!realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (단추 ${it.price})`));
+        const btnClass = locked ? 'locked' : (!realHere ? 'soon' : (owned ? 'owned' : ''));
         card.innerHTML = `
-          <div style="height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;">${preview}</div>
+          <div style="height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;${locked ? 'filter:grayscale(0.55);opacity:0.62;' : ''}">${preview}</div>
           ${badge}
           <div class="shop-name">${it.name}</div>
           <div class="shop-desc">${desc}</div>
           <button class="shop-buy-btn ${btnClass}" type="button">${btnLabel}</button>
         `;
         card.querySelector('button').addEventListener('click', () => {
+          if (locked) {
+            alert_toast(`Lv.${it.unlockLevel}에 잠금이 풀려요! 옷을 만들어 경험치를 모아 보세요`);
+            playTick(240, 0.08);
+            return;
+          }
           if (!realHere) {
             alert_toast('홈·산책 실제 도트를 만드는 중이에요! 조금만 기다려 주세요.');
             return;
@@ -4275,17 +5121,19 @@ body {
     clearTimeout(window._shopToastTimer);
     window._shopToastTimer = setTimeout(() => {
       if (t) t.style.opacity = '0';
-      if (bal) bal.textContent = `보유 단추: ${getCoins()}개 · 간식 ${getSnacks()}개`;
+      if (bal) bal.textContent = shopBalanceText();
     }, 2000);
   }
 
   function renderSwatches() {
+    const af = getActiveFabric();
     document.getElementById('fabric-preview-svg').innerHTML = garmentSVG(
       currentPattern.id,
-      currentFabric.base,
+      af.base,
       currentThread.color,
       148,
-      currentFabric.id
+      af.id,
+      af.stripe
     );
 
     const fRow = document.getElementById('fabric-swatches');
@@ -4297,12 +5145,42 @@ body {
       b.title = f.name;
       b.style.background = fabricSwatchCSS(f);
       b.addEventListener('click', () => {
-        currentFabric = f;
+        if (currentFabric.id !== f.id) {
+          currentFabric = f;
+          currentFabricColor = null; // 원단을 바꾸면 그 원단의 기본색부터
+        }
         playTick(420, 0.05);
         renderSwatches();
       });
       fRow.appendChild(b);
     });
+
+    // 색상 팔레트: 고른 원단(체크·스트라이프·도트·데님·무지 모두)에 입힐 색을 골라요
+    const cRow = document.getElementById('fabric-colors');
+    if (cRow) {
+      cRow.innerHTML = '';
+      const palette = getFabricPalette(currentFabric);
+      const selectedId = (currentFabricColor && currentFabricColor.id) ? currentFabricColor.id : 'original';
+      palette.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'color-btn' + (c.id === selectedId ? ' selected' : '');
+        b.title = c.name;
+        b.setAttribute('aria-label', c.name + ' 색상');
+        b.style.background = fabricSwatchCSS(Object.assign({}, currentFabric, { base: c.base, stripe: c.stripe }));
+        b.addEventListener('click', () => {
+          currentFabricColor = (c.id === 'original') ? null : c;
+          playTick(500, 0.05);
+          renderSwatches();
+        });
+        cRow.appendChild(b);
+      });
+      const nowLbl = document.getElementById('fabric-color-now');
+      if (nowLbl) {
+        const cur = palette.find(c => c.id === selectedId);
+        nowLbl.textContent = '· ' + (cur ? cur.name : '원단 기본색');
+      }
+    }
 
     const tRow = document.getElementById('thread-swatches');
     tRow.innerHTML = '';
@@ -4343,6 +5221,10 @@ body {
           ctx.fill();
         }
       }
+    } else if (f.type === 'plain') {
+      // 무지(단색): 바탕 그대로 + 아주 옅은 직조 결만
+      ctx.globalAlpha = 0.2;
+      for (let gy = y; gy < y + h; gy += 7) ctx.fillRect(x, gy, w, 1.2);
     } else {
       ctx.globalAlpha = 0.25;
       for (let gy = y; gy < y + h; gy += 6) ctx.fillRect(x, gy, w, 1.5);
@@ -4360,7 +5242,50 @@ body {
   let cutScore = 0;
   let isCutting = false;
 
+  // 부티크 도안의 복잡도(0~1): unlockLevel이 높을수록 굴곡·정점이 많은 복잡한 윤곽
+  function boutiqueOutlineComplexity(patternId) {
+    if (!isBoutiquePatternId(patternId)) return 0;
+    const it = boutiqueItemById(patternId.slice(BOUTIQUE_PATTERN_PREFIX.length));
+    if (!it || typeof it.unlockLevel !== 'number') return 0;
+    return Math.max(0, Math.min(1, (it.unlockLevel - 1) / (LEVEL_MAX - 1)));
+  }
+  // 낮은 레벨 도안은 매끄러운 기본 윤곽 그대로, 높은 레벨 도안은 구간을 잘게 나눠 홈(노치)과 굴곡을 더해
+  // 재단·박음질해야 할 길이와 정점이 많아져요. (t: 0~1)
+  function complicateOutline(verts, t) {
+    if (!(t > 0.08) || !Array.isArray(verts) || verts.length < 4) return verts;
+    const closed = verts.slice();
+    const first = closed[0], lastP = closed[closed.length - 1];
+    if (first[0] !== lastP[0] || first[1] !== lastP[1]) closed.push([first[0], first[1]]);
+    const pts = closed.slice(0, closed.length - 1);
+    const n = pts.length;
+    if (n < 3) return verts;
+    let cx = 0, cy = 0;
+    pts.forEach(p => { cx += p[0]; cy += p[1]; });
+    cx /= n; cy /= n;
+    const subdiv = 1 + Math.ceil(t * 2.4);   // 구간을 2~4조각으로 분할
+    const amp = 3 + t * 10;                  // 3~13px 굴곡/홈 깊이
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      out.push([a[0], a[1]]);
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len; // 구간의 법선
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const outward = (((mx - cx) * nx + (my - cy) * ny) >= 0) ? 1 : -1;
+      for (let k = 1; k < subdiv; k++) {
+        const frac = k / subdiv;
+        const dir = (k % 2 === 1) ? -1 : 1;   // 안쪽 홈 ↔ 바깥 돌기 교차
+        const off = amp * dir * outward * Math.min(1, len / 70);
+        out.push([a[0] + dx * frac + nx * off, a[1] + dy * frac + ny * off]);
+      }
+    }
+    out.push([first[0], first[1]]);
+    return out;
+  }
+
   function getPatternOutlineVertices(patternId) {
+    const origPatternId = patternId;
     if (isBoutiquePatternId(patternId)) {
       const bqOutlineIt = boutiqueItemById(patternId.slice(BOUTIQUE_PATTERN_PREFIX.length));
       patternId = bqOutlineIt ? boutiqueSlotBase(bqOutlineIt.slot) : 'vest';
@@ -4370,47 +5295,59 @@ body {
       return custom.vertices.concat([custom.vertices[0]]);
     }
     // 440 x 330 canvas coordinates (inside fabric sheet 46..394, 28..302)
+    let verts;
     switch (patternId) {
       case 'hat': // 부티크 모자 도안 (둥근 모자 + 접힌 챙)
-        return [
+        verts = [
           [168, 232], [166, 176], [184, 126], [220, 96], [256, 126], [274, 176],
           [272, 232], [318, 232], [304, 262], [136, 262], [122, 232], [168, 232]
         ];
+        break;
       case 'scarf': // 긴 목도리 (직사각형 + 끝단)
-        return [
+        verts = [
           [78, 122], [362, 122], [362, 206], [78, 206], [78, 122]
         ];
+        break;
       case 'bandana': // 삼각 손수건
-        return [
+        verts = [
           [88, 92], [220, 74], [352, 92], [220, 272], [88, 92]
         ];
+        break;
       case 'raincoat': // 후드 비옷 (후드 + 펼친 소매)
-        return [
+        verts = [
           [178, 86], [220, 44], [262, 86],
           [346, 152], [326, 186], [284, 158],
           [294, 278], [146, 278], [156, 158],
           [114, 186], [94, 152], [178, 86]
         ];
+        break;
       case 'overalls': // 멜빵바지 (끈 + 다리 갈라짐)
-        return [
+        verts = [
           [146, 62], [178, 62], [178, 122], [262, 122], [262, 62], [294, 62],
           [312, 278], [238, 278], [220, 202], [202, 278], [128, 278], [146, 62]
         ];
+        break;
       case 'padding': // 패딩 점퍼 (통통한 소매 + 둥근 칼라)
-        return [
+        verts = [
           [158, 72], [220, 56], [282, 72],
           [360, 156], [336, 198], [288, 166],
           [300, 276], [140, 276], [152, 166],
           [104, 198], [80, 156], [158, 72]
         ];
+        break;
       case 'vest': // 체크 조끼 (V넥 + 암홀)
       default:
-        return [
+        verts = [
           [132, 66], [176, 66], [220, 118], [264, 66], [308, 66],
           [322, 126], [298, 162], [306, 274], [134, 274],
           [142, 162], [118, 126], [132, 66]
         ];
+        break;
     }
+    // 높은 레벨에 열리는 부티크 도안일수록 더 복잡한 윤곽(굴곡·정점·길이 증가)
+    const cxT = boutiqueOutlineComplexity(origPatternId);
+    if (cxT > 0) verts = complicateOutline(verts, cxT);
+    return verts;
   }
 
   function buildCutPointsFromVertices(verts) {
@@ -4555,7 +5492,7 @@ body {
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.18)';
     ctx.shadowBlur = 10;
-    fillFabricPattern(ctx, 40, 24, w - 80, h - 48, currentFabric);
+    fillFabricPattern(ctx, 40, 24, w - 80, h - 48, getActiveFabric());
     ctx.restore();
 
     // faint target garment guide fill
@@ -4621,6 +5558,62 @@ body {
   const SEW_TOTAL = 1000;
   let fabricOffsetX = 0; // 천을 손가락으로 미는 양 (fabric-local → canvas)
   let fabricOffsetY = 0;
+  let sewZoom = 1; // 박음질 도안 확대 배율 (1 ~ 2배, 바늘 위치를 축으로 확대)
+  const SEW_ZOOM_STEPS = [1, 1.25, 1.5, 2];
+  const SEW_DRAG_MAX_X = 190, SEW_DRAG_MAX_Y = 160;
+  function setSewZoom(z) {
+    sewZoom = Math.max(1, Math.min(2, Number(z) || 1));
+    const lbl = document.getElementById('sew-zoom-label');
+    if (lbl) lbl.textContent = Math.round(sewZoom * 100) + '%';
+    const out = document.getElementById('btn-sew-zoom-out');
+    const inn = document.getElementById('btn-sew-zoom-in');
+    if (out) { out.disabled = sewZoom <= 1.001; out.classList.toggle('disabled', sewZoom <= 1.001); }
+    if (inn) { inn.disabled = sewZoom >= 1.999; inn.classList.toggle('disabled', sewZoom >= 1.999); }
+  }
+  function stepSewZoom(dir) {
+    let idx = 0, best = 999;
+    SEW_ZOOM_STEPS.forEach((v, i) => { const d = Math.abs(v - sewZoom); if (d < best) { best = d; idx = i; } });
+    const next = Math.max(0, Math.min(SEW_ZOOM_STEPS.length - 1, idx + dir));
+    setSewZoom(SEW_ZOOM_STEPS[next]);
+    playTick(dir > 0 ? 600 : 480, 0.05);
+  }
+  // 박음질 캔버스 좌표(줌 전) → 실제 화면 캔버스 좌표 (실뜯개 효과가 땀 위치를 찾을 때 사용)
+  function sewCanvasPoint(fx, fy) {
+    const cx = 440 / 2;
+    return {
+      x: cx + sewZoom * ((fx + fabricOffsetX) - cx),
+      y: SEW_NEEDLE_Y + sewZoom * ((fy + fabricOffsetY) - SEW_NEEDLE_Y)
+    };
+  }
+
+  // ===== 자동 페달 (Lv.30 이상 특전): 켜면 페달을 누르지 않아도 바늘이 자동으로 돌아요 =====
+  let autoPedalOn = false;
+  function canUseAutoPedal() { return getLevel() >= LEVEL_MAX; }
+  function updateAutoPedalUI() {
+    const btn = document.getElementById('btn-auto-pedal');
+    if (!btn) return;
+    const ok = canUseAutoPedal();
+    btn.classList.toggle('locked', !ok);
+    btn.classList.toggle('on', ok && autoPedalOn);
+    btn.textContent = !ok
+      ? '🔒 자동 페달 · Lv.30에 열려요'
+      : (autoPedalOn ? '자동 페달 ON · 누르면 끄기' : '자동 페달 OFF · 누르면 켜기');
+  }
+  function toggleAutoPedalPedal() {
+    const pb = document.getElementById('btn-pedal');
+    if (autoPedalOn && canUseAutoPedal() && !finishedOnce) {
+      pedalHeld = true;
+      if (pb) pb.classList.add('pressed');
+    } else {
+      pedalHeld = false;
+      if (pb) pb.classList.remove('pressed');
+    }
+  }
+  function applyAutoPedalState() {
+    if (!canUseAutoPedal()) autoPedalOn = false;
+    toggleAutoPedalPedal();
+    updateAutoPedalUI();
+  }
   let stitches = []; // { fx, fy, err, cov: [] } — 천(fabric-local) 좌표에 박힌 땀
   let needlePhase = 0;
   let dragStartX = null, dragStartY = null;
@@ -4702,6 +5695,8 @@ body {
     if (sewDoneCount >= sewPts.length && !finishedOnce) {
       finishedOnce = true;
       pedalHeld = false;
+      autoPedalOn = false;
+      updateAutoPedalUI();
       const pb = document.getElementById('btn-pedal');
       if (pb) pb.classList.remove('pressed');
       finishSewing();
@@ -4720,8 +5715,15 @@ body {
     lastStitchFx = null;
     lastStitchFy = null;
     lastStitchAt = 0;
+    sewZoom = 1;
+    setSewZoom(1);
+    // 새 박음질 시작: 실뜯개 사용 횟수 3회로 리셋 + 자동 페달 상태 반영
+    ripUsesLeft = RIPPER_BASE_USES;
+    updateRipperUI();
     buildSewGuide();
     updateSewUI();
+    autoPedalOn = false; // 새 박음질은 자동 페달 OFF에서 시작 (Lv.30이면 필요할 때 켜기)
+    applyAutoPedalState();
 
     const canvas = document.getElementById('sew-canvas');
     const ctx = canvas.getContext('2d');
@@ -4736,11 +5738,12 @@ body {
     };
     canvas.onpointermove = (e) => {
       if (dragStartX === null) return;
-      const k = (canvas.width / canvas.getBoundingClientRect().width) * 0.78;
+      // 천 이동 감도를 낮춰(0.45) 천천히·조금씩 미세하게 밀 수 있게 해요 (확대 중에는 확대배율만큼 더 섬세하게)
+      const k = (canvas.width / canvas.getBoundingClientRect().width) * 0.45 / sewZoom;
       const dx = (e.clientX - dragStartX) * k;
       const dy = (e.clientY - dragStartY) * k;
-      let nx = Math.max(-155, Math.min(155, dragBaseOffsetX + dx));
-      let ny = Math.max(-130, Math.min(130, dragBaseOffsetY + dy));
+      let nx = Math.max(-SEW_DRAG_MAX_X, Math.min(SEW_DRAG_MAX_X, dragBaseOffsetX + dx));
+      let ny = Math.max(-SEW_DRAG_MAX_Y, Math.min(SEW_DRAG_MAX_Y, dragBaseOffsetY + dy));
       // 부드러운 자석 가이드: 바늘이 도안 점선 근처(28px 이내)에 오면 살짝 안착시켜 손 떨림을 덜어 줘요
       if (typeof sewPts !== 'undefined' && sewPts.length) {
         const needleX = canvas.width / 2 - nx;
@@ -4757,8 +5760,8 @@ body {
           ny += (needleY - by) * pull;
         }
       }
-      fabricOffsetX = Math.max(-155, Math.min(155, nx));
-      fabricOffsetY = Math.max(-130, Math.min(130, ny));
+      fabricOffsetX = Math.max(-SEW_DRAG_MAX_X, Math.min(SEW_DRAG_MAX_X, nx));
+      fabricOffsetY = Math.max(-SEW_DRAG_MAX_Y, Math.min(SEW_DRAG_MAX_Y, ny));
     };
     canvas.onpointerup = () => { dragStartX = null; };
     canvas.onpointercancel = () => { dragStartX = null; };
@@ -4826,15 +5829,24 @@ body {
     const centerX = w / 2;
     const needleY = SEW_NEEDLE_Y;
 
+    // 도안 확대(줌): 바늘 위치를 축으로 천·도안·땀 전체를 확대해서 섬세한 박음질을 돕는대요 (바늘·누름범은 그대로)
+    const applyZoom = () => {
+      if (sewZoom === 1) return;
+      ctx.translate(centerX, needleY);
+      ctx.scale(sewZoom, sewZoom);
+      ctx.translate(-centerX, -needleY);
+    };
+
     // Fabric sheet — 손가락으로 상하좌우 자유롭게 밀어요
     const fabW = 384, fabH = 292;
     const fabLeft = centerX - fabW / 2 + fabricOffsetX;
     const fabTop = (h - fabH) / 2 + fabricOffsetY;
     ctx.save();
+    applyZoom();
     ctx.shadowColor = 'rgba(55, 36, 18, 0.28)';
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 6;
-    fillFabricPattern(ctx, fabLeft, fabTop, fabW, fabH, currentFabric);
+    fillFabricPattern(ctx, fabLeft, fabTop, fabW, fabH, getActiveFabric());
     ctx.strokeStyle = 'rgba(74,55,42,0.28)';
     ctx.lineWidth = 2;
     ctx.strokeRect(fabLeft, fabTop, fabW, fabH);
@@ -4843,6 +5855,7 @@ body {
     // 도안 실루엣(재단선) + 안쪽 시접 점선 — 천과 함께 움직여요
     if (sewOutline.length && sewPts.length) {
       ctx.save();
+      applyZoom();
       ctx.translate(fabricOffsetX, fabricOffsetY);
       ctx.beginPath();
       sewOutline.forEach(([vx, vy], i) => (i === 0 ? ctx.moveTo(vx, vy) : ctx.lineTo(vx, vy)));
@@ -4877,6 +5890,7 @@ body {
 
     // Actual stitches drawn as neat crisp sewing-machine dashes along the path
     ctx.save();
+    applyZoom();
     for (let i = 0; i < stitches.length; i++) {
       const st = stitches[i];
       const sx = st.fx + fabricOffsetX;
@@ -4992,6 +6006,8 @@ body {
     const pet = getPet();
 
     if (passed) {
+      const af = getActiveFabric();
+      const colorName = getSelectedColorName();
       const item = {
         id: Date.now().toString(36),
         patternId: currentPattern.isBoutique ? currentPattern.basePattern : currentPattern.id,
@@ -4999,7 +6015,9 @@ body {
         boutiqueId: currentPattern.isBoutique ? currentPattern.boutiqueId : undefined,
         fabricId: currentFabric.id,
         fabricName: currentFabric.name,
-        fabricColor: currentFabric.base,
+        fabricColor: af.base,
+        fabricStripe: af.stripe,
+        fabricColorName: colorName,
         threadColor: currentThread.color,
         cutScore,
         sewScore,
@@ -5010,6 +6028,16 @@ body {
       saveOutfit(item);
       const reward = finalScore >= 85 ? 25 : 15;
       addCoins(reward);
+      // 경험치 + 레벨 (레벨이 오르면 그 이하 레벨 도안이 자동으로 열려요)
+      const xpGain = xpForScore(finalScore);
+      const xpRes = addXp(xpGain);
+      const estSell = sellPriceForAccuracy(finalScore);
+      const tier = qualityTier(finalScore);
+      if (xpRes.leveledUp) {
+        renderShop();
+        renderPatternGrid();
+        alert_toast(`🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : ''));
+      }
       lastSavedItem = item;
       playTick(523, 0.12);
       setTimeout(() => playTick(659, 0.15), 110);
@@ -5018,6 +6046,7 @@ body {
       const itemSlotDone = getItemSlot(item);
       if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
         spriteWrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
+        spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore);
       } else {
         spriteWrap.innerHTML = renderPixelPetSVG(
           pet,
@@ -5029,10 +6058,15 @@ body {
         );
       }
       title.textContent = `${item.patternName} 완성!`;
+      const levelLine = xpRes.leveledUp
+        ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : '') + `</strong>`
+        : '';
       meta.innerHTML =
         `재단 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
         `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (단추 +${reward}개 획득!)<br>` +
-        `${item.fabricName} · 총 ${item.stitchCount}땀` +
+        `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${estSell}단추</strong><br>` +
+        `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
+        levelLine +
         (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
       passActions.style.display = 'flex';
       failActions.style.display = 'none';
@@ -5092,14 +6126,45 @@ body {
     updateSewUI();
   };
   const stopPedal = () => {
-    pedalHeld = false;
-    pedalBtn.classList.remove('pressed');
+    // 자동 페달이 켜져 있으면 손을 떼도 바늘이 계속 돌아가요
+    pedalHeld = !!(autoPedalOn && canUseAutoPedal() && !finishedOnce);
+    if (!pedalHeld) pedalBtn.classList.remove('pressed');
     updateSewUI();
   };
   pedalBtn.addEventListener('pointerdown', startPedal);
   pedalBtn.addEventListener('pointerup', stopPedal);
   pedalBtn.addEventListener('pointercancel', stopPedal);
   pedalBtn.addEventListener('pointerleave', stopPedal);
+
+  // 자동 페달 토글 (Lv.30 이상)
+  const autoPedalBtn = document.getElementById('btn-auto-pedal');
+  if (autoPedalBtn) {
+    autoPedalBtn.addEventListener('click', () => {
+      if (!canUseAutoPedal()) {
+        alert_toast('자동 페달은 Lv.30에 열려요! 옷을 만들어 레벨을 올려 보세요');
+        playTick(240, 0.08);
+        return;
+      }
+      autoPedalOn = !autoPedalOn;
+      toggleAutoPedalPedal();
+      playTick(autoPedalOn ? 660 : 420, 0.07);
+      updateAutoPedalUI();
+      const guide = document.getElementById('sew-guide');
+      if (guide) {
+        guide.textContent = autoPedalOn
+          ? '자동 페달 ON! 천을 밀어 점선을 바늘 아래로 보내기만 하면 돼요'
+          : '천을 밀어 도안 점선을 바늘 아래로 가져가요';
+      }
+    });
+  }
+
+  // 박음질 도안 확대(줌) 버튼
+  const zoomOutBtn = document.getElementById('btn-sew-zoom-out');
+  const zoomInBtn = document.getElementById('btn-sew-zoom-in');
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => stepSewZoom(-1));
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => stepSewZoom(1));
+  setSewZoom(1);
+  updateAutoPedalUI();
 
   /* ===== 실뜯개 (CLOVER 갈색 마블 손잡이 + 은색 Y자 갈고리 날 + 빨간 동그란 안전 구슬) ===== */
   function ripperSVG(uid) {
@@ -5136,6 +6201,25 @@ body {
   let ripBusy = false;
   let ripHoldTimer = null;
   let ripRepeatTimer = null;
+  // 실뜯개 사용 횟수: 한 벌 박음질당 기본 3회, 다 쓰면 상점에서 산 여분(mungotjang_ripper_extra)을 1회씩 소모
+  const RIPPER_BASE_USES = 3;
+  const RIPPER_EXTRA_KEY = 'mungotjang_ripper_extra';
+  let ripUsesLeft = RIPPER_BASE_USES;
+  function getRipperExtra() {
+    const n = parseInt(localStorage.getItem(RIPPER_EXTRA_KEY) || '0', 10);
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function setRipperExtra(n) {
+    localStorage.setItem(RIPPER_EXTRA_KEY, String(Math.max(0, Math.round(Number(n) || 0))));
+    updateRipperUI();
+  }
+  function updateRipperUI() {
+    const btn = document.getElementById('btn-rip');
+    const st = document.getElementById('btn-rip-status');
+    const extra = getRipperExtra();
+    if (st) st.innerHTML = `실뜯개 ${ripUsesLeft}/${RIPPER_BASE_USES}` + (extra > 0 ? `<br>여분 ${extra}회` : '');
+    if (btn) btn.classList.toggle('depleted', (ripUsesLeft + extra) <= 0);
+  }
 
   function spawnRipFx(bx, by) {
     const fx = document.getElementById('sew-rip-fx');
@@ -5165,12 +6249,25 @@ body {
 
   function ripLastStitches() {
     if (ripBusy || !stitches.length) return;
+    // 실뜯개 사용 횟수 확인: 한 벌 기본 3회 → 다 썼으면 상점에서 산 여분을 1회씩 소모
+    if (ripUsesLeft <= 0 && getRipperExtra() <= 0) {
+      stopRipHold();
+      const g0 = document.getElementById('sew-guide');
+      if (g0) g0.textContent = '이번 옷은 실뜯개를 다 썼어요! 상점에서 여분을 살 수 있어요';
+      alert_toast('이번 옷은 실뜯개를 다 썼어요! 상점에서 여분을 살 수 있어요');
+      playTick(220, 0.08);
+      return;
+    }
+    if (ripUsesLeft > 0) ripUsesLeft -= 1;
+    else setRipperExtra(getRipperExtra() - 1);
+    updateRipperUI();
     const canvas = document.getElementById('sew-canvas');
     const box = canvas.parentElement || document.getElementById('sew-canvas-box') || canvas;
     const w = canvas.width, h = canvas.height;
     const last = stitches[stitches.length - 1];
-    const sx = last.fx + fabricOffsetX;
-    const sy = last.fy + fabricOffsetY;
+    const lastPt = sewCanvasPoint(last.fx, last.fy);
+    const sx = lastPt.x;
+    const sy = lastPt.y;
     const cRect = canvas.getBoundingClientRect();
     const bRect = box.getBoundingClientRect();
     const scaleX = cRect.width / w, scaleY = cRect.height / h;
@@ -5198,7 +6295,8 @@ body {
       const removed = Math.min(3, stitches.length);
       for (let k = 0; k < removed; k++) {
         const st = stitches[stitches.length - 1];
-        spawnRipFx(offX + (st.fx + fabricOffsetX) * scaleX, offY + (st.fy + fabricOffsetY) * scaleY);
+        const stPt = sewCanvasPoint(st.fx, st.fy);
+        spawnRipFx(offX + stPt.x * scaleX, offY + stPt.y * scaleY);
         stitches.pop();
         (st.cov || []).forEach(i => {
           sewHits[i] = Math.max(0, sewHits[i] - 1);
@@ -5219,6 +6317,12 @@ body {
       ripBusy = false;
       if (sewRipperEl) sewRipperEl.classList.remove('stab');
       if (ripBtnEl) ripBtnEl.classList.remove('ripping');
+      // 자동 페달이 켜져 있으면 실뜯기 끝난 뒤 다시 자동으로 박음질을 이어가요
+      if (autoPedalOn && canUseAutoPedal() && !finishedOnce) {
+        pedalHeld = true;
+        const pbAuto = document.getElementById('btn-pedal');
+        if (pbAuto) pbAuto.classList.add('pressed');
+      }
     }, 440);
   }
 
@@ -5230,6 +6334,7 @@ body {
   if (ripBtnMain) {
     ripBtnMain.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      if (ripUsesLeft <= 0 && getRipperExtra() <= 0) { ripLastStitches(); return; }
       ripLastStitches();
       stopRipHold();
       ripHoldTimer = setTimeout(() => {
@@ -5405,10 +6510,13 @@ body {
     const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
     const petObj = getPet();
     const homeSize = petObj.kind === 'cat' ? 50 : 36;
-    inner.innerHTML = renderPixelPetSVG(petObj, wearing, homeSize, pose, wearingAcc, wearingHat);
+    // 'eat' 포즈는 앉은 자세 그대로 + 냠냠 고개 까딱임(munch) CSS 애니메이션으로 보여 줘요
+    const renderPose = pose === 'eat' ? 'sit' : pose;
+    inner.innerHTML = renderPixelPetSVG(petObj, wearing, homeSize, renderPose, wearingAcc, wearingHat);
     inner.classList.toggle('walking', pose === 'walk');
     inner.classList.toggle('sleeping', pose === 'sleep');
     inner.classList.toggle('resting', pose === 'sit');
+    inner.classList.toggle('eating', pose === 'eat');
     if (pose === 'sleep') {
       inner.classList.toggle('flip', Math.random() < 0.5);
     } else if (typeof xPct === 'number') {
@@ -5429,7 +6537,7 @@ body {
   }
 
   function stepHomeRoam() {
-    if (Date.now() < homeSofaRestUntil) return;
+    if (Date.now() < homeSofaRestUntil || Date.now() < homeEatRestUntil) return;
     const rPick = Math.random();
     if (rPick < 0.35) {
       // Sit neatly on the rug (unless touching sofa!)
@@ -5474,12 +6582,62 @@ body {
   }
 
   function rollBallTo(bx, by) {
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    homeEatRestUntil = 0;
     const ball = document.getElementById('room-ball');
     if (!ball) return;
     ball.style.left = bx + '%';
     ball.style.top = by + '%';
     setHomePetPose('walk', Math.max(18, bx - 6), Math.max(48, by), '신난다!');
     playTick(540, 0.05);
+  }
+
+  // ===== 사료 그릇 앞까지 걸어가서 냠냠 먹기 =====
+  let homeEatTimer = null;
+  let homeEatRestUntil = 0;
+  function getDishSpotPct() {
+    // .room-dish의 실제 DOM 위치를 방 크기 대비 %로 계산해 그릇 바로 앞 좌표를 구해요
+    const room = document.getElementById('cozy-room');
+    const dish = document.getElementById('room-dish');
+    if (!room || !dish || !room.clientWidth || !room.clientHeight) return { x: 76, y: 88 };
+    const rr = room.getBoundingClientRect();
+    const dr = dish.getBoundingClientRect();
+    const dishCx = ((dr.left + dr.width / 2) - rr.left - room.clientLeft) / room.clientWidth * 100;
+    const dishCy = ((dr.top + dr.height / 2) - rr.top - room.clientTop) / room.clientHeight * 100;
+    const pet = getPet();
+    const petHalf = pet.kind === 'cat' ? 25 : 18;
+    const gapPx = 3;
+    const x = dishCx - ((dr.width / 2 + petHalf + gapPx) / room.clientWidth) * 100;
+    // 펫 박스 아래쪽이 그릇 중심 높이에 오도록 → 그릇 앞에 서서 고개를 숙여 먹는 모습
+    const y = dishCy - ((petHalf - dr.height / 2) / room.clientHeight) * 100;
+    return {
+      x: Math.max(10, Math.min(90, x)),
+      y: Math.max(14, Math.min(92, y))
+    };
+  }
+  function walkPetToDish(eatMs, opts) {
+    const o = opts || {};
+    const spot = getDishSpotPct();
+    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    homeSofaRestUntil = 0;
+    homeEatRestUntil = Date.now() + 1800 + eatMs + 1200;
+    setHomePetPose('walk', spot.x, spot.y, '');
+    // 걸어가는 시간(transition 1.8s) 뒤 그릇 앞에 도착하면 냠냠 먹기 시작
+    homeEatTimer = setTimeout(() => {
+      if (o.withFood) setHomePetPose('eat', spot.x, spot.y, '냠냠 냠냠 ♥');
+      else setHomePetPose('eat', spot.x, spot.y, '그릇이 비었어요…');
+      homeEatTimer = setTimeout(() => {
+        const afterMood = o.withFood
+          ? (o.left > 0 ? `배부르다! (${o.left}개 남음)` : '배부르다 ♥')
+          : '배고파…';
+        setHomePetPose('sit', spot.x, spot.y, afterMood);
+        homeEatTimer = setTimeout(() => {
+          homeEatTimer = null;
+          homeEatRestUntil = 0;
+        }, 1100);
+      }, eatMs);
+    }, 1800);
   }
 
   document.getElementById('cozy-room').addEventListener('click', (e) => {
@@ -5492,20 +6650,26 @@ body {
 
   document.getElementById('btn-act-ball').addEventListener('click', () => {
     if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     homeSofaRestUntil = 0;
+    homeEatRestUntil = 0;
     rollBallTo(20 + Math.random() * 58, 52 + Math.random() * 24);
   });
   document.getElementById('btn-act-snack').addEventListener('click', () => {
     if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     homeSofaRestUntil = 0;
+    homeEatRestUntil = 0;
     const s = getSnacks();
     if (s > 0) {
       setSnacks(s - 1);
-      setHomePetPose('walk', 80, 74, `특식 냠냠! (${s - 1})`);
+      walkPetToDish(2400, { withFood: true, left: s - 1 });
+      playTick(680, 0.07);
     } else {
-      setHomePetPose('walk', 80, 74, '사료 냠냠 ♥');
+      walkPetToDish(1700, { withFood: false });
+      alert_toast('사료 그릇이 비었어요! 상점에서 간식을 사 주세요');
+      playTick(300, 0.09);
     }
-    playTick(680, 0.07);
   });
   document.getElementById('btn-open-creator').addEventListener('click', () => showScreen('creator'));
   document.getElementById('btn-creator-back').addEventListener('click', () => showScreen('patterns'));
@@ -5539,6 +6703,10 @@ body {
     showScreen('patterns');
   });
   document.getElementById('btn-act-nap').addEventListener('click', () => {
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    homeEatRestUntil = 0;
+    homeSofaRestUntil = 0;
     setHomePetPose('sleep', 82, 34, '쿨쿨 zZ');
     playTick(320, 0.09);
   });
@@ -5628,6 +6796,8 @@ body {
     if (!sofaEl) return;
     const sx = parseFloat(sofaEl.style.left) || 76;
     const sy = Math.max(18, (parseFloat(sofaEl.style.top) || 50) - 4);
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    homeEatRestUntil = 0;
     homeSofaRestUntil = Date.now() + restMs + 1000;
     if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
     setHomePetPose('walk', sx, sy, '');
@@ -5676,10 +6846,18 @@ body {
         if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
         if (!moved) return;
         const rect = roomBox.getBoundingClientRect();
-        const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(12, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
-        el.style.left = x + '%';
-        el.style.top = y + '%';
+        const rw = roomBox.clientWidth || rect.width;
+        const rh = roomBox.clientHeight || rect.height;
+        const x = Math.max(8, Math.min(92, ((e.clientX - rect.left - roomBox.clientLeft) / rw) * 100));
+        const y = Math.max(12, Math.min(90, ((e.clientY - rect.top - roomBox.clientTop) / rh) * 100));
+        // 드래그 중에도 회전된 가구 전체가 방을 벗어나지 않게 바로 클램프!
+        const dKey = el.dataset.decor;
+        const dPos = getDecorPos()[dKey];
+        const dRot = (dPos && typeof dPos.rot === 'number') ? dPos.rot : 0;
+        const dSize = getDecorBoxSize(el, dKey, false);
+        const clamped = clampDecorPct(rw, rh, dSize[0], dSize[1], x, y, dRot);
+        el.style.left = clamped.x + '%';
+        el.style.top = clamped.y + '%';
       });
       el.addEventListener('pointerup', () => {
         if (!dragging) return;
@@ -5891,7 +7069,7 @@ body {
       if (!Array.isArray(raw)) return [];
       const out = [];
       raw.forEach(f => {
-        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', houseName: '', boutiqueEq: {}, decorState: null, decorPos: null });
+        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', houseName: '', boutiqueEq: {}, boutiqueAcc: null, decorState: null, decorPos: null });
         else if (f && typeof f.code === 'string' && f.code) {
           out.push({
             code: f.code,
@@ -5899,6 +7077,7 @@ body {
             petName: typeof f.petName === 'string' ? f.petName : '',
             houseName: typeof f.houseName === 'string' ? f.houseName : '',
             boutiqueEq: normalizeBoutiqueEq(f.boutiqueEq),
+            boutiqueAcc: (f.boutiqueAcc && typeof f.boutiqueAcc === 'object') ? f.boutiqueAcc : null,
             decorState: (f.decorState && typeof f.decorState === 'object') ? f.decorState : null,
             decorPos: (f.decorPos && typeof f.decorPos === 'object') ? f.decorPos : null
           });
@@ -5919,6 +7098,7 @@ body {
       petName: pet.name,
       houseName: getHouseName(),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
+      boutiqueAcc: getMyBoutiqueAcc(),
       decorState: getDecorState(),
       decorPos: getDecorPos(),
       updatedAt: Date.now()
@@ -6031,6 +7211,7 @@ body {
         petName: typeof d.petName === 'string' ? d.petName : '',
         houseName: typeof d.houseName === 'string' ? d.houseName : '',
         boutiqueEq: normalizeBoutiqueEq(d.boutiqueEq),
+        boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : null,
         decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : null,
         decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : null
       };
@@ -6125,6 +7306,7 @@ body {
           petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
           houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
           boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
+          boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : list[idx].boutiqueAcc,
           decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
           decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
         });
@@ -6294,7 +7476,7 @@ body {
     if (titleEl) titleEl.textContent = houseTitle(data);
 
     const spriteEl = document.getElementById('visit-pet-sprite');
-    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq);
+    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq, data.boutiqueAcc || null);
 
     const badgeEl = document.getElementById('visit-pet-badge');
     if (badgeEl) {
@@ -6314,17 +7496,18 @@ body {
     );
     const pos = (data.decorPos && typeof data.decorPos === 'object') ? data.decorPos : {};
     const anchors = { rug: [50, 72], sofa: [76, 50], frame: [44, 22], lamp: [86, 42], plant: [16, 62] };
+    const visitRoomEl = document.getElementById('friend-visit-room');
     const applyPos = (el, key) => {
       if (!el) return;
       const d = anchors[key] || [50, 50];
       const p = pos[key];
       const x = (p && typeof p.x === 'number') ? p.x : d[0];
       const y = (p && typeof p.y === 'number') ? p.y : d[1];
-      el.style.left = x + '%';
-      el.style.top = y + '%';
       const flipped = !!(p && p.flip);
       const rot = (p && typeof p.rot === 'number') ? p.rot : 0;
-      el.style.transform = 'translate(-50%, -50%) rotate(' + rot + 'deg)' + (flipped ? ' scaleX(-1)' : '');
+      // 친구 집 방은 홈 방보다 작아서, 친구가 방 가장자리에 둔 가구가 방 밖으로 잘려 보이지 않게
+      // 회전 박스 기준으로 방 안에 다시 맞춰 배치해요 (예전에 저장된 좌표도 렌더할 때 클램프).
+      placeDecorInRoom(visitRoomEl, el, key, x, y, rot, flipped);
     };
 
     const rugEl = document.getElementById('visit-rug');
@@ -6383,9 +7566,16 @@ body {
     if (listEl) listEl.innerHTML = '';
     const emptyEl = document.getElementById('visit-guestbook-empty');
     if (emptyEl) { emptyEl.style.display = 'block'; emptyEl.textContent = '방명록을 불러오는 중...'; }
-    applyVisitHouse(Object.assign({ code: code }, friend));
+    // 오버레이를 먼저 보여 줘야 방·가구의 실제 크기(clientWidth/offsetWidth)를 읽어서 방 안에 맞게 배치해요!
     const ov = document.getElementById('friend-visit-overlay');
     if (ov) ov.classList.add('show');
+    applyVisitHouse(Object.assign({ code: code }, friend));
+    // 레이아웃이 잡힌 다음 프레임에 한 번 더 맞춰요 (화면 전환 직후 크기 0 대비)
+    requestAnimationFrame(() => {
+      if (visitFriendCode !== code) return;
+      const latest = getFriends().find(f => f.code === code) || friend;
+      applyVisitHouse(Object.assign({ code: code }, latest));
+    });
     attachVisitListeners(code);
   }
 
@@ -6421,6 +7611,7 @@ body {
             petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
             houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
             boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
+            boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : list[idx].boutiqueAcc,
             decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
             decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
           });
@@ -6592,10 +7783,21 @@ body {
     });
   }
 
+  // 화면 크기가 바뀌면(회전 등) 가구가 다시 방 밖으로 잘리지 않게 재배치
+  window.addEventListener('resize', () => {
+    applyRoomDecor();
+    if (visitFriendCode) {
+      const f = getFriends().find(x => x.code === visitFriendCode);
+      if (f) applyVisitHouse(Object.assign({ code: visitFriendCode }, f));
+    }
+  });
+
   applyRoomDecor();
+  ensureLevelState();
   renderPetPicker();
   renderPatternGrid();
   refreshSummaryViews();
+  updateRipperUI();
   initFirstLaunchPetPicker();
   initPetRenameModal();
   initFriendsFeature();
