@@ -758,6 +758,30 @@ body {
   box-shadow: 0 2px 0 var(--coral-dark);
   background: #d2626d;
 }
+/* v12: '지금 바로 완성' 버튼 — 페달 왼쪽 빈칸 자리에 들어가 박음질 화면 높이를 늘리지 않아요 */
+.finish-now-btn {
+  width: 68px;
+  min-height: 62px;
+  padding: 4px 2px;
+  border-radius: 16px;
+  border: 1.5px solid #3f7568;
+  background: var(--mint-dark);
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  word-break: keep-all;
+  box-shadow: 0 3px 0 #35655a;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
+  touch-action: manipulation;
+}
+.finish-now-btn:active {
+  transform: translateY(2px);
+  background: #5f9f91;
+  box-shadow: 0 1px 0 #35655a;
+}
 .side-ctrl {
   display: flex;
   flex-direction: column;
@@ -2435,7 +2459,7 @@ body {
           <button type="button" class="auto-pedal-btn locked" id="btn-auto-pedal">🔒 자동 페달 · Lv.30에 열려요</button>
         </div>
         <div class="sew-controls" style="justify-content:center; gap:18px;">
-          <div style="width:68px"></div>
+          <button type="button" class="finish-now-btn" id="btn-sew-finish-now" aria-label="지금 바로 완성">지금 바로<br>완성</button>
           <button class="pedal-btn" id="btn-pedal">페달</button>
           <div class="side-ctrl">
             <button class="ripper-btn" id="btn-rip" type="button" aria-label="실뜯개로 마지막 땀 3개 풀기">
@@ -2445,7 +2469,7 @@ body {
             <span class="lbl ripper-status" id="btn-rip-status">실뜯개 3/3</span>
           </div>
         </div>
-        <p class="hint-caption">천을 위아래·좌우로 밀어 도안 점선을 바늘 아래로 가져가며, 다른 손으로 페달을 꾹 눌러 박음질해요<br><span style="color:#b25660">점선을 한 바퀴 다 따라가면 완성! 실뜯개로 마지막 땀을 톡톡 뜯어 다시 박을 수 있어요.</span></p>
+        <p class="hint-caption">천을 위아래·좌우로 밀어 도안 점선을 바늘 아래로 가져가며, 다른 손으로 페달을 꾹 눌러 박음질해요<br><span style="color:#b25660">점선을 한 바퀴 다 따라가면 완성! 실뜯개로 마지막 땀을 톡톡 뜯어 다시 박을 수 있어요.<br>어렵거나 지칠 땐 왼쪽 '지금 바로 완성' 버튼으로 언제든 마무리할 수 있어요.</span></p>
       </div>
     </section>
 
@@ -6015,7 +6039,9 @@ body {
     canvas.onpointercancel = () => { dragStartX = null; };
 
     function loop(ts) {
-      if (pedalHeld && !finishedOnce) {
+      // v12: 완성되면(자동 완성·'지금 바로 완성' 버튼 모두) 박음질 루프를 멈춰요
+      if (finishedOnce) { sewRAF = null; return; }
+      if (pedalHeld) {
         const stepSpeed = pedalSpeedVal || SPEEDS[pedalSpeed] || 4.6;
         needlePhase += stepSpeed * 0.11;
         advanceSewStitches(ts);
@@ -6025,6 +6051,7 @@ body {
         sewDirty = false;
         drawSewCanvas(ctx, canvas.width, canvas.height);
       }
+      if (finishedOnce) { sewRAF = null; return; }
       sewRAF = requestAnimationFrame(loop);
     }
     sewRAF = requestAnimationFrame(loop);
@@ -6273,6 +6300,23 @@ body {
     ctx.restore();
   }
 
+  // v12: '지금 바로 완성' — 몇 %를 박았든 지금 상태 그대로 옷을 완성해요 (0땀이면 박음질 0점 → 누더기)
+  function finishSewNow() {
+    if (finishedOnce) return; // 이미 완성했으면(자동 완성 포함) 두 번 저장하지 않아요
+    finishedOnce = true;
+    pedalHeld = false;
+    autoPedalOn = false;
+    updateAutoPedalUI();
+    const pedalBtnEl = document.getElementById('btn-pedal');
+    if (pedalBtnEl) pedalBtnEl.classList.remove('pressed');
+    cancelRipAnim();
+    refreshSewProgress();
+    updateSewUI();
+    const guide = document.getElementById('sew-guide');
+    if (guide) guide.textContent = '지금 바로 완성했어요!';
+    finishSewing();
+  }
+
   function finishSewing() {
     const sewScore = computeSewScore();
     const finalScore = Math.round((cutScore + sewScore) / 2);
@@ -6436,6 +6480,12 @@ body {
     });
   }
 
+  // v12: '지금 바로 완성' 버튼 (페달 왼쪽)
+  const btnSewFinishNow = document.getElementById('btn-sew-finish-now');
+  if (btnSewFinishNow) {
+    btnSewFinishNow.addEventListener('click', () => { finishSewNow(); });
+  }
+
   // 박음질 도안 확대(줌) 버튼
   const zoomOutBtn = document.getElementById('btn-sew-zoom-out');
   const zoomInBtn = document.getElementById('btn-sew-zoom-in');
@@ -6479,6 +6529,8 @@ body {
   let ripBusy = false;
   let ripHoldTimer = null;
   let ripRepeatTimer = null;
+  let ripStabTimer = null;
+  let ripEndTimer = null;
   // 실뜯개 사용 횟수: 한 벌 박음질당 기본 3회, 다 쓰면 상점에서 산 여분(mungotjang_ripper_extra)을 1회씩 소모
   const RIPPER_BASE_USES = 3;
   const RIPPER_EXTRA_KEY = 'mungotjang_ripper_extra';
@@ -6569,7 +6621,9 @@ body {
     playTick(900, 0.025);
 
     // 빨간 구슬 끝이 실에 닿는 순간 마지막 땀 3개를 톡톡 끊어요!
-    setTimeout(() => {
+    ripStabTimer = setTimeout(() => {
+      ripStabTimer = null;
+      if (finishedOnce) return; // v12: 그 사이 '지금 바로 완성' 등으로 마무리되면 실뜯기를 멈춰요
       const removed = Math.min(3, stitches.length);
       for (let k = 0; k < removed; k++) {
         const st = stitches[stitches.length - 1];
@@ -6592,7 +6646,8 @@ body {
       if (guide) guide.textContent = '실뜯개로 땀을 톡톡 풀었어요! 다시 예쁘게 박아 보세요';
     }, 150);
 
-    setTimeout(() => {
+    ripEndTimer = setTimeout(() => {
+      ripEndTimer = null;
       ripBusy = false;
       if (sewRipperEl) sewRipperEl.classList.remove('stab');
       if (ripBtnEl) ripBtnEl.classList.remove('ripping');
@@ -6608,6 +6663,16 @@ body {
   function stopRipHold() {
     if (ripHoldTimer) { clearTimeout(ripHoldTimer); ripHoldTimer = null; }
     if (ripRepeatTimer) { clearInterval(ripRepeatTimer); ripRepeatTimer = null; }
+  }
+  // v12: '지금 바로 완성'을 누르면 진행 중인 실뜯기 애니메이션·예약된 타이머를 모두 취소해요
+  function cancelRipAnim() {
+    stopRipHold();
+    if (ripStabTimer) { clearTimeout(ripStabTimer); ripStabTimer = null; }
+    if (ripEndTimer) { clearTimeout(ripEndTimer); ripEndTimer = null; }
+    ripBusy = false;
+    if (sewRipperEl) sewRipperEl.classList.remove('stab');
+    const ripBtnEl = document.getElementById('btn-rip');
+    if (ripBtnEl) ripBtnEl.classList.remove('ripping');
   }
   const ripBtnMain = document.getElementById('btn-rip');
   if (ripBtnMain) {
