@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v29';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v29: 진짜 수면 도트(두부 수면 도트 추가) · 클라우드 복원 병합 · 산책 게이지 완만 조정
+const CACHE_VERSION = 'v30';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v30: 5단계 말풍선 투어 · 원단 색·무늬 실시간 염색 · 핀 원단/실 1종 · 본뜨기 확대 · 박음질 완벽 허용 1.5px · 노루발 반투명 · 가구 접지 그림자 · 장난감 드래그 놀이 · 혼자 산책 배경 꽉 채움 · 홈 상단 버튼 정리
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [

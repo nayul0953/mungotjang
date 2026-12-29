@@ -647,7 +647,7 @@ body {
 /* v28: 홈 우측 상단 ☰ 바로 왼쪽 — 크림색 원형 '민트 디스켓' 내 집 업데이트 아이콘 버튼 */
 /* v28: 홈 맨 위 제목 = 내 집 이름 (비면 '멍옷장') · 길어도 ☰/디스켓과 안 겹치게 오른쪽 여백 확보 */
 .home-title {
-  padding-right: 112px;
+  padding-right: 56px;   /* v30: 💾 를 ☰ 아래로 옮겨 제목 오른쪽 여백을 56px 로 — 긴 집 이름 표시 공간 확대 */
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -661,14 +661,15 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  max-width: 320px;
-  margin: -4px auto 10px;
+  /* v30: ☰(위)·💾(아래) 원형 버튼 열을 비켜 — 360px 폰에서도 [알겠어요] 버튼이 1px 도 가려지지 않게 */
+  max-width: min(320px, calc(100% - 60px));
+  margin: 14px auto 10px;
   padding: 9px 12px;
   background: #fff6e4;
   border: 2px solid #d8b796;
   border-radius: 16px;
   box-shadow: 0 4px 10px rgba(74, 55, 42, 0.14);
-  z-index: 30;
+  z-index: 45;
 }
 .home-title-tip.show { display: flex; animation: houseTipPop 0.32s ease-out; }
 .home-title-tip::before {
@@ -711,8 +712,9 @@ body {
 @keyframes houseTipBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .home-sync-fab {
   position: fixed;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  right: max(62px, calc(50% - 260px + 62px));
+  /* v30: ☰ 바로 아래(같은 right 정렬 · 세로 간격 8px: 10 + 42 + 8 = 60px) */
+  top: calc(60px + env(safe-area-inset-top, 0px));
+  right: max(12px, calc(50% - 260px + 12px));
   width: 42px;
   height: 42px;
   padding: 0;
@@ -1568,6 +1570,27 @@ body {
 }
 .cut-tool-btn small { font-size: 11px; opacity: 0.85; }
 .cut-tool-btn:active { transform: scale(0.97); }
+/* v30: 본뜨기 도구바 + 확대 컨트롤 한 줄 (초크·지우개 … − / 100% / + ) — 세로로 넘치지 않게 슬림 1줄 */
+.cut-tool-row { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.cut-tool-row .cut-tool-bar { flex: 1; margin: 0; gap: 6px; }
+.cut-tool-row .cut-tool-btn { min-height: 42px; font-size: 14.5px; }
+.cut-zoom-row { display: flex; align-items: center; gap: 4px; flex: none; }
+.cut-zoom-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid #d5bfa3;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Jua', sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cut-zoom-btn:active { background: var(--mint-soft); }
+.cut-zoom-btn.disabled, .cut-zoom-btn:disabled { opacity: 0.4; }
+.cut-zoom-label { min-width: 38px; text-align: center; font-family: 'Jua', sans-serif; font-size: 12px; color: var(--ink); }
 
 /* 완성 모달 (페이지 내 시트) */
 .result-overlay {
@@ -1786,7 +1809,7 @@ body {
   border-radius: 22px;
   overflow: hidden;
   border: 2.5px solid #6b4e37;
-  background: #cce6ec url('park-bg.png') center / cover no-repeat;
+  background: #cce6ec url('park-bg.png') center bottom / cover no-repeat;
   image-rendering: pixelated;
   height: 350px;
   display: flex;
@@ -1816,6 +1839,9 @@ body {
   background: #e8d9c0;
   border-top: 3px dashed #cfb997;
 }
+/* v30: 혼자 산책 — 베이지 빈 띠(.walk-path)를 걷어내 배경 그림이 무대 바닥(100%)까지 빈 여백 0px 로 꽉 차요
+   (열린 공원 .is-park 은 기존처럼 .walk-sun/.walk-path 숨김 유지 · 분수대 좌표 매핑 그대로) */
+.walk-stage:not(.is-park) .walk-path { display: none; }
 .walk-dog {
   position: relative;
   z-index: 2;
@@ -2279,6 +2305,24 @@ body {
   color: #fff;
   border-color: #9e4750;
 }
+/* v30: 꾸미기 모드를 켜지 않아도 평소 홈 화면에서 공·장난감을 직접 끌어서 옮길 수 있어요 (짧게 톡 = 놀아주기) */
+.cozy-room .toy-draggable {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.cozy-room .toy-draggable > * { pointer-events: none; }
+.cozy-room .room-ball.toy-draggable::before { content: ''; position: absolute; inset: -10px; }
+.toy-draggable.is-dragging {
+  transition: none !important;
+  z-index: 9 !important;
+  cursor: grabbing;
+  filter: drop-shadow(0 6px 8px rgba(60, 40, 20, 0.28));
+}
+.cozy-room .room-toy.toy-draggable.is-dragging { animation: none; }
 /* v29: 홈 꾸미기 모드에서 장난감(공·장난감)도 손가락으로 끌어서 이동 */
 .cozy-room.decorating .toy-draggable {
   pointer-events: auto !important;
@@ -2320,6 +2364,42 @@ body {
   filter: drop-shadow(0 6px 8px rgba(60, 40, 20, 0.28));
 }
 .draggable-decor.is-dragging > * { pointer-events: none; }
+/* v30: 가구·소파가 마루 바닥에 묵직하게 착 붙어 보이도록 은은한 타원형 접지 그림자 (드래그 중엔 살짝 더 아래로 퍼짐) */
+.cozy-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after,
+.visit-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(68, 45, 28, 0.28) 0%, rgba(68, 45, 28, 0.13) 45%, rgba(68, 45, 28, 0) 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+.cozy-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after,
+.visit-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after {
+  left: 2%;
+  right: 2%;
+  bottom: -12%;
+  height: 26%;
+  opacity: 0.75;
+}
+/* v30: 소파에서 잠든 펫 아래 포근한 쿠션 눌림 그림자 */
+.room-pet-inner { position: relative; }
+.room-pet-inner.sleeping::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -3%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(68, 45, 28, 0.22) 0%, rgba(68, 45, 28, 0) 70%);
+  pointer-events: none;
+  z-index: -1;
+}
 .cozy-room.decorating {
   touch-action: none;
   user-select: none;
@@ -3703,6 +3783,56 @@ body {
 .sew-compact .side-ctrl { gap: 2px; }
 .sew-compact .ripper-status { font-size: 10px; }
 .sew-compact .hint-caption.sew-hint-slim { margin-top: 6px; font-size: 10.5px; line-height: 1.3; }
+
+/* ===== v30: 5단계 말풍선 투어 (대상만 밝게 비추는 스포트라이트 + 따뜻한 크림 말풍선) ===== */
+.bubble-tour { display: none; position: fixed; inset: 0; z-index: 2200; pointer-events: none; }
+.bubble-tour.show { display: block; }
+.bt-blocker { position: absolute; inset: 0; pointer-events: auto; background: transparent; }
+.bt-spot {
+  position: absolute;
+  border-radius: 18px;
+  box-shadow: 0 0 0 2.5px #ffd678, 0 0 0 9999px rgba(43, 29, 19, 0.56);
+  pointer-events: none;
+  transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+}
+.bt-bubble {
+  position: absolute;
+  box-sizing: border-box;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px 10px;
+  border-radius: 18px;
+  border: 2px solid #d8b796;
+  background: #fff6e4;
+  color: #5b3f2c;
+  box-shadow: 0 10px 24px rgba(60, 40, 24, 0.28);
+  pointer-events: auto;
+  z-index: 2202;
+}
+.bt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.bt-step {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 999px;
+  background: #ffe7b8; color: #7a5334;
+  font-family: 'Jua', sans-serif; font-size: 12px; line-height: 1.4;
+}
+.bt-skip {
+  border: none; background: none; padding: 2px;
+  color: #9a7a62; font-family: 'Pretendard', sans-serif; font-size: 12px;
+  text-decoration: underline; cursor: pointer;
+}
+.bt-text { margin: 0 0 10px; font-family: 'Jua', sans-serif; font-size: 15px; line-height: 1.45; color: #5b3f2c; word-break: keep-all; }
+.bt-nav { display: flex; gap: 8px; }
+.bt-prev {
+  flex: 0.8; min-height: 38px; border: 1.5px solid #d5bfa3; border-radius: 999px;
+  background: #fffaf0; color: #6b4b35; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer;
+}
+.bt-prev:disabled { opacity: 0.4; }
+.bt-next {
+  flex: 1.2; min-height: 38px; border: 1.5px solid #9e4750; border-radius: 999px;
+  background: #dc7780; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer;
+}
+.bt-prev:active, .bt-next:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
@@ -3878,10 +4008,17 @@ body {
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-muted);margin:-4px 2px 8px;">
           <span id="cut-score-live">본뜨기 점수: --점</span>
         </div>
-        <!-- v29: 본뜨기 도구바 — 초크 / 지우개(남은 횟수 3/3) 두 버튼만 -->
-        <div class="cut-tool-bar" id="cut-tool-bar" role="group" aria-label="본뜨기 도구">
-          <button type="button" class="cut-tool-btn active" id="btn-cut-tool-scissor" data-tool="scissor" aria-pressed="true">🖍 초크</button>
-          <button type="button" class="cut-tool-btn" id="btn-cut-tool-eraser" data-tool="eraser" aria-pressed="false">🧽 지우개 3/3</button>
+        <!-- v29: 본뜨기 도구바 — 초크 / 지우개(남은 횟수 3/3) 두 버튼만 · v30: 같은 줄 오른쪽에 − / 100% / + 확대 -->
+        <div class="cut-tool-row" id="cut-tool-row">
+          <div class="cut-tool-bar" id="cut-tool-bar" role="group" aria-label="본뜨기 도구">
+            <button type="button" class="cut-tool-btn active" id="btn-cut-tool-scissor" data-tool="scissor" aria-pressed="true">🖍 초크</button>
+            <button type="button" class="cut-tool-btn" id="btn-cut-tool-eraser" data-tool="eraser" aria-pressed="false">🧽 지우개 3/3</button>
+          </div>
+          <div class="cut-zoom-row" role="group" aria-label="도안 확대">
+            <button type="button" class="cut-zoom-btn" id="btn-cut-zoom-out" aria-label="도안 축소">−</button>
+            <span class="cut-zoom-label" id="cut-zoom-label">100%</span>
+            <button type="button" class="cut-zoom-btn" id="btn-cut-zoom-in" aria-label="도안 확대">+</button>
+          </div>
         </div>
         <button class="btn-primary" id="btn-to-sew" disabled style="opacity:0.55">본뜨기 완료 후 박음질하기</button>
       </div>
@@ -4329,6 +4466,23 @@ body {
   </div>
 </div>
 
+<!-- v30: 5단계 말풍선 투어 — z-index 2200 으로 어떤 폰에서도 버튼·상태바에 가려지지 않아요 -->
+<div class="bubble-tour" id="bubble-tour" aria-hidden="true">
+  <div class="bt-blocker" id="tour-blocker"></div>
+  <div class="bt-spot" id="tour-spot" aria-hidden="true"></div>
+  <div class="bt-bubble" id="tour-bubble" role="dialog" aria-modal="true" aria-label="멍옷장 튜토리얼">
+    <div class="bt-head">
+      <span class="bt-step" id="tour-step">1/5</span>
+      <button type="button" class="bt-skip" id="btn-tour-skip">건너뛰기</button>
+    </div>
+    <p class="bt-text" id="tour-text"></p>
+    <div class="bt-nav">
+      <button type="button" class="bt-prev" id="btn-tour-prev">← 이전</button>
+      <button type="button" class="bt-next" id="btn-tour-next">다음 →</button>
+    </div>
+  </div>
+</div>
+
 <!-- v22: 상단 햄버거 메뉴 버튼 (하단 탭에서 빠진 친구·계정은 여기서!) -->
 <button type="button" class="menu-fab" id="btn-menu-fab" aria-label="메뉴" aria-haspopup="true" aria-controls="app-menu" aria-expanded="false">☰</button>
 <div class="app-menu-backdrop" id="app-menu-backdrop"></div>
@@ -4341,6 +4495,10 @@ body {
     <span class="app-menu-ico">🔐</span>
     <span class="app-menu-txt"><strong>계정 연동 · 클라우드 저장</strong><small>이메일 로그인 · 서버 저장</small></span>
     <span class="app-menu-badge" id="app-menu-account-badge">로그아웃됨</span>
+  </button>
+  <button type="button" class="app-menu-item" id="btn-menu-tour" role="menuitem">
+    <span class="app-menu-ico">🧭</span>
+    <span class="app-menu-txt"><strong>📖 튜토리얼 다시 보기</strong><small>5단계 말풍선 안내를 처음부터 다시</small></span>
   </button>
 </div>
 
@@ -5685,6 +5843,362 @@ body {
     return tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc, p.id));
   }
 
+  /* ===== v30: 원단 색·무늬 실시간 반영 — diff 마스크 + Canvas 염색 + 메모리 캐시 =====
+     맨몸 원본(pet-*.png / *-sniff.png)과 착용 도트(*-wear-*.png / *-sniff-*.png)를 오프스크린 canvas 에서
+     픽셀 비교해 귀·눈·코·혀·털·발은 100% 보호하고 '의상 부위 픽셀'만 마스크로 뽑아요.
+     마스크 안쪽은 원본 명암·주름(luminance)을 살려 고른 원단 색으로 염색하고,
+     원단 무늬(stripe 줄무늬 · check 체크 · dot 도트)를 옷 안쪽에만 은은하게 합성! (plain 무지는 색만)
+     (src, colorHex, pattern) 키로 dataURL 을 메모리 캐시해 재렌더 비용 0.
+     수면(sleep) 도트 · 부티크 원본 도트 · 전용 sit 도트 · CORS 불가 환경에서는 안전하게 원본 도트로 폴백! */
+  const FABRIC_RECOLOR_THRESHOLD = 70;      // 맨몸 vs 착용 픽셀 RGB L1 차이 임계값
+  const FABRIC_RECOLOR_MIN_COMPONENT = 16;  // 점 노이즈 제거용 최소 덩어리 픽셀
+  const FABRIC_PADDING_WEAK_DIFF = 20;      // 패딩(맨몸 털과 거의 같은 베이지) 보강용 약한 차이
+  const FABRIC_PADDING_GROW_RADIUS = 8;
+  const FABRIC_DIY_PART_NAMES = { vest: 1, scarf: 1, raincoat: 1, bandana: 1, overalls: 1, padding: 1 };
+  const FABRIC_PATTERN_STYLE = { stripe: { period: 14, on: 7 }, check: { period: 20, on: 10 }, dot: { grid: 16, radius: 3.4 } };
+  const fabricRecolorCache = new Map();     // key -> dataURL (완성)
+  const fabricRecolorPending = new Map();   // key -> true (계산 중)
+  const fabricRecolorImgCache = new Map();  // src -> Promise<Image|null>
+  const fabricMaskCache = new Map();        // src -> { width, height, labels } (1=상의, 2=목소품)
+
+  function fabricHexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function fabricRecolorKey(src, colorHex, pattern, stripeHex) {
+    return `${src}|${colorHex || ''}|${pattern || 'plain'}|${stripeHex || ''}`;
+  }
+  function fabricPatternForType(type) {
+    if (type === 'stripe' || type === 'denim') return 'stripe';
+    if (type === 'check') return 'check';
+    if (type === 'dots' || type === 'dot') return 'dot';
+    return 'plain';
+  }
+  // 옷 아이템(또는 공원 payload) → 염색 스펙 { colorHex, stripeHex, pattern }
+  function fabricRecolorSpecForItem(item) {
+    if (!item || typeof item !== 'object') return null;
+    const colorHex = (typeof item.fabricColor === 'string' && /^#[0-9a-f]{6}$/i.test(item.fabricColor.trim())) ? item.fabricColor.trim() : '';
+    if (!colorHex) return null;
+    let fobj = null;
+    try { fobj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe); } catch (e) { fobj = null; }
+    const pattern = fabricPatternForType((fobj && fobj.type) ? fobj.type : 'plain');
+    let stripeHex = (typeof item.fabricStripe === 'string' && /^#[0-9a-f]{6}$/i.test(item.fabricStripe.trim())) ? item.fabricStripe.trim() : '';
+    if (!stripeHex) stripeHex = (fobj && fobj.stripe) || darkenHex(colorHex, 0.18);
+    return { colorHex: colorHex, stripeHex: stripeHex, pattern: pattern };
+  }
+  // DIY 착용 도트 파일명 → { petId, kind: 'wear'|'sniff', parts, base }
+  // 부티크·수면·전용 sit(보리 비옷+목도리)·맨몸 도트는 null → 원본 그대로 안전 폴백
+  function parseDiyOutfitSrc(src) {
+    const m = /^(bori|kkami|dubu|cheese)-(wear|sniff)-(.+)\.png$/.exec(String(src || ''));
+    if (!m) return null;
+    const parts = m[3].split(/[-_]/);
+    if (!parts.length || !parts.every(p => FABRIC_DIY_PART_NAMES[p])) return null;
+    const petId = m[1], kind = m[2];
+    return {
+      petId: petId, kind: kind, parts: parts,
+      base: kind === 'wear' ? ('pet-' + petId + '.png') : (petId + '-sniff.png')
+    };
+  }
+  function isNeckPartName(p) { return p === 'scarf' || p === 'bandana'; }
+  // 이 착용 도트에 해당하는 상의·목소품 아이템 찾기 (단독이면 1개, 조합이면 둘 다)
+  function fabricItemsForDiySrc(info, mainBody, neckAcc) {
+    const out = { main: null, neck: null };
+    if (!info) return out;
+    const body = mainBody || null;
+    const neck = neckAcc || null;
+    info.parts.forEach(p => {
+      if (isNeckPartName(p)) {
+        if (neck && neck.patternId === p) out.neck = neck;
+        else if (!out.neck && body && body.patternId === p) out.neck = body;
+      } else {
+        if (body && body.patternId === p) out.main = body;
+        else if (!out.main && neck && neck.patternId === p) out.main = neck;
+      }
+    });
+    return out;
+  }
+  // --- 픽셀 연산 (순수 함수 — verify 테스트에서도 그대로 호출) ---
+  function fabricPixelDiff(target, base, i) {
+    const p = i * 4;
+    if (base[p + 3] < 128) return 999;
+    return Math.abs(target[p] - base[p]) + Math.abs(target[p + 1] - base[p + 1]) + Math.abs(target[p + 2] - base[p + 2]);
+  }
+  function fabricFilterComponents(mask, width, height, minSize) {
+    const n = width * height;
+    const out = new Uint8Array(n);
+    const seen = new Uint8Array(n);
+    const stack = new Int32Array(n);
+    const members = new Int32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!mask[i] || seen[i]) continue;
+      let sp = 0, mc = 0;
+      stack[sp++] = i; seen[i] = 1;
+      while (sp > 0) {
+        const cur = stack[--sp];
+        members[mc++] = cur;
+        const x = cur % width, y = (cur - x) / width;
+        if (x > 0) { const j = cur - 1; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (x < width - 1) { const j = cur + 1; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (y > 0) { const j = cur - width; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (y < height - 1) { const j = cur + width; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+      }
+      if (mc >= minSize) { for (let k = 0; k < mc; k++) out[members[k]] = 1; }
+    }
+    return out;
+  }
+  function fabricFillHoles(mask, width, height) {
+    const n = width * height;
+    const reach = new Uint8Array(n);
+    const stack = new Int32Array(n);
+    let sp = 0;
+    const push = (i) => { if (!mask[i] && !reach[i]) { reach[i] = 1; stack[sp++] = i; } };
+    for (let x = 0; x < width; x++) { push(x); push((height - 1) * width + x); }
+    for (let y = 0; y < height; y++) { push(y * width); push(y * width + width - 1); }
+    while (sp > 0) {
+      const cur = stack[--sp];
+      const x = cur % width, y = (cur - x) / width;
+      if (x > 0) push(cur - 1);
+      if (x < width - 1) push(cur + 1);
+      if (y > 0) push(cur - width);
+      if (y < height - 1) push(cur + width);
+    }
+    const out = new Uint8Array(n);
+    for (let i = 0; i < n; i++) out[i] = (mask[i] || !reach[i]) ? 1 : 0;
+    return out;
+  }
+  // 패딩처럼 맨몸 털과 색이 거의 같은 옷: 마스크에 바짝 붙은 약한-차이 픽셀만 골라 메워요
+  function fabricGrowWeak(mask, target, base, width, height, radius, weakDiff) {
+    const out = new Uint8Array(mask);
+    const r2 = radius * radius;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = y * width + x;
+        if (out[i]) continue;
+        if (target[i * 4 + 3] <= 16) continue;
+        if (fabricPixelDiff(target, base, i) <= weakDiff) continue;
+        let near = false;
+        for (let dy = -radius; dy <= radius && !near; dy++) {
+          const yy = y + dy;
+          if (yy < 0 || yy >= height) continue;
+          for (let dx = -radius; dx <= radius; dx++) {
+            if (dx * dx + dy * dy > r2) continue;
+            const xx = x + dx;
+            if (xx < 0 || xx >= width) continue;
+            if (mask[yy * width + xx]) { near = true; break; }
+          }
+        }
+        if (near) out[i] = 1;
+      }
+    }
+    return out;
+  }
+  // 맨몸(base) vs 착용(target) RGBA 픽셀 비교로 의상 마스크(0/1) 만들기
+  function fabricDiffMask(target, base, width, height, opts) {
+    const o = opts || {};
+    const th = typeof o.threshold === 'number' ? o.threshold : FABRIC_RECOLOR_THRESHOLD;
+    const n = width * height;
+    let mask = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      if (target[i * 4 + 3] <= 16) continue;
+      if (fabricPixelDiff(target, base, i) > th) mask[i] = 1;
+    }
+    mask = fabricFilterComponents(mask, width, height, 12);
+    mask = fabricFillHoles(mask, width, height);
+    if (o.paddingGrow) mask = fabricGrowWeak(mask, target, base, width, height, FABRIC_PADDING_GROW_RADIUS, FABRIC_PADDING_WEAK_DIFF);
+    return fabricFilterComponents(mask, width, height, FABRIC_RECOLOR_MIN_COMPONENT);
+  }
+  // 라벨 마스크(0=보호, 1=상의, 2=목소품) 위에 염색 + 무늬 합성 — 명암(luminance)을 살려 색을 입혀요
+  function fabricRecolorPixels(px, labels, width, height, specs) {
+    const out = new Uint8ClampedArray(px);
+    const n = width * height;
+    const specKeys = {};
+    Object.keys(specs || {}).forEach(k => { if (specs[k] && fabricHexToRgb(specs[k].colorHex)) specKeys[k] = specs[k]; });
+    const hist = {}, cnt = {};
+    Object.keys(specKeys).forEach(k => { hist[k] = new Uint32Array(256); cnt[k] = 0; });
+    for (let i = 0; i < n; i++) {
+      const lb = labels[i]; if (!lb) continue;
+      const k = String(lb); if (!hist[k]) continue;
+      const p = i * 4;
+      const L = Math.round(0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]);
+      hist[k][Math.max(0, Math.min(255, L))] += 1; cnt[k] += 1;
+    }
+    const ref = {}, rgbCache = {}, stripeCache = {};
+    Object.keys(specKeys).forEach(k => {
+      let acc = 0; const goal = cnt[k] * 0.65; let v = 255;
+      for (let l = 0; l < 256; l++) { acc += hist[k][l]; if (acc >= goal) { v = l; break; } }
+      ref[k] = Math.max(40, v);
+      const sp = specKeys[k];
+      rgbCache[k] = fabricHexToRgb(sp.colorHex);
+      stripeCache[k] = fabricHexToRgb(sp.stripeHex) || [Math.round(rgbCache[k][0] * 0.78), Math.round(rgbCache[k][1] * 0.78), Math.round(rgbCache[k][2] * 0.78)];
+    });
+    const stl = FABRIC_PATTERN_STYLE;
+    for (let i = 0; i < n; i++) {
+      const lb = labels[i]; if (!lb) continue;
+      const k = String(lb); if (!specKeys[k]) continue;
+      const p = i * 4;
+      const x = i % width, y = (i - x) / width;
+      const sp = specKeys[k];
+      const rgb = rgbCache[k], st = stripeCache[k];
+      const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+      const ratio = Math.max(0.45, Math.min(1.35, L / ref[k]));
+      let r = rgb[0] * ratio, g = rgb[1] * ratio, b = rgb[2] * ratio;
+      const pat = sp.pattern || 'plain';
+      let inPat = false;
+      if (pat === 'stripe') inPat = (x % stl.stripe.period) < stl.stripe.on;
+      else if (pat === 'check') inPat = ((x % stl.check.period) < stl.check.on) || ((y % stl.check.period) < stl.check.on);
+      else if (pat === 'dot') { const dx = (x % stl.dot.grid) - stl.dot.grid / 2, dy = (y % stl.dot.grid) - stl.dot.grid / 2; inPat = (dx * dx + dy * dy) <= stl.dot.radius * stl.dot.radius; }
+      if (inPat) {
+        const a = (pat === 'dot') ? 0.5 : 0.45;
+        r = r * (1 - a) + st[0] * ratio * a;
+        g = g * (1 - a) + st[1] * ratio * a;
+        b = b * (1 - a) + st[2] * ratio * a;
+      }
+      out[p] = Math.max(0, Math.min(255, Math.round(r)));
+      out[p + 1] = Math.max(0, Math.min(255, Math.round(g)));
+      out[p + 2] = Math.max(0, Math.min(255, Math.round(b)));
+      out[p + 3] = px[p + 3];
+    }
+    return out;
+  }
+  // --- Canvas / Image 로딩 (같은 출처 = CORS 문제 없음 · 실패·불가 환경은 null → 원본 폴백) ---
+  function fabricLoadImage(src) {
+    if (fabricRecolorImgCache.has(src)) return fabricRecolorImgCache.get(src);
+    const pr = new Promise((resolve) => {
+      try {
+        if (typeof Image === 'undefined') { resolve(null); return; }
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      } catch (e) { resolve(null); }
+    });
+    fabricRecolorImgCache.set(src, pr);
+    return pr;
+  }
+  function fabricMakeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+  function fabricDrawToPixels(img, w, h) {
+    const c = fabricMakeCanvas(w, h);
+    const ctx = (c && typeof c.getContext === 'function') ? c.getContext('2d') : null;
+    if (!ctx || typeof ctx.drawImage !== 'function' || typeof ctx.getImageData !== 'function') return null;
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    return (data && data.length === w * h * 4) ? data : null;
+  }
+  // 착용 도트 src 의 의상 마스크(라벨 1=상의, 2=목소품) — 맨몸 도트와 픽셀 비교 (조합은 단독 도트로 부위 분리)
+  function fabricGetOutfitMask(src, info) {
+    if (fabricMaskCache.has(src)) return Promise.resolve(fabricMaskCache.get(src));
+    return fabricLoadImage(src).then(targetImg => {
+      if (!targetImg) return null;
+      const w = targetImg.naturalWidth || targetImg.width, h = targetImg.naturalHeight || targetImg.height;
+      if (!w || !h) return null;
+      const target = fabricDrawToPixels(targetImg, w, h);
+      if (!target) return null;
+      const baseP = fabricLoadImage(info.base);
+      const partPs = info.parts.length === 2 ? info.parts.map(p => fabricLoadImage(`${info.petId}-${info.kind}-${p}.png`)) : [];
+      return Promise.all([baseP].concat(partPs)).then(imgs => {
+        const baseImg = imgs[0];
+        if (!baseImg) return null;
+        const base = fabricDrawToPixels(baseImg, w, h);
+        if (!base) return null;
+        const n = w * h;
+        let labels;
+        if (info.parts.length === 2 && imgs[1] && imgs[2]) {
+          const tMain = fabricDrawToPixels(imgs[1], w, h);
+          const tNeck = fabricDrawToPixels(imgs[2], w, h);
+          const comboMask = fabricDiffMask(target, base, w, h);
+          const mMask = (tMain && !isNeckPartName(info.parts[0])) ? fabricDiffMask(tMain, base, w, h) : null;
+          const nMask = (tNeck && isNeckPartName(info.parts[1])) ? fabricDiffMask(tNeck, base, w, h) : null;
+          labels = new Uint8Array(n);
+          for (let i = 0; i < n; i++) {
+            if (nMask && nMask[i]) labels[i] = 2;
+            else if (mMask && mMask[i]) labels[i] = 1;
+            else if (comboMask[i]) labels[i] = 1;
+          }
+        } else {
+          labels = fabricDiffMask(target, base, w, h, { paddingGrow: info.parts.indexOf('padding') >= 0 });
+          if (info.parts.length === 1 && isNeckPartName(info.parts[0])) {
+            for (let i = 0; i < n; i++) if (labels[i] === 1) labels[i] = 2;
+          }
+        }
+        const maskObj = { width: w, height: h, labels: labels };
+        fabricMaskCache.set(src, maskObj);
+        return maskObj;
+      });
+    }).catch(() => null);
+  }
+  function scheduleFabricRecolor(src, key, cfg) {
+    if (fabricRecolorCache.has(key) || fabricRecolorPending.has(key)) return;
+    fabricRecolorPending.set(key, true);
+    fabricGetOutfitMask(src, cfg.info).then(maskObj => {
+      if (!maskObj) return null;
+      const w = maskObj.width, h = maskObj.height;
+      return fabricLoadImage(src).then(img => {
+        if (!img) return null;
+        const px = fabricDrawToPixels(img, w, h);
+        if (!px) return null;
+        const out = fabricRecolorPixels(px, maskObj.labels, w, h, cfg.specs);
+        const c = fabricMakeCanvas(w, h);
+        const ctx = c.getContext('2d');
+        if (!ctx || typeof ctx.createImageData !== 'function') return null;
+        const id = ctx.createImageData(w, h);
+        id.data.set(out);
+        ctx.putImageData(id, 0, 0);
+        const dataUrl = c.toDataURL('image/png');
+        return (typeof dataUrl === 'string' && dataUrl.indexOf('data:image') === 0) ? dataUrl : null;
+      });
+    }).then(dataUrl => {
+      fabricRecolorPending.delete(key);
+      if (dataUrl) {
+        fabricRecolorCache.set(key, dataUrl);
+        notifyFabricRecolorReady();
+      }
+    }).catch(() => { fabricRecolorPending.delete(key); });
+  }
+  let fabricRecolorNotifyTimer = null;
+  function notifyFabricRecolorReady() {
+    if (fabricRecolorNotifyTimer) return;
+    const fire = () => {
+      fabricRecolorNotifyTimer = null;
+      try { refreshSummaryViews(); } catch (e) {}
+      try { if (previewItem && typeof renderClosetInlinePreview === 'function') renderClosetInlinePreview(); } catch (e) {}
+    };
+    try { fabricRecolorNotifyTimer = setTimeout(fire, 40); } catch (e) { fire(); }
+  }
+  // DIY 착용 도트 src → 지금 착용 아이템 색·무늬로 염색된 dataURL (계산 전이면 원본 src + 백그라운드 계산 예약)
+  function diySpriteSrc(src, mainBody, neckAcc) {
+    if (!src) return src;
+    const info = parseDiyOutfitSrc(src);
+    if (!info) return src;   // 부티크·수면·전용 sit 도트·맨몸은 그대로 (안전 폴백)
+    const items = fabricItemsForDiySrc(info, mainBody, neckAcc);
+    const mainSpec = items.main ? fabricRecolorSpecForItem(items.main) : null;
+    const neckSpec = items.neck ? fabricRecolorSpecForItem(items.neck) : null;
+    if (!mainSpec && !neckSpec) return src;
+    if (info.parts.length === 1) {
+      const isNeck = isNeckPartName(info.parts[0]);
+      const spec = isNeck ? (neckSpec || mainSpec) : (mainSpec || neckSpec);
+      if (!spec) return src;
+      const key = fabricRecolorKey(src, spec.colorHex, spec.pattern, spec.stripeHex);
+      if (fabricRecolorCache.has(key)) return fabricRecolorCache.get(key);
+      scheduleFabricRecolor(src, key, { info: info, specs: isNeck ? { 2: spec } : { 1: spec } });
+      return src;
+    }
+    // 조합(상의 + 목소품): 두 벌 색·무늬를 각자 부위에
+    const key = [
+      src,
+      mainSpec ? fabricRecolorKey('M', mainSpec.colorHex, mainSpec.pattern, mainSpec.stripeHex) : 'M-',
+      neckSpec ? fabricRecolorKey('N', neckSpec.colorHex, neckSpec.pattern, neckSpec.stripeHex) : 'N-'
+    ].join('||');
+    if (fabricRecolorCache.has(key)) return fabricRecolorCache.get(key);
+    scheduleFabricRecolor(src, key, { info: info, specs: { 1: mainSpec || neckSpec, 2: neckSpec || mainSpec } });
+    return src;
+  }
+
   function renderPixelPetBaseHTML(pet, item, size, pose, accItem) {
     const p = pet || PETS[0];
     const sz = size || 72;
@@ -5701,7 +6215,7 @@ body {
         const dedicatedSit = BORI_SIT[comboKey] || ((!mainBody && !neckAcc) ? BORI_SIT.plain : '');
         if (dedicatedSit) {
           return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${dedicatedSit}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${diySpriteSrc(dedicatedSit, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
         // v25: 전용 앉기 그림이 없는 모든 DIY 옷(패딩·체크 조끼 등)은 입은 도트 그대로 .boutique-sit(살짝 낮게 웅크린 앉기)!
@@ -5712,7 +6226,7 @@ body {
           const sitNeckInBase = (!mainBody && neckAcc && !!BORI_OUTFITS[neckAcc.patternId]);
           const sitAccLayer = (neckAcc && !sitComboSrc && !sitNeckInBase) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
           return `<div class="boutique-sit" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${sitOutfitSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${diySpriteSrc(sitOutfitSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
             ${sitAccLayer}
           </div>`;
         }
@@ -5734,7 +6248,7 @@ body {
         const dedicatedCombo = comboKey ? BORI_SNIFF[comboKey] : '';
         if (dedicatedCombo) {
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${dedicatedCombo}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${diySpriteSrc(dedicatedCombo, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
         // v27: 상의 단독 · 목소품 단독 · 조합(전용 조합 도트가 없는 경우)에도 전용 킁킁 도트를 우선 사용해요
@@ -5743,7 +6257,7 @@ body {
         if (dedicatedSingle) {
           const sniffAccLayer2 = (mainBody && neckAcc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${dedicatedSingle}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${diySpriteSrc(dedicatedSingle, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
             ${sniffAccLayer2}
           </div>`;
         }
@@ -5761,25 +6275,25 @@ body {
           sniffAccLayer = (mainBody ? sideOutfitSVG(p.id, mainBody, sz) : '') + (neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '');
         }
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sniffStyle}">
-          <img src="${sniffBase}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(sniffBase, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${sniffAccLayer}
         </div>`;
       }
       if (mainBody && neckAcc && BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`]) {
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (mainBody && BORI_OUTFITS[mainBody.patternId]) {
         const accLayer = neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '';
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${BORI_OUTFITS[mainBody.patternId]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(BORI_OUTFITS[mainBody.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${accLayer}
         </div>`;
       }
       if (!mainBody && neckAcc && BORI_OUTFITS[neckAcc.patternId]) {
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${BORI_OUTFITS[neckAcc.patternId]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(BORI_OUTFITS[neckAcc.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
     }
@@ -5806,7 +6320,7 @@ body {
         const sniffSrc = (comboKey && sMap[comboKey]) || (targetItem && sMap[targetItem.patternId]);
         if (sniffSrc) {
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${sniffSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${diySpriteSrc(sniffSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
       }
@@ -5822,13 +6336,13 @@ body {
       if (comboKey && PET_COMBOS[p.id] && PET_COMBOS[p.id][comboKey]) {
         const poseStyle = mode === 'sniff' ? sniffStyle : '';
         return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
-          <img src="${PET_COMBOS[p.id][comboKey]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(PET_COMBOS[p.id][comboKey], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (targetItem && petSet[targetItem.patternId]) {
         const poseStyle = mode === 'sniff' ? sniffStyle : '';
         return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
-          <img src="${petSet[targetItem.patternId]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${diySpriteSrc(petSet[targetItem.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (mode === 'sniff' && PET_SNIFF[p.id]) {
@@ -5923,7 +6437,8 @@ body {
       ov.classList.remove('show');
       renderPetPicker();
       refreshSummaryViews();
-      try { maybeShowHomeTitleTip(); } catch (e) {}
+      // v30: 첫 시작 직후 5단계 말풍선 투어 1회 자동 실행 (이미 봤으면 기존 홈 제목 안내만)
+      try { if (!maybeAutoStartBubbleTour()) maybeShowHomeTitleTip(); } catch (e) {}
       scheduleHouseSync(0);
     });
     paint();
@@ -7435,7 +7950,31 @@ body {
     }, 2000);
   }
 
+  // v30: 핀 종류 도안(이름에 핀·브로치, 부티크 shape 'pin', id 에 pin)은 미싱 도안이 아니라서
+  //      1 원단 화면에서 원단 1종 · 실색 1종만 보여 주고 자동 선택! (일반 옷·목도리·모자·소품은 기존 전체 목록)
+  function isPinPattern(pattern) {
+    if (!pattern) return false;
+    const name = String(pattern.name || '');
+    const id = String(pattern.id || '');
+    if (String(pattern.shape || '') === 'pin') return true;
+    if (/핀|브로치|brooch/i.test(name)) return true;
+    if (/(^|[^a-z])pin($|[^a-z])/i.test(id)) return true;
+    const bid = pattern.boutiqueId || (isBoutiquePatternId(id) ? id.slice(BOUTIQUE_PATTERN_PREFIX.length) : '');
+    if (bid) {
+      const bi = boutiqueItemById(bid);
+      if (bi && bi.shape === 'pin') return true;
+    }
+    return false;
+  }
   function renderSwatches() {
+    const pinPattern = isPinPattern(currentPattern);
+    const pinFabric = pinPattern ? (FABRICS.find(f => f.id === currentPattern.defaultFabric) || FABRICS[0]) : null;
+    if (pinPattern) {
+      // 핀은 원단·실을 딱 한 종류씩 자동 선택 — 고민 없이 바로 다음 단계로!
+      currentFabric = pinFabric;
+      currentFabricColor = null;
+      currentThread = THREADS[0];
+    }
     const af = getActiveFabric();
     document.getElementById('fabric-preview-svg').innerHTML = garmentSVG(
       currentPattern.id,
@@ -7448,7 +7987,8 @@ body {
 
     const fRow = document.getElementById('fabric-swatches');
     fRow.innerHTML = '';
-    FABRICS.filter(isFabricUnlocked).forEach(f => {
+    const swatchFabrics = pinPattern ? [pinFabric] : FABRICS.filter(isFabricUnlocked);
+    swatchFabrics.forEach(f => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'swatch-btn' + (f.id === currentFabric.id ? ' selected' : '');
@@ -7470,8 +8010,9 @@ body {
     if (cRow) {
       cRow.innerHTML = '';
       const palette = getFabricPalette(currentFabric);
+      const shownPalette = pinPattern ? [palette[0]] : palette;   // v30: 핀은 원단 기본색 1개만 (색 고민 없이!)
       const selectedId = (currentFabricColor && currentFabricColor.id) ? currentFabricColor.id : 'original';
-      palette.forEach(c => {
+      shownPalette.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'color-btn' + (c.id === selectedId ? ' selected' : '');
@@ -7494,7 +8035,8 @@ body {
 
     const tRow = document.getElementById('thread-swatches');
     tRow.innerHTML = '';
-    THREADS.forEach(t => {
+    const swatchThreads = pinPattern ? [THREADS[0]] : THREADS;
+    swatchThreads.forEach(t => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'thread-btn' + (t.id === currentThread.id ? ' selected' : '');
@@ -7568,6 +8110,43 @@ body {
   let cutEraseAction = null;   // 지금 문지르는 지우개 동작 기록
   let cutEraseLastPt = null;   // v28: 지우개 드래그 직전 좌표 (선분 스위프 제거용)
   let cutStrokeSeq = 0;        // v29: 새 pointerdown 마다 새 획 id (이전 획과 절대 이어지지 않음)
+  /* v30: 2 본뜨기 확대(줌) — 3 박음질과 같은 100/125/150/200% 단계 · 캔버스 중앙을 축으로 확대
+     포인터 좌표는 cutLogicalPoint() 로 역변환해 초크 획·지우개 반경(34px) 모두 확대 배율에 맞게 정확히! */
+  let cutZoom = 1;
+  const CUT_ZOOM_STEPS = [1, 1.25, 1.5, 2];
+  function setCutZoom(z) {
+    cutZoom = Math.max(1, Math.min(2, Number(z) || 1));
+    const lbl = document.getElementById('cut-zoom-label');
+    if (lbl) lbl.textContent = Math.round(cutZoom * 100) + '%';
+    const out = document.getElementById('btn-cut-zoom-out');
+    const inn = document.getElementById('btn-cut-zoom-in');
+    if (out) { out.disabled = cutZoom <= 1.001; out.classList.toggle('disabled', cutZoom <= 1.001); }
+    if (inn) { inn.disabled = cutZoom >= 1.999; inn.classList.toggle('disabled', cutZoom >= 1.999); }
+    try {
+      const canvas = document.getElementById('cut-canvas');
+      const ctx = canvas.getContext('2d');
+      drawCutCanvas(ctx, canvas.width, canvas.height, null);
+    } catch (e) {}
+    return cutZoom;
+  }
+  function stepCutZoom(dir) {
+    let idx = 0, best = 999;
+    CUT_ZOOM_STEPS.forEach((v, i) => { const dd = Math.abs(v - cutZoom); if (dd < best) { best = dd; idx = i; } });
+    const next = Math.max(0, Math.min(CUT_ZOOM_STEPS.length - 1, idx + dir));
+    const z = setCutZoom(CUT_ZOOM_STEPS[next]);
+    try { playTick(dir > 0 ? 600 : 480, 0.05); } catch (e) {}
+    return z;
+  }
+  // 화면 캔버스 픽셀(440x330) → 도안 논리 좌표 (확대 배율만큼 역변환)
+  function cutLogicalPoint(px, py) {
+    const cx = 440 / 2, cy = 330 / 2;
+    return { x: cx + (px - cx) / cutZoom, y: cy + (py - cy) / cutZoom };
+  }
+  // 도안 논리 좌표 → 화면 캔버스 픽셀 (커서·테스트 확인용)
+  function cutCanvasPoint(lx, ly) {
+    const cx = 440 / 2, cy = 330 / 2;
+    return { x: cx + (lx - cx) * cutZoom, y: cy + (ly - cy) * cutZoom };
+  }
 
   // v29: 지우개 여분(상점 구매) — 실뜯개 여분(RIPPER_EXTRA_KEY)과 같은 패턴 · setLS → 클라우드 동기화
   function getEraserExtra() {
@@ -7783,15 +8362,17 @@ body {
     // v29: 새 옷 본뜨기 시작 → 무료 지우개 3회 리셋 (여분 mungotjang_eraser_extra 는 그대로)
     eraseUsesLeft = ERASE_FREE_LIMIT;
     try { updateCutToolUI(); } catch (e) {}
+    cutZoom = 1;                       // v30: 새 옷은 100% 부터
+    try { setCutZoom(1); } catch (e) {}
     updateCutProgress();
     drawCutCanvas(ctx, canvas.width, canvas.height, null);
 
     const toCanvas = (e) => {
       const rect = canvas.getBoundingClientRect();
-      return {
-        x: (e.clientX - rect.left) * (canvas.width / rect.width),
-        y: (e.clientY - rect.top) * (canvas.height / rect.height)
-      };
+      const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+      // v30: 확대 배율을 역변환해 논리 좌표로 — 초크·지우개 모두 같은 좌표계
+      return cutLogicalPoint(px, py);
     };
 
     canvas.onpointerdown = (e) => {
@@ -8093,6 +8674,14 @@ body {
     ctx.fillStyle = '#c89b6e';
     ctx.fillRect(0, 0, w, h);
 
+    // v30: 본뜨기 확대(줌) — 캔버스 중앙을 축으로 천·도안·초크선·지운 자국·커서 전체를 같은 배율로
+    ctx.save();
+    if (cutZoom !== 1) {
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(cutZoom, cutZoom);
+      ctx.translate(-w / 2, -h / 2);
+    }
+
     // fabric sheet
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.18)';
@@ -8192,6 +8781,7 @@ body {
       }
       ctx.restore();
     }
+    ctx.restore();
   }
 
   /* 3단계: 박음질 캔버스 — 도안의 실제 실루엣(안쪽 시접 라인)을 그대로 따라가는 자유 드래그 박음질! */
@@ -8292,6 +8882,7 @@ body {
   const SEW_MAGNET_RADIUS = 24; // 자석 가이드가 살짝 당기는 반경(px)
   const SEW_MAGNET_PULL = 0.30; // 최대 당김 비율(0~1) — 가까울수록 조금 더, 아주 약하게
   const SEW_ERR_PENALTY = 5.0;  // 박음질 채점 벌점 배수 (깐깐 모드 · v9에서 5.0→6.5로 30% 강화, 재단과 동일)
+  const SEW_PERFECT_GRACE_PX = 1.5;  // v30: 손가락 1~1.5px 흔들림은 100점으로 봐 주는 완벽 허용 구간
 
   function insetPolygon(verts, inset) {
     // 닫힌 도안(first == last)을 중심 쪽으로 inset 만큼 줄여 안쪽 시접 라인을 만들어요
@@ -8524,12 +9115,13 @@ body {
     sewRAF = requestAnimationFrame(loop);
   }
 
-  // 박음질 채점 (깐깐 모드): 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
-  // v22: 패널티 5.0 — 0px→100 · 2px→90 · 5px→75 · 10px→50 · 20px↑→0
+  // 박음질 채점: 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
+  // v22: 패널티 5.0 · v30: 완벽 허용 구간 1.5px — 0~1.5px→100 · 2.5px→95 · 3px→93 · 5px→83 · 10px→58
   function computeSewScore() {
     if (stitches.length === 0) return 0;
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
-    return Math.max(0, Math.min(100, Math.round(100 - avgErr * SEW_ERR_PENALTY)));
+    const effErr = Math.max(0, avgErr - SEW_PERFECT_GRACE_PX);
+    return Math.max(0, Math.min(100, Math.round(100 - effErr * SEW_ERR_PENALTY)));
   }
 
   function updateSewUI() {
@@ -8734,21 +9326,25 @@ body {
     // Clean top-down presser foot plate & needle only (unobstructed view of the whole seam!)
     const bob = pedalHeld ? Math.sin(needlePhase) * 3.5 : 0;
 
+    // v30: 노루발·바늘 포인트를 반투명(0.42)으로 낮춰 점선·방금 박은 실이 그대로 비쳐 보이게!
+    //      가운데 빨간 바늘 구멍 점만 불투명하게 남겨 정중앙 기준점은 또렷하게 보여 줘요.
+    const SEW_POINT_ALPHA = 0.42;
     ctx.save();
-    ctx.fillStyle = 'rgba(206, 212, 214, 0.88)';
-    ctx.strokeStyle = 'rgba(110, 120, 124, 0.7)';
+    ctx.globalAlpha = SEW_POINT_ALPHA;
+    ctx.fillStyle = '#ced4d6';
+    ctx.strokeStyle = 'rgba(110, 120, 124, 0.8)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.roundRect(centerX - 18, needleY - 12, 36, 24, 7);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.beginPath();
     ctx.roundRect(centerX - 5, needleY - 9, 10, 18, 4);
     ctx.fill();
 
-    ctx.fillStyle = 'rgba(220, 119, 128, 0.16)';
+    ctx.fillStyle = 'rgba(220, 119, 128, 0.38)';
     ctx.beginPath();
     ctx.arc(centerX, needleY, 16, 0, Math.PI * 2);
     ctx.fill();
@@ -8760,9 +9356,13 @@ body {
     ctx.beginPath();
     ctx.arc(centerX, needleY, Math.max(2.6, 4.4 - bob * 0.35), 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = currentThread.color;
+    ctx.restore();
+
+    // v30: 바늘 구멍의 작은 빨간 점 — 불투명 유지 (정중앙 기준점)
+    ctx.save();
+    ctx.fillStyle = '#dc7780';
     ctx.beginPath();
-    ctx.arc(centerX, needleY, Math.max(1.2, 2.2 - bob * 0.2), 0, Math.PI * 2);
+    ctx.arc(centerX, needleY, Math.max(1.4, 2.2 - bob * 0.2), 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -8964,6 +9564,11 @@ body {
   const zoomInBtn = document.getElementById('btn-sew-zoom-in');
   if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => stepSewZoom(-1));
   if (zoomInBtn) zoomInBtn.addEventListener('click', () => stepSewZoom(1));
+  // v30: 본뜨기 확대 버튼 (− / 100% / +)
+  const cutZoomOutBtn = document.getElementById('btn-cut-zoom-out');
+  const cutZoomInBtn = document.getElementById('btn-cut-zoom-in');
+  if (cutZoomOutBtn) cutZoomOutBtn.addEventListener('click', () => stepCutZoom(-1));
+  if (cutZoomInBtn) cutZoomInBtn.addEventListener('click', () => stepCutZoom(1));
   setSewZoom(1);
   updateAutoPedalUI();
 
@@ -9668,6 +10273,78 @@ body {
     }, 1800);
     return true;
   }
+  /* ===== v30: 평소 홈에서 공·장난감 짧게 톡 → 기존 놀이 / 끌어다 놓으면 펫이 달려가 '잡았다!' 하며 노는 느낌 ===== */
+  const TOY_CHASE_LINES = ['잡았다! ♥', '신난다!', '한 번 더!'];
+  let homeToyChaseSeq = 0;
+  let homeToyChase = null;
+  function handleHomeToyTap(key, el) {
+    if (key === 'ball') {
+      const bx = (el && el.style && isFinite(parseFloat(el.style.left))) ? parseFloat(el.style.left) : 34;
+      const by = (el && el.style && isFinite(parseFloat(el.style.top))) ? parseFloat(el.style.top) : 66;
+      const nx = Math.max(18, Math.min(82, bx + (bx > 50 ? -14 : 14)));
+      rollBallTo(nx, Math.max(48, Math.min(78, by)));
+      return true;
+    }
+    if (key === 'toy') {
+      const toyKey = (el && el.dataset && el.dataset.toy) || (getToysOwned().length ? String(getToysOwned()[0]).replace(/^toy_/, '') : '');
+      if (toyKey && TOY_BY_KEY[toyKey]) return playWithToy(toyKey);
+      return false;
+    }
+    return false;
+  }
+  function startHomeToyChase(key, xPct, yPct) {
+    const toyEl = getRoomToyEl();
+    const def = (key === 'toy') ? (TOY_BY_KEY[(toyEl && toyEl.dataset && toyEl.dataset.toy) || ''] || null) : null;
+    const tx = Math.max(14, Math.min(86, xPct));
+    const ty = Math.max(44, Math.min(80, yPct));
+    // 이미 20회 연속 놀아 지쳤으면 달려가지 않고 헉헉 모션만 (기존 스트릭과 자연스럽게 연동)
+    if (noteToyPlay()) {
+      homeToyChase = { key: key, x: tx, y: ty, line: '', done: false, tired: true, seq: homeToyChaseSeq };
+      return true;
+    }
+    if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
+    if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
+    if (homeToyTimer) { clearTimeout(homeToyTimer); homeToyTimer = null; }
+    homeSofaRestUntil = 0;
+    homeEatRestUntil = Date.now() + 4400;
+    const px = Math.max(16, Math.min(84, tx - 7));
+    const line = TOY_CHASE_LINES[(homeToyChaseSeq++) % TOY_CHASE_LINES.length];
+    homeToyChase = { key: key, x: tx, y: ty, px: px, line: line, arrived: false, done: false, tired: false, seq: homeToyChaseSeq };
+    setHomePetPose('walk', px, ty, '');
+    homeToyTimer = setTimeout(() => {
+      homeToyTimer = null;
+      const inner = document.getElementById('home-pet-sprite');
+      // 도착! 가볍게 점프 + 하트·기분 좋은 말풍선 + 짧은 효과음
+      setHomePetPose('walk', px, ty, line);
+      showHomeMood(line);
+      if (inner && inner.classList) {
+        inner.classList.remove('toy-hop', 'toy-bounce', 'toy-shake');
+        inner.classList.add(key === 'ball' ? 'toy-bounce' : ((def && def.act) ? def.act : 'toy-hop'));
+      }
+      playTick((def && def.tick) || 660, 0.07);
+      if (homeToyChase) homeToyChase.arrived = true;
+      homeToyTimer = setTimeout(() => {
+        homeToyTimer = null;
+        const inner2 = document.getElementById('home-pet-sprite');
+        if (inner2 && inner2.classList) inner2.classList.remove('toy-hop', 'toy-bounce', 'toy-shake');
+        setHomePetPose('sit', px, ty, '아, 즐거웠다!');
+        if (homeToyChase) homeToyChase.done = true;
+        homeEatRestUntil = 0;
+      }, 1400);
+    }, 1500);
+    return true;
+  }
+  function toyChaseState() {
+    const inner = document.getElementById('home-pet-sprite');
+    return {
+      chase: homeToyChase ? Object.assign({}, homeToyChase) : null,
+      chaseTimer: !!homeToyTimer, streak: homeToyStreak, tired: homeToyTired,
+      cls: inner.classList.value || '', mood: document.getElementById('home-pet-mood').textContent,
+      moodShown: document.getElementById('home-pet-mood').classList.contains('show'),
+      homeLeft: document.getElementById('home-pet-mover').style.left,
+      homeTop: document.getElementById('home-pet-mover').style.top
+    };
+  }
   function feedSnack(key) {
     const def = SNACK_BY_KEY[key];
     if (!def) return false;
@@ -9752,6 +10429,7 @@ body {
 
   document.getElementById('cozy-room').addEventListener('click', (e) => {
     if (decorMode) return;   // v29: 꾸미기 모드에서는 가구·장난감을 끌어다 놓기만 (공 굴리기 방지)
+    if (Date.now() < suppressRoomClickUntil) return;   // v30: 장난감 짧게 톡 → 직접 놀이 처리했으니 중복 실행 방지
     if (e.target.closest('#home-pet-mover')) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const xPct = Math.max(16, Math.min(82, ((e.clientX - rect.left) / rect.width) * 100));
@@ -10065,8 +10743,12 @@ body {
      pointerdown 때 가구 현재 중심과 손가락 위치의 차이(dx, dy)를 저장 → move 때 그 오프셋을 더해 이동.
      moved 임계값 4px · pointerup / pointercancel 둘 다 안전 정리 + saveDecorPos */
   const DECOR_DRAG_THRESHOLD = 4;
+  const TOY_TAP_TOLERANCE = 6;   // v30: 평소 홈에서 공·장난감을 6px 미만으로 짧게 톡 → 놀이 / 6px 이상 끌면 이동
+  let suppressRoomClickUntil = 0;
   function decorDragStart(el, e) {
-    if (!decorMode || !el || !e) return false;
+    if (!el || !e) return false;
+    const isToy = !!(el.classList && el.classList.contains('toy-draggable'));
+    if (!decorMode && !isToy) return false;   // v30: 장난감은 꾸미기 모드를 켜지 않아도 평소 홈에서 직접 끌 수 있어요
     if (typeof e.stopPropagation === 'function') e.stopPropagation();
     const rect = roomBox.getBoundingClientRect();
     const rw = roomBox.clientWidth || rect.width || 1;
@@ -10078,7 +10760,7 @@ body {
     const fx = ((e.clientX - rect.left - (roomBox.clientLeft || 0)) / rw) * 100;
     const fy = ((e.clientY - rect.top - (roomBox.clientTop || 0)) / rh) * 100;
     el.__drag = {
-      dragging: true, moved: false,
+      dragging: true, moved: false, isToy: isToy, playMode: !decorMode,
       sx: e.clientX, sy: e.clientY,
       dx: cx - fx, dy: cy - fy,
       baseTransform: el.style.transform || ((el.classList && el.classList.contains('toy-draggable')) ? 'translate(-50%, -50%)' : ''),
@@ -10089,10 +10771,13 @@ body {
   }
   function decorDragMove(el, e) {
     const st = el && el.__drag;
-    if (!st || !st.dragging || !decorMode || !e) return false;
+    if (!st || !st.dragging || !e) return false;
+    if (!decorMode && !st.isToy) return false;
     if (typeof e.preventDefault === 'function') e.preventDefault();
     if (typeof e.stopPropagation === 'function') e.stopPropagation();
     if (Math.hypot(e.clientX - st.sx, e.clientY - st.sy) > DECOR_DRAG_THRESHOLD) st.moved = true;
+    // v30: 평소 홈(비-꾸미기)의 장난감은 6px 부터 드래그 — 그보다 짧은 톡은 놀이!
+    if (st.isToy && !decorMode && !st.moved && Math.hypot(e.clientX - st.sx, e.clientY - st.sy) > TOY_TAP_TOLERANCE) st.moved = true;
     if (!st.moved) return false;
     if (el.classList) el.classList.add('is-dragging');
     if (el.style) el.style.transform = (st.baseTransform ? st.baseTransform + ' ' : '') + 'scale(1.04)';
@@ -10122,6 +10807,12 @@ body {
     const key = el.dataset.decor;
     const isToyDrag = (key === 'ball' || key === 'toy');
     if (!st.moved) {
+      if (!cancelled && isToyDrag && !decorMode) {
+        // v30: 평소 홈에서 공·장난감을 6px 미만으로 짧게 톡 → 기존 놀이(공 굴리기 · 장난감 놀이) 실행
+        suppressRoomClickUntil = Date.now() + 450;
+        try { handleHomeToyTap(key, el); } catch (err) {}
+        return false;
+      }
       if (!cancelled && !isToyDrag) { selectedDecorKey = key; syncDecorBar(); playTick(680, 0.05); }
       return false;
     }
@@ -10134,7 +10825,12 @@ body {
     };
     saveDecorPos(pos);
     if (!isToyDrag) { selectedDecorKey = key; syncDecorBar(); }
-    if (!cancelled) playTick(540, 0.05);
+    if (cancelled) return true;
+    playTick(540, 0.05);
+    // v30: 평소 홈에서 장난감을 끌어다 놓으면 펫이 그리로 신나게 달려가서 잡고 노는 느낌! (꾸미기 모드는 조용히 저장만)
+    if (isToyDrag && !decorMode) {
+      try { startHomeToyChase(key, parseFloat(el.style.left), parseFloat(el.style.top)); } catch (err) {}
+    }
     return true;
   }
   if (decorBtn && roomBox) {
@@ -10229,6 +10925,8 @@ body {
   function maybeShowHomeTitleTip() {
     const tip = document.getElementById('home-title-tip');
     if (!tip) return false;
+    // v30: 5단계 말풍선 투어가 떠 있는 동안에는 겹치지 않게 숨겨요
+    if (isBubbleTourActive()) { tip.classList.remove('show'); return false; }
     let seen = '';
     try { seen = localStorage.getItem(HOUSE_TIP_SEEN_KEY) || ''; } catch (e) {}
     const startOv = document.getElementById('pet-start-overlay');
@@ -10242,6 +10940,172 @@ body {
     const tip = document.getElementById('home-title-tip');
     if (tip) tip.classList.remove('show');
   }
+
+  /* ===== v30: 5단계 말풍선 투어 — 대상만 밝게 비추는 스포트라이트 + 따뜻한 크림 말풍선 =====
+     · 첫 시작 펫 고르기(#pet-start-overlay)를 마친 직후 1회 자동 실행 (mungotjang_tour_seen='1')
+     · ☰ 메뉴의 '📖 튜토리얼 다시 보기' 로 언제든 Step 1 부터 재실행
+     · 이전 / 다음(마지막은 '완료!') / 건너뛰기 · 1/5 표시 · z-index 2200 + 뷰포트 클램프 */
+  const TOUR_SEEN_KEY = 'mungotjang_tour_seen';
+  const BUBBLE_TOUR_STEPS = [
+    { sel: '#home-title', id: 'home-title', text: '여기를 톡 눌러서 내 집 이름을 정해 보세요!' },
+    { sel: '#btn-home-sync-house', id: 'btn-home-sync-house', text: '꾸미기나 코디를 바꾼 뒤 눌러서 내 집을 업데이트해요!' },
+    { sel: '#btn-decor-mode', id: 'btn-decor-mode', text: '꾸미기에서 가구·장난감을 옮기고, 소파를 누르면 쿨쿨 자요!' },
+    { sel: '.tab-btn[data-tab="patterns"]', tab: 'patterns', text: '원단→본뜨기→박음질! 지우개·실뜯개는 한 벌당 3회 무료예요.' },
+    { sel: '.tab-btn[data-tab="walk"]', tab: 'walk', text: '산책 보물상자 뽑기랑 열린 공원 실시간 채팅도 즐겨 보세요!' }
+  ];
+  let bubbleTourStep = 0;
+  let bubbleTourActive = false;
+  function isBubbleTourActive() {
+    if (bubbleTourActive) return true;
+    const ov = document.getElementById('bubble-tour');
+    return !!(ov && ov.classList && ov.classList.contains('show'));
+  }
+  function bubbleTourSeen() {
+    try { return localStorage.getItem(TOUR_SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function getTourTargetEl(step) {
+    if (!step) return null;
+    try {
+      if (step.tab) {
+        const tabs = (typeof document.querySelectorAll === 'function') ? document.querySelectorAll('.tab-btn') : [];
+        for (let i = 0; i < tabs.length; i++) {
+          const el = tabs[i];
+          if (el && el.dataset && el.dataset.tab === step.tab) return el;
+        }
+      }
+      if (step.sel && typeof document.querySelector === 'function') {
+        const el = document.querySelector(step.sel);
+        if (el) return el;
+      }
+      if (step.id) return document.getElementById(step.id);
+    } catch (e) {}
+    return null;
+  }
+  function bubbleTourTargetRect(step) {
+    const el = getTourTargetEl(step);
+    let r = null;
+    try { r = (el && typeof el.getBoundingClientRect === 'function') ? el.getBoundingClientRect() : null; } catch (e) { r = null; }
+    const vw = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 360;
+    const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 640;
+    if (r && (r.width > 0 || r.height > 0)) {
+      return {
+        left: r.left, top: r.top, width: r.width, height: r.height,
+        right: (typeof r.right === 'number' ? r.right : r.left + r.width),
+        bottom: (typeof r.bottom === 'number' ? r.bottom : r.top + r.height)
+      };
+    }
+    if (step && step.tab) return { left: vw * 0.2, top: vh - 74, width: vw * 0.6, height: 46, right: vw * 0.8, bottom: vh - 28 };
+    return { left: vw * 0.25, top: vh * 0.22, width: vw * 0.5, height: 52, right: vw * 0.75, bottom: vh * 0.22 + 52 };
+  }
+  function positionBubbleTour() {
+    const step = BUBBLE_TOUR_STEPS[bubbleTourStep];
+    if (!step) return null;
+    const rect = bubbleTourTargetRect(step);
+    const pad = 8;
+    const spot = document.getElementById('tour-spot');
+    if (spot && spot.style) {
+      spot.style.left = Math.round(rect.left - pad) + 'px';
+      spot.style.top = Math.round(rect.top - pad) + 'px';
+      spot.style.width = Math.round(rect.width + pad * 2) + 'px';
+      spot.style.height = Math.round(rect.height + pad * 2) + 'px';
+    }
+    const bubble = document.getElementById('tour-bubble');
+    const vw = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 360;
+    const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 640;
+    const bw = Math.max(200, Math.min(300, vw - 24));
+    const bh = (bubble && bubble.offsetHeight) ? bubble.offsetHeight : 152;
+    const margin = 12;
+    let left = rect.left + rect.width / 2 - bw / 2;
+    left = Math.max(margin, Math.min(vw - bw - margin, left));
+    let top = rect.bottom + 16;
+    if (top + bh > vh - margin) top = rect.top - bh - 16;
+    top = Math.max(margin, Math.min(vh - bh - margin, top));
+    if (bubble && bubble.style) {
+      bubble.style.width = Math.round(bw) + 'px';
+      bubble.style.left = Math.round(left) + 'px';
+      bubble.style.top = Math.round(top) + 'px';
+    }
+    return { left: left, top: top, bw: bw, bh: bh, vw: vw, vh: vh };
+  }
+  function renderBubbleTourStep() {
+    const step = BUBBLE_TOUR_STEPS[bubbleTourStep];
+    if (!step) return false;
+    const total = BUBBLE_TOUR_STEPS.length;
+    const stepEl = document.getElementById('tour-step');
+    if (stepEl) stepEl.textContent = `${bubbleTourStep + 1}/${total}`;
+    const textEl = document.getElementById('tour-text');
+    if (textEl) textEl.textContent = step.text;
+    const prev = document.getElementById('btn-tour-prev');
+    if (prev) prev.disabled = bubbleTourStep <= 0;
+    const next = document.getElementById('btn-tour-next');
+    if (next) next.textContent = (bubbleTourStep >= total - 1) ? '완료!' : '다음 →';
+    positionBubbleTour();
+    return true;
+  }
+  function startBubbleTour(force) {
+    if (!force && bubbleTourSeen()) return false;
+    const ov = document.getElementById('bubble-tour');
+    if (!ov) return false;
+    bubbleTourActive = true;
+    bubbleTourStep = 0;
+    try { const tip = document.getElementById('home-title-tip'); if (tip) tip.classList.remove('show'); } catch (e) {}
+    ov.classList.add('show');
+    try { ov.setAttribute('aria-hidden', 'false'); } catch (e) {}
+    renderBubbleTourStep();
+    return true;
+  }
+  function maybeAutoStartBubbleTour() {
+    if (bubbleTourSeen()) return false;
+    return startBubbleTour(false);
+  }
+  function bubbleTourNext() {
+    if (!isBubbleTourActive()) return false;
+    if (bubbleTourStep >= BUBBLE_TOUR_STEPS.length - 1) return endBubbleTour(false);
+    bubbleTourStep += 1;
+    try { playTick(640, 0.05); } catch (e) {}
+    renderBubbleTourStep();
+    return true;
+  }
+  function bubbleTourPrev() {
+    if (!isBubbleTourActive() || bubbleTourStep <= 0) return false;
+    bubbleTourStep -= 1;
+    try { playTick(520, 0.05); } catch (e) {}
+    renderBubbleTourStep();
+    return true;
+  }
+  function endBubbleTour(skipped) {
+    bubbleTourActive = false;
+    const ov = document.getElementById('bubble-tour');
+    if (ov) { ov.classList.remove('show'); try { ov.setAttribute('aria-hidden', 'true'); } catch (e) {} }
+    try { setLS(TOUR_SEEN_KEY, '1'); } catch (e) {}
+    return true;
+  }
+  function bubbleTourState() {
+    const ov = document.getElementById('bubble-tour');
+    const bubble = document.getElementById('tour-bubble');
+    const spot = document.getElementById('tour-spot');
+    return {
+      active: isBubbleTourActive(), shown: !!(ov && ov.classList && ov.classList.contains('show')),
+      step: bubbleTourStep, total: BUBBLE_TOUR_STEPS.length,
+      label: (document.getElementById('tour-step').textContent || ''),
+      text: (document.getElementById('tour-text').textContent || ''),
+      nextLabel: (document.getElementById('btn-tour-next').textContent || ''),
+      prevDisabled: !!document.getElementById('btn-tour-prev').disabled,
+      bubbleLeft: bubble.style.left || '', bubbleTop: bubble.style.top || '', bubbleWidth: bubble.style.width || '',
+      spotLeft: spot.style.left || '', spotTop: spot.style.top || '', spotWidth: spot.style.width || '',
+      seen: (function () { try { return localStorage.getItem(TOUR_SEEN_KEY) || ''; } catch (e) { return ''; } })(),
+      tipShown: document.getElementById('home-title-tip').classList.contains('show')
+    };
+  }
+  (function bindBubbleTour() {
+    const prev = document.getElementById('btn-tour-prev');
+    const next = document.getElementById('btn-tour-next');
+    const skip = document.getElementById('btn-tour-skip');
+    if (prev) prev.addEventListener('click', () => { bubbleTourPrev(); });
+    if (next) next.addEventListener('click', () => { bubbleTourNext(); });
+    if (skip) skip.addEventListener('click', () => { try { playTick(420, 0.05); } catch (e) {} endBubbleTour(true); });
+    window.addEventListener('resize', () => { if (isBubbleTourActive()) { try { positionBubbleTour(); } catch (e) {} } });
+  })();
   function updateHomeTitle() {
     const el = document.getElementById('home-title');
     if (!el) return '';
@@ -11237,11 +12101,19 @@ body {
     const bd = document.getElementById('app-menu-backdrop');
     const fBtn = document.getElementById('btn-menu-friends');
     const aBtn = document.getElementById('btn-menu-account');
+    const tBtn = document.getElementById('btn-menu-tour');
     const back = document.getElementById('btn-friends-back');
     if (fab) fab.addEventListener('click', () => { playTick(620, 0.05); updateMenuAccountBadge(); setMenuOpen(!isMenuOpen()); });
     if (bd) bd.addEventListener('click', () => setMenuOpen(false));
     if (fBtn) fBtn.addEventListener('click', () => { playTick(560, 0.05); openFriendsFromMenu(); });
     if (aBtn) aBtn.addEventListener('click', () => { playTick(560, 0.05); openAccountFromMenu(); });
+    // v30: ☰ 메뉴 '📖 튜토리얼 다시 보기' → 홈으로 가서 Step 1 부터 다시 실행
+    if (tBtn) tBtn.addEventListener('click', () => {
+      playTick(560, 0.05);
+      setMenuOpen(false);
+      try { showScreen('home'); } catch (e) {}
+      startBubbleTour(true);
+    });
     if (back) back.addEventListener('click', () => {
       playTick(480, 0.05);
       const go = (lastScreenBeforeFriends && lastScreenBeforeFriends !== 'friends') ? lastScreenBeforeFriends : 'home';
