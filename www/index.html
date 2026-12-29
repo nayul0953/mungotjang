@@ -4929,7 +4929,8 @@ body {
 .pet-studio-stage { position: relative; height: 190px; margin: 0 0 8px; border-radius: 20px; border: 1.5px dashed #dcc8b8; overflow: hidden; background: linear-gradient(180deg, #faf5ee 0%, #f3e6d8 100%); }
 .pet-studio-stage::before { content: ''; position: absolute; left: 0; right: 0; top: 46%; bottom: 0; background: repeating-linear-gradient(180deg, rgba(180, 140, 110, 0.12) 0 2px, transparent 2px 14px); pointer-events: none; }
 .pet-stage-rug { position: absolute; left: 50%; bottom: 10px; width: 78%; height: 46%; transform: translateX(-50%); border-radius: 50%; border: 2px dashed #d9b9a4; background: radial-gradient(ellipse at 50% 45%, #fbeadf 0%, #f6dccb 55%, #efcbb6 100%); box-shadow: 0 2px 0 rgba(150, 110, 85, 0.14); }
-.pet-stage-pet { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; pointer-events: none; z-index: 1; filter: drop-shadow(0 4px 0 rgba(120, 85, 60, 0.13)); }
+.pet-stage-pet { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; height: 116px; max-width: 116px; max-height: 116px; pointer-events: none; z-index: 1; filter: drop-shadow(0 4px 0 rgba(120, 85, 60, 0.13)); }
+.pet-stage-pet > div { max-width: 100%; max-height: 100%; }
 .pet-stage-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 36px; border-radius: 999px; border: 1.5px solid #e3d2c5; background: rgba(255, 253, 249, 0.9); color: #b98d7c; font-size: 22px; font-weight: 800; line-height: 1; cursor: pointer; padding: 0; box-shadow: 0 2px 0 rgba(150, 110, 85, 0.16); z-index: 2; }
 .pet-stage-arrow.prev { left: 8px; }
 .pet-stage-arrow.next { right: 8px; }
@@ -5978,7 +5979,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v45</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v46</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -9239,10 +9240,11 @@ body {
       return { wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat };
     } catch (e) { return { wearing: null, wearingAcc: null, wearingHat: null }; }
   }
+  const PET_STAGE_PET_SIZE = 116; // v46: 무대 미리보기 펫 크기 (164 → 116px · 무대 190px 안에 위아래 여유 · 좌우 화살표와 안 겹침 · 4펫 공통)
   function petStudioStagePetHTML(pet, look) {
     const w = petStudioOutfit();
-    // v44: 실제 renderPixelPetSVG 결과 그대로 — 입고 있는 DIY 옷·모자·부티크 코디까지 무대에 함께 그려요 (164px · 서 있는 자세)
-    return renderPixelPetSVG(pet, w.wearing, 164, 'stand', w.wearingAcc, w.wearingHat, false, undefined, undefined, normalizePetLook(look));
+    // v46: 실제 renderPixelPetSVG 결과 그대로 — 입고 있는 DIY 옷·모자·부티크 코디까지 무대에 함께 그려요 (116px · 서 있는 자세 · 무대 안에 여유 있게)
+    return renderPixelPetSVG(pet, w.wearing, PET_STAGE_PET_SIZE, 'stand', w.wearingAcc, w.wearingHat, false, undefined, undefined, normalizePetLook(look));
   }
   function petStudioSwatchRow(mode, kind, list, curId, boxId, refs, extraCls) {
     const row = petStudioEl('div', 'pet-look-swatches' + (extraCls ? ' ' + extraCls : ''));
@@ -9910,7 +9912,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v45';
+  const APP_VERSION = 'v46';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
