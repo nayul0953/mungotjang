@@ -4822,6 +4822,123 @@ body {
   40% { opacity: 1; transform: scale(1.22) rotate(20deg); }
   60% { opacity: 0.95; transform: scale(1.05) rotate(34deg); }
 }
+
+/* ===== v42: 카테고리별 q90/q100 광채·반짝이 — 옷(골드★) · 악세사리(핑크♥) · 신발(민트●) =====
+   · 상점 서브 카테고리 3종(악세사리·옷·신발)과 같은 분류로 광채 색과 반짝이 모양을 바꿔요.
+   · 반짝이는 v32 원칙대로 펫 얼굴(가운데) 밖 외곽 모서리 코너에만: q-s1 왼쪽 위 · q-s2 오른쪽 위 · q-s3 오른쪽 아래.
+   · 카테고리마다 제 코너가 있어 여러 카테고리를 함께 입어도 서로 겹치지 않아요 (최대 3개: 골드★·핑크♥·민트● 공존).
+   · 누더기(q50) 찢어진 구멍(.tear-fx · tearHolesSVG)은 이 블록에서 전혀 건드리지 않아요. */
+.q-spark.q-cat-top path { fill: #ffd966; }
+.q-spark.q-cat-acc path { fill: #ff8fb8; }
+.q-spark.q-cat-socks circle { fill: #7ee8d4; }
+.q90 .q-spark.q-cat-top path { fill: #ffe9a8; }
+.q90 .q-spark.q-cat-acc path { fill: #ffbfd8; }
+.q90 .q-spark.q-cat-socks circle { fill: #b9f4e8; }
+.pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)); }
+.pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)); }
+.pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)); }
+.pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)); }
+.pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
+.pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
+.pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)); }
+.pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)); }
+.pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
+.pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
+.pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
+.pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
+.pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
+.pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
+
+/* 공원 후광(::before)도 단일 카테고리면 그 색으로 — 여러 카테고리 혼합은 기존 금빛 후광 그대로 */
+.walk-stage.is-park .pet-quality.q90.q-cat-acc:not(.q-cat-top):not(.q-cat-socks)::before {
+  background: radial-gradient(circle, rgba(255, 236, 246, 0.48) 0%, rgba(255, 164, 204, 0.26) 44%, rgba(255, 150, 196, 0) 70%);
+}
+.walk-stage.is-park .pet-quality.q100.q-cat-acc:not(.q-cat-top):not(.q-cat-socks)::before {
+  background: radial-gradient(circle, rgba(255, 226, 241, 0.68) 0%, rgba(255, 128, 184, 0.40) 40%, rgba(240, 92, 160, 0) 70%);
+  box-shadow: 0 0 12px rgba(255, 150, 200, 0.68);
+}
+.walk-stage.is-park .pet-quality.q90.q-cat-socks:not(.q-cat-top):not(.q-cat-acc)::before {
+  background: radial-gradient(circle, rgba(232, 255, 249, 0.48) 0%, rgba(140, 240, 220, 0.26) 44%, rgba(110, 225, 205, 0) 70%);
+}
+.walk-stage.is-park .pet-quality.q100.q-cat-socks:not(.q-cat-top):not(.q-cat-acc)::before {
+  background: radial-gradient(circle, rgba(220, 255, 246, 0.68) 0%, rgba(100, 234, 212, 0.40) 40%, rgba(56, 198, 172, 0) 70%);
+  box-shadow: 0 0 12px rgba(110, 238, 215, 0.68);
+}
+/* 공원 반짝이 모양별 색·테두리 (v37 금빛 규칙 위에 카테고리별로 덮어써요 — 밝은 낮·밤 배경 모두 선명) */
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-top path { fill: #fff6d2; stroke: #e8a82e; stroke-width: 0.7; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-top path { fill: #ffea94; stroke: #de8c14; stroke-width: 0.8; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-acc path { fill: #ffd3e5; stroke: #d94b8c; stroke-width: 0.7; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-acc path { fill: #ff9dc7; stroke: #c92f7c; stroke-width: 0.8; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-socks circle { fill: #c8f8ec; stroke: #23a18b; stroke-width: 0.7; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-socks circle { fill: #8cf0dc; stroke: #148f7a; stroke-width: 0.8; paint-order: stroke; }
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-acc,
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-acc { filter: drop-shadow(0 0 2.5px rgba(255, 170, 208, 0.95)) drop-shadow(0 0 5px rgba(244, 104, 162, 0.8)); }
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-socks,
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-socks { filter: drop-shadow(0 0 2.5px rgba(140, 242, 222, 0.95)) drop-shadow(0 0 5px rgba(62, 198, 173, 0.8)); }
+.walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-top,
+.walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-top { filter: drop-shadow(0 0 2.5px rgba(255, 232, 150, 0.95)) drop-shadow(0 0 5px rgba(255, 200, 70, 0.75)); }
+/* 옷장 카드 썸네일 — 카테고리별 광채 색 (기존 .closet-thumb.q90/.q100 금빛은 기본값으로 유지) */
+.closet-thumb.q90.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 224, 130, 0.9)); }
+.closet-thumb.q100.q-cat-top { filter: drop-shadow(0 0 4px rgba(255, 200, 70, 0.95)); }
+.closet-thumb.q90.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 168, 205, 0.92)); }
+.closet-thumb.q100.q-cat-acc { filter: drop-shadow(0 0 4px rgba(255, 132, 186, 0.96)); }
+.closet-thumb.q90.q-cat-socks { filter: drop-shadow(0 0 3px rgba(140, 238, 218, 0.92)); }
+.closet-thumb.q100.q-cat-socks { filter: drop-shadow(0 0 4px rgba(104, 230, 208, 0.96)); }
+/* v42: 옷장 카드 펫 도트 미리보기 래퍼 (68px) */
+.closet-card-pet { width: 68px; height: 68px; display: flex; align-items: flex-end; justify-content: center; }
+
+/* ===== v42: 옷장 상단 제목·부제가 우측 ☰ 버튼(36px + 12px 여백)과 겹치지 않게 좌우 대칭 54px 여백 =====
+   (홈 .home-title 과 같은 기준 — 360~384px 폰에서 부제가 ☰ 밑으로 들어가지 않아요) */
+#closet-title { padding: 0 54px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#screen-closet > .subtitle { padding: 0 54px; word-break: keep-all; }
+
+/* ===== v42: 🎉 레벨 업 축하 모달 ===== */
+.levelup-overlay { z-index: 1370; }
+.levelup-card {
+  max-width: 336px; width: 100%;
+  border: 3px dashed #f0b84a;
+  background: linear-gradient(180deg, #fffaf0 0%, #fff3d9 100%);
+  box-shadow: 0 18px 44px rgba(90, 55, 10, 0.28), 0 0 0 4px rgba(255, 226, 150, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+.levelup-confetti {
+  font-size: 44px; line-height: 1;
+  margin: 2px 0 2px;
+  animation: levelupBounce 1.1s ease-in-out infinite;
+}
+@keyframes levelupBounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+.levelup-title { font-size: 26px; color: #8a4b12; margin: 2px 0 6px; }
+.levelup-pet { font-size: 14px; color: #7a5a3a; margin: 0 0 10px; line-height: 1.5; font-weight: 700; }
+.levelup-patterns {
+  margin: 0 0 14px; padding: 9px 12px;
+  border-radius: 14px;
+  background: #fff7e2;
+  border: 1.5px solid #efd39a;
+  color: #6b4a1f;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.levelup-patterns-title { display: block; font-family: 'Jua', sans-serif; font-size: 14px; color: #9a5a16; margin-bottom: 3px; }
+.levelup-patterns-list { display: block; word-break: keep-all; }
+
 /* 누더기(q50): 색 얼룩이 아니라 '찢어져서 안쪽 털이 보이는 진짜 구멍'.
    viewBox 0 0 100 100 SVG라서 28px 산책·36px 홈·68px 옷장 썸네일·136/200px 미리보기에서
    같은 비율로 또렷하게 그려져요. (구멍 모양·펫별 털색은 JS의 tearHolesSVG가 그려요) */
@@ -5303,7 +5420,7 @@ body {
         <button type="button" class="shop-cat-btn shop-cat-btn-premium" data-cat="premium">✨ 프리미엄</button>
       </div>
       <div class="shop-section" id="shop-sec-pattern">
-        <div class="shop-section-title">부티크 도안 상점 (모자 · 목소품 · 옷 · 소품 100종)</div>
+        <div class="shop-section-title">부티크 도안 상점 (악세사리 · 옷 · 신발 100종)</div>
         <p class="shop-hint">완성 옷이 아니라 <strong>도안</strong>을 사요! 산 도안으로 원단 고르기 → 본뜨기 → 박음질까지 직접 하면 옷장에 들어와요.</p>
         <div id="shop-boutique-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
         <div class="shop-grid" id="shop-boutique"></div>
@@ -5642,6 +5759,17 @@ body {
   </div>
 </div>
 
+<!-- v42: 🎉 레벨 업 축하 모달 -->
+<div class="result-overlay levelup-overlay" id="levelup-overlay" style="z-index:1370;" aria-hidden="true">
+  <div class="result-card levelup-card" role="dialog" aria-modal="true" aria-labelledby="levelup-title">
+    <div class="levelup-confetti" aria-hidden="true">🎉</div>
+    <h3 class="result-title levelup-title" id="levelup-title">레벨 업! Lv.2 달성!</h3>
+    <p class="levelup-pet" id="levelup-pet">보리와 한 땀 한 땀 더 가까워졌어요!</p>
+    <div class="levelup-patterns" id="levelup-patterns" style="display:none;"></div>
+    <button type="button" class="mini-btn coral" id="btn-levelup-close">확인</button>
+  </div>
+</div>
+
 <!-- 옷장 큰 미리보기 (입혀보기) -->
 <div class="result-overlay" id="closet-preview-overlay" style="z-index:1350;">
   <div class="result-card" style="max-width:336px;border-color:#d8b796;background:#fffaf2;">
@@ -5765,7 +5893,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v41</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v42</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -6525,11 +6653,30 @@ body {
   }
   function getBoutiqueEq() {
     try {
-      return Object.assign({ hat: '', neck: '', top: '', acc: '' },
-        JSON.parse(localStorage.getItem(BOUTIQUE_EQ_KEY) || '{}'));
+      const stored = JSON.parse(localStorage.getItem(BOUTIQUE_EQ_KEY) || '{}');
+      const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, (stored && typeof stored === 'object') ? stored : {});
+      return migrateBoutiqueEqSlots(eq);
     } catch (e) {
-      return { hat: '', neck: '', top: '', acc: '' };
+      return { hat: '', neck: '', top: '', acc: '', shoes: '' };
     }
+  }
+  // v42: 예전 저장 착용 데이터 호환 — acc(소품) 슬롯에 있던 양말·신발(shape 'socks')을 새 shoes(신발) 슬롯으로 옮겨요 (재저장 불필요)
+  function migrateBoutiqueEqSlots(eq) {
+    if (!eq || typeof eq !== 'object') return eq;
+    const findBi = (id) => (typeof SHOP_BOUTIQUE !== 'undefined') ? (SHOP_BOUTIQUE.find(x => x.id === id) || null) : null;
+    const accIt = eq.acc ? findBi(eq.acc) : null;
+    if (accIt && accIt.shape === 'socks') {
+      if (!eq.shoes) eq.shoes = eq.acc;
+      eq.acc = '';
+      if (eq._last === 'acc') eq._last = 'shoes';
+    }
+    const shIt = eq.shoes ? findBi(eq.shoes) : null;
+    if (shIt && shIt.shape !== 'socks') {
+      if (!eq.acc) eq.acc = eq.shoes;
+      eq.shoes = '';
+      if (eq._last === 'shoes') eq._last = 'acc';
+    }
+    return eq;
   }
   function saveBoutiqueEq(eq) {
     setLS(BOUTIQUE_EQ_KEY, JSON.stringify(eq));
@@ -6647,17 +6794,23 @@ body {
     ['a25','acc','socks','니트 발토시','#c4d4e0','#f4f7fa',12]
   ];
 
-  const SHOP_BOUTIQUE = BOUTIQUE_RAW.map(([id, slot, shape, name, c1, c2, price]) => ({
-    id, slot, shape, name, c1, c2, price,
-    slotLabel: slot === 'hat' ? '모자' : slot === 'neck' ? '목소품' : slot === 'top' ? '옷' : '소품'
-  }));
+  // v42: 양말·슈즈·발토시(shape 'socks')는 별도 부위 'shoes'(신발)로 분리 — 핀·모자·목소품·옷·기타 소품과 동시에 착용할 수 있어요!
+  const SHOP_BOUTIQUE = BOUTIQUE_RAW.map(([id, slot, shape, name, c1, c2, price]) => {
+    const equipSlot = (slot === 'acc' && shape === 'socks') ? 'shoes' : slot;
+    return {
+      id, slot: equipSlot, shape, name, c1, c2, price,
+      slotLabel: equipSlot === 'hat' ? '모자' : equipSlot === 'neck' ? '목소품' : equipSlot === 'top' ? '옷' : equipSlot === 'shoes' ? '신발' : '소품'
+    };
+  });
 
   /* ===== 레벨(경험치): 최대 Lv.30 · 레벨이 오를수록 복잡한 도안이 열려요 ===== */
   const XP_KEY = 'mungotjang_xp';
   const LEVEL_GRANTED_KEY = 'mungotjang_level_granted';
   const LEVEL_MAX = 30;
-  // 레벨 n → n+1 에 필요한 XP: 30 + (n-1)*4 (Lv.1→2 30XP … Lv.29→30 142XP, 누적 Lv.30 = 2494XP ≈ 옷 80~110벌)
-  function xpNeedForLevel(level) { return 30 + (level - 1) * 4; }
+  // v42: 레벨 n → n+1 에 필요한 XP — 초반(Lv.1→2 30XP)은 그대로, 뒤로 갈수록 쬐끔 더 쫀쫀해져요.
+  //   30 + (n-1)*6 + floor((n-1)^2 * 0.25) → Lv.1→2 30 · Lv.5→6 58 · Lv.10→11 104 · Lv.20→21 234 · Lv.29→30 394
+  //   (누적 Lv.30 = 5231XP · 예전 2494XP) — 이미 보유·해금한 도안(mungotjang_boutique_owned)은 절대 회수·잠금하지 않아요.
+  function xpNeedForLevel(level) { const k = level - 1; return 30 + k * 6 + Math.floor(k * k * 0.25); }
   const LEVEL_CUTS = (function () {
     const cuts = [0];
     for (let l = 1; l < LEVEL_MAX; l++) cuts.push(cuts[cuts.length - 1] + xpNeedForLevel(l));
@@ -6750,8 +6903,87 @@ body {
     if (lvAfter > granted) opened = grantPatternsUpToLevel(lvAfter);
     refreshLevelUI();
     updateAutoPedalUI();
+    // v42: 레벨이 오르면(옷 완성·간식 보너스 등 어떤 경로든) 🎉 레벨 업 축하 모달을 띄워요
+    if (lvAfter > lvBefore) {
+      const lvRes = { lvBefore: lvBefore, lvAfter: lvAfter, opened: opened };
+      lastLevelupRes = lvRes;
+      try { queueLevelupCelebration(lvRes); } catch (e) {}
+    }
     return { gain: g, before, after, lvBefore, lvAfter, leveledUp: lvAfter > lvBefore, opened };
   }
+
+  /* ===== v42: 🎉 레벨 업 축하 모달 =====
+     · addXp 로 레벨이 오르면(옷 완성 · 간식 보너스 등 모든 경로) #levelup-overlay 가 떠요.
+     · 제목 '레벨 업! Lv.N 달성!' (여러 레벨을 한 번에 올라도 최종 레벨) · 펫 이름 축하 문구 · 새로 열린 무료 도안 이름/개수.
+     · 다른 모달(완성 결과 카드 등)이 떠 있어도 z-index 1370 으로 깔끔하게 그 위에 표시 → 확인을 누르면 아래 모달이 그대로 보여요.
+     · 모달이 떠 있는 동안 또 레벨업하면 대기열에 넣어 확인을 누른 직후 차례로 보여 줘요. */
+  const levelupQueue = [];
+  let levelupShowing = null;
+  let lastLevelupRes = null;
+  function hangulWithParticle(word, withBatchim, noBatchim) {
+    const s = String(word || '');
+    const ch = s.charCodeAt(s.length - 1);
+    if (ch >= 0xAC00 && ch <= 0xD7A3) return s + (((ch - 0xAC00) % 28) > 0 ? withBatchim : noBatchim);
+    return s + noBatchim;
+  }
+  function levelupPatternNames(ids) {
+    return (ids || []).map(id => { const it = (typeof boutiqueItemById === 'function') ? boutiqueItemById(id) : null; return it ? it.name : ''; }).filter(Boolean);
+  }
+  function playLevelupFanfare() {
+    // v42: 레벨업 축하 팡파르 — 도·미·솔·한 옥타브 위 도·미 상승 아르페지오 (효과음 OFF/0% 면 playTick 이 알아서 무음)
+    try {
+      if (typeof soundGainScale === 'function' && soundGainScale() <= 0) return;
+      const notes = [[523.25, 0.14], [659.25, 0.14], [783.99, 0.16], [1046.5, 0.34], [1318.5, 0.3]];
+      notes.forEach((n, i) => { if (i === 0) playTick(n[0], n[1]); else setTimeout(() => playTick(n[0], n[1]), i * 95); });
+    } catch (e) {}
+  }
+  function queueLevelupCelebration(res) {
+    if (!res || !(res.lvAfter > res.lvBefore)) return false;
+    levelupQueue.push({ lvBefore: res.lvBefore, lvAfter: res.lvAfter, opened: (res.opened || []).slice() });
+    if (!levelupShowing) showNextLevelupModal();
+    return true;
+  }
+  function showNextLevelupModal() {
+    const next = levelupQueue.shift();
+    if (!next) { levelupShowing = null; return false; }
+    const ov = document.getElementById('levelup-overlay');
+    if (!ov) { levelupShowing = null; return false; }
+    levelupShowing = next;
+    const pet = getPet();
+    const title = document.getElementById('levelup-title');
+    if (title) title.textContent = `레벨 업! Lv.${next.lvAfter} 달성!`;
+    const petEl = document.getElementById('levelup-pet');
+    if (petEl) petEl.textContent = `${hangulWithParticle(pet.name, '과', '와')} 한 땀 한 땀 더 가까워졌어요!`;
+    const patBox = document.getElementById('levelup-patterns');
+    if (patBox) {
+      const names = levelupPatternNames(next.opened);
+      if (names.length) {
+        patBox.style.display = '';
+        patBox.innerHTML = `<strong class="levelup-patterns-title">🎁 새 도안 ${names.length}종이 열렸어요!</strong>` +
+          `<span class="levelup-patterns-list">${names.slice(0, 8).map(n => esc(n)).join(' · ')}${names.length > 8 ? ` 외 ${names.length - 8}종` : ''}</span>`;
+      } else {
+        patBox.style.display = 'none';
+        patBox.innerHTML = '';
+      }
+    }
+    ov.classList.add('show');
+    ov.setAttribute('aria-hidden', 'false');
+    try { playLevelupFanfare(); } catch (e) {}
+    return true;
+  }
+  function closeLevelupModal() {
+    const ov = document.getElementById('levelup-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    levelupShowing = null;
+    if (levelupQueue.length) { try { showNextLevelupModal(); } catch (e) {} }
+    return true;
+  }
+  (function bindLevelupModal() {
+    const btn = document.getElementById('btn-levelup-close');
+    if (btn) btn.addEventListener('click', () => { playTick(560, 0.05); closeLevelupModal(); });
+    const ov = document.getElementById('levelup-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeLevelupModal(); });
+  })();
   function refreshLevelUI() {
     const info = getLevelInfo();
     const badgeText = `Lv.${info.level}`;
@@ -6862,10 +7094,89 @@ body {
     });
     return `<svg class="tear-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${out.join('')}</svg>`;
   }
-  function qualityFxHTML(key, petId, sz, opts) {
-    const spark = (cls) => '<span class="q-spark ' + cls + '"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"/></svg></span>';
-    if (key === 'q100') return '<div class="quality-fx" aria-hidden="true">' + spark('q-s1') + spark('q-s2') + spark('q-s3') + '</div>';
-    if (key === 'q90') return '<div class="quality-fx" aria-hidden="true">' + spark('q-s1') + spark('q-s2') + '</div>';
+  /* ===== v42: 상점·광채 공용 카테고리 3종 — 옷 / 악세사리 / 신발 =====
+     · 옷(top): 상의·아우터·원피스 등 의류 → 골드 광채 + ★ 별 반짝이
+     · 신발(socks): 양말·슈즈·발토시 (shape === 'socks') → 민트 광채 + ● 동그라미 반짝이
+     · 악세사리(acc): 모자·핀·목소품·안경·가방·날개·브로치 등 그 밖의 소품 → 핑크 광채 + ♥ 하트 반짝이 */
+  function boutiqueShopCategory(it) {
+    if (!it) return 'acc';
+    if (it.shape === 'socks') return 'socks';
+    if (it.slot === 'top') return 'top';
+    return 'acc';
+  }
+  // v42: 부티크 도안 상점 서브 카테고리 필터 — 악세사리(acc) / 옷(top) / 신발(socks) (+ 보유 owned · 예전 키 hat·neck 호환)
+  function boutiqueShopMatch(it, filter) {
+    if (!it) return false;
+    if (!filter || filter === 'all') return true;
+    if (filter === 'owned') return getBoutiqueOwned().includes(it.id);
+    if (filter === 'hat' || filter === 'neck') return it.slot === filter;   // 예전 필터 키 호환
+    return boutiqueShopCategory(it) === filter;
+  }
+  function qualityCategoryOfItem(it) {
+    if (!it) return '';
+    if (it.boutiqueId) {
+      const bi = (typeof boutiqueItemById === 'function') ? boutiqueItemById(it.boutiqueId) : null;
+      if (bi) return boutiqueShopCategory(bi);
+    }
+    if (it.shape === 'socks') return 'socks';
+    // SHOP_BOUTIQUE 카탈로그 아이템(slot·shape 보유)도 그대로 분류
+    if (typeof it.shape === 'string' && it.shape && typeof it.slot === 'string' && QUALITY_CATS.indexOf(it.slot) >= 0) return boutiqueShopCategory(it);
+    const sl = (typeof getItemSlot === 'function') ? getItemSlot(it) : 'top';
+    if (sl === 'shoes') return 'socks';
+    return sl === 'top' ? 'top' : 'acc';
+  }
+  const QUALITY_CATS = ['top', 'acc', 'socks'];
+  function qualityActiveCats(catAcc) {
+    const out = [];
+    if (catAcc && typeof catAcc === 'object') {
+      QUALITY_CATS.forEach(c => { const a = Number(catAcc[c]); if (isFinite(a) && a >= 90) out.push(c); });
+    }
+    return out;
+  }
+  function qualityActiveCatsOrTop(catAcc, accuracy) {
+    let cats = qualityActiveCats(catAcc);
+    // catAcc 없이 부르는 옛 호출(또는 카테고리 미상) → 점수만 90↑ 이면 옷(골드★) 기본
+    if (!cats.length && typeof accuracy === 'number' && accuracy >= 90) cats = ['top'];
+    return cats;
+  }
+  function qualityFxHTML(key, petId, sz, opts, cats) {
+    const spark = (cls, cat) => {
+      // v42: 카테고리별 반짝이 모양 — 옷 ★(별) · 악세사리 ♥(하트) · 신발 ●(동그라미)
+      const shape = cat === 'acc'
+        ? '<path class="q-shape-heart" d="M5 8.9 C1.7 6.3 0.4 4.5 0.4 3 C0.4 1.5 1.5 0.4 3 0.4 C3.9 0.4 4.7 1 5 1.8 C5.3 1 6.1 0.4 7 0.4 C8.5 0.4 9.6 1.5 9.6 3 C9.6 4.5 8.3 6.3 5 8.9 Z"/>'
+        : (cat === 'socks'
+          ? '<circle class="q-shape-dot" cx="5" cy="5" r="3.5"/>'
+          : '<path class="q-shape-star" d="M5 0 L6.2 3.8 L10 5 L6.2 6.2 L5 10 L3.8 6.2 L0 5 L3.8 3.8 Z"/>');
+      return '<span class="q-spark ' + cls + (cat ? ' q-cat-' + cat : '') + '"><svg viewBox="0 0 10 10" aria-hidden="true">' + shape + '</svg></span>';
+    };
+    if (key === 'q100' || key === 'q90') {
+      let catList = Array.isArray(cats) ? cats.filter(c => QUALITY_CATS.indexOf(c) >= 0) : qualityActiveCats(cats);
+      if (!catList.length) catList = ['top'];
+      // 코너: q-s1 왼쪽 위 · q-s2 오른쪽 위 · q-s3 오른쪽 아래 (v32: 펫 얼굴 밖 실루엣 바깥 모서리)
+      //   카테고리마다 제 코너(옷 s1 · 악세사리 s2 · 신발 s3)가 있어 여러 카테고리가 함께 입어도 반짝이가 겹치지 않아요
+      const primary = { top: 'q-s1', acc: 'q-s2', socks: 'q-s3' };
+      const corners = ['q-s1', 'q-s2', 'q-s3'];
+      const slots = [];
+      if (catList.length === 1) {
+        const c = catList[0];
+        slots.push(['q-s1', c], ['q-s2', c]);
+        if (key === 'q100') slots.push(['q-s3', c]);
+      } else if (catList.length === 2) {
+        catList.forEach(c => slots.push([primary[c], c]));
+        if (key === 'q100') {
+          const free = corners.find(k => slots.every(s => s[0] !== k));
+          let bonusCat = catList[0];
+          if (cats && !Array.isArray(cats) && typeof cats === 'object') {
+            let bestA = -1;
+            catList.forEach(c => { const a = Number(cats[c] || 0); if (a > bestA) { bestA = a; bonusCat = c; } });
+          }
+          if (free) slots.push([free, bonusCat]);
+        }
+      } else {
+        catList.forEach(c => slots.push([primary[c], c]));
+      }
+      return '<div class="quality-fx" aria-hidden="true">' + slots.map(s => spark(s[0], s[1])).join('') + '</div>';
+    }
     if (key === 'q50') {
       const o = Object.assign({}, opts || {});
       if (o.boost === undefined) o.boost = (sz && sz <= 52) ? 1.35 : 1;
@@ -6875,10 +7186,13 @@ body {
     return '';
   }
   // 렌더된 펫 HTML을 완성도 등급 효과(반짝임/누더기 구멍)로 감싸요.
-  function wrapPetQuality(html, sz, accuracy, petId) {
+  // v42: catAcc({top, acc, socks} 카테고리별 최고 완성도) 가 있으면 90↑ 카테고리 광채·반짝이를 색+모양으로 나눠 그려요.
+  function wrapPetQuality(html, sz, accuracy, petId, catAcc) {
     const tier = qualityTier(accuracy);
     if (!tier || tier.key === 'q60') return html;
-    return '<div class="pet-quality ' + tier.key + '" style="width:' + sz + 'px;height:' + sz + 'px;">' + html + qualityFxHTML(tier.key, petId, sz) + '</div>';
+    const cats = (tier.key === 'q90' || tier.key === 'q100') ? qualityActiveCatsOrTop(catAcc, accuracy) : [];
+    const cls = 'pet-quality ' + tier.key + (cats.length ? ' ' + cats.map(c => 'q-cat-' + c).join(' ') : '');
+    return '<div class="' + cls + '" style="width:' + sz + 'px;height:' + sz + 'px;">' + html + qualityFxHTML(tier.key, petId, sz, null, cats) + '</div>';
   }
   // 보유 옷 중 그 부티크 도안으로 만든 옷의 완성도 (없으면 null)
   function getBoutiqueAccuracy(boutiqueId) {
@@ -6889,8 +7203,8 @@ body {
   // 내가 지금 부티크 슬롯에 입고 있는 옷들의 완성도 맵(친구 집 방문에 실어 보내 등급 효과를 보여 줘요)
   function getMyBoutiqueAcc() {
     const eq = getBoutiqueEq();
-    const out = { top: null, hat: null, neck: null, acc: null };
-    ['top', 'hat', 'neck', 'acc'].forEach(sl => {
+    const out = { top: null, hat: null, neck: null, acc: null, shoes: null };
+    ['top', 'hat', 'neck', 'acc', 'shoes'].forEach(sl => {
       const bid = eq[sl];
       if (!bid) return;
       const acc = getBoutiqueAccuracy(bid);
@@ -6966,7 +7280,7 @@ body {
 
   // 실제 도트 의상 스프라이트: 펫별 스프라이트 시트(10×10칸, 128px 칸)에 부티크 아이템 100종이 모두 들어 있어요!
   // (미니앱 폴더는 파일 80개·30MB 제한이라 펫별 시트 4장으로 묶었어요 · 4펫 × 100종 = 400장 완성!)
-  const BOUTIQUE_REAL_ORDER = ['top', 'hat', 'neck', 'acc'];
+  const BOUTIQUE_REAL_ORDER = ['top', 'hat', 'neck', 'acc', 'shoes'];
   const BOUTIQUE_SHEET_COLS = 10;
   const BOUTIQUE_SHEET_ROWS = 10;
   const BOUTIQUE_REAL_ITEMS = ['t01','h01','h02','h03','h07','h09','n02','n03','n06','t02','t03','t06','t10','t12','a01','a04','a14','h04','h05','h06','h08','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','n01','n04','n05','n07','n08','n09','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n20','n21','n22','n23','n24','n25','t04','t05','t07','t08','t09','t11','t13','t14','t15','t16','t17','t18','t19','t20','t21','t22','t23','t24','t25','a02','a03','a05','a06','a07','a08','a09','a10','a11','a12','a13','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24','a25'];
@@ -7185,10 +7499,11 @@ body {
     }
     const tab = ((mode === 'sniff' && sniffArt) ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
     let key = slot;
-    if (slot === 'acc') {
+    if (slot === 'acc' || slot === 'shoes') {
       const sh = item.shape || '';
       if (isBroochItem(item)) key = 'brooch';
       else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
+      if (slot === 'shoes') key = 'socks';
     }
     const a = tab[key] || tab.hat;
     const left = a[0], top = a[1], widthPct = a[2], heightPct = a[3];
@@ -7321,21 +7636,26 @@ body {
     // eqOverride: 친구 집 펫처럼 '내 집 상태(getBoutiqueEq)'를 건드리지 않고 다른 코디로 그릴 때만 넘겨요!
     const eq = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
     // 입은 옷들의 완성도 중 가장 높은 값 → 등급 효과(반짝임/누더기 구멍)
+    // v42: 카테고리별(옷·악세사리·신발) 최고 완성도도 함께 모아 색·모양이 다른 광채/반짝이를 그려요
     let bestAcc = null;
-    [item, accItem, hatItem].forEach(it => {
-      if (it && typeof it.accuracy === 'number' && isFinite(it.accuracy)) {
-        bestAcc = bestAcc === null ? it.accuracy : Math.max(bestAcc, it.accuracy);
-      }
-    });
+    const qCatAcc = {};
+    const noteQualityCat = (it, acc) => {
+      if (typeof acc !== 'number' || !isFinite(acc)) return;
+      const cat = (it && typeof qualityCategoryOfItem === 'function' && qualityCategoryOfItem(it)) || 'top';
+      if (typeof qCatAcc[cat] !== 'number' || acc > qCatAcc[cat]) qCatAcc[cat] = acc;
+      bestAcc = bestAcc === null ? acc : Math.max(bestAcc, acc);
+    };
+    [item, accItem, hatItem].forEach(it => { if (it) noteQualityCat(it, it.accuracy); });
     if (!skipBoutique && eq && typeof eq === 'object') {
-      ['top', 'neck', 'hat', 'acc'].forEach(sl => {
+      ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
         const bid = eq[sl];
         if (!bid) return;
         if ((item && item.boutiqueId === bid) || (accItem && accItem.boutiqueId === bid) || (hatItem && hatItem.boutiqueId === bid)) return;
         let acc = null;
         if (eqAccOverride && typeof eqAccOverride === 'object' && typeof eqAccOverride[sl] === 'number') acc = eqAccOverride[sl];
         else acc = getBoutiqueAccuracy(bid);
-        if (typeof acc === 'number' && isFinite(acc)) bestAcc = bestAcc === null ? acc : Math.max(bestAcc, acc);
+        const bi = boutiqueItemById(bid);
+        noteQualityCat(bi ? { boutiqueId: bid, slot: bi.slot, shape: bi.shape } : null, acc);
       });
     }
     // v28: base 선택 우선순위 전수 수정
@@ -7389,12 +7709,12 @@ body {
     } else {
       base = renderPixelPetBaseHTML(pet, item, size, pose, accItem);
     }
-    if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id));
+    if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
     // v28: DIY 옷이 base일 때도 부티크 hat·neck·acc 파츠를 그대로 겹쳐 입혀요!
     const sniffArtBase = (mode === 'sniff' && petBaseSniffArt);
     const bqParts = [];
-    ['hat', 'neck', 'acc', 'top'].forEach(sl => {
+    ['hat', 'neck', 'acc', 'shoes', 'top'].forEach(sl => {
       if (sl === realSlot || coveredSlots.includes(sl)) return;
       const partId = eq[sl];
       if (!partId) return;
@@ -7412,7 +7732,7 @@ body {
       sleepZzz
     ].filter(Boolean).join('');
     const withOverlays = overlays ? base.replace(/<\/div>\s*$/, `${overlays}</div>`) : base;
-    return tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc, p.id));
+    return tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc, p.id, qCatAcc));
   }
 
   /* ===== v30: 원단 색·무늬 실시간 반영 — diff 마스크 + Canvas 염색 + 메모리 캐시 =====
@@ -7658,28 +7978,34 @@ body {
     for (let i = 0; i < n; i++) out[i] = (mask[i] || !reach[i]) ? 1 : 0;
     return out;
   }
-  // 패딩처럼 맨몸 털과 색이 거의 같은 옷: 마스크에 바짝 붙은 약한-차이 픽셀만 골라 메워요
+  // v42: 패딩(아이보리 뽀글이)처럼 맨몸 털과 색이 거의 같은 옷 — v41 까지는 약한 차이 픽셀을 '한 번만'(반경 8) 키워서
+  //   등 쪽 밝은 패딩 면이 마스크에서 통째로 빠졌어요 → 차콜·네이비 같은 어두운 색으로 염색하면 그 자리만 원본 크림 털색이 남아 얼룩/구멍처럼 뚫렸어요!
+  //   v42: 강한 차이 씨앗(마스크)과 4-이웃으로 이어진 약한 차이(> weakDiff) 픽셀을 더 이상 늘지 않을 때까지 반복해 키워요.
+  //   (이어서 fabricDiffMask 가 hole-fill → 패딩 안쪽 전체가 빈틈없이 마스크에 들어와요)
+  //   · 실루엣 테두리(투명 픽셀과 맞닿은) 픽셀은 제외 → 귀·꼬리·등 외곽선이 염색되지 않게 보호해요.
   function fabricGrowWeak(mask, target, base, width, height, radius, weakDiff) {
+    const n = width * height;
     const out = new Uint8Array(mask);
-    const r2 = radius * radius;
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
+    const allow = new Uint8Array(n);
+    for (let y = 1; y < height - 1; y++) {
+      for (let x = 1; x < width - 1; x++) {
         const i = y * width + x;
-        if (out[i]) continue;
         if (target[i * 4 + 3] <= 16) continue;
-        if (fabricPixelDiff(target, base, i) <= weakDiff) continue;
-        let near = false;
-        for (let dy = -radius; dy <= radius && !near; dy++) {
-          const yy = y + dy;
-          if (yy < 0 || yy >= height) continue;
-          for (let dx = -radius; dx <= radius; dx++) {
-            if (dx * dx + dy * dy > r2) continue;
-            const xx = x + dx;
-            if (xx < 0 || xx >= width) continue;
-            if (mask[yy * width + xx]) { near = true; break; }
-          }
+        if (target[(i - 1) * 4 + 3] <= 16 || target[(i + 1) * 4 + 3] <= 16 || target[(i - width) * 4 + 3] <= 16 || target[(i + width) * 4 + 3] <= 16) continue;
+        allow[i] = 1;
+      }
+    }
+    let changed = true;
+    let guard = 0;
+    while (changed && guard++ < 4096) {
+      changed = false;
+      for (let y = 1; y < height - 1; y++) {
+        for (let x = 1; x < width - 1; x++) {
+          const i = y * width + x;
+          if (out[i] || !allow[i]) continue;
+          if (fabricPixelDiff(target, base, i) <= weakDiff) continue;
+          if (out[i - 1] || out[i + 1] || out[i - width] || out[i + width]) { out[i] = 1; changed = true; }
         }
-        if (near) out[i] = 1;
       }
     }
     return out;
@@ -7696,7 +8022,10 @@ body {
     }
     mask = fabricFilterComponents(mask, width, height, 12);
     mask = fabricFillHoles(mask, width, height);
-    if (o.paddingGrow) mask = fabricGrowWeak(mask, target, base, width, height, FABRIC_PADDING_GROW_RADIUS, FABRIC_PADDING_WEAK_DIFF);
+    if (o.paddingGrow) {
+      mask = fabricGrowWeak(mask, target, base, width, height, FABRIC_PADDING_GROW_RADIUS, FABRIC_PADDING_WEAK_DIFF);
+      mask = fabricFillHoles(mask, width, height);   // v42: 반복 grow 뒤 남은 약한-차이 안쪽 구멍도 메워요
+    }
     return fabricFilterComponents(mask, width, height, FABRIC_RECOLOR_MIN_COMPONENT);
   }
   // 라벨 마스크(0=보호, 1=상의, 2=목소품) 위에 염색 + 무늬 합성 — 명암(luminance)을 살려 색을 입혀요
@@ -7808,9 +8137,10 @@ body {
         if (info.parts.length === 2 && imgs[1] && imgs[2]) {
           const tMain = fabricDrawToPixels(imgs[1], w, h);
           const tNeck = fabricDrawToPixels(imgs[2], w, h);
-          const comboMask = fabricDiffMask(target, base, w, h);
-          const mMask = (tMain && !isNeckPartName(info.parts[0])) ? fabricDiffMask(tMain, base, w, h) : null;
-          const nMask = (tNeck && isNeckPartName(info.parts[1])) ? fabricDiffMask(tNeck, base, w, h) : null;
+          // v42: 조합에서도 패딩이 낀 부위는 반복 grow(paddingGrow) — 패딩 얼룩/구멍 방지
+          const comboMask = fabricDiffMask(target, base, w, h, { paddingGrow: info.parts.indexOf('padding') >= 0 });
+          const mMask = (tMain && !isNeckPartName(info.parts[0])) ? fabricDiffMask(tMain, base, w, h, { paddingGrow: info.parts[0] === 'padding' }) : null;
+          const nMask = (tNeck && isNeckPartName(info.parts[1])) ? fabricDiffMask(tNeck, base, w, h, { paddingGrow: info.parts[1] === 'padding' }) : null;
           labels = new Uint8Array(n);
           for (let i = 0; i < n; i++) {
             if (nMask && nMask[i]) labels[i] = 2;
@@ -7877,7 +8207,7 @@ body {
     const slot = getItemSlot(item);
     if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
       wrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
-      wrap.innerHTML = wrapPetQuality(wrap.innerHTML, 120, item.accuracy, pet.id);
+      wrap.innerHTML = wrapPetQuality(wrap.innerHTML, 120, item.accuracy, pet.id, { [qualityCategoryOfItem(item)]: item.accuracy });
     } else {
       wrap.innerHTML = renderPixelPetSVG(pet, slot === 'top' ? item : null, 128, 'sit', slot === 'neck' ? item : null, slot === 'hat' ? item : null);
     }
@@ -8452,7 +8782,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v41';
+  const APP_VERSION = 'v42';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -8724,6 +9054,25 @@ body {
     return { defs: '', fill: f.base };
   }
 
+  /* ===== v42: 옷장 카드 썸네일 — 펫이 그 옷을 입은 픽셀 도트 미리보기 =====
+     · 부티크 실제 도트가 있는 옷은 기존처럼 부티크 착용 도트 그대로.
+     · 그 밖의 DIY 옷은 납작한 garmentSVG(옷 도형) 대신 현재 펫이 '그 옷 하나만' 입은 모습을 renderPixelPetSVG 로 그려요.
+       (지금 입고 있는 다른 옷·부티크 장착은 뺀 빈 eq 로 그려서 카드가 그 옷만 보여 줘요) */
+  function closetCardPreviewHTML(pet, item) {
+    const p = pet || getPet();
+    if (item && item.boutiqueId && boutiqueHasReal(p.id, item.boutiqueId)) {
+      return `<div role="img" aria-label="${item.patternName}" style="width:68px;height:68px;margin:0 auto;${boutiqueSpriteStyle(p.id, item.boutiqueId)}"></div>`;
+    }
+    const slot = getItemSlot(item);
+    const emptyEq = { hat: '', neck: '', top: '', acc: '' };
+    const previewItem = Object.assign({}, item, { accuracy: null });   // 등급 반짝이/구멍은 카드 CSS·thumbHoles·thumbSpark 가 따로 그려요
+    let inner = '';
+    if (slot === 'neck') inner = renderPixelPetSVG(p, null, 68, 'sit', previewItem, null, false, emptyEq);
+    else if (slot === 'hat') inner = renderPixelPetSVG(p, null, 68, 'sit', null, previewItem, false, emptyEq);
+    else inner = renderPixelPetSVG(p, previewItem, 68, 'sit', null, null, false, emptyEq);
+    return `<div class="closet-card-pet" data-slot="${slot}">${inner}</div>`;
+  }
+
   function garmentSVG(patternId, baseColor, strokeColor, size, fabricId, fabricStripe, fabricPattern) {
     const s = strokeColor || '#5e4535';
     const w = size || 76;
@@ -8964,13 +9313,13 @@ body {
     if (wearing) push('상의', wearing.patternName, wearing.accuracy);
     if (wearingAcc) push('목 소품', wearingAcc.patternName, wearingAcc.accuracy);
     if (wearingHat) push('모자', wearingHat.patternName, wearingHat.accuracy);
-    ['top', 'neck', 'hat', 'acc'].forEach(sl => {
+    ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
       const bid = bEq && bEq[sl];
       if (!bid) return;
       const bi = SHOP_BOUTIQUE.find(x => x.id === bid);
       const mine = (items || []).find(x => x.boutiqueId === bid);
       const acc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid);
-      push(sl === 'top' ? '상의' : (sl === 'neck' ? '목 소품' : (sl === 'hat' ? '모자' : '소품')), bi ? bi.name : '', acc);
+      push(sl === 'top' ? '상의' : (sl === 'neck' ? '목 소품' : (sl === 'hat' ? '모자' : (sl === 'shoes' ? '신발' : '소품'))), bi ? bi.name : '', acc);
     });
     return list;
   }
@@ -8999,7 +9348,7 @@ body {
     // 옷장에는 '직접 만들어 완성한 옷(loadCloset)'만 들어와요! 상점에서 산 부티크 도안은 도안 탭 전용이에요.
     // 예전에 상점에서 산 부티크 옷을 그대로 입고 있는데 완성 옷이 없는 레거시 착장만 벗길 수 있게 따로 모아 둬요.
     const legacyEq = [];
-    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+    ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => {
       const bid = bEq[sl];
       if (!bid) return;
       if (items.some(x => x.boutiqueId === bid)) return;
@@ -9010,7 +9359,7 @@ body {
     if (wearingHat) comboNames.push(wearingHat.patternName);
     if (wearing) comboNames.push(wearing.patternName);
     if (wearingAcc) comboNames.push(wearingAcc.patternName);
-    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+    ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => {
       const bi = bEq[sl] ? SHOP_BOUTIQUE.find(x => x.id === bEq[sl]) : null;
       if (bi) comboNames.push(bi.name);
     });
@@ -9089,17 +9438,20 @@ body {
       items.forEach(item => {
         const isOn = (item.id === wearId) || (item.id === accId) || (item.id === hatId) || isBoutiqueMadeWorn(item);
         const sKey = getItemSlot(item);
-        const slotTag = sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'acc' ? '소품' : '상의'));
+        const slotTag = sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'shoes' ? '신발' : (sKey === 'acc' ? '소품' : '상의')));
         const locked = item.locked === true;   // v32: 🔒 잠금 — 잠기면 팔기·삭제 막힘 (입히기/벗기·미리보기는 자유)
         const card = document.createElement('div');
         card.className = 'closet-item' + (isOn ? ' wearing' : '') + (locked ? ' locked' : '');
         const sellPrice = sellPriceForAccuracy(item.accuracy);
         const tier = qualityTier(item.accuracy);
-        const rawPreview = item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)
-          ? `<div role="img" aria-label="${item.patternName}" style="width:68px;height:68px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}"></div>`
-          : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId, item.fabricStripe, item.fabricPattern);
+        // v42: 옷장 카드도 '펫이 그 옷을 입은 픽셀 도트 미리보기' — 납작한 garmentSVG 대신 실제 착용 도트!
+        const rawPreview = closetCardPreviewHTML(pet, item);
         const thumbHoles = (tier && tier.key === 'q50') ? qualityFxHTML('q50', pet.id, 68, { spots: TEAR_SPOTS_THUMB, boost: 0.9 }) : '';
-        const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}</div>`;
+        // v42: 카드 등급 광채·반짝이도 카테고리 색+모양 (악세사리 핑크♥ · 옷 골드★ · 신발 민트●)
+        const cardCat = qualityCategoryOfItem(item) || 'top';
+        const thumbCatCls = (tier && (tier.key === 'q90' || tier.key === 'q100')) ? (' q-cat-' + cardCat) : '';
+        const thumbSpark = (tier && (tier.key === 'q90' || tier.key === 'q100')) ? qualityFxHTML(tier.key, pet.id, 68, null, [cardCat]) : '';
+        const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}${thumbCatCls}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}${thumbSpark}</div>`;
         card.innerHTML = `
           ${itemPreview}
           <button class="lock-btn${locked ? ' on' : ''}" type="button" aria-pressed="${locked ? 'true' : 'false'}" title="${locked ? '잠금 풀기' : '잠그기'}">${locked ? '🔒' : '🔓'}</button>
@@ -9211,7 +9563,7 @@ body {
     let wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
     let wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
     let wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
-    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, getBoutiqueEq());
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq());
     const wornNow = isItemWorn(item);
     if (previewTryOn || wornNow) {
       const sl = getItemSlot(item);
@@ -9257,7 +9609,7 @@ body {
     let wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
     let wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
     let wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
-    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, getBoutiqueEq());
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq());
     const wornNow = isItemWorn(item);
     if (previewTryOn || wornNow) {
       const sl = getItemSlot(item);
@@ -10513,12 +10865,15 @@ body {
     if (tabsBox && bGrid) {
       const bOwned = getBoutiqueOwned();
       const bEq = getBoutiqueEq();
+      // v42: 상점 서브 카테고리 정리 — 전체 · 악세사리 · 옷 · 신발 · 보유 도안
+      //   악세사리 = 모자·핀·목소품·안경·가방·날개·브로치 등 의류/신발 외 소품 · 옷 = 상의/아우터 등 · 신발 = 양말·슈즈·발토시(shape 'socks')
+      const catCounts = { acc: 0, top: 0, socks: 0 };
+      SHOP_BOUTIQUE.forEach(it => { const c = boutiqueShopCategory(it); if (catCounts[c] !== undefined) catCounts[c] += 1; });
       const filters = [
         ['all', `전체 (${SHOP_BOUTIQUE.length})`],
-        ['hat', '모자 (25)'],
-        ['neck', '목소품 (25)'],
-        ['top', '옷 (25)'],
-        ['acc', '소품 (25)'],
+        ['acc', `악세사리 (${catCounts.acc})`],
+        ['top', `옷 (${catCounts.top})`],
+        ['socks', `신발 (${catCounts.socks})`],
         ['owned', `보유 도안 (${bOwned.length})`]
       ];
       tabsBox.innerHTML = '';
@@ -10539,11 +10894,7 @@ body {
       const curPetForShop = getPet();
       const curPetReal = BOUTIQUE_REAL_SPRITES[curPetForShop.id] || {};
       const curLevel = getLevel();
-      const list = SHOP_BOUTIQUE.filter(it => {
-        if (boutiqueFilter === 'all') return true;
-        if (boutiqueFilter === 'owned') return bOwned.includes(it.id);
-        return it.slot === boutiqueFilter;
-      }).slice().sort((a, b) => (curPetReal[b.id] ? 1 : 0) - (curPetReal[a.id] ? 1 : 0));
+      const list = SHOP_BOUTIQUE.filter(it => boutiqueShopMatch(it, boutiqueFilter)).slice().sort((a, b) => (curPetReal[b.id] ? 1 : 0) - (curPetReal[a.id] ? 1 : 0));
       list.forEach(it => {
         const owned = bOwned.includes(it.id);
         const equipped = bEq[it.slot] === it.id;
@@ -12399,7 +12750,7 @@ body {
     const itemSlotDone = getItemSlot(item);
     if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
       spriteWrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
-      spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore, pet.id);
+      spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore, pet.id, { [qualityCategoryOfItem(item)]: finalScore });
     } else {
       spriteWrap.innerHTML = renderPixelPetSVG(
         pet,
@@ -14277,13 +14628,15 @@ body {
 
   function normalizeBoutiqueEq(eq) {
     const src = (eq && typeof eq === 'object') ? eq : {};
-    return {
+    const out = {
       hat: typeof src.hat === 'string' ? src.hat : '',
       neck: typeof src.neck === 'string' ? src.neck : '',
       top: typeof src.top === 'string' ? src.top : '',
       acc: typeof src.acc === 'string' ? src.acc : '',
+      shoes: typeof src.shoes === 'string' ? src.shoes : '',
       _last: typeof src._last === 'string' ? src._last : ''
     };
+    return (typeof migrateBoutiqueEqSlots === 'function') ? migrateBoutiqueEqSlots(out) : out;
   }
 
   function showFriendToast(msg) {
@@ -14793,7 +15146,7 @@ body {
     const badgeEl = document.getElementById('visit-pet-badge');
     if (badgeEl) {
       const names = [];
-      ['top', 'hat', 'neck', 'acc'].forEach(sl => {
+      ['top', 'hat', 'neck', 'acc', 'shoes'].forEach(sl => {
         const id = eq[sl];
         if (!id) return;
         const it = boutiqueItemById(id);
@@ -15289,18 +15642,18 @@ body {
   }
   function parkSafeBoutiqueEq(eq) {
     const src = (eq && typeof eq === 'object') ? eq : {};
-    const out = { hat: '', neck: '', top: '', acc: '' };
-    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+    const out = { hat: '', neck: '', top: '', acc: '', shoes: '' };
+    ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => {
       const id = typeof src[sl] === 'string' ? src[sl] : '';
       if (id && boutiqueItemById(id)) out[sl] = id;
     });
-    if (typeof src._last === 'string' && ['hat', 'neck', 'top', 'acc'].indexOf(src._last) >= 0) out._last = src._last;
+    if (typeof src._last === 'string' && ['hat', 'neck', 'top', 'acc', 'shoes'].indexOf(src._last) >= 0) out._last = src._last;
     return out;
   }
   function parkSafeBoutiqueAcc(acc) {
     const src = (acc && typeof acc === 'object') ? acc : {};
     const out = {};
-    ['hat', 'neck', 'top', 'acc'].forEach(sl => {
+    ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => {
       const v = src[sl];
       if (typeof v === 'number' && isFinite(v)) out[sl] = Math.max(0, Math.min(100, Math.round(v)));
     });
@@ -15653,7 +16006,7 @@ body {
     }
     // v28: 방문자 걷기 모션(pawTrot·퍼프) 제거 — 위치 트랜지션만으로 담백하게 이동
     // 2) 코디·자세가 바뀌었을 때만 도트를 다시 그려요 (eqOverride → 내 착장과 분리!)
-    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
+    const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, v.boutiqueEq);
     const sig = JSON.stringify([v.petId, v.pose, v.wearing, v.wearingAcc, v.wearingHat, eq, v.boutiqueAcc]);
     if (sig !== entry.sig) {
       const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
@@ -16725,7 +17078,7 @@ body {
     const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
     const spriteEl = document.getElementById('park-card-sprite');
     if (spriteEl) {
-      const eq = Object.assign({ hat: '', neck: '', top: '', acc: '' }, v.boutiqueEq);
+      const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, v.boutiqueEq);
       spriteEl.innerHTML = renderPixelPetSVG(petDef, v.wearing, 76, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
     }
     const nameEl = document.getElementById('park-card-pet-name');
@@ -18094,6 +18447,7 @@ body {
     }
     if (typeof isMenuOpen === 'function' && isMenuOpen()) { setMenuOpen(false); return 'menu'; }
     const closers = [
+      ['levelup-overlay', () => { try { closeLevelupModal(); } catch (e) { const o = document.getElementById('levelup-overlay'); if (o) o.classList.remove('show'); } }],
       ['friend-visit-overlay', () => { try { closeFriendVisit(); } catch (e) { const o = document.getElementById('friend-visit-overlay'); if (o) o.classList.remove('show'); } }],
       ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
       ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
