@@ -9,7 +9,7 @@
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
 const CACHE_VERSION = 'v37';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v37: 안드로이드 APK 네이티브 뒤로가기(@capacitor/app backButton) — 모달·탭·홈 2회 종료 동작을 네이티브 backButton 경로에서도 동일하게 · 'exit' 일 때만 exitApp() · popstate 중복 발화 가드
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v37: 안드로이드 APK 네이티브 뒤로가기(@capacitor/app backButton) · 프리미엄 5종 고해상도 도트(골드 액자 투명 창 + 친구 집 펫 명화 prem-gold-frame-public.png) · 홈 골드 액자 탭 사진 넣기(나만 보기) · 열린 공원 q90/q100 반짝이·황금 아우라 강화
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
