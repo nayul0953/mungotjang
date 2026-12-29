@@ -614,8 +614,10 @@ body {
 .room-coin-pill {
   position: absolute;
   z-index: 4;
-  top: 8px;
-  right: 8px;
+  /* v32: 우측 상단 💾 버튼이 가리지 않도록 꾸미기 버튼 오른쪽 옆(왼쪽 상단)으로 이동 */
+  top: 10px;
+  left: 84px;
+  right: auto;
   background: rgba(255, 253, 249, 0.95);
   border: 2px solid #6b4e37;
   border-radius: 999px;
@@ -647,7 +649,8 @@ body {
 /* v28: 홈 우측 상단 ☰ 바로 왼쪽 — 크림색 원형 '민트 디스켓' 내 집 업데이트 아이콘 버튼 */
 /* v28: 홈 맨 위 제목 = 내 집 이름 (비면 '멍옷장') · 길어도 ☰/디스켓과 안 겹치게 오른쪽 여백 확보 */
 .home-title {
-  padding-right: 56px;   /* v30: 💾 를 ☰ 아래로 옮겨 제목 오른쪽 여백을 56px 로 — 긴 집 이름 표시 공간 확대 */
+  /* v32: 좌우 대칭 여백(54px) — 우측 ☰·💾 버튼과 겹치지 않으면서 '내 집 이름'이 화면 정가운데에 오도록 */
+  padding: 0 54px;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -712,11 +715,11 @@ body {
 @keyframes houseTipBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .home-sync-fab {
   position: fixed;
-  /* v30: ☰ 바로 아래(같은 right 정렬 · 세로 간격 8px: 10 + 42 + 8 = 60px) */
-  top: calc(60px + env(safe-area-inset-top, 0px));
+  /* v32: ☰(36px) 바로 아래 · 세로 간격 6px (10 + 36 + 6 = 52px) · 36px 아담한 원형 버튼 */
+  top: calc(52px + env(safe-area-inset-top, 0px));
   right: max(12px, calc(50% - 260px + 12px));
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   z-index: 1400;
   border: 2px solid #6b4e37;
@@ -729,15 +732,15 @@ body {
   box-shadow: 0 3px 10px rgba(74, 55, 42, 0.18);
   -webkit-tap-highlight-color: transparent;
 }
-.home-sync-fab svg { width: 24px; height: 24px; display: block; }
+.home-sync-fab svg { width: 19px; height: 19px; display: block; }
 .home-sync-fab:active { transform: scale(0.94); }
 .home-sync-fab .hs-check {
   display: none;
   position: absolute;
   right: -3px;
   bottom: -3px;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #5fb39d;
   color: #fff;
@@ -1726,6 +1729,53 @@ body {
   border-color: var(--coral);
   background: #fff8f9;
 }
+/* v32: 옷장 🔒 잠금 — 잠긴 카드는 금색 테두리 + 🔒 배지, 팔기·삭제 버튼은 잠금 */
+.closet-item { position: relative; }
+.closet-item.locked {
+  border-color: #d9a441;
+  background: #fffbef;
+  box-shadow: inset 0 0 0 1.5px #f3d489;
+}
+.closet-item.locked.wearing { border-color: var(--coral); }
+.closet-lock-badge {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  z-index: 2;
+  font-size: 14px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 0 rgba(90, 60, 20, 0.25));
+  pointer-events: none;
+}
+.lock-btn {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  z-index: 3;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1.5px solid #d5bfa3;
+  background: #fffdf9;
+  color: #6b4b2a;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lock-btn.on {
+  border-color: #d9a441;
+  background: #fff1cc;
+  color: #7a4a12;
+}
+.lock-btn:active { transform: scale(0.94); }
+.closet-sub-actions .sell-btn:disabled,
+.closet-sub-actions .del-btn:disabled {
+  opacity: 0.42;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
 .closet-item-name {
   font-family: 'Jua', sans-serif;
   font-size: 16px;
@@ -2466,10 +2516,29 @@ body {
   position: absolute;
   width: 34px;
   height: 72px;
-  background: url('decor-lamp.png') center / contain no-repeat;
-  image-rendering: pixelated;
   z-index: 2;
   display: none;
+}
+/* v32: 스탠드 조명 — 하드한 원형 글로우 제거 · 경계 없이 넓고 은은하게 퍼지는 따뜻한 크림/호박빛 */
+.room-lamp::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 280%;
+  height: 185%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,232,168,0.30) 0%, rgba(255,224,140,0.16) 38%, rgba(255,220,130,0.07) 62%, rgba(255,220,130,0.02) 78%, rgba(255,220,130,0) 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+.room-lamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('decor-lamp.png') center / contain no-repeat;
+  image-rendering: pixelated;
+  z-index: 1;
 }
 /* v22: 새 가구 10종 — 인라인 도트 SVG 로 그리는 방 가구 (드래그/회전/친구 집 동기화 공통) */
 .room-furni {
@@ -2479,6 +2548,8 @@ body {
   pointer-events: auto;
 }
 .room-furni svg { width: 100%; height: 100%; display: block; }
+/* v32: 가구 10종 — 진짜 픽셀 도트 PNG (items/furni-*.png) */
+.room-furni img { width: 100%; height: 100%; display: block; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
 /* v22: 홈에서 갖고 노는 장난감 · 반응 모션 */
 .room-toy {
   position: absolute;
@@ -2492,6 +2563,7 @@ body {
 }
 .room-toy.show { display: block; }
 .room-toy svg { width: 100%; height: 100%; }
+.room-toy img { width: 100%; height: 100%; display: block; object-fit: contain; image-rendering: pixelated; }
 @keyframes toyWiggle {
   0%, 100% { transform: translate(-50%, -50%) rotate(-6deg); }
   50% { transform: translate(-50%, -50%) rotate(6deg); }
@@ -2656,20 +2728,21 @@ body {
 }
 .snack-picker-shop { width: 100%; }
 .home-chip svg { flex: 0 0 auto; }
+.home-chip img { flex: 0 0 auto; image-rendering: pixelated; }
 /* v22: 상단 햄버거 메뉴 버튼 + 드롭다운 시트 */
 .menu-fab {
   position: fixed;
   top: calc(10px + env(safe-area-inset-top, 0px));
   right: max(12px, calc(50% - 260px + 12px));
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   z-index: 1400;
   border: 2px solid #6b4e37;
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgba(255, 250, 242, 0.96);
   color: #4d3527;
   font-family: 'Jua', sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(74, 55, 42, 0.18);
@@ -3641,11 +3714,12 @@ body {
   animation: qTwinkle 1.9s ease-in-out infinite;
 }
 .q-spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.q100 .q-s1 { left: 0%; top: 4%; }
-.q100 .q-s2 { right: -2%; top: 30%; width: 20%; height: 20%; animation-delay: 0.65s; }
-.q100 .q-s3 { right: 14%; top: -4%; width: 16%; height: 16%; animation-delay: 1.25s; }
-.q90 .q-s1 { left: 4%; top: 10%; width: 18%; height: 18%; animation-delay: 0.2s; }
-.q90 .q-s2 { right: 4%; top: 34%; width: 14%; height: 14%; animation-delay: 1.0s; }
+/* v32: 반짝이 별이 펫 얼굴(눈·코)을 절대 가리지 않도록 실루엣 바깥 여유 공간(위·옆 모서리)으로 이동 */
+.q100 .q-s1 { left: -5%; top: -6%; width: 18%; height: 18%; }
+.q100 .q-s2 { right: -7%; top: -4%; width: 16%; height: 16%; animation-delay: 0.65s; }
+.q100 .q-s3 { right: -5%; bottom: 12%; width: 14%; height: 14%; animation-delay: 1.25s; }
+.q90 .q-s1 { left: -4%; top: -5%; width: 14%; height: 14%; animation-delay: 0.2s; }
+.q90 .q-s2 { right: -6%; top: 6%; width: 12%; height: 12%; animation-delay: 1.0s; }
 @keyframes qTwinkle {
   0%, 100% { opacity: 0; transform: scale(0.45) rotate(0deg); }
   45% { opacity: 1; transform: scale(1) rotate(22deg); }
@@ -4826,7 +4900,7 @@ body {
       el.style.height = Math.round(def.h * scale) + 'px';
       el.style.zIndex = String(def.z || 2);
     }
-    el.innerHTML = furniRoomSVG(key);
+    el.innerHTML = furniRoomHTML(key);
     return el;
   }
   function ensureFurniElements() {
@@ -5613,27 +5687,34 @@ body {
 
   // 부티크 4슬롯 겹쳐 입기: 베이스(전신 도트) 위에 다른 슬롯(hat·neck·acc)의 도트 SVG 파츠를 투명하게 겹쳐요!
   // 위치 박스 [left%, top%, width%, height%] — 스프라이트 박스(128칸 기준)에 맞춘 값이라 미세하게 어긋날 수 있어요.
+  /* v32: `brooch` — 당근 브로치 같은 '가슴 브로치'는 머리핀(pin) 자리가 아니라 가슴에!
+     좌표는 펫별 부티크 실제 도트(a19)에서 당근 픽셀 중심을 직접 재서 잡았어요 (bori 81%/53% · kkami 80.5%/41% · dubu 75%/58% · cheese 84%/47%) */
   const BQ_PART_ANCHORS = {
-    bori:   { hat: [48, -16, 50, 34], neck: [56, 46, 36, 20], glasses: [62, 22, 34, 16], bag: [14, 24, 38, 34], pin: [54, -2, 22, 16], wings: [14, 12, 42, 34], socks: [10, 76, 80, 22] },
-    kkami:  { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] },
-    dubu:   { hat: [46, -15, 52, 34], neck: [52, 44, 36, 20], glasses: [58, 22, 32, 16], bag: [14, 24, 38, 34], pin: [52, 0, 20, 16], wings: [14, 12, 44, 34], socks: [10, 76, 80, 22] },
-    cheese: { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] }
+    bori:   { hat: [48, -16, 50, 34], neck: [56, 46, 36, 20], glasses: [62, 22, 34, 16], bag: [14, 24, 38, 34], pin: [54, -2, 22, 16], brooch: [70, 43, 22, 20], wings: [14, 12, 42, 34], socks: [10, 76, 80, 22] },
+    kkami:  { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [70, 31, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] },
+    dubu:   { hat: [46, -15, 52, 34], neck: [52, 44, 36, 20], glasses: [58, 22, 32, 16], bag: [14, 24, 38, 34], pin: [52, 0, 20, 16], brooch: [64, 48, 22, 20], wings: [14, 12, 44, 34], socks: [10, 76, 80, 22] },
+    cheese: { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [73, 37, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] }
   };
   // sniff(고개 숙임) 포즈에서는 머리가 아래로 내려가니 머리 파츠는 sniff 시트 기준 위치로 옮겨요! (등·발 파츠는 거의 그대로)
   const BQ_SNIFF_ANCHORS = {
-    bori:   { hat: [42, 26, 54, 38], neck: [46, 56, 36, 20], glasses: [54, 62, 32, 18], bag: [14, 32, 38, 32], pin: [44, 38, 20, 16], wings: [14, 24, 44, 32], socks: [10, 78, 80, 19] },
-    kkami:  { hat: [56, 44, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 72, 26, 16], bag: [24, 40, 32, 28], pin: [66, 60, 20, 16], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] },
-    dubu:   { hat: [38, 6, 52, 36], neck: [46, 46, 36, 20], glasses: [52, 44, 32, 18], bag: [14, 28, 38, 32], pin: [46, 20, 20, 16], wings: [14, 16, 44, 32], socks: [10, 78, 80, 19] },
-    cheese: { hat: [56, 42, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 64, 26, 16], bag: [24, 40, 32, 28], pin: [66, 54, 20, 16], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] }
+    bori:   { hat: [42, 26, 54, 38], neck: [46, 56, 36, 20], glasses: [54, 62, 32, 18], bag: [14, 32, 38, 32], pin: [44, 38, 20, 16], brooch: [60, 55, 22, 20], wings: [14, 24, 44, 32], socks: [10, 78, 80, 19] },
+    kkami:  { hat: [56, 44, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 72, 26, 16], bag: [24, 40, 32, 28], pin: [66, 60, 20, 16], brooch: [62, 52, 22, 20], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] },
+    dubu:   { hat: [38, 6, 52, 36], neck: [46, 46, 36, 20], glasses: [52, 44, 32, 18], bag: [14, 28, 38, 32], pin: [46, 20, 20, 16], brooch: [56, 56, 22, 20], wings: [14, 16, 44, 32], socks: [10, 78, 80, 19] },
+    cheese: { hat: [56, 42, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 64, 26, 16], bag: [24, 40, 32, 28], pin: [66, 54, 20, 16], brooch: [64, 50, 22, 20], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] }
   };
 
+  /* v32: 당근 브로치(a19)처럼 이름에 '브로치'가 들어간 acc 소품은 머리핀(pin)이 아니라 가슴 위치(brooch)에 그려요! */
+  function isBroochItem(item) {
+    return !!(item && typeof item.name === 'string' && item.name.indexOf('브로치') >= 0);
+  }
   function boutiquePartOverlayHTML(petId, item, sz, slot, mode) {
     if (!item) return '';
     const tab = (mode === 'sniff' ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
     let key = slot;
     if (slot === 'acc') {
       const sh = item.shape || '';
-      key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
+      if (isBroochItem(item)) key = 'brooch';
+      else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
     }
     const a = tab[key] || tab.hat;
     const left = a[0], top = a[1], widthPct = a[2], heightPct = a[3];
@@ -5921,14 +6002,117 @@ body {
   }
   // v31: diff 기반 원단 염색은 '기준 맨몸 도트와 같은 포즈'인 서 있는 wear 도트만 허용.
   //      sniff(고개 숙임) 등 다른 포즈 도트는 맨몸(sniff)과 픽셀 정렬이 달라 diff 마스크가 얼굴·코·귀·털까지
-  //      의상으로 오판 → 흰/연회색 원단 색으로 얼굴이 창백해짐! 그래서 염색 제외(원본 도트 그대로 렌더)
+  //      의상으로 오판 → 흰/연회색 원단 색으로 얼굴이 창백해짐!
+  // v32: 냄새 맡기(sniff) 도트는 diff 대신 '보호 팔레트 + HSV 마스크'로 의상 픽셀만 정확히 골라 다시 염색해요 (보리만)
   function fabricRecolorEligible(info) {
-    return !!(info && info.kind === 'wear');
+    if (!info) return false;
+    if (info.kind === 'wear') return true;
+    return info.kind === 'sniff' && info.petId === 'bori';
   }
   function isSniffSpriteSrc(src) {
     return /sniff/i.test(String(src || ''));
   }
   function isNeckPartName(p) { return p === 'scarf' || p === 'bandana'; }
+
+  /* ===== v32: 냄새 맡기(sniff) 도트 전용 원단 염색 마스크 =====
+     냄새 맡기 도트는 서 있는 도트와 포즈가 달라 diff 비교가 안 돼요(얼굴까지 의상으로 오판 → 창백 버그).
+     대신 ① 보리의 맨몸 냄새 맡기 도트(bori-sniff.png)에서 뽑은 '털·외곽선·눈·코·혀' 보호 팔레트와
+     ② HSV 색상 규칙으로 '의상 픽셀'만 골라요. (패딩 점퍼는 색이 털과 거의 같아 자세 영역 폴리곤으로 판정)
+     얼굴(크림 털)·눈·코·혀·외곽선은 100% 보호되고, 옷 픽셀만 새 원단 색·무늬로 염색돼요! */
+  // bori-sniff.png 불투명 픽셀을 4비트 양자화해 자주 나오는(≥4px) 90색 중심값 — 보호(털·눈·코·혀·외곽선) 팔레트
+  const SNIFF_PROTECTED_HEX = '#281808,#281818,#381818,#382818,#382828,#482818,#482828,#483828,#483838,#583838,#584838,#584848,#684838,#684848,#685848,#785838,#785848,#786858,#885848,#886848,#886858,#886868,#887868,#887878,#986848,#986858,#987858,#987868,#987878,#988878,#a87858,#a87868,#a88868,#a88878,#a88888,#a89878,#a89888,#b88868,#b88878,#b89878,#b89888,#b89898,#b8a888,#b8a898,#b8a8a8,#c89878,#c89888,#c8a888,#c8a898,#c8a8a8,#c8b898,#c8b8a8,#c8b8b8,#d89888,#d8a888,#d8a898,#d8b888,#d8b898,#d8b8a8,#d8b8b8,#d8c898,#d8c8a8,#d8c8b8,#d8c8c8,#d8d8c8,#e8a898,#e8b898,#e8b8a8,#e8c898,#e8c8a8,#e8c8b8,#e8c8c8,#e8d8a8,#e8d8b8,#e8d8c8,#e8d8d8,#e8e8d8,#f8c8a8,#f8c8b8,#f8d8a8,#f8d8b8,#f8d8c8,#f8d8d8,#f8e8b8,#f8e8c8,#f8e8d8,#f8e8e8,#f8f8d8,#f8f8e8,#f8f8f8';
+  const SNIFF_PROTECTED_RGB = SNIFF_PROTECTED_HEX.split(',').map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+  const SNIFF_PROTECTED_DIST = 45;   // 보호 팔레트 색과의 RGB L1 거리가 이보다 가까우면 털·얼굴로 보고 보호
+  const SNIFF_MIN_COMPONENT = 40;    // 의상 덩어리 최소 픽셀 수 (점 노이즈 제거)
+  // 패딩 점퍼(보리 sniff 자세) 의상 영역 폴리곤 — 패딩은 색이 털과 거의 같아 팔레트 대신 자세 영역으로 판정
+  const SNIFF_PADDING_POLY = [[60,56],[92,50],[130,50],[165,54],[177,72],[179,100],[173,128],[165,148],[145,158],[125,166],[112,170],[95,150],[75,136],[62,122],[58,90]];
+  function fabricSniffPolyHit(poly, x, y) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function fabricSniffHsv(r, g, b) {
+    const R = r / 255, G = g / 255, B = b / 255;
+    const mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
+    let h = 0;
+    if (d > 1e-6) {
+      if (mx === R) h = ((G - B) / d) % 6;
+      else if (mx === G) h = (B - R) / d + 2;
+      else h = (R - G) / d + 4;
+      h *= 60; if (h < 0) h += 360;
+    }
+    return [h, mx > 0 ? d / mx : 0, mx];
+  }
+  // 픽셀 RGBA 배열 → sniff 의상 라벨 마스크 (0=보호, 1=상의, 2=목소품) — 순수 함수(검증에서 그대로 호출)
+  function fabricSniffMaskPixels(px, w, h, info) {
+    const n = w * h;
+    const parts = (info && Array.isArray(info.parts)) ? info.parts : [];
+    const isPadding = parts.indexOf('padding') >= 0;
+    const singleNeck = parts.length === 1 && isNeckPartName(parts[0]);
+    const combo = parts.length >= 2;
+    let mask = new Uint8Array(n);
+    const hueLabel = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = i * 4;
+      if (px[p + 3] <= 128) continue;
+      const r = px[p], g = px[p + 1], b = px[p + 2];
+      const x = i % w, y = (i - x) / w;
+      // v32 보호: 눈동자·코(검정)와 얼굴 상자(눈·코·혀 — x 188~245 · y 155~205) 픽셀은 절대 염색하지 않아요
+      if (Math.max(r, g, b) < 70) continue;
+      if (x >= 188 && x <= 245 && y >= 155 && y <= 205) continue;
+      let hit = false;
+      if (isPadding) {
+        hit = fabricSniffPolyHit(SNIFF_PADDING_POLY, x, y);
+        if (hit && Math.max(r, g, b) < 108) hit = false;   // 아주 어두운 눈·코·외곽선은 보호
+      } else {
+        let best = 1e9;
+        for (let k = 0; k < SNIFF_PROTECTED_RGB.length; k++) {
+          const c = SNIFF_PROTECTED_RGB[k];
+          const d = Math.abs(r - c[0]) + Math.abs(g - c[1]) + Math.abs(b - c[2]);
+          if (d < best) best = d;
+        }
+        hit = best > SNIFF_PROTECTED_DIST;
+      }
+      if (!hit) continue;
+      mask[i] = 1;
+      if (combo) {
+        // 조합(상의 + 목소품): 원래 옷 색의 색상(hue)으로 부위 분리
+        //   파랑·데님·노랑·옐로 = 상의(1) · 빨강·분홍·민트 = 목소품(2)
+        const hs = fabricSniffHsv(r, g, b);
+        if (hs[1] >= 0.18 && (hs[0] >= 290 || hs[0] <= 20 || (hs[0] >= 130 && hs[0] <= 185))) hueLabel[i] = 2;
+        else hueLabel[i] = 1;
+      }
+    }
+    // 조합(상의+목소품)은 목소품 조각이 잘게 나뉘어 최소 덩어리를 12px 로 낮춤
+    const minComp = combo ? 12 : SNIFF_MIN_COMPONENT;
+    mask = fabricFilterComponents(mask, w, h, minComp);
+    mask = fabricFillHoles(mask, w, h);
+    mask = fabricFilterComponents(mask, w, h, minComp);
+    const labels = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!mask[i]) continue;
+      labels[i] = combo ? (hueLabel[i] || 1) : (singleNeck ? 2 : 1);
+    }
+    return labels;
+  }
+  const fabricSniffMaskCache = new Map();
+  function fabricGetSniffMask(src, info) {
+    if (fabricSniffMaskCache.has(src)) return Promise.resolve(fabricSniffMaskCache.get(src));
+    return fabricLoadImage(src).then(img => {
+      if (!img) return null;
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return null;
+      const px = fabricDrawToPixels(img, w, h);
+      if (!px) return null;
+      const labels = fabricSniffMaskPixels(px, w, h, info);
+      const maskObj = { width: w, height: h, labels: labels };
+      fabricSniffMaskCache.set(src, maskObj);
+      return maskObj;
+    }).catch((e) => { fabricDebugErr('sniff mask ' + src, e); return null; });
+  }
   // 이 착용 도트에 해당하는 상의·목소품 아이템 찾기 (단독이면 1개, 조합이면 둘 다)
   function fabricItemsForDiySrc(info, mainBody, neckAcc) {
     const out = { main: null, neck: null };
@@ -6121,8 +6305,11 @@ body {
   }
   // 착용 도트 src 의 의상 마스크(라벨 1=상의, 2=목소품) — 맨몸 도트와 픽셀 비교 (조합은 단독 도트로 부위 분리)
   function fabricGetOutfitMask(src, info) {
-    // v31: sniff 등 다른 포즈 도트·염색 불가 소스는 마스크 계산 자체를 하지 않음 (원본 폴백)
-    if (!fabricRecolorEligible(info) || isSniffSpriteSrc(src)) return Promise.resolve(null);
+    // v31: 염색 불가 소스는 마스크 계산 자체를 하지 않음 (원본 폴백)
+    if (!fabricRecolorEligible(info)) return Promise.resolve(null);
+    // v32: 냄새 맡기(sniff) 도트는 diff 대신 전용 보호 팔레트+HSV 마스크를 써요
+    if (info.kind === 'sniff') return fabricGetSniffMask(src, info);
+    if (isSniffSpriteSrc(src)) return Promise.resolve(null);
     if (fabricMaskCache.has(src)) return Promise.resolve(fabricMaskCache.get(src));
     return fabricLoadImage(src).then(targetImg => {
       if (!targetImg) return null;
@@ -6164,8 +6351,9 @@ body {
     }).catch((e) => { fabricDebugErr('mask ' + src, e); return null; });
   }
   function scheduleFabricRecolor(src, key, cfg) {
-    // v31: sniff 도트·다른 포즈 스프라이트는 염색 예약도 하지 않음
-    if (isSniffSpriteSrc(src) || !cfg || !fabricRecolorEligible(cfg.info)) return;
+    // v32: wear 도트 + 보리 sniff 도트(전용 마스크)만 염색 예약 — 그 밖의 포즈·다른 펫 sniff 는 예약하지 않음
+    if (!cfg || !fabricRecolorEligible(cfg.info)) return;
+    if (cfg.info.kind === 'wear' && isSniffSpriteSrc(src)) return;
     if (fabricRecolorCache.has(key) || fabricRecolorPending.has(key)) return;
     fabricRecolorPending.set(key, true);
     try { fabricDebugLog.sched.push(key); if (fabricDebugLog.sched.length > 20) fabricDebugLog.sched.shift(); } catch (e) {}
@@ -6229,12 +6417,10 @@ body {
   // DIY 착용 도트 src → 지금 착용 아이템 색·무늬로 염색된 dataURL (계산 전이면 원본 src + 백그라운드 계산 예약)
   function diySpriteSrc(src, mainBody, neckAcc) {
     if (!src) return src;
-    // v31: 냄새 맡기(sniff) 도트는 기준 맨몸 도트와 포즈가 달라 diff 마스크가 얼굴까지 오판 → 염색 대상에서 제외!
-    //      파일명/경로에 sniff 포함(또는 기준 맨몸과 포즈가 다른 스프라이트) = 원본 도트 그대로 렌더
-    if (isSniffSpriteSrc(src)) return src;
     const info = parseDiyOutfitSrc(src);
     if (!info) return src;   // 부티크·수면·전용 sit 도트·맨몸은 그대로 (안전 폴백)
-    if (!fabricRecolorEligible(info)) return src;   // v31: wear(서 있는 포즈) 도트만 계속 실시간 염색
+    // v32: wear(서 있는 포즈) + 보리 sniff(냄새 맡기 전용 마스크) 도트만 실시간 염색 · 다른 펫 sniff 는 원본 그대로
+    if (!fabricRecolorEligible(info)) return src;
     const items = fabricItemsForDiySrc(info, mainBody, neckAcc);
     const mainSpec = items.main ? fabricRecolorSpecForItem(items.main) : null;
     const neckSpec = items.neck ? fabricRecolorSpecForItem(items.neck) : null;
@@ -6743,6 +6929,13 @@ body {
   }
   function performDelete() {
     if (!pendingDeleteItem) return;
+    if (pendingDeleteItem.locked === true) {   // v32: 잠긴 옷은 삭제 금지
+      pendingDeleteItem = null;
+      const dov = document.getElementById('delete-overlay');
+      if (dov) dov.classList.remove('show');
+      try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
+      return;
+    }
     removeLS(ITEM_PREFIX + pendingDeleteItem.id);
     if (getWearingId() === pendingDeleteItem.id) {
       removeLS(WEARING_KEY);
@@ -6770,11 +6963,25 @@ body {
     return localStorage.getItem(WEARING_HAT_KEY) || '';
   }
 
+  /* v32: 옷 조합 = 같은 부위(slot) 1개씩만! — 그 슬롯에 다른 옷(부티크 도안 · DIY · 레거시 저장)이 있으면 자동으로 벗겨요
+     (서로 다른 부위 top·hat·neck·acc 끼리는 기존처럼 자유롭게 함께 착용) */
+  function clearDiySlotFor(slot) {
+    const items = loadCloset();
+    [WEARING_KEY, WEARING_ACC_KEY, WEARING_HAT_KEY].forEach(k => {
+      const id = localStorage.getItem(k) || '';
+      if (!id) return;
+      const it = items.find(x => x.id === id);
+      const sl = it ? getItemSlot(it) : (k === WEARING_ACC_KEY ? 'neck' : (k === WEARING_HAT_KEY ? 'hat' : 'top'));
+      if (sl === slot) removeLS(k);
+    });
+    return true;
+  }
   function toggleWearItem(item) {
     if (item && item.boutiqueId) {
       const bSlot = getItemSlot(item);
       const curEq = getBoutiqueEq();
       const onNow = curEq[bSlot] === item.boutiqueId;
+      if (!onNow) clearDiySlotFor(bSlot);   // v32: 같은 부위 DIY 옷(손수건·목도리·모자·상의)은 자동 해제
       applyBoutiqueEquip(curEq, getPet().id, bSlot, onNow ? '' : item.boutiqueId);
       saveBoutiqueEq(curEq);
       refreshSummaryViews();
@@ -6786,13 +6993,13 @@ body {
     if (curEqReg[slot]) { applyBoutiqueEquip(curEqReg, getPet().id, slot, ''); saveBoutiqueEq(curEqReg); }
     if (slot === 'hat') {
       if (getWearingHatId() === item.id) removeLS(WEARING_HAT_KEY);
-      else setLS(WEARING_HAT_KEY, item.id);
+      else { clearDiySlotFor('hat'); setLS(WEARING_HAT_KEY, item.id); }
     } else if (slot === 'neck') {
       if (getWearingAccId() === item.id) removeLS(WEARING_ACC_KEY);
-      else setLS(WEARING_ACC_KEY, item.id);
+      else { clearDiySlotFor('neck'); setLS(WEARING_ACC_KEY, item.id); }
     } else {
       if (getWearingId() === item.id) removeLS(WEARING_KEY);
-      else setLS(WEARING_KEY, item.id);
+      else { clearDiySlotFor('top'); setLS(WEARING_KEY, item.id); }
     }
     refreshSummaryViews();
   }
@@ -6802,6 +7009,7 @@ body {
     if (item.boutiqueId) {
       const bSlot = getItemSlot(item);
       const curEq = getBoutiqueEq();
+      clearDiySlotFor(bSlot);   // v32: 같은 부위 DIY 착장 자동 해제
       applyBoutiqueEquip(curEq, getPet().id, bSlot, item.boutiqueId);
       saveBoutiqueEq(curEq);
       refreshSummaryViews();
@@ -6810,6 +7018,7 @@ body {
     const slot = getItemSlot(item);
     const curEqReg2 = getBoutiqueEq();
     if (curEqReg2[slot]) { applyBoutiqueEquip(curEqReg2, getPet().id, slot, ''); saveBoutiqueEq(curEqReg2); }
+    clearDiySlotFor(slot);
     if (slot === 'hat') setLS(WEARING_HAT_KEY, item.id);
     else if (slot === 'neck') setLS(WEARING_ACC_KEY, item.id);
     else setLS(WEARING_KEY, item.id);
@@ -6823,6 +7032,44 @@ body {
       setLS(WEARING_KEY, id);
       refreshSummaryViews();
     }
+  }
+
+  /* ===== v32: 옷장 히어로 '○○ 코디 중!' 아래 — 완성도 등급별 실제 시각 효과 설명 =====
+     이전에는 어떤 옷을 입어도 '상의·목소품·모자·부티크 소품을 함께 입힐 수 있어요!' 고정 문구였는데,
+     지금 입은 옷(들)의 완성도(명품/훌륭/양호/누더기)와 그 효과를 그대로 보여 줘요. */
+  function qualityEffectText(acc) {
+    const a = Number(acc);
+    if (acc === null || acc === undefined || acc === '' || !isFinite(a)) return '';
+    const score = Math.round(a);
+    if (a >= 100) return `✨ 명품(${score}점) · 황금 별빛 오라 + 반짝 광채`;
+    if (a >= 90) return `✦ 훌륭(${score}점) · 은은한 반짝이 광채`;
+    if (a >= 60) return `● 양호(${score}점) · 깔끔한 기본 마감`;
+    return `🪡 누더기(${score}점) · 찢긴 구멍과 삐죽 올`;
+  }
+  function wornEffectEntries(wearing, wearingAcc, wearingHat, bEq, items) {
+    const list = [];
+    const push = (slotLabel, name, acc) => {
+      const line = qualityEffectText(acc);
+      if (line) list.push({ slotLabel: slotLabel, name: name || '', acc: acc, line: line });
+    };
+    if (wearing) push('상의', wearing.patternName, wearing.accuracy);
+    if (wearingAcc) push('목 소품', wearingAcc.patternName, wearingAcc.accuracy);
+    if (wearingHat) push('모자', wearingHat.patternName, wearingHat.accuracy);
+    ['top', 'neck', 'hat', 'acc'].forEach(sl => {
+      const bid = bEq && bEq[sl];
+      if (!bid) return;
+      const bi = SHOP_BOUTIQUE.find(x => x.id === bid);
+      const mine = (items || []).find(x => x.boutiqueId === bid);
+      const acc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid);
+      push(sl === 'top' ? '상의' : (sl === 'neck' ? '목 소품' : (sl === 'hat' ? '모자' : '소품')), bi ? bi.name : '', acc);
+    });
+    return list;
+  }
+  function heroEffectDescHTML(wearing, wearingAcc, wearingHat, bEq, items) {
+    const entries = wornEffectEntries(wearing, wearingAcc, wearingHat, bEq, items);
+    if (!entries.length) return '상의·목소품·모자·부티크 소품을 함께 입힐 수 있어요!';
+    const multi = entries.length > 1;
+    return entries.map(e => (multi ? `${e.slotLabel}: ${e.line}` : e.line)).join('<br>');
   }
 
   function refreshSummaryViews() {
@@ -6885,7 +7132,8 @@ body {
     const heroSub = document.getElementById('closet-hero-sub');
     if (comboNames.length) {
       heroTitle.textContent = `${comboLabel} 코디 중!`;
-      heroSub.textContent = '상의·목소품·모자·부티크 소품을 함께 입힐 수 있어요!';
+      // v32: 고정 안내문 대신 '지금 입은 옷들의 실제 완성도 등급 · 시각 효과'를 설명해요!
+      heroSub.innerHTML = heroEffectDescHTML(wearing, wearingAcc, wearingHat, bEq, items);
     } else if (totalClosetCount > 0) {
       heroTitle.textContent = `총 ${totalClosetCount}벌 가지고 있어요!`;
       heroSub.textContent = '직접 만들어 완성한 옷만 차곡차곡 모여요 · 산 도안은 도안 탭에서 만들어요!';
@@ -6933,8 +7181,9 @@ body {
         const isOn = (item.id === wearId) || (item.id === accId) || (item.id === hatId) || isBoutiqueMadeWorn(item);
         const sKey = getItemSlot(item);
         const slotTag = sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'acc' ? '소품' : '상의'));
+        const locked = item.locked === true;   // v32: 🔒 잠금 — 잠기면 팔기·삭제 막힘 (입히기/벗기·미리보기는 자유)
         const card = document.createElement('div');
-        card.className = 'closet-item' + (isOn ? ' wearing' : '');
+        card.className = 'closet-item' + (isOn ? ' wearing' : '') + (locked ? ' locked' : '');
         const sellPrice = sellPriceForAccuracy(item.accuracy);
         const tier = qualityTier(item.accuracy);
         const rawPreview = item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)
@@ -6944,14 +7193,16 @@ body {
         const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}</div>`;
         card.innerHTML = `
           ${itemPreview}
+          <button class="lock-btn${locked ? ' on' : ''}" type="button" aria-pressed="${locked ? 'true' : 'false'}" title="${locked ? '잠금 풀기' : '잠그기'}">${locked ? '🔒' : '🔓'}</button>
+          ${locked ? '<span class="closet-lock-badge" aria-label="잠김">🔒</span>' : ''}
           <div class="closet-item-name" title="톡 눌러서 바로 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
           ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
           <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''} · <strong>${item.accuracy}점</strong></div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
             <div class="closet-sub-actions">
-              <button class="sell-btn" type="button">팔기 +${sellPrice}</button>
-              <button class="del-btn" type="button">×</button>
+              <button class="sell-btn" type="button"${locked ? ' disabled' : ''}>팔기 +${sellPrice}</button>
+              <button class="del-btn" type="button"${locked ? ' disabled' : ''}>×</button>
             </div>
           </div>
           <div class="closet-preview-hint">👆 톡 눌러서 바로 입혀보기</div>
@@ -6963,7 +7214,20 @@ body {
           toggleWearItem(item);
           playTick(520, 0.08);
         });
+        // v32: 🔒/🔓 잠금 토글 — item.locked 저장(setLS → 클라우드 동기화 · applyCloudData 병합에도 그대로 실려요)
+        card.querySelector('.lock-btn').addEventListener('click', () => {
+          const nextLocked = !(item.locked === true);
+          saveOutfit(Object.assign({}, item, { locked: nextLocked }));
+          playTick(nextLocked ? 420 : 660, 0.08);
+          try { alert_toast(nextLocked ? '잠갔어요! 🔒 이제 팔기·삭제가 막혀요' : '잠금을 풀었어요! 🔓 이제 팔거나 지울 수 있어요'); } catch (e) {}
+          refreshSummaryViews();
+        });
         card.querySelector('.sell-btn').addEventListener('click', () => {
+          if (item.locked === true) {
+            try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
+            playTick(240, 0.07);
+            return;
+          }
           removeLS(ITEM_PREFIX + item.id);
           if (getWearingId() === item.id) removeLS(WEARING_KEY);
           if (getWearingAccId() === item.id) removeLS(WEARING_ACC_KEY);
@@ -6977,7 +7241,20 @@ body {
           renderShop();
         });
         card.querySelector('.del-btn').addEventListener('click', () => {
+          if (item.locked === true) {
+            try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
+            playTick(240, 0.07);
+            return;
+          }
           openDeleteConfirm(item);
+        });
+        // disabled 버튼은 브라우저가 click 을 삼키므로, 잠긴 카드의 하위 버튼 영역 pointerdown 에서 안내 토스트를 띄워요
+        const subActions = card.querySelector('.closet-sub-actions');
+        if (subActions && subActions.addEventListener) subActions.addEventListener('pointerdown', () => {
+          if (item.locked === true) {
+            try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
+            playTick(240, 0.07);
+          }
         });
         grid.appendChild(card);
       });
@@ -7548,22 +7825,16 @@ body {
   function shopArtWrap(inner, size) {
     return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true" style="display:block;image-rendering:pixelated;" shape-rendering="crispEdges">${inner}</svg>`;
   }
-  function furniRoomSVG(key) {
-    return `<svg viewBox="0 0 40 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="width:100%;height:100%;display:block;image-rendering:pixelated;" shape-rendering="crispEdges">${FURNI_ART[key] || ''}</svg>`;
+  /* v32: 가구 10종 + 장난감 7종 = 17종 전부 진짜 픽셀 도트 PNG (www/items/*.png · 투명 배경 · 갈색 아웃라인) */
+  function itemImgHTML(src, size) {
+    return `<img src="${src}" alt="" aria-hidden="true" draggable="false" style="width:${size}px;height:${size}px;max-width:100%;max-height:100%;object-fit:contain;display:block;image-rendering:pixelated;pointer-events:none;"/>`;
+  }
+  function furniImgSrc(key) { return 'items/furni-' + key + '.png'; }
+  function toyImgSrc(key) { return 'items/toy-' + key + '.png'; }
+  function furniRoomHTML(key) {
+    return `<img src="${furniImgSrc(key)}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
   }
 
-  const FURNI_ART = {
-    cattower: '<rect x="15" y="32" width="10" height="5" rx="1" fill="#8b5a3c"/><rect x="18" y="12" width="4" height="22" fill="#e3c39c"/><rect x="7" y="28" width="26" height="4" rx="1" fill="#b98255"/><rect x="9" y="16" width="22" height="4" rx="1" fill="#b98255"/><rect x="12" y="5" width="16" height="12" rx="2" fill="#ecd0ab"/><rect x="16" y="10" width="8" height="7" rx="3" fill="#6b4e37"/><circle cx="20" cy="4" r="2" fill="#f3a7a7"/><rect x="7" y="28" width="4" height="4" fill="#9a6a45"/><rect x="29" y="28" width="4" height="4" fill="#9a6a45"/>',
-    cushion: '<ellipse cx="20" cy="22" rx="17" ry="11" fill="#f6c9d0"/><ellipse cx="20" cy="20" rx="15" ry="9" fill="#fbdde2"/><circle cx="20" cy="20" r="2" fill="#dc7780"/><circle cx="12" cy="14" r="1.6" fill="#dc7780"/><circle cx="28" cy="14" r="1.6" fill="#dc7780"/><circle cx="10" cy="26" r="1.6" fill="#dc7780"/><circle cx="30" cy="26" r="1.6" fill="#dc7780"/><path d="M8 20 Q20 15 32 20" stroke="#e9aab3" stroke-width="1.5" fill="none"/>',
-    rattan: '<rect x="12" y="18" width="16" height="18" rx="2" fill="#d9a86b"/><rect x="12" y="24" width="16" height="2" fill="#b98255"/><rect x="12" y="30" width="16" height="2" fill="#b98255"/><rect x="11" y="16" width="18" height="4" rx="2" fill="#c48a52"/><path d="M20 16 C20 10 14 8 12 10 C14 6 20 8 20 14 Z" fill="#6fa462"/><path d="M20 16 C20 9 26 6 29 8 C27 11 22 12 20 16 Z" fill="#8cc47c"/><rect x="19" y="10" width="2" height="8" fill="#4f7f45"/>',
-    checkrug: '<rect x="3" y="10" width="34" height="22" rx="6" fill="#f3dfae"/><rect x="6" y="13" width="6" height="5" fill="#e6c27a"/><rect x="18" y="13" width="6" height="5" fill="#e6c27a"/><rect x="30" y="13" width="4" height="5" fill="#e6c27a"/><rect x="6" y="23" width="6" height="5" fill="#e6c27a"/><rect x="18" y="23" width="6" height="5" fill="#e6c27a"/><rect x="30" y="23" width="4" height="5" fill="#e6c27a"/><rect x="3" y="10" width="34" height="3" fill="#e9cf97" opacity="0.7"/>',
-    bookshelf: '<rect x="9" y="7" width="22" height="30" rx="1.5" fill="#b98255"/><rect x="11" y="9" width="18" height="8" fill="#7b5334"/><rect x="12" y="9" width="3" height="8" fill="#e06c75"/><rect x="16" y="10" width="3" height="7" fill="#6fb3d9"/><rect x="20" y="9" width="3" height="8" fill="#f2c94c"/><rect x="25" y="10" width="3" height="7" fill="#8cc47c"/><rect x="11" y="20" width="18" height="7" fill="#7b5334"/><rect x="12" y="21" width="10" height="5" fill="#f3dfae"/><rect x="24" y="21" width="4" height="5" fill="#dc7780"/><rect x="11" y="29" width="18" height="5" fill="#7b5334"/><rect x="9" y="36" width="22" height="2.5" fill="#8b5a3c"/>',
-    moodlamp: '<rect x="18" y="10" width="4" height="24" fill="#9a7b5c"/><ellipse cx="20" cy="36" rx="9" ry="3" fill="#8b5a3c"/><path d="M12 12 L28 12 L25 4 L15 4 Z" fill="#ffe28a"/><path d="M14 12 L26 12 L24 6 L16 6 Z" fill="#fff3bf"/><circle cx="20" cy="17" r="6" fill="#ffe28a" opacity="0.45"/>',
-    table: '<rect x="6" y="18" width="28" height="4" rx="1.5" fill="#b98255"/><rect x="9" y="22" width="3" height="13" fill="#8b5a3c"/><rect x="28" y="22" width="3" height="13" fill="#8b5a3c"/><rect x="14" y="12" width="8" height="6" rx="1.5" fill="#fffdf9"/><rect x="17" y="12" width="2" height="6" fill="#e9d7bd"/><path d="M24 14 a3 3 0 1 1 0 5" stroke="#e9d7bd" stroke-width="1.5" fill="none"/><rect x="34" y="23" width="2" height="8" fill="#8b5a3c"/>',
-    tent: '<path d="M4 34 L20 6 L36 34 Z" fill="#dfe9c9"/><path d="M11 34 L20 16 L29 34 Z" fill="#6b4e37"/><path d="M20 6 L36 34 L28 34 Z" fill="#c9d7b0" opacity="0.55"/><rect x="19" y="6" width="2" height="3" fill="#b98255"/><circle cx="20" cy="5" r="2" fill="#dc7780"/>',
-    clock: '<circle cx="20" cy="20" r="15" fill="#fffaf2" stroke="#6b4e37" stroke-width="3"/><rect x="19" y="10" width="2" height="11" fill="#6b4e37"/><rect x="20" y="19" width="8" height="2" fill="#6b4e37"/><circle cx="20" cy="20" r="2" fill="#dc7780"/><rect x="14" y="6" width="2" height="2" fill="#6b4e37"/><rect x="24" y="6" width="2" height="2" fill="#6b4e37"/>',
-    famframe: '<rect x="5" y="8" width="30" height="24" rx="2" fill="#6b4e37"/><rect x="8" y="11" width="24" height="18" fill="#f9efd8"/><circle cx="15" cy="20" r="4" fill="#d9a466"/><circle cx="25" cy="21" r="3.4" fill="#b3d4e8"/><path d="M11 29 Q15 24 19 29 Z" fill="#d9a466"/><path d="M21 29 Q25 25 29 29 Z" fill="#b3d4e8"/><rect x="18" y="6" width="4" height="4" fill="#dc7780"/>'
-  };
   // 가구 정의: 홈 방·친구 집 방에 배치되는 크기(w·h px) · 기본 위치(ax·ay %) · 깊이(z)
   const FURNI_DEFS = [
     { key: 'cattower', name: '원목 캣타워', desc: '올라가 앉아 쉬는 원목 타워', price: 45, w: 58, h: 92, ax: 13, ay: 36, z: 2 },
@@ -7581,15 +7852,6 @@ body {
   FURNI_DEFS.forEach(f => { FURNI_BY_KEY[f.key] = f; });
   const FURNI_VISIT_SCALE = 0.62;
 
-  const TOY_ART = {
-    duck: '<ellipse cx="20" cy="26" rx="12" ry="8" fill="#ffd84d"/><circle cx="27" cy="17" r="7" fill="#ffe473"/><rect x="31" y="17" width="6" height="3.5" rx="1.5" fill="#f39a3d"/><circle cx="25" cy="15" r="1.4" fill="#3b281c"/><path d="M10 28 Q6 24 9 22 Q11 26 14 26 Z" fill="#f5c02e"/>',
-    nose: '<rect x="4" y="14" width="32" height="14" rx="4" fill="#7fb3a1"/><rect x="7" y="17" width="6" height="4" fill="#5f9484"/><rect x="27" y="17" width="6" height="4" fill="#5f9484"/><rect x="16" y="21" width="8" height="5" fill="#e9d7bd"/><circle cx="20" cy="20" r="2" fill="#c05b66"/>',
-    feather: '<rect x="5" y="32" width="16" height="2.5" rx="1" fill="#8b5a3c"/><path d="M18 33 L30 10" stroke="#b98255" stroke-width="2"/><path d="M22 20 Q30 6 36 9 Q35 20 25 25 Z" fill="#e6a7c7"/><path d="M23 19 L33 10" stroke="#c27da2" stroke-width="1.2"/><circle cx="34" cy="24" r="3" fill="#f2c94c"/>',
-    tug: '<rect x="6" y="17" width="12" height="6" rx="3" fill="#e06c75"/><rect x="22" y="17" width="12" height="6" rx="3" fill="#6fb3d9"/><rect x="16" y="18" width="8" height="4" fill="#f3dfae"/><rect x="15" y="17" width="2" height="6" fill="#8b5a3c"/><rect x="23" y="17" width="2" height="6" fill="#8b5a3c"/>',
-    tennis: '<circle cx="20" cy="20" r="13" fill="#d4e157"/><path d="M8 16 Q20 22 32 16" stroke="#fffdf9" stroke-width="2.5" fill="none"/><path d="M8 24 Q20 18 32 24" stroke="#fffdf9" stroke-width="2.5" fill="none"/>',
-    carrot: '<path d="M20 36 L11 18 Q20 13 29 18 Z" fill="#f28b30"/><path d="M15 20 L24 26 M24 20 L16 27" stroke="#d96c1e" stroke-width="1.4"/><path d="M17 14 L14 6 L18 10 L20 4 L22 10 L26 6 L23 14 Z" fill="#6fa462"/>',
-    laser: '<rect x="14" y="22" width="14" height="7" rx="2" fill="#555b66"/><rect x="22" y="20" width="8" height="4" rx="2" fill="#3b3f47"/><circle cx="12" cy="12" r="5" fill="#ff5252"/><circle cx="12" cy="12" r="2.2" fill="#ffd1d1"/><path d="M17 17 L12 12" stroke="#ff8a8a" stroke-width="1.5"/>'
-  };
   // 장난감 정의: act = 반응 모션 클래스 · bubble = 반응 말풍선 · tick = 효과음
   const TOY_DEFS = [
     { key: 'duck', name: '삑삑이 오리', desc: '삑삑! 누르면 소리 나는 오리', price: 18, act: 'toy-bounce', bubble: '삑삑!', tick: 860 },
@@ -7672,13 +7934,13 @@ body {
     { id: 'decor_lamp', type: 'toggle', val: 'lamp', name: '스탠드 조명', desc: '은은한 불빛 (드래그/탭 회전)', price: 25, img: 'decor-lamp.png' },
     { id: 'decor_frame', type: 'toggle', val: 'frame', name: '하트 벽액자', desc: '벽 액자 (드래그/탭 회전)', price: 15, img: 'decor-frame.png' }
   ].concat(FURNI_DEFS.map(f => ({
-    id: 'furni_' + f.key, type: 'furni', val: f.key, name: f.name, desc: f.desc + ' (드래그/회전)', price: f.price, art: FURNI_ART[f.key], artSize: 46
+    id: 'furni_' + f.key, type: 'furni', val: f.key, name: f.name, desc: f.desc + ' (드래그/회전)', price: f.price, img: furniImgSrc(f.key)
   })));
   const SHOP_PET = [
     { id: 'ball_yellow', type: 'ball', val: 'yellow', name: '노란 방울공', desc: '통통 튀는 공 장난감', price: 15, img: 'ball-red.png', filter: 'hue-rotate(48deg) brightness(1.12)' },
     { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 15, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' }
   ].concat(TOY_DEFS.map(t => ({
-    id: 'toy_' + t.key, type: 'toy', val: t.key, name: t.name, desc: t.desc, price: t.price, art: TOY_ART[t.key], artSize: 46
+    id: 'toy_' + t.key, type: 'toy', val: t.key, name: t.name, desc: t.desc, price: t.price, img: toyImgSrc(t.key)
   }))).concat([
     { id: 'snack_tuna', type: 'snack', val: 3, name: '참치·고구마 특식', desc: '3개입 · 주면 기분 UP!', price: 10, img: 'treat-snack.png' },
     { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' }
@@ -8177,7 +8439,7 @@ body {
      cutZoom === 1 일 때는 항상 (0, 0) · 확대 시에는 천(논리 캔버스 440x330)이 화면 밖으로 사라지지 않게 ±중심*(zoom-1) 로 클램프 */
   let cutPanX = 0, cutPanY = 0;
   let cutPanDrag = null;     // ✋ 이동 모드 한 손가락 드래그 { pointerId, lastX, lastY }
-  let cutMultiPan = null;    // 두 손가락 팬 { ids: [a, b], lastX, lastY }
+  let cutMultiPan = null;    // v31: 두 손가락 팬 · v32: 핀치 줌 { ids: [a, b], lastX, lastY, lastDist, lastZoom }
   const cutPointers = new Map();   // 지금 캔버스에 닿아 있는 포인터(pointerId → 캔버스 px)
   const CUT_GUIDE_DEFAULT = '초크로 점선을 따라 그리고, 삐끗하면 지우개로! (본뜨기 점수가 높을수록 좋아요!)';
   const CUT_GUIDE_ERASER = '지우개로 잘못 그은 곳을 문지르고, 확대(+)하면 ✋ 이동으로 천을 옮길 수 있어요!';
@@ -8203,11 +8465,15 @@ body {
     renderCutCanvas();
     return { x: cutPanX, y: cutPanY };
   }
-  function setCutZoom(z) {
+  /* v32: 두 손가락 핀치 — 배율(100~200%)과 이동(pan)을 한 번에 적용하는 공통 뷰 세터 */
+  function setCutView(z, px, py) {
     cutZoom = Math.max(1, Math.min(2, Number(z) || 1));
-    // v31: 100% 로 되돌리면 이동 오프셋도 (0, 0) 리셋 · 확대 배율이 바뀌면 클램프 범위 안으로
     if (cutZoom <= 1.0001) { cutPanX = 0; cutPanY = 0; }
-    else clampCutPan();
+    else {
+      cutPanX = Number(px) || 0;
+      cutPanY = Number(py) || 0;
+      clampCutPan();
+    }
     const lbl = document.getElementById('cut-zoom-label');
     if (lbl) lbl.textContent = Math.round(cutZoom * 100) + '%';
     const out = document.getElementById('btn-cut-zoom-out');
@@ -8216,6 +8482,10 @@ body {
     if (inn) { inn.disabled = cutZoom >= 1.999; inn.classList.toggle('disabled', cutZoom >= 1.999); }
     renderCutCanvas();
     return cutZoom;
+  }
+  function setCutZoom(z) {
+    // v31: 100% 로 되돌리면 이동 오프셋도 (0, 0) 리셋 · 확대 배율이 바뀌면 클램프 범위 안으로
+    return setCutView(z, cutPanX, cutPanY);
   }
   function stepCutZoom(dir) {
     let idx = 0, best = 999;
@@ -8500,7 +8770,13 @@ body {
       if (ids.length < 2) { cutMultiPan = null; return; }
       const a = cutPointers.get(ids[0]), b = cutPointers.get(ids[1]);
       cutPanDrag = null;
-      cutMultiPan = { ids: [ids[0], ids[1]], lastX: (a.x + b.x) / 2, lastY: (a.y + b.y) / 2 };
+      // v32: 핀치 기준점(anchor) 방식 — 시작 시 두 손가락 중점 아래의 '도안 논리 좌표'를 기억해
+      //      손가락 거리 비율로 배율(100~200%)을, 중점 이동으로 팬을 함께 계산해요 (중간에 손가락이 따로 움직여도 안 튐)
+      const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+      const ccx = 440 / 2, ccy = 330 / 2;
+      cutMultiPan = { ids: [ids[0], ids[1]],
+        startDist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), startZoom: cutZoom,
+        anchorLx: ccx + (midX - cutPanX - ccx) / cutZoom, anchorLy: ccy + (midY - cutPanY - ccy) / cutZoom };
     };
 
     canvas.onpointerdown = (e) => {
@@ -8566,14 +8842,21 @@ body {
       if (cutPointers.has(pid)) cutPointers.set(pid, { x: cpt.x, y: cpt.y });
 
       // v31: 두 손가락 팬 — 두 손가락 중심의 이동량만큼 천을 옮김
+      // v32: 두 손가락 핀치 — 시작 거리 대비 비율로 100~200% 연속 확대/축소 + 중심 이동(팬)을 동시에!
       if (cutMultiPan) {
         const p1 = cutPointers.get(cutMultiPan.ids[0]);
         const p2 = cutPointers.get(cutMultiPan.ids[1]);
         if (p1 && p2) {
           const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-          const dx = mx - cutMultiPan.lastX, dy = my - cutMultiPan.lastY;
-          cutMultiPan.lastX = mx; cutMultiPan.lastY = my;
-          if (dx || dy) setCutPan(cutPanX + dx, cutPanY + dy);
+          const dist = Math.max(1, Math.hypot(p1.x - p2.x, p1.y - p2.y));
+          const nz = Math.max(1, Math.min(2, cutMultiPan.startZoom * (dist / cutMultiPan.startDist)));
+          // 핀치 시작 때 중점 아래 있던 도안 논리점(anchor)이 지금 중점(mx,my) 아래 오도록 배율·이동을 함께 보정
+          const ccx = 440 / 2, ccy = 330 / 2;
+          const npx = mx - ccx - (cutMultiPan.anchorLx - ccx) * nz;
+          const npy = my - ccy - (cutMultiPan.anchorLy - ccy) * nz;
+          if (Math.abs(nz - cutZoom) > 0.0005 || Math.abs(npx - cutPanX) > 0.01 || Math.abs(npy - cutPanY) > 0.01) {
+            setCutView(nz, npx, npy);
+          }
         }
         return;
       }
@@ -9004,6 +9287,10 @@ body {
   let sewZoom = 1; // 박음질 도안 확대 배율 (1 ~ 2배, 바늘 위치를 축으로 확대)
   let sewDirty = true; // 캔버스를 다시 그려야 할 때만 true (가만히 있을 때는 다시 안 그려요)
   const SEW_ZOOM_STEPS = [1, 1.25, 1.5, 2];
+  /* v32: 3 박음질 두 손가락 핀치 확대/축소(100~200%) + 두 손가락 중심 이동
+     sewPointers: 지금 캔버스에 닿아 있는 포인터(pointerId → 캔버스 px) · sewPinch: 핀치 상태 */
+  const sewPointers = new Map();
+  let sewPinch = null;
   const SEW_DRAG_MAX_X = 190, SEW_DRAG_MAX_Y = 160;
   function setSewZoom(z) {
     sewZoom = Math.max(1, Math.min(2, Number(z) || 1));
@@ -9266,9 +9553,38 @@ body {
 
     const canvas = document.getElementById('sew-canvas');
     const ctx = canvas.getContext('2d');
+    sewPointers.clear();   // v32: 핀치 상태 초기화
+    sewPinch = null;
+
+    const sewPidOf = (e) => (e && e.pointerId != null) ? e.pointerId : 1;
+    const sewCanvasPt = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return { x: (e.clientX - rect.left) * (canvas.width / rect.width), y: (e.clientY - rect.top) * (canvas.height / rect.height) };
+    };
+    const startSewPinch = () => {
+      const ids = Array.from(sewPointers.keys());
+      if (ids.length < 2) { sewPinch = null; return; }
+      const a = sewPointers.get(ids[0]), b = sewPointers.get(ids[1]);
+      const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+      const scx = 440 / 2, sny = SEW_NEEDLE_Y;
+      // v32: 핀치 시작 중점 아래의 '천 좌표'(anchor)를 기억 — 손가락 거리 비율로 배율, 중점 이동으로 팬을 함께 계산
+      sewPinch = { ids: [ids[0], ids[1]],
+        startDist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), startZoom: sewZoom,
+        anchorFx: scx + (midX - scx) / sewZoom - fabricOffsetX,
+        anchorFy: sny + (midY - sny) / sewZoom - fabricOffsetY };
+      dragStartX = null; dragStartY = null;   // 한 손가락 천 끌기 중지 (핀치에 양보)
+    };
 
     canvas.onpointerdown = (e) => {
       if (e.cancelable) e.preventDefault();
+      const pid = sewPidOf(e);
+      sewPointers.set(pid, sewCanvasPt(e));
+      // v32: 두 손가락이 닿으면 핀치 확대/축소(100~200%) + 중심 이동 모드
+      if (sewPointers.size >= 2) {
+        startSewPinch();
+        try { canvas.setPointerCapture(pid); } catch (err) {}
+        return;
+      }
       dragStartX = e.clientX;
       dragStartY = e.clientY;
       dragBaseOffsetX = fabricOffsetX;
@@ -9277,6 +9593,34 @@ body {
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     };
     canvas.onpointermove = (e) => {
+      const pid = sewPidOf(e);
+      if (sewPointers.has(pid)) sewPointers.set(pid, sewCanvasPt(e));
+      // v32: 두 손가락 핀치 — 시작 거리 대비 비율로 100~200% 연속 확대/축소 + 두 손가락 중점 이동만큼 천도 함께 이동
+      if (sewPinch) {
+        if (e.cancelable) e.preventDefault();
+        const p1 = sewPointers.get(sewPinch.ids[0]);
+        const p2 = sewPointers.get(sewPinch.ids[1]);
+        if (p1 && p2) {
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          const dist = Math.max(1, Math.hypot(p1.x - p2.x, p1.y - p2.y));
+          const nz = Math.max(1, Math.min(2, sewPinch.startZoom * (dist / sewPinch.startDist)));
+          const scx = 440 / 2, sny = SEW_NEEDLE_Y;
+          // 핀치 시작 중점 아래의 천(anchor)이 지금 중점 아래에 오도록 천 오프셋 보정 (화면 = 바늘 + zoom*(천+offset-바늘))
+          let nOx = (mx - scx) / nz - (sewPinch.anchorFx - scx);
+          let nOy = (my - sny) / nz - (sewPinch.anchorFy - sny);
+          nOx = Math.max(-SEW_DRAG_MAX_X, Math.min(SEW_DRAG_MAX_X, nOx));
+          nOy = Math.max(-SEW_DRAG_MAX_Y, Math.min(SEW_DRAG_MAX_Y, nOy));
+          const zoomChanged = Math.abs(nz - sewZoom) > 0.0005;
+          const moved = zoomChanged || Math.abs(nOx - fabricOffsetX) > 0.01 || Math.abs(nOy - fabricOffsetY) > 0.01;
+          if (moved) {
+            if (zoomChanged) setSewZoom(nz);
+            fabricOffsetX = nOx; fabricOffsetY = nOy;
+            if (!pedalHeld) sewNeedGapBreak = true;
+            sewDirty = true;
+          }
+        }
+        return;
+      }
       if (dragStartX === null) return;
       if (e.cancelable) e.preventDefault();
       // 천 이동 감도를 낮춰(0.45) 천천히·조금씩 미세하게 밀 수 있게 해요 (확대 중에는 확대배율만큼 더 섬세하게)
@@ -9303,8 +9647,20 @@ body {
       if (!pedalHeld) sewNeedGapBreak = true; // 페달을 뗀 상태에서 천을 옮겼으면 다음 땀은 새 자리에서
       sewDirty = true;
     };
-    canvas.onpointerup = () => { dragStartX = null; };
-    canvas.onpointercancel = () => { dragStartX = null; };
+    const endSewPointer = (e) => {
+      const pid = (e && e.pointerId != null) ? e.pointerId : null;
+      if (pid == null) sewPointers.clear(); else sewPointers.delete(pid);
+      if (sewPinch && (pid == null || sewPinch.ids.indexOf(pid) >= 0 || !sewPointers.has(sewPinch.ids[0]) || !sewPointers.has(sewPinch.ids[1]))) {
+        // v32: 핀치 중 한 손가락이라도 떼면 핀치 종료 — 남은 손가락으로 천이 튀지 않게 끌기 시작점도 비움
+        sewPinch = null;
+        dragStartX = null; dragStartY = null;
+        return;
+      }
+      if (sewPinch) return;
+      dragStartX = null;
+    };
+    canvas.onpointerup = endSewPointer;
+    canvas.onpointercancel = endSewPointer;
 
     function loop(ts) {
       // v12: 완성되면(자동 완성·'지금 바로 완성' 버튼 모두) 박음질 루프를 멈춰요
@@ -10388,7 +10744,7 @@ body {
   function placeRoomToy(key, xPct, yPct) {
     const el = getRoomToyEl();
     if (!el) return;
-    el.innerHTML = shopArtWrap(TOY_ART[key] || '', 34);
+    el.innerHTML = itemImgHTML(toyImgSrc(key), 34);
     if (el.setAttribute) el.setAttribute('data-toy', key);
     if (el.style) { el.style.left = xPct + '%'; el.style.top = yPct + '%'; }
     if (el.classList) el.classList.add('show');
@@ -10603,7 +10959,7 @@ body {
         chip.type = 'button';
         chip.className = 'home-chip';
         if (chip.setAttribute) chip.setAttribute('data-toy', t.key);
-        chip.innerHTML = shopArtWrap(TOY_ART[t.key], 20) + `<span>${t.name}</span>`;
+        chip.innerHTML = itemImgHTML(toyImgSrc(t.key), 20) + `<span>${t.name}</span>`;
         chip.addEventListener('click', (ev) => {
           if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
           playWithToy(t.key);
@@ -14563,6 +14919,122 @@ body {
     }
   });
 
+  /* ===== v32: 안드로이드 뒤로가기(하드웨어 백 버튼) — 도안 고르기 중 뒤로가기가 앱을 꺼 버리지 않게 =====
+     history sentinel 을 항상 1개 얹어 두고 popstate 마다 앱 안에서 우선순위대로 뒤로 처리해요:
+     ① 열린 모달·시트·☰ 메뉴·말풍선 투어·친구 집 방문 → 그 화면 닫기
+     ② 스튜디오 1 원단 화면 → 도안 목록
+     ③ 스튜디오 2 본뜨기 / 3 박음질 → '한 번 더 누르면 도안 목록으로 나가요' 안내 (2초 안 두 번째 → 도안 목록)
+     ④ 홈이 아닌 탭(도안·옷장·상점·산책·친구) → 홈 탭
+     ⑤ 홈 + 열린 창 없음 → 첫 뒤로가기 '한 번 더 누르면 종료돼요' 토스트, 2초 안 두 번째 → 실제 종료 허용
+     무한 루프 방지: popstate 처리 뒤에만 sentinel 을 다시 push · 종료 직전엔 backExitAllowed 가드 */
+  const BACK_EXIT_WINDOW_MS = 2000;
+  let backExitArmedAt = 0;
+  let backExitAllowed = false;
+  let backStudioArmedAt = 0;
+  let backSentinelPushed = false;
+
+  function pushBackSentinel() {
+    try {
+      if (typeof history === 'undefined' || !history || typeof history.pushState !== 'function') return false;
+      history.pushState({ mungo: 'sentinel', v: 32, t: Date.now() }, '');
+      backSentinelPushed = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function backOverlayOpen(id) {
+    const el = document.getElementById(id);
+    return !!(el && el.classList && el.classList.contains('show'));
+  }
+  function closeOpenBackTargets() {
+    if (typeof isBubbleTourActive === 'function' && isBubbleTourActive()) {
+      try { endBubbleTour(true); return 'bubble-tour'; } catch (e) {}
+    }
+    if (typeof isMenuOpen === 'function' && isMenuOpen()) { setMenuOpen(false); return 'menu'; }
+    const closers = [
+      ['friend-visit-overlay', () => { try { closeFriendVisit(); } catch (e) { const o = document.getElementById('friend-visit-overlay'); if (o) o.classList.remove('show'); } }],
+      ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
+      ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
+      ['treasure-overlay', () => { try { closeWalkTreasureBox(); } catch (e) { const o = document.getElementById('treasure-overlay'); if (o) o.classList.remove('show'); } }],
+      ['closet-preview-overlay', () => { try { closeClosetPreview(); } catch (e) { const o = document.getElementById('closet-preview-overlay'); if (o) o.classList.remove('show'); } }],
+      ['park-visitor-overlay', () => { try { closeParkVisitorCard(); } catch (e) { const o = document.getElementById('park-visitor-overlay'); if (o) o.classList.remove('show'); } }],
+      ['cloud-conflict-overlay', () => { try { closeCloudConflict(); } catch (e) { const o = document.getElementById('cloud-conflict-overlay'); if (o) o.classList.remove('show'); } }],
+      ['delete-overlay', () => { pendingDeleteItem = null; const o = document.getElementById('delete-overlay'); if (o) o.classList.remove('show'); }],
+      ['result-overlay', () => { const o = document.getElementById('result-overlay'); if (o) o.classList.remove('show'); }],
+      ['pet-rename-overlay', () => { const o = document.getElementById('pet-rename-overlay'); if (o) o.classList.remove('show'); }]
+    ];
+    for (let i = 0; i < closers.length; i++) {
+      if (backOverlayOpen(closers[i][0])) { closers[i][1](); return closers[i][0]; }
+    }
+    return '';
+  }
+  function currentStudioStep() {
+    if (currentScreenName !== 'studio') return 0;
+    const p3 = document.getElementById('pane-3');
+    const p2 = document.getElementById('pane-2');
+    if (p3 && p3.classList && p3.classList.contains('active')) return 3;
+    if (p2 && p2.classList && p2.classList.contains('active')) return 2;
+    return 1;
+  }
+  function handleAndroidBack() {
+    // ① 열린 모달·시트·메뉴·투어·친구 집 방문 → 닫기
+    const closed = closeOpenBackTargets();
+    if (closed) { backStudioArmedAt = 0; backExitArmedAt = 0; return { action: 'closed', target: closed }; }
+    // ②③ 스튜디오(도안 만들기) 안
+    if (currentScreenName === 'studio') {
+      const step = currentStudioStep();
+      if (step === 1) {
+        pedalHeld = false;
+        showScreen('patterns');
+        backStudioArmedAt = 0;
+        return { action: 'patterns', step: 1 };
+      }
+      const now = Date.now();
+      if (backStudioArmedAt && (now - backStudioArmedAt) <= BACK_EXIT_WINDOW_MS) {
+        backStudioArmedAt = 0;
+        pedalHeld = false;
+        showScreen('patterns');
+        return { action: 'patterns', step: step };
+      }
+      backStudioArmedAt = now;
+      try { alert_toast('뒤로 가기를 한 번 더 누르면 도안 목록으로 나가요'); } catch (e) {}
+      return { action: 'studio-arm', step: step };
+    }
+    backStudioArmedAt = 0;
+    // ④ 홈이 아닌 탭 → 홈
+    if (currentScreenName !== 'home') {
+      backExitArmedAt = 0;
+      showScreen('home');
+      return { action: 'home' };
+    }
+    // ⑤ 홈 탭 + 열린 창 없음 → 첫 번째는 안내, 2초 안 두 번째는 실제 종료 허용
+    const now = Date.now();
+    if (backExitArmedAt && (now - backExitArmedAt) <= BACK_EXIT_WINDOW_MS) {
+      backExitArmedAt = 0;
+      backExitAllowed = true;
+      try { if (typeof history !== 'undefined' && history && typeof history.back === 'function') history.back(); } catch (e) {}
+      return { action: 'exit' };
+    }
+    backExitArmedAt = now;
+    try { alert_toast('한 번 더 누르면 종료돼요'); } catch (e) {}
+    return { action: 'home-arm' };
+  }
+  function onAndroidPopState() {
+    if (backExitAllowed) { backExitAllowed = false; return; }   // 무한 루프 방지: 종료용 history.back() 은 다시 처리하지 않음
+    let res = null;
+    try { res = handleAndroidBack(); } catch (e) {}
+    if (!res || res.action !== 'exit') pushBackSentinel();     // 종료가 아니면 다음 뒤로가기를 받을 sentinel 유지
+  }
+  function initAndroidBack() {
+    try {
+      if (typeof window === 'undefined' || !window || typeof window.addEventListener !== 'function') return false;
+      window.addEventListener('popstate', onAndroidPopState);
+      if (typeof history !== 'undefined' && history && typeof history.pushState === 'function') {
+        if (!backSentinelPushed) pushBackSentinel();   // 초기 진입 sentinel 1개 (Capacitor WebView popstate 대응)
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
   applyRoomDecor();
   ensureLevelState();
   renderPetPicker();
@@ -14576,6 +15048,7 @@ body {
   initAppMenu();
   initAccountCloudFeature();
   initOpenParkFeature();
+  try { initAndroidBack(); } catch (e) {}
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
   setTimeout(stepWalkRoam, 900);

@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v31';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v31: 2 본뜨기 ✋ 이동(천 옮기기 팬) · 냄새 맡기(sniff) 도트 원단 염색 제외(얼굴 창백 버그) · 멜방바지+목소품 neck SVG 목 위치 보정 · 열린 공원 집 이름표·말풍선 펫과 함께 이동 · 홈 room-bg 파란 러그·액자 5개 제거
+const CACHE_VERSION = 'v32';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v32: 가구 10종+장난감 7종 진짜 픽셀 도트 PNG(items/) · 홈 제목 정가운데 · 옷장 🔒 잠금 · 당근 브로치 가슴 위치 · 같은 부위 1개씩 · 두 손가락 핀치 줌 · 반짝이 얼굴 밖으로 · 등급 효과 설명 · 안드로이드 뒤로가기 · 냄새 맡기 전용 마스크 염색 · 스탠드 은은한 빛 · ☰/💾 36px
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
@@ -108,6 +108,23 @@ const PRECACHE_URLS = [
   './sofa-mustard.png',
   './sofa-navy.png',
   './treat-snack.png',
+  './items/furni-cattower.png',
+  './items/furni-cushion.png',
+  './items/furni-rattan.png',
+  './items/furni-checkrug.png',
+  './items/furni-bookshelf.png',
+  './items/furni-moodlamp.png',
+  './items/furni-table.png',
+  './items/furni-tent.png',
+  './items/furni-clock.png',
+  './items/furni-famframe.png',
+  './items/toy-duck.png',
+  './items/toy-nose.png',
+  './items/toy-feather.png',
+  './items/toy-tug.png',
+  './items/toy-tennis.png',
+  './items/toy-carrot.png',
+  './items/toy-laser.png',
 ];
 
 /* 설치: 모든 파일을 캐시에 저장하고 바로 새 버전으로 전환
