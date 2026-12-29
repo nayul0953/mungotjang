@@ -6161,12 +6161,31 @@ body {
     }).catch(() => { fabricRecolorPending.delete(key); });
   }
   let fabricRecolorNotifyTimer = null;
+  // v30: 완성 결과 카드(#result-overlay)가 떠 있으면 염색이 끝난 순간 그 카드의 펫 도트도 다시 그려요
+  function refreshResultOverlaySprite() {
+    const ov = document.getElementById('result-overlay');
+    if (!ov || !ov.classList || !ov.classList.contains('show')) return false;
+    const item = lastSavedItem;
+    if (!item) return false;
+    const wrap = document.getElementById('res-pet-sprite');
+    if (!wrap) return false;
+    const pet = getPet();
+    const slot = getItemSlot(item);
+    if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
+      wrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
+      wrap.innerHTML = wrapPetQuality(wrap.innerHTML, 120, item.accuracy, pet.id);
+    } else {
+      wrap.innerHTML = renderPixelPetSVG(pet, slot === 'top' ? item : null, 128, 'sit', slot === 'neck' ? item : null, slot === 'hat' ? item : null);
+    }
+    return true;
+  }
   function notifyFabricRecolorReady() {
     if (fabricRecolorNotifyTimer) return;
     const fire = () => {
       fabricRecolorNotifyTimer = null;
       try { refreshSummaryViews(); } catch (e) {}
       try { if (previewItem && typeof renderClosetInlinePreview === 'function') renderClosetInlinePreview(); } catch (e) {}
+      try { refreshResultOverlaySprite(); } catch (e) {}
     };
     try { fabricRecolorNotifyTimer = setTimeout(fire, 40); } catch (e) { fire(); }
   }
