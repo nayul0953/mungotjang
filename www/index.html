@@ -4908,12 +4908,12 @@ body {
 }
 .cat-filter-btn.active { background: #f7e2e4; border-color: #dc7780; color: #8e343c; font-weight: 700; }
 .cat-filter-empty { grid-column: 1 / -1; padding: 18px 10px; text-align: center; color: #8a7260; font-size: 13px; line-height: 1.5; }
-/* ===== v43: 🎨 내 펫 꾸미기 (털색·눈색·코색) 모달 + 첫 시작 편집기 ===== */
+/* ===== v43: 🎨 내 펫 꾸미기 (털색·코색) 모달 + 첫 시작 편집기 ===== */
 .pet-look-card { max-width: 342px; width: 92%; border-color: #d8b796; background: #fffaf2; max-height: 88vh; overflow-y: auto; }
 .pet-look-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pet-look-head .result-title { margin: 0; }
 .pet-look-sub { font-size: 11.5px; color: #8a7260; margin: 4px 0 8px; line-height: 1.45; word-break: keep-all; }
-.pet-look-preview { display: flex; justify-content: center; align-items: flex-end; min-height: 118px; margin: 2px 0 8px; }
+.pet-look-preview { display: flex; justify-content: center; align-items: flex-end; min-height: 134px; margin: 2px 0 8px; }
 .pet-look-slot { margin-bottom: 6px; }
 .pet-look-group { margin-bottom: 2px; }
 .pet-look-label { font-family: 'Jua', sans-serif; font-size: 13px; color: #6b4a2f; margin: 0 0 4px 2px; }
@@ -4929,11 +4929,13 @@ body {
   border: 1.5px solid rgba(74, 51, 38, 0.35); box-sizing: border-box;
 }
 .pl-chip-orig { display: inline-flex; align-items: center; justify-content: center; font-size: 8px; color: #8a7260; background: #f3ece0; border-style: dashed; }
-.pl-eye-odd { display: inline-flex; overflow: hidden; padding: 0; }
-.pl-eye-odd i { flex: 1; display: block; }
 .pl-name { white-space: nowrap; }
 .pet-look-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-.pet-start-look { margin: 0 0 10px; text-align: left; max-height: 34vh; overflow-y: auto; }
+/* v43b: 첫 시작 화면 — 고른 한 마리 큰 미리보기 + 스와치만 스크롤 */
+.pet-start-preview { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 150px; margin: 0 0 8px; padding: 6px 0 4px; border-radius: 18px; border: 1.5px dashed #e2d1b9; background: linear-gradient(180deg, #fffaf2 0%, #fff3e2 100%); }
+.pet-start-preview-pet { display: flex; align-items: flex-end; justify-content: center; height: 132px; }
+.pet-start-preview-name { font-family: 'Jua', sans-serif; font-size: 12px; color: #8a7260; margin-top: 2px; }
+.pet-start-look { margin: 0 0 10px; text-align: left; max-height: 24vh; overflow-y: auto; }
 .pet-start-look .pet-look-label { font-size: 12px; margin-bottom: 3px; }
 .pet-start-look .pet-look-group { margin-bottom: 5px; }
 #pet-start-overlay .result-card { max-height: 92vh; overflow-y: auto; }
@@ -5648,24 +5650,25 @@ body {
     <h3 class="result-title" style="margin-bottom:4px;">누구와 함께 시작할까요?</h3>
     <p style="font-size:12px;color:#8a7260;margin:0 0 14px;line-height:1.45;">한 번 고른 친구는 <strong>바꿀 수 없어요</strong>.<br/>평생 함께 옷 만들어 입힐 친구를 골라 주세요!</p>
     <div id="pet-start-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;"></div>
-    <!-- v43: 첫 펫 선택 화면에서도 털색·눈색·코색을 바로 고를 수 있어요 -->
-    <div id="pet-start-look" class="pet-start-look" aria-label="털색·눈색·코색 고르기"></div>
+    <!-- v43b: 고른 한 마리만 큰 미리보기로 — 스와치를 누를 때마다 이 미리보기가 바로 바뀌어요 (4마리 카드는 원래 색 유지) -->
+    <div id="pet-start-preview" class="pet-start-preview" aria-live="polite" aria-label="고른 펫 미리보기"></div>
+    <!-- v43: 첫 펫 선택 화면에서도 털색·코색을 바로 고를 수 있어요 -->
+    <div id="pet-start-look" class="pet-start-look" aria-label="털색·코색 고르기"></div>
     <input type="text" id="pet-start-name-input" maxlength="10" placeholder="우리 아이 이름 (비우면 기본 이름)" style="width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #e2d1b9;border-radius:14px;background:#fff;font-family:'Pretendard',sans-serif;font-size:14px;color:#4a3326;text-align:center;margin-bottom:12px;outline:none;"/>
     <button type="button" class="btn-primary" id="btn-pet-start-confirm" style="width:100%;">이 친구로 시작하기!</button>
   </div>
 </div>
 
-<!-- v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 커스텀 모달 (☰ → ⚙️ 설정에서 열어요) -->
+<!-- v43: 🎨 내 펫 꾸미기 — 털색·코색 커스텀 모달 (☰ → ⚙️ 설정에서 열어요 · v43b 패치) -->
 <div class="result-overlay" id="pet-look-overlay" style="z-index:1295;" aria-hidden="true">
   <div class="result-card pet-look-card" role="dialog" aria-modal="true" aria-labelledby="pet-look-title">
     <div class="pet-look-head">
       <h3 class="result-title" id="pet-look-title">🎨 내 펫 꾸미기</h3>
       <button type="button" class="back-btn" id="btn-pet-look-close" aria-label="펫 꾸미기 닫기">×</button>
     </div>
-    <p class="pet-look-sub">털색 · 눈색 · 코색을 골라 우리 아이만의 색을 만들어 보세요! 옷 100종은 그대로 입힐 수 있어요.</p>
+    <p class="pet-look-sub">털색 · 코색을 골라 우리 아이만의 색을 만들어 보세요! 옷 100종은 그대로 입힐 수 있어요.</p>
     <div class="pet-look-preview" id="pet-look-preview"></div>
     <div class="pet-look-slot" id="pet-look-fur"></div>
-    <div class="pet-look-slot" id="pet-look-eye"></div>
     <div class="pet-look-slot" id="pet-look-nose"></div>
     <div class="pet-look-actions">
       <button type="button" class="mini-btn" id="btn-pet-look-reset">기본으로</button>
@@ -5935,13 +5938,13 @@ body {
         <strong class="settings-pct" id="sfx-volume-pct">80%</strong>
       </div>
     </div>
-    <!-- v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 커스텀 모달 열기 -->
+    <!-- v43: 🎨 내 펫 꾸미기 — 털색·코색 커스텀 모달 열기 -->
     <div class="settings-row" id="settings-row-petlook">
       <div class="settings-row-head">
         <span class="settings-row-label">🎨 내 펫 꾸미기</span>
-        <button type="button" class="mini-btn" id="btn-open-pet-look">털·눈·코 색 고르기</button>
+        <button type="button" class="mini-btn" id="btn-open-pet-look">털·코 색 고르기</button>
       </div>
-      <p class="settings-account-note" style="margin:2px 0 0;">털색 · 눈색 · 코색을 바꿔도 입던 옷·도안 100종은 그대로예요.</p>
+      <p class="settings-account-note" style="margin:2px 0 0;">털색 · 코색을 바꿔도 입던 옷·도안 100종은 그대로예요.</p>
     </div>
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
     <!-- v40: 계정 삭제 (로그인한 상태에서만 활성화) — 계정 연동 영역 아래, 위험 버튼 스타일 -->
@@ -7695,7 +7698,7 @@ body {
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
-    // v43: 손님(친구 집·열린 공원) 펫은 각자의 털·눈·코(petLook)로 그려요 — 안 넘기면 내 펫 커스텀(getMyPetLook)
+    // v43: 손님(친구 집·열린 공원) 펫은 각자의 털·코(petLook)로 그려요 — 안 넘기면 내 펫 커스텀(getMyPetLook)
     const lookOv = lookOverride ? normalizePetLook(lookOverride) : null;
     /* v29: 수면(sleep)은 맨몸·DIY·부티크·조합 전부 진짜 수면 도트로!
        (서 있는 도트를 -16deg 로 눕히던 방식 폐기 · 수면 도트 위에 부티크/DIY 오버레이는 어긋나므로 깔끔하게 Z·z·z 만 얹어요) */
@@ -8329,11 +8332,11 @@ body {
     return src;
   }
 
-  /* ===== v43: 4체형 펫 커스터마이징 — 털색 · 눈색 · 코색 (마스크 PNG + Canvas 리컬러) =====
-     · www/petmasks/<스프라이트 파일명>.png 마스크를 읽어 R=털 · G=눈(255=A, 160=B) · B=코 픽셀만 골라요.
+  /* ===== v43: 4체형 펫 커스터마이징 — 털색 · 코색 (마스크 PNG + Canvas 리컬러) =====
+     · www/petmasks/<스프라이트 파일명>.png 마스크를 읽어 R=털 · B=코 픽셀만 골라요. (G 채널은 v43b 패치에서 쓰지 않아요 — 눈은 항상 원본 도트)
      · 털은 원본 밝기(L)를 펫별 3~97% 범위로 정규화해 고른 팔레트의 5단 램프(진한그늘→그늘→기본→밝음→하이라이트)로 매핑
        → 털결·주름·치즈 태비 줄무늬까지 그대로 살아 있어요.
-     · 눈·코는 마스크 안 픽셀의 밝기 비율만 곱해 색을 입혀요 (흰 하이라이트 픽셀은 마스크 밖 = 원본 유지).
+     · 코는 마스크 안 픽셀의 밝기 비율만 곱해 색을 입혀요 (흰 하이라이트 픽셀은 마스크 밖 = 원본 유지).
      · 옷·외곽선·혀·속귀는 마스크에 없음 → 절대 오염되지 않아요. 기본('original')이면 리컬러를 아예 하지 않아
        기존 4펫 원본 도트와 100% 동일해요(하위 호환).
      · Canvas 를 못 쓰는 환경(검증용 quickjs 등)에서는 원본 도트로 안전 폴백. */
@@ -8354,16 +8357,6 @@ body {
     { id: 'pink', name: '핑크', deep: '#b26b86', shade: '#d892ab', base: '#f2bfd1', light: '#fadbe7', hi: '#fff2f7' },
     { id: 'mint', name: '민트', deep: '#63a99b', shade: '#8cc7b9', base: '#b5e0d4', light: '#d6f1e9', hi: '#f2fbf8' }
   ];
-  const PET_EYE_PALETTE = [
-    { id: 'original', name: '기본' },
-    { id: 'black', name: '검정', color: '#241b17' },
-    { id: 'brown', name: '갈색', color: '#6b3f22' },
-    { id: 'amber', name: '호박', color: '#d98a1e' },
-    { id: 'blue', name: '파랑', color: '#3f7fd6' },
-    { id: 'green', name: '초록', color: '#3f9a54' },
-    { id: 'grey', name: '회색', color: '#7b7f88' },
-    { id: 'odd', name: '오드아이', color: '#3f7fd6', color2: '#d98a1e' }
-  ];
   const PET_NOSE_PALETTE = [
     { id: 'original', name: '기본' },
     { id: 'black', name: '검정', color: '#2a2124' },
@@ -8376,24 +8369,24 @@ body {
     return list[0];
   }
   function normalizePetLook(look) {
+    // v43b: { fur, nose } 만 — 예전에 저장된 eye 키는 그냥 무시(버려요) → 눈은 원본 도트.
     const src = (look && typeof look === 'object') ? look : {};
     return {
       fur: petLookPaletteFind(PET_FUR_PALETTE, src.fur).id,
-      eye: petLookPaletteFind(PET_EYE_PALETTE, src.eye).id,
       nose: petLookPaletteFind(PET_NOSE_PALETTE, src.nose).id
     };
   }
   function getMyPetLook() {
     try { return normalizePetLook(JSON.parse(localStorage.getItem(PET_LOOK_KEY) || '{}')); }
-    catch (e) { return { fur: 'original', eye: 'original', nose: 'original' }; }
+    catch (e) { return { fur: 'original', nose: 'original' }; }
   }
   function saveMyPetLook(look) {
     const n = normalizePetLook(look);
     setLS(PET_LOOK_KEY, JSON.stringify(n));
     return n;
   }
-  function petLookKey(look) { const l = normalizePetLook(look); return l.fur + '|' + l.eye + '|' + l.nose; }
-  function petLookIsDefault(look) { const l = normalizePetLook(look); return l.fur === 'original' && l.eye === 'original' && l.nose === 'original'; }
+  function petLookKey(look) { const l = normalizePetLook(look); return l.fur + '|' + l.nose; }
+  function petLookIsDefault(look) { const l = normalizePetLook(look); return l.fur === 'original' && l.nose === 'original'; }
   function petLookPetOfSrc(src) {
     const base = String(src || '').split('/').pop().split('?')[0];
     if (base.indexOf('pet-') === 0) return base.slice(4, -4);
@@ -8422,42 +8415,34 @@ body {
     return petLookHexRgb(furDef.base);
   }
   // 순수 함수: 스프라이트 픽셀(px) + 마스크 픽셀(maskPx) → 리컬러 결과 Uint8ClampedArray (검증에서 직접 호출)
-  //   마스크 인코딩: alpha>=128 인 픽셀만 유효 · R>127=털 · G>40=눈(>=200 눈A, <200 눈B) · B>127=코
+  //   마스크 인코딩: alpha>=128 인 픽셀만 유효 · R>127=털 · B>127=코  (G=눈 채널은 v43b 패치에서 쓰지 않음 — 눈은 원본 도트 그대로)
   function petLookApplyPixels(px, maskPx, width, height, petId, look) {
     const out = new Uint8ClampedArray(px);
     const l = normalizePetLook(look);
     if (petLookIsDefault(l)) return out;
     const furDef = petLookPaletteFind(PET_FUR_PALETTE, l.fur);
-    const eyeDef = petLookPaletteFind(PET_EYE_PALETTE, l.eye);
     const noseDef = petLookPaletteFind(PET_NOSE_PALETTE, l.nose);
     const stops = PET_LOOK_SRC_STOPS[petId] || PET_LOOK_SRC_STOPS.bori;
     const L0 = stops[0], L1 = stops[1];
     const doFur = l.fur !== 'original' && !!(furDef && furDef.base);
-    const doEye = l.eye !== 'original' && !!(eyeDef && eyeDef.color);
     const doNose = l.nose !== 'original' && !!(noseDef && noseDef.color);
-    if (!doFur && !doEye && !doNose) return out;
+    if (!doFur && !doNose) return out;
     const n = width * height;
-    let eyeSum = 0, eyeCnt = 0, noseSum = 0, noseCnt = 0;
-    if (doEye || doNose) {
+    let noseSum = 0, noseCnt = 0;
+    if (doNose) {
       for (let i = 0; i < n; i++) {
         const p = i * 4;
         if (maskPx[p + 3] < 128) continue;
-        const mg = maskPx[p + 1], mb = maskPx[p + 2];
-        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
-        if (doEye && mg > 40) { eyeSum += L; eyeCnt++; }
-        if (doNose && mb > 127) { noseSum += L; noseCnt++; }
+        if (maskPx[p + 2] > 127) { noseSum += 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]; noseCnt++; }
       }
     }
-    const eyeRef = eyeCnt ? eyeSum / eyeCnt : 90;
     const noseRef = noseCnt ? noseSum / noseCnt : 60;
-    const eye1 = doEye ? petLookHexRgb(eyeDef.color) : null;
-    const eye2 = doEye ? petLookHexRgb(eyeDef.color2 || eyeDef.color) : null;
     const noseC = doNose ? petLookHexRgb(noseDef.color) : null;
     for (let i = 0; i < n; i++) {
       const p = i * 4;
       if (px[p + 3] < 16) continue;
       if (maskPx[p + 3] < 128) continue;
-      const mr = maskPx[p], mg = maskPx[p + 1], mb = maskPx[p + 2];
+      const mr = maskPx[p], mb = maskPx[p + 2];
       if (doFur && mr > 127) {
         const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
         let t = (L - L0) / Math.max(1e-6, L1 - L0);
@@ -8465,13 +8450,6 @@ body {
         t = Math.pow(t, 0.9);
         const c = petLookRampAt(furDef, t);
         out[p] = Math.round(c[0]); out[p + 1] = Math.round(c[1]); out[p + 2] = Math.round(c[2]);
-      } else if (doEye && mg > 40) {
-        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
-        let ratio = L / Math.max(1e-6, eyeRef); ratio = ratio < 0.55 ? 0.55 : (ratio > 1.25 ? 1.25 : ratio);
-        const c = (mg < 200 && eye2) ? eye2 : eye1;
-        out[p] = Math.max(0, Math.min(255, Math.round(c[0] * ratio)));
-        out[p + 1] = Math.max(0, Math.min(255, Math.round(c[1] * ratio)));
-        out[p + 2] = Math.max(0, Math.min(255, Math.round(c[2] * ratio)));
       } else if (doNose && mb > 127) {
         const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
         let ratio = L / Math.max(1e-6, noseRef); ratio = ratio < 0.55 ? 0.55 : (ratio > 1.25 ? 1.25 : ratio);
@@ -8804,8 +8782,8 @@ body {
     const confirmBtn = document.getElementById('btn-pet-start-confirm');
     if (!ov || !grid || !confirmBtn || isPetLocked()) return;
     let picked = currentPetId || 'bori';
-    // v43: 첫 시작에서도 털색·눈색·코색을 고를 수 있어요 (미리보기에 바로 반영)
-    let startLook = { fur: 'original', eye: 'original', nose: 'original' };
+    // v43: 첫 시작에서도 털색·코색을 고를 수 있어요 (미리보기에 바로 반영)
+    let startLook = { fur: 'original', nose: 'original' };
     const updateConfirmLabel = () => {
       const chosen = PETS.find(x => x.id === picked) || PETS[0];
       const typed = (nameInput && nameInput.value || '').trim();
@@ -8818,7 +8796,8 @@ body {
         b.type = 'button';
         const active = p.id === picked;
         b.style.cssText = `display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:18px;border:2.5px solid ${active ? '#dc7780' : '#e2d1b9'};background:${active ? '#fff2f3' : '#fff'};cursor:pointer;font-family:'Jua',sans-serif;font-size:15px;color:#4a3326;`;
-        b.innerHTML = `${renderPixelPetSVG(p, null, 60, 'sit', null, null, true, undefined, undefined, startLook)}<span>${p.name}</span>`;
+        // v43b: 4마리 카드는 항상 원래 색 — 고른 한 마리만 아래 #pet-start-preview 큰 미리보기에 startLook 을 입혀요
+        b.innerHTML = `${renderPixelPetSVG(p, null, 60, 'sit', null, null, true)}<span>${p.name}</span>`;
         b.addEventListener('click', () => {
           picked = p.id;
           playTick(540, 0.06);
@@ -8827,7 +8806,9 @@ body {
         });
         grid.appendChild(b);
       });
-      // v43: 첫 시작 털색·눈색·코색 편집기 (고르는 즉시 위 미리보기 갱신)
+      // v43b: 고른 한 마리(picked) + 지금 고른 털색·코색(startLook)을 큰 미리보기로 즉시 반영
+      renderStartLookPreview(picked, startLook);
+      // v43: 첫 시작 털색·코색 편집기 (고르는 즉시 위 미리보기 갱신)
       renderStartLookEditor(startLook, (kind, id) => {
         startLook = Object.assign({}, startLook, { [kind]: id });
         paint();
@@ -8842,7 +8823,7 @@ body {
       const typed = (nameInput && nameInput.value || '').trim().slice(0, 10);
       if (typed) setLS(PET_NAME_KEY, typed);
       else removeLS(PET_NAME_KEY);
-      saveMyPetLook(startLook);   // v43: 첫 시작에서 고른 털색·눈색·코색 저장
+      saveMyPetLook(startLook);   // v43: 첫 시작에서 고른 털색·코색 저장
       playTick(680, 0.09);
       setTimeout(() => playTick(880, 0.09), 80);
       ov.classList.remove('show');
@@ -8856,15 +8837,12 @@ body {
     ov.classList.add('show');
   }
 
-  /* ===== v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 스와치 UI (모달 + 첫 시작 화면 공용) ===== */
+  /* ===== v43: 🎨 내 펫 꾸미기 — 털색·코색 스와치 UI (모달 + 첫 시작 화면 공용) ===== */
   let petLookEdit = null;
   function petLookSwatchChip(kind, def) {
     if (def.id === 'original') return '<span class="pl-chip pl-chip-orig">기본</span>';
     if (kind === 'fur') {
       return `<span class="pl-chip" style="background:linear-gradient(135deg, ${def.deep} 0%, ${def.base} 52%, ${def.hi} 100%);"></span>`;
-    }
-    if (kind === 'eye' && def.color2) {
-      return `<span class="pl-chip pl-eye-odd"><i style="background:${def.color};"></i><i style="background:${def.color2};"></i></span>`;
     }
     return `<span class="pl-chip" style="background:${def.color || def.base || '#ccc'};"></span>`;
   }
@@ -8888,12 +8866,24 @@ body {
     box.appendChild(row);
     return box;
   }
+  // v43b: 첫 시작 화면 큰 미리보기 HTML — 고른 한 마리에만 startLook(털·코)을 입혀요 (스와치를 누르면 paint() 가 다시 불러요)
+  function startLookPreviewHTML(petId, lookObj) {
+    const chosen = PETS.find(x => x.id === petId) || PETS[0];
+    let sprite = '';
+    try { sprite = renderPixelPetSVG(chosen, null, 140, 'sit', null, null, true, undefined, undefined, normalizePetLook(lookObj)); } catch (e) {}
+    return `<div class="pet-start-preview-pet">${sprite}</div><div class="pet-start-preview-name">${chosen.name} 미리보기</div>`;
+  }
+  function renderStartLookPreview(petId, lookObj) {
+    const box = document.getElementById('pet-start-preview');
+    if (!box) return;
+    box.innerHTML = startLookPreviewHTML(petId, lookObj);
+  }
   function renderStartLookEditor(lookObj, onPick) {
     const box = document.getElementById('pet-start-look');
     if (!box) return;
     box.innerHTML = '';
     const cur = normalizePetLook(lookObj);
-    [['fur', '털색', PET_FUR_PALETTE], ['eye', '눈색', PET_EYE_PALETTE], ['nose', '코색', PET_NOSE_PALETTE]].forEach(([kind, label, list]) => {
+    [['fur', '털색', PET_FUR_PALETTE], ['nose', '코색', PET_NOSE_PALETTE]].forEach(([kind, label, list]) => {
       box.appendChild(buildLookGroup(kind, label, list, cur[kind], (id) => { if (typeof onPick === 'function') onPick(kind, id); }));
     });
   }
@@ -8901,11 +8891,11 @@ body {
     const box = document.getElementById('pet-look-preview');
     if (!box) return;
     const look = normalizePetLook(petLookEdit || getMyPetLook());
-    try { box.innerHTML = renderPixelPetSVG(getPet(), null, 112, 'sit', null, null, true, undefined, undefined, look); } catch (e) {}
+    try { box.innerHTML = renderPixelPetSVG(getPet(), null, 128, 'sit', null, null, true, undefined, undefined, look); } catch (e) {}
   }
   function renderPetLookModal() {
     const ed = normalizePetLook(petLookEdit || getMyPetLook());
-    [['fur', '털색', PET_FUR_PALETTE, 'pet-look-fur'], ['eye', '눈색', PET_EYE_PALETTE, 'pet-look-eye'], ['nose', '코색', PET_NOSE_PALETTE, 'pet-look-nose']].forEach(([kind, label, list, boxId]) => {
+    [['fur', '털색', PET_FUR_PALETTE, 'pet-look-fur'], ['nose', '코색', PET_NOSE_PALETTE, 'pet-look-nose']].forEach(([kind, label, list, boxId]) => {
       const box = document.getElementById(boxId);
       if (!box) return;
       box.innerHTML = '';
@@ -8947,7 +8937,7 @@ body {
     if (saveBtn) saveBtn.addEventListener('click', () => { try { playTick(680, 0.08); } catch (e) {} savePetLookFromModal(); });
     const resetBtn = document.getElementById('btn-pet-look-reset');
     if (resetBtn) resetBtn.addEventListener('click', () => {
-      petLookEdit = { fur: 'original', eye: 'original', nose: 'original' };
+      petLookEdit = { fur: 'original', nose: 'original' };
       try { playTick(520, 0.05); } catch (e) {}
       renderPetLookModal();
     });
@@ -15209,7 +15199,7 @@ body {
             code: f.code,
             petId: typeof f.petId === 'string' ? f.petId : 'bori',
             petName: typeof f.petName === 'string' ? f.petName : '',
-            petLook: f.petLook ? normalizePetLook(f.petLook) : null,   // v43: 친구 펫 털·눈·코
+            petLook: f.petLook ? normalizePetLook(f.petLook) : null,   // v43: 친구 펫 털·코
             houseName: typeof f.houseName === 'string' ? f.houseName : '',
             boutiqueEq: normalizeBoutiqueEq(f.boutiqueEq),
             boutiqueAcc: (f.boutiqueAcc && typeof f.boutiqueAcc === 'object') ? f.boutiqueAcc : null,
@@ -15231,7 +15221,7 @@ body {
       code: getMyFriendCode(),
       petId: pet.id,
       petName: pet.name,
-      petLook: getMyPetLook(),   // v43: 털색·눈색·코색 — 친구 집에서도 내 펫 색으로 보여요
+      petLook: getMyPetLook(),   // v43: 털색·코색 — 친구 집에서도 내 펫 색으로 보여요
       houseName: getHouseName(),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
       boutiqueAcc: getMyBoutiqueAcc(),
@@ -16261,7 +16251,7 @@ body {
       wearingHat: parkSafeOutfit(src.wearingHat),
       boutiqueEq: parkSafeBoutiqueEq(src.boutiqueEq),
       boutiqueAcc: parkSafeBoutiqueAcc(src.boutiqueAcc),
-      petLook: normalizePetLook(src.petLook),   // v43: 털색·눈색·코색 (아는 id 만 — 이상한 값은 'original')
+      petLook: normalizePetLook(src.petLook),   // v43: 털색·코색 (아는 id 만 — 이상한 값·옛 eye 키는 버리고 'original')
       x: parkClampX(src.x),
       y: parkClampY(src.y),
       pose: src.pose === 'sniff' ? 'sniff' : 'walk',
@@ -16587,7 +16577,7 @@ body {
     entry.data = v;
   }
 
-  // v43: 방문자 펫 털·눈·코 리컬러(dataURL)가 준비되면 공원의 방문자 도트를 다시 그려요
+  // v43: 방문자 펫 털·코 리컬러(dataURL)가 준비되면 공원의 방문자 도트를 다시 그려요
   function parkRefreshAllVisitors() {
     if (typeof parkVisitors === 'undefined' || !parkVisitors || !parkVisitors.forEach) return;
     parkVisitors.forEach((entry) => {
