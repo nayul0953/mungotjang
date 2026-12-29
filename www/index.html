@@ -405,6 +405,47 @@ body {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
+/* v41: 무늬 고르기 — '무지(무늬 없음)' / '원단 무늬 그대로' 버튼 */
+.pattern-row { flex-wrap: wrap; }
+.pattern-btn {
+  flex: 1 1 120px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  border: 2.5px solid #e2cbb0;
+  background: #fffaf1;
+  font-family: 'Jua', sans-serif;
+  font-size: 13.5px;
+  color: #6b5140;
+  cursor: pointer;
+}
+.pattern-btn.selected {
+  border-color: var(--ink);
+  background: #fff2d9;
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(74, 55, 42, 0.18);
+}
+/* v41: 산책·열린 공원 아이템 획득 문구 — 4.2초 동안 또렷하게 (새 문구가 오면 교체) */
+.walk-reward-pop {
+  position: absolute;
+  z-index: 6;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #4a3326;
+  background: rgba(255, 251, 242, 0.97);
+  border: 2px solid #6b4e37;
+  border-radius: 999px;
+  padding: 4px 12px;
+  box-shadow: 0 3px 8px rgba(60, 40, 20, 0.22);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: walkRewardPopIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+@keyframes walkRewardPopIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.86); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
 
 /* 2단계 재단 / 3단계 박음질 캔버스 */
 .canvas-box {
@@ -5119,6 +5160,8 @@ body {
         </div>
         <div class="swatch-label">원단 고르기</div>
         <div class="swatch-row" id="fabric-swatches"></div>
+        <div class="swatch-label" id="fabric-pattern-label">무늬 고르기<span class="color-now" id="fabric-pattern-now"></span></div>
+        <div class="swatch-row pattern-row" id="fabric-patterns"></div>
         <div class="swatch-label">색상 고르기<span class="color-now" id="fabric-color-now"></span></div>
         <div class="swatch-row" id="fabric-colors"></div>
         <div class="swatch-label">실 색깔 고르기</div>
@@ -5722,7 +5765,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v40</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v41</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -5931,16 +5974,20 @@ body {
   }
   // 원단 + 고른 색상(baseColor/stripeColor)을 합쳐 실제 그리기용 원단 객체로 만들어요.
   // 기존 옷(fabricColor만 있고 fabricStripe 없음)은 원단 기본 stripe, 없으면 base를 살짝 진하게 만든 톤을 써요.
-  function fabricWithColor(fabricId, baseColor, stripeColor) {
+  // v41: patternOverride === 'plain' 이면 원단 무늬(체크·스트라이프·도트·데님) 없이 '무지(무늬 없음)'로 그려요!
+  function fabricWithColor(fabricId, baseColor, stripeColor, patternOverride) {
     const f = (fabricId ? FABRICS.find(x => x.id === fabricId) : null) || FABRICS.find(x => x.base === baseColor) || null;
     if (!f) {
       if (!baseColor) return null;
       return { id: 'custom', name: '', base: baseColor, stripe: stripeColor || darkenHex(baseColor, 0.18), type: 'plain' };
     }
-    if (!baseColor) return f;
+    if (!baseColor && patternOverride !== 'plain') return f;
     const out = Object.assign({}, f);
-    out.base = baseColor;
-    out.stripe = stripeColor || (baseColor === f.base ? f.stripe : darkenHex(baseColor, 0.18));
+    if (baseColor) {
+      out.base = baseColor;
+      out.stripe = stripeColor || (baseColor === f.base ? f.stripe : darkenHex(baseColor, 0.18));
+    }
+    if (patternOverride === 'plain') out.type = 'plain';
     return out;
   }
   // 원단 하나에 고를 수 있는 색 목록: [원단 기본색, ...공용 10색]
@@ -5965,12 +6012,28 @@ body {
     return `repeating-linear-gradient(180deg, ${f.base} 0 4px, ${f.stripe} 4px 5px)`;
   }
 
+  // v41: 실 색 5종(기존 유지) + 예쁜 실 색 15종 추가 = 총 20색 (id·색상 중복 없음 · 첫 번째 coral 은 핀 기본 실색)
   const THREADS = [
     { id: 'coral', name: '빨강', color: '#c84f58' },
     { id: 'espresso', name: '진갈색', color: '#4c3426' },
     { id: 'ivory', name: '아이보리', color: '#fff8ea' },
     { id: 'gold', name: '겨자', color: '#d49a27' },
-    { id: 'mint', name: '민트', color: '#398071' }
+    { id: 'mint', name: '민트', color: '#398071' },
+    { id: 'pastel_pink', name: '파스텔 핑크', color: '#f4a6bd' },
+    { id: 'coral_pop', name: '코랄', color: '#f4795b' },
+    { id: 'peach', name: '복숭아', color: '#f7b98f' },
+    { id: 'butter', name: '버터 옐로우', color: '#f5d76e' },
+    { id: 'sage', name: '세이지', color: '#9ab79a' },
+    { id: 'sky', name: '하늘', color: '#7cc3e8' },
+    { id: 'lavender', name: '라벤더', color: '#b9a2e0' },
+    { id: 'plum', name: '플럼', color: '#7b4c8c' },
+    { id: 'burgundy', name: '버건디', color: '#8d2f45' },
+    { id: 'navy', name: '네이비', color: '#2f4a72' },
+    { id: 'olive', name: '올리브', color: '#7c8a4d' },
+    { id: 'choco', name: '초코 브라운', color: '#6b4429' },
+    { id: 'charcoal', name: '차콜', color: '#42444c' },
+    { id: 'silver', name: '실버', color: '#c6ccd4' },
+    { id: 'antique_gold', name: '앤티크 골드', color: '#c9a44c' }
   ];
 
   const ITEM_PREFIX = 'mungotjang_item_';
@@ -6281,7 +6344,7 @@ body {
 
   function sideOutfitSVG(petId, item, sz) {
     const isCat = petId === 'kkami' || petId === 'cheese';
-    const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe);
+    const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe, item.fabricPattern);
     const { defs, fill } = getFabricFillDef(fObj, item.fabricColor || '#f7e59d');
     const st = '#4a3326';
     const pid = item.patternId || 'vest';
@@ -6440,7 +6503,7 @@ body {
       else { top += 16; }
     }
     const pxW = Math.max(14, Math.round(sz * (widthPct / 100)));
-    let svg = garmentSVG(item.patternId, item.fabricColor, item.threadColor, pxW, item.fabricId, item.fabricStripe);
+    let svg = garmentSVG(item.patternId, item.fabricColor, item.threadColor, pxW, item.fabricId, item.fabricStripe, item.fabricPattern);
     // Auto-fit: crop viewBox tightly around the actual drawn strokes so any drawing size fits perfectly!
     const tightVB = getTightSvgViewBox(svg);
     if (tightVB) {
@@ -7051,11 +7114,14 @@ body {
     cheese: { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [73, 37, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] }
   };
   // sniff(고개 숙임) 포즈에서는 머리가 아래로 내려가니 머리 파츠는 sniff 시트 기준 위치로 옮겨요! (등·발 파츠는 거의 그대로)
+  // v41: sniff-sheet-{pet}.png 400칸을 직접 재서(그리드 측정) 헤드·목·발 위치를 실제 도트에 다시 맞췄어요.
+  //      특히 pin(머리핀) 이 예전 앵커(bori 44,38 · dubu 46,20)에서는 머리엥서 동떨어져 허공에 떠 보이던 '엔젤링' 문제를 4펫 전부 수정!
+  //      brooch(당근 브로치)는 v32 가슴 앵커 그대로 유지.
   const BQ_SNIFF_ANCHORS = {
-    bori:   { hat: [42, 26, 54, 38], neck: [46, 56, 36, 20], glasses: [54, 62, 32, 18], bag: [14, 32, 38, 32], pin: [44, 38, 20, 16], brooch: [60, 55, 22, 20], wings: [14, 24, 44, 32], socks: [10, 78, 80, 19] },
-    kkami:  { hat: [56, 44, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 72, 26, 16], bag: [24, 40, 32, 28], pin: [66, 60, 20, 16], brooch: [62, 52, 22, 20], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] },
-    dubu:   { hat: [38, 6, 52, 36], neck: [46, 46, 36, 20], glasses: [52, 44, 32, 18], bag: [14, 28, 38, 32], pin: [46, 20, 20, 16], brooch: [56, 56, 22, 20], wings: [14, 16, 44, 32], socks: [10, 78, 80, 19] },
-    cheese: { hat: [56, 42, 46, 34], neck: [52, 54, 32, 20], glasses: [68, 64, 26, 16], bag: [24, 40, 32, 28], pin: [66, 54, 20, 16], brooch: [64, 50, 22, 20], wings: [22, 30, 38, 28], socks: [16, 76, 68, 18] }
+    bori:   { hat: [69, 40, 14, 13], neck: [57, 60, 14, 13], glasses: [67, 75, 14, 11], bag: [21, 41, 14, 22], pin: [55, 27, 15, 12], brooch: [60, 55, 22, 20], wings: [21, 21, 32, 26], socks: [14, 81, 75, 16] },
+    kkami:  { hat: [81, 69, 13, 12], neck: [79, 74, 14, 12], glasses: [77, 69, 19, 17], bag: [26, 40, 29, 23], pin: [80, 71, 14, 12], brooch: [62, 52, 22, 20], wings: [36, 34, 25, 23], socks: [14, 83, 78, 14] },
+    dubu:   { hat: [69, 45, 19, 15], neck: [53, 67, 14, 11], glasses: [65, 71, 27, 16], bag: [24, 33, 21, 28], pin: [60, 52, 14, 13], brooch: [56, 56, 22, 20], wings: [37, 21, 26, 30], socks: [9, 81, 84, 16] },
+    cheese: { hat: [80, 60, 17, 13], neck: [67, 69, 14, 12], glasses: [75, 73, 21, 14], bag: [25, 41, 23, 26], pin: [81, 62, 14, 12], brooch: [64, 50, 22, 20], wings: [36, 23, 23, 30], socks: [11, 81, 82, 16] }
   };
 
   /* v32: 당근 브로치(a19)처럼 이름에 '브로치'가 들어간 acc 소품은 머리핀(pin)이 아니라 가슴 위치(brooch)에 그려요! */
@@ -7101,17 +7167,23 @@ body {
     if (!src) return '';
     return `<img src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
   }
-  function boutiquePartOverlayHTML(petId, item, sz, slot, mode) {
+  function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt) {
     if (!item) return '';
     const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
     // v38: 실제 도트 파츠 시트로 자연스럽게 겹쳐 입기 (스티커 SVG 대신!)
-    if (mode !== 'sniff' && slot !== 'top') {
+    // v41: sniff 라도 베이스가 '서 있는 도트 + 고개 끄덕임(sniffNod)' 이면(까미·두부·치즈의 일반 DIY 옷 등)
+    //      같은 서 있는 좌표계라 실제 도트 파츠 시트를 그대로 겹쳐요 (sniffArt === false).
+    //      진짜로 고개를 숙인 sniff 도트(sniff 시트·보리 DIY sniff 스프라이트) 위에는 BQ_SNIFF_ANCHORS 템플릿을 쓰지만,
+    //      v41: 양말·신발(socks) 은 고개를 숙여도 네 발 위치가 그대로라 실제 도트 파츠 시트(발 전체)를 그대로 겹쳐요!
+    //      (예전엔 sniff 에서 12×12 네모 상자 템플릿으로 나와 "투박한 네모 부츠"처럼 보였음)
+    const usePartSheet = (mode !== 'sniff') || !sniffArt || item.shape === 'socks';
+    if (usePartSheet && slot !== 'top') {
       const realStyle = boutiquePartSheetStyle(petId, item.id);
       if (realStyle) {
         return `<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));${realStyle}"></div>`;
       }
     }
-    const tab = (mode === 'sniff' ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
+    const tab = ((mode === 'sniff' && sniffArt) ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
     let key = slot;
     if (slot === 'acc') {
       const sh = item.shape || '';
@@ -7291,6 +7363,7 @@ body {
     }
     let base;
     if (comboHit) {
+      petBaseSniffArt = (mode === 'sniff');
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : (mode === 'sniff' ? ' class="sniff-gentle"' : ''));
       const src = mode === 'sniff' ? comboHit.sniff : comboHit.normal;
       coveredSlots = comboHit.covered;
@@ -7299,6 +7372,7 @@ body {
         </div>`;
     } else if (realId) {
       const sniffCell = mode === 'sniff' && boutiqueSniffDone(p.id, realId);
+      petBaseSniffArt = !!sniffCell;
       // 부티크 실제 도트도 '앉기'/'자기' 자세가 되도록 포즈 클래스를 입혀요 (옷은 그대로 유지!)
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : '');
       if (sniffCell) {
@@ -7318,13 +7392,14 @@ body {
     if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id));
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
     // v28: DIY 옷이 base일 때도 부티크 hat·neck·acc 파츠를 그대로 겹쳐 입혀요!
+    const sniffArtBase = (mode === 'sniff' && petBaseSniffArt);
     const bqParts = [];
     ['hat', 'neck', 'acc', 'top'].forEach(sl => {
       if (sl === realSlot || coveredSlots.includes(sl)) return;
       const partId = eq[sl];
       if (!partId) return;
       const partItem = boutiqueItemById(partId);
-      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode));
+      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase));
     });
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
@@ -7385,7 +7460,7 @@ body {
     const colorHex = (typeof item.fabricColor === 'string' && /^#[0-9a-f]{6}$/i.test(item.fabricColor.trim())) ? item.fabricColor.trim() : '';
     if (!colorHex) return null;
     let fobj = null;
-    try { fobj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe); } catch (e) { fobj = null; }
+    try { fobj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe, item.fabricPattern); } catch (e) { fobj = null; }
     const pattern = fabricPatternForType((fobj && fobj.type) ? fobj.type : 'plain');
     let stripeHex = (typeof item.fabricStripe === 'string' && /^#[0-9a-f]{6}$/i.test(item.fabricStripe.trim())) ? item.fabricStripe.trim() : '';
     if (!stripeHex) stripeHex = (fobj && fobj.stripe) || darkenHex(colorHex, 0.18);
@@ -7849,7 +7924,11 @@ body {
     return src;
   }
 
+  // v41: 마지막으로 그린 베이스가 '진짜 고개 숙인 sniff 도트(하단 정렬)' 인지 — 
+  //   sniff 모드 오버레이가 실제 도트 파츠 시트(서 있는 좌표계) vs sniff 템플릿 앵커 중 무엇을 쓸지 결정해요.
+  let petBaseSniffArt = false;
   function renderPixelPetBaseHTML(pet, item, size, pose, accItem) {
+    petBaseSniffArt = false;
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
@@ -7897,6 +7976,7 @@ body {
         // 1) 전용 sniff 스프라이트가 있으면 그대로 (맨몸 bori-sniff / 맨옷 단독·조합 / 목소품 단독 / 옷 조합 *_sniff)
         const dedicatedCombo = comboKey ? BORI_SNIFF[comboKey] : '';
         if (dedicatedCombo) {
+          petBaseSniffArt = true;
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${diySpriteSrc(dedicatedCombo, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
@@ -7905,6 +7985,7 @@ body {
         const dedicatedSingle = (!mainBody && !neckAcc) ? BORI_SNIFF.plain
           : (mainBody ? (BORI_SNIFF[mainBody.patternId] || '') : (neckAcc ? (BORI_SNIFF[neckAcc.patternId] || '') : ''));
         if (dedicatedSingle) {
+          petBaseSniffArt = true;
           const sniffAccLayer2 = (mainBody && neckAcc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${diySpriteSrc(dedicatedSingle, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
@@ -7972,6 +8053,7 @@ body {
         // v38: 조합(상의+목소품)은 전용 sniff 조합 도트가 있을 때만 sniff 시트를 쓰고, 없으면 아래 조합 도트(웨어+고개 숙임)로 가요
         const sniffSrc = comboKey ? sMap[comboKey] : (targetItem && sMap[targetItem.patternId]);
         if (sniffSrc) {
+          petBaseSniffArt = true;
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${diySpriteSrc(sniffSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
@@ -7999,6 +8081,7 @@ body {
         </div>`;
       }
       if (mode === 'sniff' && PET_SNIFF[p.id]) {
+        petBaseSniffArt = true;
         return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
           <img src="${PET_SNIFF[p.id]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
@@ -8131,14 +8214,17 @@ body {
   let currentPattern = PATTERNS[2]; // 체크 조끼
   let currentFabric = FABRICS[0];
   let currentFabricColor = null; // null = 원단 기본색, 아니면 { id, name, base, stripe }
+  let currentPlain = false;       // v41: 무지(무늬 없음) — 선택한 원단의 체크·스트라이프·도트 무늬를 빼고 단색으로
   let currentThread = THREADS[0];
   let lastSavedItem = null;
   // 원단 + 고른 색상 → 지금 그리기·재단·박음질에 쓸 실제 원단 객체
   function getActiveFabric() {
+    let out = currentFabric;
     if (currentFabricColor && typeof currentFabricColor.base === 'string') {
-      return Object.assign({}, currentFabric, { base: currentFabricColor.base, stripe: currentFabricColor.stripe || currentFabric.stripe });
+      out = Object.assign({}, currentFabric, { base: currentFabricColor.base, stripe: currentFabricColor.stripe || currentFabric.stripe });
     }
-    return currentFabric;
+    if (currentPlain) out = Object.assign({}, out, { type: 'plain', stripe: darkenHex(out.base, 0.10) });
+    return out;
   }
   function getSelectedColorName() {
     if (currentFabricColor && currentFabricColor.id !== 'original') return currentFabricColor.name || '';
@@ -8366,7 +8452,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v40';
+  const APP_VERSION = 'v41';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -8638,14 +8724,14 @@ body {
     return { defs: '', fill: f.base };
   }
 
-  function garmentSVG(patternId, baseColor, strokeColor, size, fabricId, fabricStripe) {
+  function garmentSVG(patternId, baseColor, strokeColor, size, fabricId, fabricStripe, fabricPattern) {
     const s = strokeColor || '#5e4535';
     const w = size || 76;
     if (isBoutiquePatternId(patternId)) {
       const bqGarmentIt = boutiqueItemById(patternId.slice(BOUTIQUE_PATTERN_PREFIX.length));
       patternId = bqGarmentIt ? boutiqueSlotBase(bqGarmentIt.slot) : 'vest';
     }
-    const fObj = fabricWithColor(fabricId, baseColor, fabricStripe);
+    const fObj = fabricWithColor(fabricId, baseColor, fabricStripe, fabricPattern);
     const { defs, fill } = getFabricFillDef(fObj, baseColor);
     const customPat = (typeof getCustomPatterns === 'function')
       ? getCustomPatterns().find(p => p.id === patternId)
@@ -9011,7 +9097,7 @@ body {
         const tier = qualityTier(item.accuracy);
         const rawPreview = item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)
           ? `<div role="img" aria-label="${item.patternName}" style="width:68px;height:68px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}"></div>`
-          : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId, item.fabricStripe);
+          : garmentSVG(item.patternId, item.fabricColor, item.threadColor, 68, item.fabricId, item.fabricStripe, item.fabricPattern);
         const thumbHoles = (tier && tier.key === 'q50') ? qualityFxHTML('q50', pet.id, 68, { spots: TEAR_SPOTS_THUMB, boost: 0.9 }) : '';
         const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}</div>`;
         card.innerHTML = `
@@ -9020,7 +9106,7 @@ body {
           ${locked ? '<span class="closet-lock-badge" aria-label="잠김">🔒</span>' : ''}
           <div class="closet-item-name" title="톡 눌러서 바로 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
           ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
-          <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''} · <strong>${item.accuracy}점</strong></div>
+          <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · <strong>${item.accuracy}점</strong></div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
             <div class="closet-sub-actions">
@@ -9150,7 +9236,7 @@ body {
     if (metaEl) {
       metaEl.innerHTML =
         `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''} <strong>${item.accuracy}점</strong><br>` +
-        `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
+        `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
         `팔면 <strong>+${bobbinIcoHTML('silver', 14)}${sellPriceForAccuracy(item.accuracy)}</strong>` +
         (wornNow ? '<br><span style="color:#2f5e54;font-weight:700">지금 입고 있어요!</span>' : '');
     }
@@ -9309,6 +9395,7 @@ body {
     currentPattern = pattern;
     currentFabric = FABRICS.find(f => f.id === pattern.defaultFabric) || FABRICS[0];
     currentFabricColor = null;
+    currentPlain = false;
     document.getElementById('studio-title').textContent = pattern.name;
     renderSwatches();
     setStudioStep(1);
@@ -10565,9 +10652,10 @@ body {
     const pinPattern = isPinPattern(currentPattern);
     const pinFabric = pinPattern ? (FABRICS.find(f => f.id === currentPattern.defaultFabric) || FABRICS[0]) : null;
     if (pinPattern) {
-      // 핀은 원단·실을 딱 한 종류씩 자동 선택 — 고민 없이 바로 다음 단계로!
+      // 핀은 원단·실을 딱 한 종류씩 자동 선택 — 고민 없이 바로 다음 단계로! (v41: 무지 옵션도 적용 안 함 — 핀 단순화 규칙 유지)
       currentFabric = pinFabric;
       currentFabricColor = null;
+      currentPlain = false;
       currentThread = THREADS[0];
     }
     const af = getActiveFabric();
@@ -10577,7 +10665,8 @@ body {
       currentThread.color,
       148,
       af.id,
-      af.stripe
+      af.stripe,
+      af.type === 'plain' ? 'plain' : ''
     );
 
     const fRow = document.getElementById('fabric-swatches');
@@ -10588,6 +10677,7 @@ body {
       b.type = 'button';
       b.className = 'swatch-btn' + (f.id === currentFabric.id ? ' selected' : '');
       b.title = f.name;
+      b.setAttribute('aria-label', f.name);
       b.style.background = fabricSwatchCSS(f);
       b.addEventListener('click', () => {
         if (currentFabric.id !== f.id) {
@@ -10599,6 +10689,38 @@ body {
       });
       fRow.appendChild(b);
     });
+
+    // v41: 무늬 고르기 — 맨 앞에 '무지(무늬 없음)' 옵션! (핀 도안은 숨김)
+    const pRow = document.getElementById('fabric-patterns');
+    const pLbl = document.getElementById('fabric-pattern-label');
+    const pNow = document.getElementById('fabric-pattern-now');
+    if (pRow) {
+      pRow.innerHTML = '';
+      pRow.style.display = pinPattern ? 'none' : '';
+      if (pLbl) pLbl.style.display = pinPattern ? 'none' : '';
+      if (!pinPattern) {
+        [
+          { id: 'plain', label: '무지(무늬 없음)' },
+          { id: 'fabric', label: '원단 무늬 그대로' }
+        ].forEach(opt => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.pattern = opt.id;
+          const on = (opt.id === 'plain') ? currentPlain : !currentPlain;
+          b.className = 'pattern-btn' + (on ? ' selected' : '');
+          b.textContent = opt.label;
+          b.title = opt.label;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.addEventListener('click', () => {
+            currentPlain = (opt.id === 'plain');
+            playTick(500, 0.05);
+            renderSwatches();
+          });
+          pRow.appendChild(b);
+        });
+        if (pNow) pNow.textContent = currentPlain ? '· 무지(단색)' : '· 원단 고유 무늬';
+      }
+    }
 
     // 색상 팔레트: 고른 원단(체크·스트라이프·도트·데님·무지 모두)에 입힐 색을 골라요
     const cRow = document.getElementById('fabric-colors');
@@ -10613,7 +10735,7 @@ body {
         b.className = 'color-btn' + (c.id === selectedId ? ' selected' : '');
         b.title = c.name;
         b.setAttribute('aria-label', c.name + ' 색상');
-        b.style.background = fabricSwatchCSS(Object.assign({}, currentFabric, { base: c.base, stripe: c.stripe }));
+        b.style.background = fabricSwatchCSS(Object.assign({}, currentFabric, { base: c.base, stripe: c.stripe }, currentPlain ? { type: 'plain', stripe: darkenHex(c.base, 0.10) } : null));
         b.addEventListener('click', () => {
           currentFabricColor = (c.id === 'original') ? null : c;
           playTick(500, 0.05);
@@ -12255,6 +12377,7 @@ body {
       stitchCount: stitches.length,
       createdAt: Date.now()
     };
+    if (currentPlain) item.fabricPattern = 'plain';   // v41: 무지(무늬 없음)로 만든 옷
     saveOutfit(item);
     const reward = finalScore >= 85 ? 25 : 15;
     addCoins(reward);
@@ -12295,7 +12418,7 @@ body {
       `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
       `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (은보빈 +${reward}개 획득!)<br>` +
       `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${bobbinIcoHTML('silver', 14)}${estSell}</strong><br>` +
-      `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
+      `${item.fabricName}${colorName ? ' · ' + colorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · 총 ${item.stitchCount}땀` +
       levelLine +
       (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
     passActions.style.display = 'flex';
@@ -12647,6 +12770,11 @@ body {
   let walkSniffTimer = null;
   let walkResetTimer = null;
   let walkBusy = false;
+  /* v41: 산책·열린 공원 아이템 획득 문구 — 예전 1.15초(0.9초 페이드아웃)로 너무 빨리 사라지던 것을 4.2초로 늘리고
+     읽기 쉬운 말풍선 알약(.walk-reward-pop)으로 다듬었어요. 새 문구가 오면 이전 문구를 지우고 시간을 다시 채워요. */
+  const WALK_REWARD_POP_MS = 4200;
+  let walkRewardPopTimer = null;
+  let walkRewardPopEl = null;
   document.getElementById('btn-walk-make').addEventListener('click', () => showScreen('patterns'));
   document.getElementById('walk-stage').addEventListener('click', (e) => {
     const stage = e.currentTarget;
@@ -12746,8 +12874,11 @@ body {
         inner.classList.add('sniffing');
         inner.innerHTML = renderPixelPetSVG(getPet(), w, 28, 'sniff', a, h);
         parkOnMyPose('sniff');
+        // v41: 아이템 획득 문구 — 4.2초 동안 또렷하게 · 새 문구가 겹치지 않게 교체 + 시간 연장
+        if (walkRewardPopTimer) { clearTimeout(walkRewardPopTimer); walkRewardPopTimer = null; }
+        if (walkRewardPopEl && walkRewardPopEl.remove) walkRewardPopEl.remove();
         const sniffPop = document.createElement('span');
-        sniffPop.className = 'heart-pop';
+        sniffPop.className = 'walk-reward-pop';
         const foundCoin = Math.random() < 0.35;
         if (foundCoin) {
           addCoins(2);
@@ -12755,11 +12886,12 @@ body {
         } else {
           sniffPop.textContent = ['킁킁~', '풀냄새 좋다', '킁킁..', '발견!'][Math.floor(Math.random() * 4)];
         }
-        sniffPop.style.left = Math.max(24, Math.min(rect.width - 70, (targetX / 100) * rect.width - 18)) + 'px';
-        sniffPop.style.top = Math.max(30, rect.height - targetBottom - 56) + 'px';
+        sniffPop.style.left = Math.max(6, Math.min(rect.width - 150, (targetX / 100) * rect.width - 62)) + 'px';
+        sniffPop.style.top = Math.max(24, rect.height - targetBottom - 64) + 'px';
         stage.appendChild(sniffPop);
+        walkRewardPopEl = sniffPop;
         playTick(foundCoin ? 780 : 520, 0.08);
-        setTimeout(() => sniffPop.remove(), 1150);
+        walkRewardPopTimer = setTimeout(() => { walkRewardPopTimer = null; walkRewardPopEl = null; sniffPop.remove(); }, WALK_REWARD_POP_MS);
 
         walkResetTimer = setTimeout(() => {
           inner.classList.remove('sniffing');
@@ -12876,12 +13008,17 @@ body {
   function stepHomeRoam() {
     if (Date.now() < homeSofaRestUntil || Date.now() < homeEatRestUntil) return;
     const rPick = Math.random();
+    const sofaEl = getPlacedSofaEl();
+    // v41: 소파가 없을 때 가끔 바닥/러그에서 낮잠 — 소파 높이 허공에서 자는 일 없이 바닥·러그 위에서 쿨쿨
+    if (!sofaEl && rPick > 0.86) {
+      walkPetToSofa(null, 7000);
+      return;
+    }
     if (rPick < 0.35) {
       // Sit neatly on the rug (unless touching sofa!)
       const sx0 = 28 + Math.random() * 44;
       const sy0 = 56 + Math.random() * 14;
-      const sofaEl = document.getElementById('decor-sofa');
-      if (sofaEl && sofaEl.style.display !== 'none') {
+      if (sofaEl) {
         const sx = parseFloat(sofaEl.style.left) || 76;
         const sy = parseFloat(sofaEl.style.top) || 50;
         if (Math.abs(sx0 - sx) < 16 && Math.abs(sy0 - sy) < 14) {
@@ -12894,8 +13031,7 @@ body {
       // Walk / chase across the rug (curl up on sofa if touching it!)
       const nextX = 22 + Math.random() * 56;
       const nextY = 50 + Math.random() * 24;
-      const sofaEl = document.getElementById('decor-sofa');
-      if (sofaEl && sofaEl.style.display !== 'none') {
+      if (sofaEl) {
         const sx = parseFloat(sofaEl.style.left) || 76;
         const sy = parseFloat(sofaEl.style.top) || 50;
         if (Math.abs(nextX - sx) < 16 && Math.abs(nextY - sy) < 14) {
@@ -13562,10 +13698,45 @@ body {
   }
   let homeSofaRestUntil = 0;
   let homeSofaTimer = null;
+  /* v41: 소파 없을 때 바닥/러그에서 자기(허공 수면 해결) —
+     방에 배치된 소파(머스터드·네이비 decor-sofa 또는 로열 골드 소파 decor-royalsofa)가 있으면 그 위에서,
+     소파가 없으면 배치된 러그(핑크·민트 데코 러그 decor-rug, 체크 러그 decor-checkrug) 위에서,
+     러그도 없으면 방 바닥(마루) 가운데에서 둥글게 말아 자요. */
+  function getPlacedSofaEl() {
+    const sofaEl = document.getElementById('decor-sofa');
+    if (sofaEl && sofaEl.style && sofaEl.style.display !== 'none') return sofaEl;
+    const royal = document.getElementById('decor-royalsofa');
+    if (royal && royal.style && royal.style.display !== 'none') return royal;
+    return null;
+  }
+  function getPlacedRugEl() {
+    const list = [document.getElementById('decor-rug'), document.getElementById('decor-checkrug')];
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      if (el && el.style && el.style.display !== 'none') return el;
+    }
+    return null;
+  }
+  function getHomeRestSpotPct(sofaEl) {
+    // ① 소파가 있으면(또는 소파 요소를 직접 넘겨받으면) 그 소파 위
+    const useSofa = sofaEl || getPlacedSofaEl();
+    if (useSofa) {
+      const sx = parseFloat(useSofa.style.left) || 76;
+      const sy = Math.max(18, (parseFloat(useSofa.style.top) || 50) - 4);
+      return { x: sx, y: sy, kind: 'sofa', bubble: '소파에서 쿨쿨 zZ' };
+    }
+    // ② 소파가 없으면 러그 위(있으면) · 아니면 방 바닥
+    const rug = getPlacedRugEl();
+    if (rug) {
+      const rx = parseFloat(rug.style.left);
+      const ry = parseFloat(rug.style.top);
+      return { x: isFinite(rx) ? rx : 50, y: Math.max(58, Math.min(86, (isFinite(ry) ? ry : 72) + 2)), kind: 'rug', bubble: '러그 위에서 쿨쿨 zZ' };
+    }
+    return { x: 50, y: 76, kind: 'floor', bubble: '바닥에서 쿨쿨 zZ' };
+  }
   function walkPetToSofa(sofaEl, restMs) {
-    if (!sofaEl) return;
-    const sx = parseFloat(sofaEl.style.left) || 76;
-    const sy = Math.max(18, (parseFloat(sofaEl.style.top) || 50) - 4);
+    const spot = getHomeRestSpotPct(sofaEl);
+    const sx = spot.x, sy = spot.y;
     if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     homeEatRestUntil = 0;
     homeSofaRestUntil = Date.now() + restMs + 1000;
@@ -13574,7 +13745,7 @@ body {
     homeSofaTimer = setTimeout(() => {
       setHomePetPose('sit', sx, sy, '');
       homeSofaTimer = setTimeout(() => {
-        setHomePetPose('sleep', sx, sy, '소파에서 쿨쿨 zZ');
+        setHomePetPose('sleep', sx, sy, spot.bubble);
         homeSofaTimer = null;
       }, 1000);
     }, 950);
@@ -13721,6 +13892,18 @@ body {
         playTick(520, 0.06);
       });
     }
+    // v41: 러그를 톡 누르면 그 위에서 쿨쿨 — 소파가 없어도 바닥·러그에서 잠들 수 있어요!
+    ['decor-rug', 'decor-checkrug'].forEach(id => {
+      const rugEl = document.getElementById(id);
+      if (rugEl) {
+        rugEl.addEventListener('click', (e) => {
+          if (decorMode) return;
+          if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+          walkPetToSofa(null, 8000);
+          playTick(520, 0.06);
+        });
+      }
+    });
   }
 
   const BLINK_MAP = {
@@ -15093,7 +15276,7 @@ body {
     let acc = null;
     if (typeof it.accuracy === 'number' && isFinite(it.accuracy)) acc = Math.max(0, Math.min(100, Math.round(it.accuracy)));
     const fabricId = (typeof it.fabricId === 'string' && FABRICS.some(f => f.id === it.fabricId)) ? it.fabricId : '';
-    return {
+    const out = {
       patternId: pid,
       fabricId: fabricId,
       fabricColor: parkSafeHex(it.fabricColor),
@@ -15101,6 +15284,8 @@ body {
       threadColor: parkSafeHex(it.threadColor),
       accuracy: acc
     };
+    if (it.fabricPattern === 'plain') out.fabricPattern = 'plain';   // v41: 무지(무늬 없음) — 공원 친구들 눈에도 단색으로
+    return out;
   }
   function parkSafeBoutiqueEq(eq) {
     const src = (eq && typeof eq === 'object') ? eq : {};

@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v40';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v40: 회원 탈퇴(계정 삭제) · UGC 신고/차단(열린 공원 채팅·친구 집 방명록) · 개인정보처리방침 교체 // v39: 출시용 무료 모드 — 프리미엄(금보빈) 탭·금보빈 배지·충전 패키지(가격·결제 문구)·전용 상품 구매 UI·'출시 준비 중' 모달 숨김 (DEV_TEST_MODE=false · PREMIUM_SHOP_ENABLED=false)
+const CACHE_VERSION = 'v41';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v41: 핀+옷 엔젤링(sniff 오버레이 앵커) 수정 · 공원 아이템 획득 문구 4.2초 · 원단 무지(무늬 없음) 옵션 · 실 색 20종 · 소파 없으면 바닥/러그에서 자기 // v40: 회원 탈퇴(계정 삭제) · UGC 신고/차단(열린 공원 채팅·친구 집 방명록) · 개인정보처리방침 교체 // v39: 출시용 무료 모드 — 프리미엄(금보빈) 탭·금보빈 배지·충전 패키지(가격·결제 문구)·전용 상품 구매 UI·'출시 준비 중' 모달 숨김 (DEV_TEST_MODE=false · PREMIUM_SHOP_ENABLED=false)
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
