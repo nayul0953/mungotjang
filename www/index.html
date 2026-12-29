@@ -3255,6 +3255,143 @@ body {
   margin: 2px 2px 10px;
   text-align: center;
 }
+/* v36: ☰ → 🐞 버그 제보 모달 (Firestore bug_reports 저장 · 사용자 이메일 비공개) */
+.bug-report-card {
+  max-width: 344px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-color: #d8b796;
+  background: #fffaf2;
+  text-align: left;
+}
+.bug-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.bug-report-head .result-title { margin: 0; font-size: 20px; }
+.bug-report-label {
+  display: block;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  margin: 8px 2px 5px;
+}
+.bug-report-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bug-report-chip {
+  border: 2px solid #e3cfb4;
+  border-radius: 999px;
+  background: #fffdf9;
+  color: #7a6655;
+  font-family: 'Jua', sans-serif;
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.bug-report-chip.active {
+  border-color: #e59a7c;
+  background: #ffe3d3;
+  color: #8a3e1e;
+  box-shadow: 0 2px 0 #d5805c;
+}
+.bug-report-guide {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin: 0 2px 6px;
+  line-height: 1.4;
+}
+.bug-report-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 92px;
+  resize: vertical;
+  border: 2px solid #ecd9bd;
+  border-radius: 14px;
+  background: #fffdf9;
+  padding: 10px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.bug-report-textarea:focus { outline: none; border-color: #e0a52b; }
+.bug-report-count {
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin: 3px 2px 0;
+}
+.bug-report-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid #ecd9bd;
+  border-radius: 14px;
+  background: #fffdf9;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+.bug-report-input:focus { outline: none; border-color: #e0a52b; }
+.bug-report-note {
+  font-size: 11.5px;
+  color: #8a5a2b;
+  min-height: 15px;
+  margin: 6px 2px 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+.bug-report-note.error { color: #c2452d; }
+.bug-report-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+/* v36: ⚙️ 설정 패널 하단 '앱 정보' 크레딧 카드 (이메일 주소는 표기하지 않아요) */
+.settings-about {
+  border: 2px dashed #e3cfb4;
+  border-radius: 16px;
+  background: #fffdf9;
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+}
+.settings-about-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: #8a5a2b;
+  margin-bottom: 6px;
+}
+.settings-about-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+.settings-about-row strong {
+  font-family: 'Jua', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: right;
+}
+.settings-about-copy {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #f1e4d0;
+  text-align: center;
+  font-size: 11px;
+  color: #a58a70;
+  letter-spacing: 0.2px;
+}
 .friends-top-bar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
 .room-frame {
   position: absolute;
@@ -5068,6 +5205,10 @@ body {
     <span class="app-menu-ico">⚙️</span>
     <span class="app-menu-txt"><strong>⚙️ 설정</strong><small>🎵 배경음악 · 🔊 효과음 ON/OFF 와 음량</small></span>
   </button>
+  <button type="button" class="app-menu-item" id="btn-menu-bug-report" role="menuitem">
+    <span class="app-menu-ico">🐞</span>
+    <span class="app-menu-txt"><strong>🐞 버그 제보</strong><small>불편한 점 · 아이디어를 편하게 알려 주세요</small></span>
+  </button>
 </div>
 
 <!-- v34: ☰ → ⚙️ 설정 패널 — 🎵 배경음악 · 🔊 효과음 ON/OFF + 0~100% 음량 -->
@@ -5098,7 +5239,44 @@ body {
       </div>
     </div>
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
+    <!-- v36: 앱 정보 (제작자 크레딧) — 이메일 주소는 절대 표기하지 않아요! -->
+    <div class="settings-about" id="settings-about">
+      <div class="settings-about-title">앱 정보</div>
+      <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
+      <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v36</strong></div>
+      <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
+      <div class="settings-about-copy">© 2026 Nayul lee</div>
+    </div>
     <button type="button" class="mini-btn coral" id="btn-settings-done">완료</button>
+  </div>
+</div>
+
+<!-- v36: ☰ → 🐞 버그 제보 모달 — Firestore bug_reports 에만 접수 (사용자 이메일 등 개인정보는 싣지 않아요) -->
+<div class="result-overlay bug-report-overlay" id="bug-report-overlay" style="z-index:1290;" aria-hidden="true">
+  <div class="result-card bug-report-card" role="dialog" aria-modal="true" aria-labelledby="bug-report-title">
+    <div class="bug-report-head">
+      <h3 class="result-title" id="bug-report-title">🐞 버그 제보</h3>
+      <button type="button" class="back-btn" id="btn-bug-report-close" aria-label="버그 제보 닫기">×</button>
+    </div>
+    <span class="bug-report-label" id="bug-report-type-label">어떤 종류인가요?</span>
+    <div class="bug-report-chips" id="bug-report-chips" role="radiogroup" aria-labelledby="bug-report-type-label">
+      <button type="button" class="bug-report-chip active" data-category="bug" role="radio" aria-checked="true">오류/버그</button>
+      <button type="button" class="bug-report-chip" data-category="ui" role="radio" aria-checked="false">화면 깨짐</button>
+      <button type="button" class="bug-report-chip" data-category="idea" role="radio" aria-checked="false">아이디어 제안</button>
+      <button type="button" class="bug-report-chip" data-category="etc" role="radio" aria-checked="false">기타</button>
+    </div>
+    <label class="bug-report-label" for="bug-report-message">무슨 문제가 있었나요?</label>
+    <p class="bug-report-guide">어떤 화면에서 어떤 문제가 생겼는지 편하게 적어 주세요!</p>
+    <textarea class="bug-report-textarea" id="bug-report-message" maxlength="500" placeholder="예) 옷장에서 왕관 핀을 끼웠는데 화면이 겹쳐 보여요" aria-describedby="bug-report-count"></textarea>
+    <div class="bug-report-count" id="bug-report-count">0 / 500 · 5자 이상</div>
+    <label class="bug-report-label" for="bug-report-contact">답변받을 연락처 (선택)</label>
+    <input type="text" class="bug-report-input" id="bug-report-contact" maxlength="80" placeholder="이메일이나 닉네임 — 비워 둬도 괜찮아요" autocomplete="off"/>
+    <p class="bug-report-note" id="bug-report-note" role="status" aria-live="polite"></p>
+    <div class="bug-report-actions">
+      <button type="button" class="mini-btn" id="btn-bug-report-cancel">닫기</button>
+      <button type="button" class="mini-btn coral" id="btn-bug-report-submit">제보 보내기</button>
+    </div>
   </div>
 </div>
 
@@ -7464,6 +7642,7 @@ body {
     }
     const bgmSl = document.getElementById('bgm-volume-slider'); if (bgmSl) bgmSl.value = String(bv);
     const bgmPct = document.getElementById('bgm-volume-pct'); if (bgmPct) bgmPct.textContent = bv + '%';
+    const verEl = document.getElementById('settings-app-version'); if (verEl) verEl.textContent = APP_VERSION;   // v36: 앱 정보 버전 연동
     return { soundEnabled: se, soundVolume: sv, bgmEnabled: be, bgmVolume: bv };
   }
   function openSettingsPanel() {
@@ -7515,6 +7694,205 @@ body {
     } catch (e) {}
     updateSettingsUI();
     applyBgmVolume();
+  }
+
+  /* ===== v36: 🐞 버그 제보 — ☰ 메뉴에서 앱 안에서 바로 접수 (Firestore bug_reports) =====
+     - 앱은 제보를 쓰기만 하고 다시 읽지 않아요 (보안 규칙: create만 허용, read/update/delete false).
+     - 사용자 이메일·비밀번호·토큰은 절대 싣지 않아요! 연락처는 사용자가 직접 쓴 선택 입력만 담아요.
+     - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
+     - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
+  const BUG_REPORT_COLLECTION = 'bug_reports';
+  const APP_VERSION = 'v36';
+  const BUG_REPORT_CATEGORIES = [
+    { id: 'bug', label: '오류/버그' },
+    { id: 'ui', label: '화면 깨짐' },
+    { id: 'idea', label: '아이디어 제안' },
+    { id: 'etc', label: '기타' }
+  ];
+  const BUG_REPORT_DEFAULT_CATEGORY = 'bug';
+  const BUG_REPORT_MIN_LEN = 5;
+  const BUG_REPORT_MAX_LEN = 500;
+  const BUG_REPORT_CONTACT_MAX = 80;
+  const BUG_REPORT_COOLDOWN_MS = 10000;
+  const BUG_REPORT_UA_MAX = 160;
+  const BUG_REPORT_SUCCESS_MSG = '소중한 제보 감사해요! 꼼꼼히 확인하고 고칠게요 ♥';
+  const BUG_REPORT_FAIL_MSG = '잠시 후 다시 시도해 주세요';
+  let bugReportCategory = BUG_REPORT_DEFAULT_CATEGORY;
+  let bugReportSubmitting = false;
+  let bugReportLastSentAt = 0;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function bugReportCategoryLabel(id) {
+    const c = BUG_REPORT_CATEGORIES.find(x => x.id === id);
+    return c ? c.label : BUG_REPORT_CATEGORIES[0].label;
+  }
+  function setBugReportNote(text, isError) {
+    const note = document.getElementById('bug-report-note');
+    if (!note) return;
+    note.innerHTML = esc(text || '');   // v36: 출력 보호 — 들어오는 문자열은 전부 esc()
+    if (note.classList) note.classList.toggle('error', !!isError);
+  }
+  function setBugReportCategory(id) {
+    if (!BUG_REPORT_CATEGORIES.some(x => x.id === id)) id = BUG_REPORT_DEFAULT_CATEGORY;
+    bugReportCategory = id;
+    const box = document.getElementById('bug-report-chips');
+    if (box && box.children) {
+      for (let i = 0; i < box.children.length; i++) {
+        const chip = box.children[i];
+        const on = !!(chip.dataset && chip.dataset.category === id);
+        if (chip.classList) chip.classList.toggle('active', on);
+        chip.setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+    }
+    return bugReportCategory;
+  }
+  function updateBugReportCount() {
+    const ta = document.getElementById('bug-report-message');
+    const cnt = document.getElementById('bug-report-count');
+    if (ta && cnt) cnt.textContent = `${String(ta.value || '').length} / ${BUG_REPORT_MAX_LEN} · 5자 이상`;
+  }
+  function resetBugReportForm() {
+    const ta = document.getElementById('bug-report-message');
+    const ct = document.getElementById('bug-report-contact');
+    if (ta) ta.value = '';
+    if (ct) ct.value = '';
+    setBugReportCategory(BUG_REPORT_DEFAULT_CATEGORY);
+    updateBugReportCount();
+    setBugReportNote('', false);
+  }
+  function openBugReportModal() {
+    try { setMenuOpen(false); } catch (e) {}
+    resetBugReportForm();
+    const ov = document.getElementById('bug-report-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    try { playTick(620, 0.05); } catch (e) {}
+    return true;
+  }
+  function closeBugReportModal() {
+    const ov = document.getElementById('bug-report-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    return true;
+  }
+  function validateBugReport(message) {
+    const msg = String(message == null ? '' : message).replace(/\r\n/g, '\n').trim();
+    if (msg.length === 0) return { ok: false, reason: 'empty', message: '어떤 문제가 생겼는지 편하게 적어 주세요!' };
+    const clipped = msg.slice(0, BUG_REPORT_MAX_LEN);
+    if (clipped.length < BUG_REPORT_MIN_LEN) return { ok: false, reason: 'short', message: `내용을 ${BUG_REPORT_MIN_LEN}자 이상 조금만 더 자세히 적어 주세요!` };
+    return { ok: true, message: clipped };
+  }
+  function buildBugReportPayload(message, contact) {
+    // ⚠️ 사용자 이메일·비밀번호·토큰은 절대 넣지 않아요. 연락처(contact)는 사용자가 직접 적은 선택 입력만!
+    const msg = String(message == null ? '' : message).replace(/\r\n/g, '\n').trim().slice(0, BUG_REPORT_MAX_LEN);
+    const ct = String(contact == null ? '' : contact).trim().slice(0, BUG_REPORT_CONTACT_MAX);
+    let ua = '';
+    try { ua = String((typeof navigator !== 'undefined' && navigator.userAgent) || '').slice(0, BUG_REPORT_UA_MAX); } catch (e) { ua = ''; }
+    let w = 0, h = 0;
+    try { w = Number(window.innerWidth) || 0; h = Number(window.innerHeight) || 0; } catch (e) {}
+    let code = '';
+    try { code = getMyFriendCode(); } catch (e) { code = ''; }
+    let petName = '';
+    try { petName = getPet().name; } catch (e) { petName = ''; }
+    let ts;
+    try {
+      if (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue && firebase.firestore.FieldValue.serverTimestamp) ts = firebase.firestore.FieldValue.serverTimestamp();
+      else ts = Date.now();
+    } catch (e) { ts = Date.now(); }
+    return {
+      category: bugReportCategory,
+      categoryLabel: bugReportCategoryLabel(bugReportCategory),
+      message: msg,          // filterProfanity 미적용 — 버그 원문 그대로 보존
+      contact: ct,
+      appVersion: APP_VERSION,
+      houseCode: code,
+      petName: petName,
+      screenSize: `${w}x${h}`,
+      userAgent: ua,
+      currentTab: currentScreenName,
+      createdAt: ts
+    };
+  }
+  function showBugReportSuccessToast() {
+    alert_toast(BUG_REPORT_SUCCESS_MSG);
+    const t = document.getElementById('shop-float-toast');
+    if (t && t.style) { t.style.whiteSpace = 'normal'; t.style.textAlign = 'center'; t.style.lineHeight = '1.35'; t.style.borderRadius = '18px'; }
+  }
+  function submitBugReport() {
+    const ta = document.getElementById('bug-report-message');
+    const ct = document.getElementById('bug-report-contact');
+    const btn = document.getElementById('btn-bug-report-submit');
+    const v = validateBugReport(ta ? ta.value : '');
+    if (!v.ok) { setBugReportNote(v.message, true); try { playTick(320, 0.06); } catch (e) {} return Promise.resolve(false); }
+    if (bugReportSubmitting) return Promise.resolve(false);
+    const now = Date.now();
+    if (bugReportLastSentAt && (now - bugReportLastSentAt) < BUG_REPORT_COOLDOWN_MS) {
+      const wait = Math.ceil((BUG_REPORT_COOLDOWN_MS - (now - bugReportLastSentAt)) / 1000);
+      setBugReportNote(`방금 제보를 보냈어요! ${wait}초 뒤에 다시 보내 주세요.`, true);
+      return Promise.resolve(false);
+    }
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setBugReportNote(`오프라인 상태예요. 인터넷 연결을 확인하신 뒤 ${BUG_REPORT_FAIL_MSG}.`, true);
+      return Promise.resolve(false);
+    }
+    const payload = buildBugReportPayload(v.message, ct ? ct.value : '');
+    bugReportSubmitting = true;
+    if (btn) btn.disabled = true;
+    setBugReportNote('제보를 보내는 중...', false);
+    let p;
+    try {
+      p = fbDb.collection(BUG_REPORT_COLLECTION).add(payload);
+    } catch (e) {
+      bugReportSubmitting = false;
+      if (btn) btn.disabled = false;
+      let online = true;
+      try { online = navigator.onLine !== false; } catch (e2) {}
+      setBugReportNote(`${online ? '연결에 문제가 생겼어요.' : '오프라인 상태예요. 인터넷 연결을 확인하신 뒤'} ${BUG_REPORT_FAIL_MSG}.`, true);
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(p).then(() => {
+      bugReportSubmitting = false;
+      if (btn) btn.disabled = false;
+      bugReportLastSentAt = Date.now();
+      setBugReportNote('', false);
+      try { playTick(760, 0.07); } catch (e) {}
+      showBugReportSuccessToast();
+      closeBugReportModal();
+      return true;
+    }).catch(err => {
+      bugReportSubmitting = false;
+      if (btn) btn.disabled = false;
+      let online = true;
+      try { online = navigator.onLine !== false; } catch (e) {}
+      const netNote = online ? friendlyError(err) : '오프라인 상태예요. 인터넷 연결을 확인해 주세요.';
+      setBugReportNote(`${netNote} ${BUG_REPORT_FAIL_MSG}.`, true);
+      try { playTick(300, 0.06); } catch (e) {}
+      return false;
+    });
+  }
+  function initBugReportFeature() {
+    const chips = document.getElementById('bug-report-chips');
+    if (chips && chips.children) {
+      for (let i = 0; i < chips.children.length; i++) {
+        const chip = chips.children[i];
+        chip.addEventListener('click', () => { playTick(560, 0.05); setBugReportCategory(chip.dataset ? chip.dataset.category : ''); });
+      }
+    }
+    const ta = document.getElementById('bug-report-message');
+    if (ta) ta.addEventListener('input', () => { updateBugReportCount(); });
+    const ov = document.getElementById('bug-report-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeBugReportModal(); });
+    const closeBtn = document.getElementById('btn-bug-report-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(480, 0.05); closeBugReportModal(); });
+    const cancelBtn = document.getElementById('btn-bug-report-cancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => { playTick(480, 0.05); closeBugReportModal(); });
+    const submitBtn = document.getElementById('btn-bug-report-submit');
+    if (submitBtn) submitBtn.addEventListener('click', () => { submitBugReport(); });
+    setBugReportCategory(BUG_REPORT_DEFAULT_CATEGORY);
+    updateBugReportCount();
   }
 
   // Audio feedback (guarded for older WebViews)
@@ -13687,6 +14065,12 @@ body {
       playTick(560, 0.05);
       openSettingsPanel();
     });
+    // v36: ☰ → 🐞 버그 제보 모달
+    const bugBtn = document.getElementById('btn-menu-bug-report');
+    if (bugBtn) bugBtn.addEventListener('click', () => {
+      playTick(560, 0.05);
+      openBugReportModal();
+    });
     if (back) back.addEventListener('click', () => {
       playTick(480, 0.05);
       const go = (lastScreenBeforeFriends && lastScreenBeforeFriends !== 'friends') ? lastScreenBeforeFriends : 'home';
@@ -16018,6 +16402,7 @@ body {
       ['friend-visit-overlay', () => { try { closeFriendVisit(); } catch (e) { const o = document.getElementById('friend-visit-overlay'); if (o) o.classList.remove('show'); } }],
       ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
       ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
+      ['bug-report-overlay', () => { try { closeBugReportModal(); } catch (e) { const o = document.getElementById('bug-report-overlay'); if (o) o.classList.remove('show'); } }],
       ['settings-overlay', () => { try { closeSettingsPanel(); } catch (e) { const o = document.getElementById('settings-overlay'); if (o) o.classList.remove('show'); } }],
       ['premium-coming-overlay', () => { try { closePremiumComingModal(); } catch (e) { const o = document.getElementById('premium-coming-overlay'); if (o) o.classList.remove('show'); } }],
       ['treasure-overlay', () => { try { closeWalkTreasureBox(); } catch (e) { const o = document.getElementById('treasure-overlay'); if (o) o.classList.remove('show'); } }],
@@ -16113,6 +16498,7 @@ body {
   initFriendsFeature();
   initAppMenu();
   initSettingsFeature();
+  initBugReportFeature();
   initAccountCloudFeature();
   initOpenParkFeature();
   try { initAndroidBack(); } catch (e) {}

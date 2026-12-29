@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v35';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v35: 프리미엄 4종 진짜 도트 PNG(prem-royal-sofa · prem-chandelier · prem-gold-frame · prem-royal-cape) · 금보빈 실제 구매 + 방 배치/드래그/회전/친구 집 동기화 · 은보빈(silver-bobbin.png) 아이콘 + 전 재화 표기 통일 · 🧪 테스트용 보빈 +50(DEV_TEST_MODE) · 배지 아이콘+숫자 통일
+const CACHE_VERSION = 'v36';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v36: ☰ → 🐞 버그 제보 모달(유형 칩 4종 · 내용 5~500자 · 답변받을 연락처 선택 · Firestore bug_reports 저장 · 사용자 이메일 비공개) · 안드로이드 뒤로가기 닫기 · 10초 쿨다운/중복 전송 방지
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
