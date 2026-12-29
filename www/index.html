@@ -6069,6 +6069,8 @@ body {
       try {
         if (typeof Image === 'undefined') { resolve(null); return; }
         const img = new Image();
+        // v30: CDN 등 다른 출처(리다이렉트 포함)의 그림도 canvas 에서 안전히 읽도록 CORS 요청 — 실패하면 원본 도트로 안전 폴백
+        try { img.crossOrigin = 'anonymous'; } catch (e) {}
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
         img.src = src;
