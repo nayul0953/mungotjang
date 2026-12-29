@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v32';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v32: 가구 10종+장난감 7종 진짜 픽셀 도트 PNG(items/) · 홈 제목 정가운데 · 옷장 🔒 잠금 · 당근 브로치 가슴 위치 · 같은 부위 1개씩 · 두 손가락 핀치 줌 · 반짝이 얼굴 밖으로 · 등급 효과 설명 · 안드로이드 뒤로가기 · 냄새 맡기 전용 마스크 염색 · 스탠드 은은한 빛 · ☰/💾 36px
+const CACHE_VERSION = 'v33';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v33: 스탠드 조명(.room-lamp) ::after 충돌 수정 — 접지 그림자 규칙에서 .room-lamp 제외 · 전용 .lamp-shadow span · decor-lamp.png 선명 표시 (홈 꾸미기·일반 홈·방문 방)
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [

@@ -2419,8 +2419,9 @@ body {
 }
 .draggable-decor.is-dragging > * { pointer-events: none; }
 /* v30: 가구·소파가 마루 바닥에 묵직하게 착 붙어 보이도록 은은한 타원형 접지 그림자 (드래그 중엔 살짝 더 아래로 퍼짐) */
-.cozy-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after,
-.visit-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after {
+/* v33: 스탠드 조명은 PNG 렌더에 ::after 를 쓰므로 접지 그림자 규칙에서 제외 (바닥 그림자는 .lamp-shadow span 전용) */
+.cozy-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball):not(.room-lamp)::after,
+.visit-room .draggable-decor:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball):not(.room-lamp)::after {
   content: '';
   position: absolute;
   left: 8%;
@@ -2432,8 +2433,8 @@ body {
   pointer-events: none;
   z-index: -1;
 }
-.cozy-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after,
-.visit-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball)::after {
+.cozy-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball):not(.room-lamp)::after,
+.visit-room .draggable-decor.is-dragging:not(.room-frame):not(.room-rug-custom):not(.room-toy):not(.room-ball):not(.room-lamp)::after {
   left: 2%;
   right: 2%;
   bottom: -12%;
@@ -2539,6 +2540,18 @@ body {
   background: url('decor-lamp.png') center / contain no-repeat;
   image-rendering: pixelated;
   z-index: 1;
+}
+/* v33: 스탠드 받침 아래에만 은은한 타원형 접지 그림자 (조명 PNG·글로우와 분리된 전용 span) */
+.room-lamp .lamp-shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -4%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(68, 45, 28, 0.26) 0%, rgba(68, 45, 28, 0.12) 48%, rgba(68, 45, 28, 0) 74%);
+  pointer-events: none;
+  z-index: 0;
 }
 /* v22: 새 가구 10종 — 인라인 도트 SVG 로 그리는 방 가구 (드래그/회전/친구 집 동기화 공통) */
 .room-furni {
@@ -3953,7 +3966,7 @@ body {
         <div class="room-rug-custom draggable-decor" id="decor-rug" data-decor="rug" style="left:50%;top:72%;"></div>
         <div class="room-sofa-custom draggable-decor" id="decor-sofa" data-decor="sofa" style="left:76%;top:50%;"></div>
         <div class="room-frame draggable-decor" id="decor-frame" data-decor="frame" style="left:44%;top:22%;"></div>
-        <div class="room-lamp draggable-decor" id="decor-lamp" data-decor="lamp" style="left:86%;top:42%;"></div>
+        <div class="room-lamp draggable-decor" id="decor-lamp" data-decor="lamp" style="left:86%;top:42%;"><span class="lamp-shadow" aria-hidden="true"></span></div>
         <div class="room-plant draggable-decor" id="decor-plant" data-decor="plant" style="left:16%;top:62%;"></div>
         <div class="room-dish" id="room-dish"></div>
         <div class="room-ball toy-draggable" id="room-ball" data-decor="ball"></div>
@@ -4454,7 +4467,7 @@ body {
       <div class="room-rug-custom draggable-decor" id="visit-rug" style="left:50%;top:72%;"></div>
       <div class="room-sofa-custom draggable-decor" id="visit-sofa" style="left:76%;top:50%;"></div>
       <div class="room-frame draggable-decor" id="visit-frame" style="left:44%;top:22%;"></div>
-      <div class="room-lamp draggable-decor" id="visit-lamp" style="left:86%;top:42%;"></div>
+      <div class="room-lamp draggable-decor" id="visit-lamp" style="left:86%;top:42%;"><span class="lamp-shadow" aria-hidden="true"></span></div>
       <div class="room-plant draggable-decor" id="visit-plant" style="left:16%;top:62%;"></div>
       <div class="room-dish"></div>
       <div class="room-ball" id="visit-ball"></div>
