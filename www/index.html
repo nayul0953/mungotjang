@@ -2345,6 +2345,133 @@ body {
   0%, 100% { opacity: 0.72; }
   50% { opacity: 1; }
 }
+/* v37: 골드 액자 소품 — 내 집은 투명 창 뒤에 내 사진(나만 보기), 친구 집은 펫 명화 완성본 */
+.room-furni.prem-goldframe { overflow: visible; }
+.room-furni.prem-goldframe .gold-frame-photo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.room-furni.prem-goldframe .gold-frame-back {
+  position: absolute;
+  background: linear-gradient(160deg, #fff6e4, #f6e7c8);
+  box-shadow: inset 0 2px 5px rgba(120, 80, 30, 0.22);
+}
+.room-furni.prem-goldframe .gold-frame-photo {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  z-index: 1;
+  border-radius: 1px;
+}
+.room-furni.prem-goldframe .gold-frame-art {
+  position: relative;
+  z-index: 2;
+}
+/* v37: 골드 액자 사진 넣기 모달 (내 사진은 나만 보기 · users/{uid} 비공개 클라우드만) */
+.gold-frame-overlay {
+  z-index: 1310;
+  padding: 16px;
+}
+.gold-frame-card {
+  max-width: 340px;
+  border-color: #d9b47a;
+  background: #fffaf2;
+}
+.gold-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.gold-frame-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+  word-break: keep-all;
+}
+.gold-frame-preview {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 10px;
+}
+.gold-frame-preview-inner {
+  position: relative;
+  width: 206px;
+  max-width: 64vw;
+  aspect-ratio: 54 / 64;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #fff6e4, #f6e7c8);
+  box-shadow: 0 6px 16px rgba(80, 50, 20, 0.18), inset 0 0 0 2px rgba(190, 145, 70, 0.25);
+  cursor: pointer;
+}
+.gold-frame-preview-back {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fff6e4, #f6e7c8);
+  text-align: center;
+  padding: 4px;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.gold-frame-preview-hint {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #a47f4e;
+  word-break: keep-all;
+}
+.result-card .gold-frame-preview-photo {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  z-index: 2;
+  border-radius: 2px;
+}
+.result-card .gold-frame-preview-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  object-fit: contain;
+  margin: 0 !important;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 3;
+}
+.gold-frame-note {
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 4px 0 8px;
+}
+.gold-frame-note.err {
+  color: #c0563d;
+}
+.gold-frame-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.gold-frame-actions .mini-btn {
+  flex: 1 1 auto;
+  min-width: 84px;
+}
 .premium-banner {
   background: linear-gradient(135deg, #fff6dc, #ffe8ad);
   border: 2px solid #e6c267;
@@ -2926,6 +3053,10 @@ body {
 .room-furni svg { width: 100%; height: 100%; display: block; }
 /* v32: 가구 10종 — 진짜 픽셀 도트 PNG (items/furni-*.png) */
 .room-furni img { width: 100%; height: 100%; display: block; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+/* v37: 프리미엄 고해상도 도트 — 과도하게 뭉개지지 않게 pixelated 유지 (골드 액자 프레임 이미지도 포함) */
+.room-furni.prem-sofa img,
+.room-furni.prem-chandelier img,
+.room-furni.prem-goldframe .gold-frame-art { image-rendering: pixelated; }
 /* v22: 홈에서 갖고 노는 장난감 · 반응 모션 */
 .room-toy {
   position: absolute;
@@ -5244,7 +5375,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v36</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v37</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -5276,6 +5407,33 @@ body {
     <div class="bug-report-actions">
       <button type="button" class="mini-btn" id="btn-bug-report-cancel">닫기</button>
       <button type="button" class="mini-btn coral" id="btn-bug-report-submit">제보 보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v37: 골드 액자 사진 넣기 모달 — 내 사진은 나만 보기(localStorage · users/{uid} 비공개 클라우드), houses/{code} 에는 절대 안 넣어요 -->
+<div class="result-overlay gold-frame-overlay" id="gold-frame-overlay" style="z-index:1310;" aria-hidden="true">
+  <div class="result-card gold-frame-card" role="dialog" aria-modal="true" aria-labelledby="gold-frame-title">
+    <div class="gold-frame-head">
+      <h3 class="result-title" id="gold-frame-title">🖼️ 골드 액자</h3>
+      <button type="button" class="back-btn" id="btn-gold-frame-close-x" aria-label="골드 액자 닫기">×</button>
+    </div>
+    <p class="gold-frame-desc">사진은 나만 볼 수 있어요! 친구 집에 놀러 오면 예쁜 클래식 명화로 보여요 ♥</p>
+    <div class="gold-frame-preview">
+      <div class="gold-frame-preview-inner" id="gold-frame-preview-inner" role="button" tabindex="0" aria-label="사진 넣기">
+        <div class="gold-frame-preview-back" id="gold-frame-preview-back">
+          <span class="gold-frame-preview-hint" id="gold-frame-preview-hint">탭해서 사진 넣기</span>
+        </div>
+        <img class="gold-frame-preview-photo" id="gold-frame-preview-photo" alt="" aria-hidden="true" style="display:none;"/>
+        <img class="gold-frame-preview-frame" src="items/prem-gold-frame.png" alt="골드 액자" aria-hidden="true" draggable="false"/>
+      </div>
+    </div>
+    <input type="file" id="gold-frame-file-input" accept="image/*" style="display:none;" aria-hidden="true"/>
+    <p class="gold-frame-note" id="gold-frame-note" role="status" aria-live="polite"></p>
+    <div class="gold-frame-actions">
+      <button type="button" class="mini-btn" id="btn-gold-frame-close">닫기</button>
+      <button type="button" class="mini-btn" id="btn-gold-frame-clear">사진 지우기</button>
+      <button type="button" class="mini-btn coral" id="btn-gold-frame-pick">📷 내 사진 넣기</button>
     </div>
   </div>
 </div>
@@ -5617,6 +5775,8 @@ body {
     // v29: 꾸미기로 끌어다 둔 장난감 자리가 있으면 그 자리로
     const toyEl = document.getElementById('room-toy');
     if (toyEl && pos.toy && typeof pos.toy.x === 'number' && typeof pos.toy.y === 'number') applyPos(toyEl, 'toy');
+    // v37: 내 사진이 바뀌었으면 골드 액자 창에 바로 반영 (클라우드 복원 뒤에도 여기로)
+    try { applyGoldFramePhoto(); } catch (e) {}
   }
 
   // v22: 새 가구 DOM 은 FURNI_DEFS 에서 한 번에 만들어요 (홈 방 · 친구 집 방 둘 다)
@@ -5637,7 +5797,29 @@ body {
       el.style.height = Math.round(def.h * scale) + 'px';
       el.style.zIndex = String(def.z || 2);
     }
-    el.innerHTML = furniRoomHTML(key);
+    el.innerHTML = furniRoomHTML(key, isVisit);
+    // v37: 골드 액자 — 홈에서는 4px 미만 탭이면 사진 넣기 모달 · 꾸미기 모드에서는 선택/회전만
+    //      친구 집 방문 방(visit)은 펫 명화 완성본을 보여 주는 읽기 전용 인테리어(탭 동작 없음)
+    if (!isVisit && def && def.key === 'goldframe' && typeof el.addEventListener === 'function') {
+      let gfDownX = 0, gfDownY = 0, gfHasDown = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (decorMode) { gfHasDown = false; return; }
+        gfDownX = (e && typeof e.clientX === 'number') ? e.clientX : 0;
+        gfDownY = (e && typeof e.clientY === 'number') ? e.clientY : 0;
+        gfHasDown = true;
+      });
+      el.addEventListener('click', (e) => {
+        if (decorMode) return;
+        const cx = (e && typeof e.clientX === 'number') ? e.clientX : gfDownX;
+        const cy = (e && typeof e.clientY === 'number') ? e.clientY : gfDownY;
+        const moved = gfHasDown ? Math.hypot(cx - gfDownX, cy - gfDownY) : 0;
+        gfHasDown = false;
+        if (moved >= DECOR_DRAG_THRESHOLD) return;   // 4px 이상 움직였으면 탭이 아님
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        playTick(640, 0.05);
+        openGoldFrameModal();
+      });
+    }
     // v35: 로열 골드 소파 — 일반 소파(decor-sofa)처럼 탭하면 펫이 걸어가 앉아서 잠들어요 (꾸미기 중엔 선택/회전)
     if (!isVisit && def && def.sleep && typeof el.addEventListener === 'function') {
       el.addEventListener('click', (e) => {
@@ -7703,7 +7885,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v36';
+  const APP_VERSION = 'v37';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -8995,8 +9177,209 @@ body {
     return 'items/furni-' + key + '.png';
   }
   function toyImgSrc(key) { return 'items/toy-' + key + '.png'; }
-  function furniRoomHTML(key) {
+  /* ===== v37: 골드 액자 소품 — 내 사진(나만 보기 · 100% 비공개) / 친구 집은 펫 명화 =====
+     prem-gold-frame.png: 승인된 펫 명화 프레임과 같은 모양, 안쪽 창만 완전 투명(alpha=0) → 내 사진이 뒤에서 비쳐요.
+     prem-gold-frame-public.png: 같은 금 프레임 안에 승인된 펫 명화가 가득 찬 완성본 → 친구 집 방문 방 전용(읽기 전용 인테리어).
+     내 사진은 localStorage(mungotjang_gold_frame_photo) + users/{uid} 비공개 클라우드에만 저장 · houses/{code} 공개 문서에는 절대 넣지 않아요. */
+  const GOLD_FRAME_PHOTO_KEY = 'mungotjang_gold_frame_photo';
+  const GOLD_FRAME_PHOTO_W = 240;
+  const GOLD_FRAME_PHOTO_H = 296;
+  const GOLD_FRAME_PHOTO_QUALITY = 0.72;
+  const GOLD_FRAME_PHOTO_MAX_BYTES = 60 * 1024;
+  const GOLD_FRAME_PUBLIC_IMG = 'items/prem-gold-frame-public.png';
+  // prem-gold-frame.png(162×192) 안쪽 투명 창 좌표 (%) — tools/make_v37_premium_hd.py 측정값
+  const GOLD_FRAME_WINDOW_PCT = { left: 19.75, top: 19.79, width: 59.26, height: 63.54 };
+  let goldFramePhotoLoading = false;
+
+  function goldFrameWindowStyle() {
+    const w = GOLD_FRAME_WINDOW_PCT;
+    return 'left:' + w.left + '%;top:' + w.top + '%;width:' + w.width + '%;height:' + w.height + '%;';
+  }
+  function isValidGoldFramePhoto(v) {
+    // Canvas JPEG DataURL(240×296 · ≤ 60KB)만 허용 — SVG·비이미지·빈 값은 거부
+    return typeof v === 'string' && v.indexOf('data:image/jpeg;base64,') === 0 && v.length > 100 && v.length <= GOLD_FRAME_PHOTO_MAX_BYTES;
+  }
+  function getGoldFramePhoto() {
+    try {
+      const v = localStorage.getItem(GOLD_FRAME_PHOTO_KEY) || '';
+      return isValidGoldFramePhoto(v) ? v : '';
+    } catch (e) { return ''; }
+  }
+  function goldFrameCoverCrop(sw, sh, dw, dh) {
+    // 중앙 cover 크롭: 목표 비율(dw/dh)에 맞춰 원본에서 가능한 가장 큰 중앙 영역을 꺼내요
+    if (!(sw > 0) || !(sh > 0) || !(dw > 0) || !(dh > 0)) return { sx: 0, sy: 0, sw: 0, sh: 0 };
+    const target = dw / dh;
+    const src = sw / sh;
+    let cw, ch;
+    if (src > target) { ch = sh; cw = sh * target; }
+    else { cw = sw; ch = sw / target; }
+    return { sx: Math.round((sw - cw) / 2), sy: Math.round((sh - ch) / 2), sw: Math.round(cw), sh: Math.round(ch) };
+  }
+  function isAllowedGoldFrameFile(file) {
+    // SVG(스크립트 포함 가능) · 비이미지 파일은 받지 않아요
+    if (!file) return false;
+    const type = String(file.type || '').toLowerCase();
+    if (type === 'image/svg+xml' || type.indexOf('image/') !== 0) return false;
+    return true;
+  }
+  function processGoldFramePhotoFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!isAllowedGoldFrameFile(file)) { reject(new Error('이미지 파일만 넣을 수 있어요.')); return; }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('사진을 읽지 못했어요.'));
+      reader.onload = () => {
+        const src = String(reader.result || '');
+        if (src.indexOf('data:image/') !== 0 || src.indexOf('data:image/svg') === 0) { reject(new Error('이미지 파일만 넣을 수 있어요.')); return; }
+        const img = new Image();
+        img.onerror = () => reject(new Error('사진을 열지 못했어요. 다른 사진으로 시도해 주세요.'));
+        img.onload = () => {
+          try {
+            const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+            if (!(sw > 0) || !(sh > 0)) { reject(new Error('사진을 열지 못했어요.')); return; }
+            const c = document.createElement('canvas');
+            c.width = GOLD_FRAME_PHOTO_W; c.height = GOLD_FRAME_PHOTO_H;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#fdf3df'; ctx.fillRect(0, 0, c.width, c.height);
+            const crop = goldFrameCoverCrop(sw, sh, GOLD_FRAME_PHOTO_W, GOLD_FRAME_PHOTO_H);
+            ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, GOLD_FRAME_PHOTO_W, GOLD_FRAME_PHOTO_H);
+            let q = GOLD_FRAME_PHOTO_QUALITY;
+            let out = c.toDataURL('image/jpeg', q);
+            while (out.length > GOLD_FRAME_PHOTO_MAX_BYTES && q > 0.35) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+            if (!isValidGoldFramePhoto(out)) { reject(new Error('사진이 너무 커요. 다른 사진으로 시도해 주세요.')); return; }
+            resolve(out);
+          } catch (err) { reject(new Error('사진을 넣지 못했어요. 다시 시도해 주세요.')); }
+        };
+        img.src = src;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function goldFramePhotoLayerHTML(photo) {
+    // 홈(내 집) 전용 사진 레이어 — 투명 창 좌표에 맞춰 뒤에 깔리고, 금 프레임 이미지가 위에 덮어요
+    const style = goldFrameWindowStyle();
+    return '<div class="gold-frame-photo-wrap" aria-hidden="true">' +
+      '<div class="gold-frame-back" style="' + style + '"></div>' +
+      '<img class="gold-frame-photo" alt="" aria-hidden="true" draggable="false" style="' + style + (photo ? 'display:block;' : 'display:none;') + '"' + (photo ? ' src="' + photo + '"' : '') + '/>' +
+      '</div>';
+  }
+  function applyGoldFramePhoto() {
+    const photo = getGoldFramePhoto();
+    const el = document.getElementById('decor-goldframe');
+    if (el) el.innerHTML = furniRoomHTML('goldframe', false);
+    updateGoldFramePreview(photo);
+  }
+  function updateGoldFramePreview(photo) {
+    const p = (photo === undefined) ? getGoldFramePhoto() : photo;
+    const img = document.getElementById('gold-frame-preview-photo');
+    const hint = document.getElementById('gold-frame-preview-hint');
+    const inner = document.getElementById('gold-frame-preview-inner');
+    if (img) {
+      if (p) { img.setAttribute('src', p); img.style.display = 'block'; }
+      else { if (typeof img.removeAttribute === 'function') img.removeAttribute('src'); img.style.display = 'none'; }
+    }
+    if (hint) hint.style.display = p ? 'none' : '';
+    if (inner && inner.classList) inner.classList.toggle('has-photo', !!p);
+    const clearBtn = document.getElementById('btn-gold-frame-clear');
+    if (clearBtn) clearBtn.disabled = !p;
+  }
+  function applyGoldFramePreviewLayout() {
+    const w = GOLD_FRAME_WINDOW_PCT;
+    ['gold-frame-preview-back', 'gold-frame-preview-photo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || !el.style) return;
+      el.style.left = w.left + '%';
+      el.style.top = w.top + '%';
+      el.style.width = w.width + '%';
+      el.style.height = w.height + '%';
+    });
+  }
+  function setGoldFrameNote(text, isErr) {
+    const el = document.getElementById('gold-frame-note');
+    if (el) {
+      el.textContent = text || '';
+      if (el.classList) el.classList.toggle('err', !!isErr);
+    }
+  }
+  function openGoldFrameModal() {
+    applyGoldFramePreviewLayout();
+    updateGoldFramePreview();
+    setGoldFrameNote('');
+    const ov = document.getElementById('gold-frame-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    return true;
+  }
+  function closeGoldFrameModal() {
+    const ov = document.getElementById('gold-frame-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    return true;
+  }
+  function triggerGoldFrameFilePicker() {
+    const input = document.getElementById('gold-frame-file-input');
+    if (input && typeof input.click === 'function') input.click();
+  }
+  function setGoldFramePhoto(dataUrl) {
+    if (!isValidGoldFramePhoto(dataUrl)) return false;
+    const ok = setLS(GOLD_FRAME_PHOTO_KEY, dataUrl);   // users/{uid} 비공개 클라우드 자동 저장 · houses/{code} 미포함
+    applyGoldFramePhoto();
+    return ok;
+  }
+  function clearGoldFramePhoto() {
+    removeLS(GOLD_FRAME_PHOTO_KEY);
+    applyGoldFramePhoto();
+    return !getGoldFramePhoto();
+  }
+  function handleGoldFrameFileSelected(file) {
+    if (goldFramePhotoLoading) return Promise.resolve(false);
+    goldFramePhotoLoading = true;
+    setGoldFrameNote('사진을 준비하는 중...');
+    return processGoldFramePhotoFile(file).then(dataUrl => {
+      goldFramePhotoLoading = false;
+      const ok = setGoldFramePhoto(dataUrl);
+      if (!ok) { setGoldFrameNote('사진을 저장하지 못했어요. 저장 공간을 확인해 주세요.', true); return false; }
+      setGoldFrameNote('사진을 넣었어요! 이 사진은 나만 볼 수 있어요.', false);
+      return true;
+    }).catch(err => {
+      goldFramePhotoLoading = false;
+      setGoldFrameNote((err && err.message) ? err.message : '사진을 넣지 못했어요.', true);
+      return false;
+    });
+  }
+  function initGoldFrameFeature() {
+    const pickBtn = document.getElementById('btn-gold-frame-pick');
+    if (pickBtn) pickBtn.addEventListener('click', () => { playTick(640, 0.05); triggerGoldFrameFilePicker(); });
+    const previewInner = document.getElementById('gold-frame-preview-inner');
+    if (previewInner) previewInner.addEventListener('click', () => { if (!goldFramePhotoLoading) triggerGoldFrameFilePicker(); });
+    const input = document.getElementById('gold-frame-file-input');
+    if (input) input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      handleGoldFrameFileSelected(file);
+    });
+    const clearBtn = document.getElementById('btn-gold-frame-clear');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      clearGoldFramePhoto();
+      setGoldFrameNote('사진을 지웠어요.');
+      playTick(520, 0.05);
+    });
+    const closeBtn = document.getElementById('btn-gold-frame-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(480, 0.05); closeGoldFrameModal(); });
+    const closeX = document.getElementById('btn-gold-frame-close-x');
+    if (closeX) closeX.addEventListener('click', () => { playTick(480, 0.05); closeGoldFrameModal(); });
+    const ov = document.getElementById('gold-frame-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e && e.target === ov) closeGoldFrameModal(); });
+    applyGoldFramePreviewLayout();
+    updateGoldFramePreview();
+  }
+  function furniRoomHTML(key, isVisit) {
     const def = (typeof FURNI_BY_KEY !== 'undefined') ? FURNI_BY_KEY[key] : null;
+    // v37: 골드 액자 — 홈은 투명 창 + 내 사진 레이어(위에 프레임), 친구 집은 펫 명화 완성본(읽기 전용)
+    if (def && def.key === 'goldframe') {
+      if (isVisit) {
+        return `<img class="gold-frame-art" src="${GOLD_FRAME_PUBLIC_IMG}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
+      }
+      return goldFramePhotoLayerHTML(getGoldFramePhoto()) + `<img class="gold-frame-art" src="${furniImgSrc(key)}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
+    }
     // v35: 별빛 샹들리에 — img 위에 은은한 방사형 불빛 글로우 span (::after 접지 그림자와 충돌 없음)
     const glow = (def && def.glow) ? '<span class="chandelier-glow" aria-hidden="true"></span>' : '';
     return `${glow}<img src="${furniImgSrc(key)}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
@@ -15877,6 +16260,9 @@ body {
           if (!Array.isArray(parr)) parr = [];
           parr = parr.filter((id, i, a) => typeof id === 'string' && PREMIUM_SHOP_ITEMS.some(it => it.id === id) && a.indexOf(id) === i);
           v = JSON.stringify(parr);
+        } else if (k === 'mungotjang_gold_frame_photo') {
+          // v37: 내 사진은 나만 보기 — 빈 값·SVG·비이미지·60KB 초과 값은 무시해 기존 사진을 지우지 않아요
+          if (!isValidGoldFramePhoto(v)) return;
         }
         try { localStorage.setItem(k, v); count++; } catch (e) {}
       });
@@ -16377,10 +16763,13 @@ body {
      ⑤ 홈 + 열린 창 없음 → 첫 뒤로가기 '한 번 더 누르면 종료돼요' 토스트, 2초 안 두 번째 → 실제 종료 허용
      무한 루프 방지: popstate 처리 뒤에만 sentinel 을 다시 push · 종료 직전엔 backExitAllowed 가드 */
   const BACK_EXIT_WINDOW_MS = 2000;
+  const BACK_NATIVE_DEDUPE_MS = 250;   // v37: Capacitor backButton 과 popstate 가 같은 뒤로가기에 중복 발화하지 않게 하는 가드 창
   let backExitArmedAt = 0;
   let backExitAllowed = false;
   let backStudioArmedAt = 0;
   let backSentinelPushed = false;
+  let lastNativeBackAt = 0;
+  let capBackBound = false;
 
   function pushBackSentinel() {
     try {
@@ -16404,6 +16793,7 @@ body {
       ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
       ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
       ['bug-report-overlay', () => { try { closeBugReportModal(); } catch (e) { const o = document.getElementById('bug-report-overlay'); if (o) o.classList.remove('show'); } }],
+      ['gold-frame-overlay', () => { try { closeGoldFrameModal(); } catch (e) { const o = document.getElementById('gold-frame-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
       ['settings-overlay', () => { try { closeSettingsPanel(); } catch (e) { const o = document.getElementById('settings-overlay'); if (o) o.classList.remove('show'); } }],
       ['premium-coming-overlay', () => { try { closePremiumComingModal(); } catch (e) { const o = document.getElementById('premium-coming-overlay'); if (o) o.classList.remove('show'); } }],
       ['treasure-overlay', () => { try { closeWalkTreasureBox(); } catch (e) { const o = document.getElementById('treasure-overlay'); if (o) o.classList.remove('show'); } }],
@@ -16472,9 +16862,36 @@ body {
   }
   function onAndroidPopState() {
     if (backExitAllowed) { backExitAllowed = false; return; }   // 무한 루프 방지: 종료용 history.back() 은 다시 처리하지 않음
+    if (lastNativeBackAt && (Date.now() - lastNativeBackAt) <= BACK_NATIVE_DEDUPE_MS) { pushBackSentinel(); return; }   // v37: 네이티브 backButton 이 방금 처리한 같은 뒤로가기 — 중복 popstate 무시(소비된 sentinel 은 복구)
     let res = null;
     try { res = handleAndroidBack(); } catch (e) {}
     if (!res || res.action !== 'exit') pushBackSentinel();     // 종료가 아니면 다음 뒤로가기를 받을 sentinel 유지
+  }
+  /* v37: Capacitor Android 네이티브 뒤로가기(@capacitor/app backButton)
+     — APK 에서 하드웨어/제스처 뒤로가기는 WebView popstate 를 타지 않고 activity 가 바로 종료됐어요.
+     window.Capacitor.Plugins.App 은 Capacitor 네이티브 브리지가 주입하는 플러그인 객체(웹/PWA 에는 없음).
+     backButton 이벤트를 주 경로로 쓰고, popstate 는 웹/PWA 용으로 그대로 유지해요.
+     handleAndroidBack() 이 'exit' 를 돌려준 경우에만 exitApp() 호출 — 모달 닫기·탭 이동·안내 토스트 등 그 외 모든 경우에는 절대 앱을 종료하지 않아요. */
+  function initCapacitorBackButton() {
+    try {
+      if (capBackBound) return true;
+      if (typeof window === 'undefined' || !window) return false;
+      const cap = window.Capacitor;
+      const capApp = cap && cap.Plugins && cap.Plugins.App;
+      if (!capApp || typeof capApp.addListener !== 'function') return false;
+      capBackBound = true;   // 중복 등록 방지
+      try {
+        capApp.addListener('backButton', function () {
+          lastNativeBackAt = Date.now();
+          let res = null;
+          try { res = handleAndroidBack(); } catch (e) {}
+          if (res && res.action === 'exit') {
+            try { if (typeof capApp.exitApp === 'function') capApp.exitApp(); } catch (e) {}
+          }
+        });
+      } catch (e) { capBackBound = false; return false; }
+      return true;
+    } catch (e) { return false; }
   }
   function initAndroidBack() {
     try {
@@ -16483,6 +16900,10 @@ body {
       if (typeof history !== 'undefined' && history && typeof history.pushState === 'function') {
         if (!backSentinelPushed) pushBackSentinel();   // 초기 진입 sentinel 1개 (Capacitor WebView popstate 대응)
       }
+      // v37: 네이티브 Capacitor 뒤로가기 — 브리지 주입 타이밍에 안전하도록 즉시 + DOMContentLoaded + deviceready 에서 시도
+      initCapacitorBackButton();
+      try { window.addEventListener('DOMContentLoaded', initCapacitorBackButton); } catch (e) {}
+      try { document.addEventListener('deviceready', initCapacitorBackButton, false); } catch (e) {}
       return true;
     } catch (e) { return false; }
   }
@@ -16500,6 +16921,7 @@ body {
   initAppMenu();
   initSettingsFeature();
   initBugReportFeature();
+  initGoldFrameFeature();
   initAccountCloudFeature();
   initOpenParkFeature();
   try { initAndroidBack(); } catch (e) {}

@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v36';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v36: ☰ → 🐞 버그 제보 모달(유형 칩 4종 · 내용 5~500자 · 답변받을 연락처 선택 · Firestore bug_reports 저장 · 사용자 이메일 비공개) · 안드로이드 뒤로가기 닫기 · 10초 쿨다운/중복 전송 방지
+const CACHE_VERSION = 'v37';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v37: 안드로이드 APK 네이티브 뒤로가기(@capacitor/app backButton) — 모달·탭·홈 2회 종료 동작을 네이티브 backButton 경로에서도 동일하게 · 'exit' 일 때만 exitApp() · popstate 중복 발화 가드
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
@@ -130,6 +130,7 @@ const PRECACHE_URLS = [
   './items/prem-royal-sofa.png',
   './items/prem-chandelier.png',
   './items/prem-gold-frame.png',
+  './items/prem-gold-frame-public.png',
   './items/prem-royal-cape.png',
   './audio/bgm-cozy.mp3',
 ];
