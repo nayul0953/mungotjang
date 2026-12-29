@@ -4961,7 +4961,7 @@ body {
         <div class="shop-currency-pill silver" id="shop-coin-pill"><img src="items/silver-bobbin.png" alt="" aria-hidden="true"/><strong id="shop-coin-count">0</strong></div>
         <div class="shop-currency-pill bobbin" id="shop-bobbin-pill"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/><strong id="shop-bobbin-count">0</strong></div>
       </div>
-      <p class="subtitle" id="shop-balance">보유 은보빈: 0개 · 금보빈 0개 · 간식 0개</p>
+      <p class="subtitle" id="shop-balance">보유 은보빈: 0개 · 간식 0개</p>
       <div class="shop-cat-tabs" id="shop-cat-tabs">
         <button type="button" class="shop-cat-btn active" data-cat="all">전체</button>
         <button type="button" class="shop-cat-btn" data-cat="pattern">도안</button>
@@ -4980,7 +4980,7 @@ body {
         <div class="shop-grid" id="shop-boutique"></div>
       </div>
       <div class="shop-section" id="shop-sec-fabric">
-        <div class="shop-section-title">프리미엄 원단 (사면 바로 본뜨기 가능!)</div>
+        <div class="shop-section-title" id="shop-fabric-title">프리미엄 원단 (사면 바로 본뜨기 가능!)</div>
         <div class="shop-grid" id="shop-fabrics"></div>
       </div>
       <div class="shop-section" id="shop-sec-decor">
@@ -5422,7 +5422,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v38</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v39</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -5507,9 +5507,13 @@ body {
 
 <script>
 (function() {
-  /* v35: 출시 전 테스트 모드 플래그 — 구글 플레이 출시 전 false 한 줄로 완전 비활성화!
-     true 일 때만 상점 프리미엄 탭 상단에 '🧪 테스트용 보빈 +50 (출시 전 삭제)' 버튼이 보여요. */
-  const DEV_TEST_MODE = true;
+  /* v39: 출시용 무료 모드 플래그 — Google Play 에 완전 무료로 출시할 때는 두 플래그 모두 false!
+     · DEV_TEST_MODE: true 일 때만 상점 프리미엄 탭 상단에 '🧪 테스트용 보빈 +50 (출시 전 삭제)' 버튼이 보여요.
+     · PREMIUM_SHOP_ENABLED: false 이면 프리미엄(금보빈) 탭 · 금보빈 배지 · 충전 패키지(가격·결제 문구) ·
+       금보빈 전용 상품 구매 UI · '정식 출시 준비 중' 모달을 화면에서 전부 숨겨요. (이미 보유·배치한 프리미엄 가구는 그대로)
+       나중에 실제 결제를 붙일 때 true 한 줄로 되돌리면 그대로 복구돼요. */
+  const DEV_TEST_MODE = false;
+  const PREMIUM_SHOP_ENABLED = false;
   const PATTERNS = [
     { id: 'scarf', name: '목도리', diff: '쉬움', cls: 'diff-easy', curve: 18, bg: '#f8e3df', defaultFabric: 'pink_stripe', desc: '직선 박기', sewGuide: 'straight' },
     { id: 'bandana', name: '손수건', diff: '쉬움', cls: 'diff-easy', curve: 26, bg: '#f5e7d5', defaultFabric: 'ivory_sherpa', desc: '테두리 박기', sewGuide: 'arch' },
@@ -5655,7 +5659,8 @@ body {
     const src = kind === 'gold' ? 'items/gold-bobbin.png' : 'items/silver-bobbin.png';
     return `<img src="${src}" alt="" aria-hidden="true" class="bobbin-ico" draggable="false" style="width:${px}px;height:${px}px"/>`;
   }
-  /* v35: 재화 배지 갱신 — 홈 방 은보빈 배지(#room-coin-count) + 상점 헤더 은보빈·금보빈 배지 */
+  /* v35: 재화 배지 갱신 — 홈 방 은보빈 배지(#room-coin-count) + 상점 헤더 은보빈·금보빈 배지
+     v39: PREMIUM_SHOP_ENABLED === false 이면 금보빈 배지는 표시하지 않아요 */
   function updateCurrencyBadges() {
     const roomCoins = document.getElementById('room-coins');
     const roomCoinCount = document.getElementById('room-coin-count');
@@ -5663,7 +5668,7 @@ body {
     const coinEl = document.getElementById('shop-coin-count');
     if (coinEl) coinEl.textContent = String(getCoins());
     const bobbinEl = document.getElementById('shop-bobbin-count');
-    if (bobbinEl) bobbinEl.textContent = String(getBobbins());
+    if (bobbinEl && PREMIUM_SHOP_ENABLED) bobbinEl.textContent = String(getBobbins());
     return { coins: getCoins(), bobbins: getBobbins() };
   }
   function getSnacks() {
@@ -7994,7 +7999,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v38';
+  const APP_VERSION = 'v39';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -9654,6 +9659,7 @@ body {
      · 가구(furniKey)는 구매 즉시 decorState.furni[key]=true 로 홈 방에 배치(saveDecorState → applyRoomDecor + 집 동기화)
      · 반환: { ok, reason, item, spent, bobbins, placed } (reason: 'ok' | 'unknown' | 'owned' | 'bobbins') */
   function buyPremiumItem(id) {
+    if (!PREMIUM_SHOP_ENABLED) return { ok: false, reason: 'disabled', item: null, spent: 0, bobbins: getBobbins(), placed: false };   // v39: 출시 무료 모드에서는 신규 구매 불가
     const it = PREMIUM_SHOP_ITEMS.find(x => x && x.id === id) || null;
     if (!it) return { ok: false, reason: 'unknown', item: null, spent: 0, bobbins: getBobbins(), placed: false };
     if (isPremiumOwned(it.id)) return { ok: false, reason: 'owned', item: it, spent: 0, bobbins: getBobbins(), placed: false };
@@ -9680,6 +9686,7 @@ body {
   }
   /* v35: 이미 보유한 상품 버튼 클릭 — 가구: 방 배치 ↔ 치우기 토글 / 코디: '곧 추가 예정' 안내 모달 */
   function usePremiumItem(id) {
+    if (!PREMIUM_SHOP_ENABLED) return false;   // v39: 출시 무료 모드에서는 프리미엄 상품 UI 없음
     const it = PREMIUM_SHOP_ITEMS.find(x => x && x.id === id) || null;
     if (!it) return false;
     if (it.furniKey) {
@@ -9698,12 +9705,14 @@ body {
   }
   /* v35: 프리미엄 상품 카드 클릭 — 미보유면 구매(buyPremiumItem), 보유 중이면 usePremiumItem */
   function handlePremiumItemClick(id) {
+    if (!PREMIUM_SHOP_ENABLED) return false;   // v39: 출시 무료 모드에서는 프리미엄 상품 클릭 경로 없음
     if (isPremiumOwned(id)) return usePremiumItem(id);
     const res = buyPremiumItem(id);
     return !!res.ok;
   }
 
   function showPremiumComingModal(opts) {
+    if (!PREMIUM_SHOP_ENABLED) return false;   // v39: 출시 무료 모드에서는 '출시 준비 중' 모달을 열지 않음
     const o = opts || {};
     const ov = document.getElementById('premium-coming-overlay');
     const titleEl = document.getElementById('premium-coming-title');
@@ -9720,6 +9729,7 @@ body {
   /* v34: 충전 패키지 구매 스텁 — 지금은 실제 결제·보빈 지급 없이 안내 모달만 표시!
          나중에 Google Play Billing(purchase) 연결 시 이 함수 안에서 영수증 검증 후 addBobbins(pack.bobbins) 호출 */
   function buyBobbinPack(packId) {
+    if (!PREMIUM_SHOP_ENABLED) return false;   // v39: 출시 무료 모드에서는 충전 패키지 구매 스텁 자체를 막음
     const pack = BOBBIN_PACKS.find(p => p && p.id === packId);
     if (!pack) return false;
     showPremiumComingModal({ title: `금보빈 ${pack.bobbins}개 충전`, body: PREMIUM_COMING_MSG, packId: pack.id });
@@ -9727,7 +9737,31 @@ body {
     return false;   // 실제 결제·지급 없음 (미리보기 UI)
   }
 
+  /* v39: 출시용 무료 모드 — PREMIUM_SHOP_ENABLED === false 이면 프리미엄(금보빈) 관련 UI 를 화면에서 완전히 내려요.
+     · 상점 카테고리 탭 '✨ 프리미엄' 버튼 · 상점 상단 금보빈 배지 · 프리미엄 섹션(충전 패키지 4종 · 전용 상품 4종 · 🧪 테스트 버튼)
+     · '정식 출시 준비 중' 모달 · 상점 잔액 문구의 '금보빈 N개' · '프리미엄 원단' 섹션 제목 → '원단 상점'
+     이미 보유·배치한 프리미엄 가구(로열 골드 소파·별빛 샹들리에·골드 액자)는 지우지 않아요. */
+  function applyPremiumShopFlag() {
+    if (PREMIUM_SHOP_ENABLED) return false;
+    const kill = (el) => {
+      if (!el) return;
+      if (el.parentNode && typeof el.parentNode.removeChild === 'function') el.parentNode.removeChild(el);
+      else if (typeof el.remove === 'function') el.remove();
+    };
+    kill(document.getElementById('shop-bobbin-pill'));
+    const catTabs = document.getElementById('shop-cat-tabs');
+    if (catTabs && typeof catTabs.querySelector === 'function') kill(catTabs.querySelector('.shop-cat-btn[data-cat="premium"]'));
+    kill(document.getElementById('shop-sec-premium'));
+    kill(document.getElementById('premium-coming-overlay'));
+    const fabTitle = document.getElementById('shop-fabric-title');
+    if (fabTitle) fabTitle.textContent = '원단 상점 (사면 바로 본뜨기 가능!)';
+    const bal = document.getElementById('shop-balance');
+    if (bal) bal.textContent = shopBalanceText();
+    return true;
+  }
+
   function renderPremiumShop() {
+    if (!PREMIUM_SHOP_ENABLED) return { packs: 0, items: 0, enabled: false };   // v39: 출시 무료 모드
     const packsBox = document.getElementById('shop-premium-packs');
     if (packsBox) {
       packsBox.innerHTML = '';
@@ -9808,7 +9842,8 @@ body {
   })();
 
   function shopBalanceText() {
-    return `보유 은보빈: ${getCoins()}개 · 금보빈 ${getBobbins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
+    const bobbinPart = PREMIUM_SHOP_ENABLED ? ` · 금보빈 ${getBobbins()}개` : '';   // v39: 출시 무료 모드에서는 금보빈 표시 없음
+    return `보유 은보빈: ${getCoins()}개${bobbinPart} · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
   }
 
   function renderShop() {
@@ -9819,12 +9854,15 @@ body {
     const st = getDecorState();
 
     // ===== 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) =====
+    // v39: 출시 무료 모드 — 예전에 'premium' 카테고리가 남아 있으면 기본('all')로 안전하게 떨어뜨려요 (에러 없음)
+    if (!PREMIUM_SHOP_ENABLED && shopCat === 'premium') shopCat = 'all';
     const cat = shopCat || 'all';
     const catTabs = document.getElementById('shop-cat-tabs');
     if (catTabs) {
       catTabs.querySelectorAll('.shop-cat-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === cat);
         btn.onclick = () => {
+          if (!PREMIUM_SHOP_ENABLED && btn.dataset.cat === 'premium') return;   // v39: 숨긴 프리미엄 탭은 눌러도 무반응
           if (shopCat === btn.dataset.cat) return;
           shopCat = btn.dataset.cat;
           playTick(560, 0.05);
@@ -9846,8 +9884,8 @@ body {
     setSecShown('shop-sec-fabric', cat === 'all' || cat === 'fabric');
     setSecShown('shop-sec-decor', cat === 'all' || cat === 'decor');
     setSecShown('shop-sec-pet', cat === 'all' || cat === 'feed' || cat === 'snack' || cat === 'toy' || cat === 'ripper');
-    setSecShown('shop-sec-premium', cat === 'premium');
-    if (cat === 'premium') renderPremiumShop();
+    setSecShown('shop-sec-premium', PREMIUM_SHOP_ENABLED && cat === 'premium');
+    if (PREMIUM_SHOP_ENABLED && cat === 'premium') renderPremiumShop();
     const shopPetTitle = document.getElementById('shop-pet-title');
     if (shopPetTitle) shopPetTitle.textContent =
       cat === 'feed' ? '사료' :
@@ -17026,6 +17064,7 @@ body {
     } catch (e) { return false; }
   }
 
+  applyPremiumShopFlag();   // v39: 출시 무료 모드 — 프리미엄(금보빈) UI 를 첫 화면 전에 내려요
   applyRoomDecor();
   ensureLevelState();
   renderPetPicker();
