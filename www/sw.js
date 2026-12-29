@@ -9,7 +9,7 @@
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
 const CACHE_VERSION = 'v31';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v31: 2 본뜨기 ✋ 이동(천 옮기기 팬) — 한 손가락 드래그·두 손가락 팬 · 확대 시 천이 화면 밖으로 사라지지 않게 클램프 · 좌표 역변환 정확 일치 · 100%/새 옷에서 오프셋 리셋
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v31: 2 본뜨기 ✋ 이동(천 옮기기 팬) · 냄새 맡기(sniff) 도트 원단 염색 제외(얼굴 창백 버그) · 멜방바지+목소품 neck SVG 목 위치 보정 · 열린 공원 집 이름표·말풍선 펫과 함께 이동 · 홈 room-bg 파란 러그·액자 5개 제거
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [

@@ -1205,7 +1205,9 @@ body {
 }
 /* 말풍선이 뜨면 이름표가 말풍선 위로 비켜서 겹치지 않아요 */
 .park-visitor-bubble.show ~ .park-house-tag { transform: translate(-50%, -25px); }
-/* 내 펫 집 이름표: 무대 direct 자식 · 열린 공원에서만 표시 (혼자 산책에선 숨김) */
+/* v29: 내 펫 집 이름표 — v31: #walk-pet-mover 안쪽 자식 · 열린 공원에서만 표시 (혼자 산책에선 숨김) */
+.walk-dog-wrap > .park-my-bubble,
+.walk-dog-wrap > .walk-my-house-tag { pointer-events: none; }
 .walk-my-house-tag { display: none; z-index: 7; }
 .walk-stage.is-park .walk-my-house-tag { display: block; }
 .walk-stage.is-park .park-my-bubble.show ~ .walk-my-house-tag { transform: translate(-50%, -25px); }
@@ -4159,9 +4161,10 @@ body {
         <div class="park-fountain-fg" id="park-fountain-fg" aria-hidden="true"></div>
         <div class="walk-dog-wrap" id="walk-pet-mover">
           <div class="room-pet-inner pet-avatar walking" id="walk-pet-sprite"></div>
+          <!-- v31: 말풍선·집 이름표를 펫(#walk-pet-mover) 안쪽 자식으로! → 펫과 100% 같은 transition 으로 함께 움직여요 (이름표가 먼저 도착하지 않음) · flip 은 #walk-pet-sprite 에만 걸려 글자는 정방향 -->
+          <div class="park-my-bubble" id="walk-my-bubble" aria-live="polite"></div>
+          <div class="park-house-tag walk-my-house-tag" id="walk-my-house-tag" aria-hidden="true"></div>
         </div>
-        <div class="park-my-bubble" id="walk-my-bubble" aria-live="polite"></div>
-        <div class="park-house-tag walk-my-house-tag" id="walk-my-house-tag" aria-hidden="true"></div>
         <div class="walk-outfit-badge" id="walk-badge">
           <span class="walk-dot" id="walk-dot" style="background:#f5ebdc"></span>
           <span id="walk-outfit-name">산책 준비 완료!</span>
@@ -4865,17 +4868,21 @@ body {
     const pid = item.patternId || 'vest';
 
     // Pixel-calibrated coordinates verified directly against pet-bori.png & pet-kkami.png silhouettes!
+    // v31: 개(bori) 목 소품 실루엣을 실제 착장 도트에서 재측정 — bori-wear-bandana.png 면적 x 35~93% · y 29~73%,
+    //      bori-wear-scarf.png 면적 x 41~95% · y 32~72%. 예전 좌표(48~83%, 46~74%)는 목보다 작고 왼쪽으로 치우쳐
+    //      상의 도트(멜빵바지 등) 위에 얹을 때 ‘따로 노는’ 것처럼 보였어요.
     let shape = '';
     if (pid === 'scarf') {
       shape = isCat
         ? `<path d="M56 36 Q68 44 82 39 L81 48 Q67 54 55 46 Z" fill="${fill}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
            <path d="M62 46 L56 62 L65 63 L69 47 Z" fill="${fill}" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>`
-        : `<path d="M48 45 Q66 56 84 50 L83 60 Q64 66 47 55 Z" fill="${fill}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
-           <path d="M62 55 L56 72 L66 74 L70 57 Z" fill="${fill}" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>`;
+        : `<path d="M44 33 Q42.5 43 48 48 Q56 52 68 52 Q82 50 93.5 46 L94 53 Q84 59 68 59 Q54 59 46 53 Q41 48 41.5 40 Z" fill="${fill}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+           <path d="M54 57 L54 71 L75 72 L76 59 Z" fill="${fill}" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>`;
     } else if (pid === 'bandana') {
       shape = isCat
         ? `<path d="M56 36 Q69 43 81 38 L71 60 Z" fill="${fill}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`
-        : `<path d="M48 46 Q65 55 83 50 L72 74 Z" fill="${fill}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;
+        : `<path d="M44 39 Q52 47 62 51 Q72 54 80 52.5 Q88 50.5 93 48 L77.5 72.5 Q62 56 44 39 Z" fill="${fill}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+           <path d="M44 39 L36.5 29.5 L38 37 L35.3 41 L39.5 42.6 Z" fill="${fill}" stroke="${st}" stroke-width="2.6" stroke-linejoin="round"/>`;
     } else if (pid === 'overalls') {
       shape = isCat
         ? `<path d="M25 38 Q46 34 65 39 L63 59 Q45 63 26 57 Q21 48 25 38 Z" fill="${fill}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
@@ -4896,7 +4903,8 @@ body {
            <path d="M35 46 L35 73 M58 49 L58 74" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.72"/>
            <circle cx="47" cy="60" r="2.8" fill="#d9a15b" stroke="${st}" stroke-width="1.5"/>`;
     }
-    return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="position:absolute;inset:0;pointer-events:none;">${defs}${shape}</svg>`;
+    // v31: 실제 <img> 영역(sz×sz · object-fit:contain)에 viewBox 0 0 100 100 을 정확히 겹치도록 left/top/width/height 고정
+    return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:${sz}px;height:${sz}px;pointer-events:none;">${defs}${shape}</svg>`;
   }
 
   const BORI_OUTFITS = {
@@ -5911,6 +5919,15 @@ body {
       base: kind === 'wear' ? ('pet-' + petId + '.png') : (petId + '-sniff.png')
     };
   }
+  // v31: diff 기반 원단 염색은 '기준 맨몸 도트와 같은 포즈'인 서 있는 wear 도트만 허용.
+  //      sniff(고개 숙임) 등 다른 포즈 도트는 맨몸(sniff)과 픽셀 정렬이 달라 diff 마스크가 얼굴·코·귀·털까지
+  //      의상으로 오판 → 흰/연회색 원단 색으로 얼굴이 창백해짐! 그래서 염색 제외(원본 도트 그대로 렌더)
+  function fabricRecolorEligible(info) {
+    return !!(info && info.kind === 'wear');
+  }
+  function isSniffSpriteSrc(src) {
+    return /sniff/i.test(String(src || ''));
+  }
   function isNeckPartName(p) { return p === 'scarf' || p === 'bandana'; }
   // 이 착용 도트에 해당하는 상의·목소품 아이템 찾기 (단독이면 1개, 조합이면 둘 다)
   function fabricItemsForDiySrc(info, mainBody, neckAcc) {
@@ -6104,6 +6121,8 @@ body {
   }
   // 착용 도트 src 의 의상 마스크(라벨 1=상의, 2=목소품) — 맨몸 도트와 픽셀 비교 (조합은 단독 도트로 부위 분리)
   function fabricGetOutfitMask(src, info) {
+    // v31: sniff 등 다른 포즈 도트·염색 불가 소스는 마스크 계산 자체를 하지 않음 (원본 폴백)
+    if (!fabricRecolorEligible(info) || isSniffSpriteSrc(src)) return Promise.resolve(null);
     if (fabricMaskCache.has(src)) return Promise.resolve(fabricMaskCache.get(src));
     return fabricLoadImage(src).then(targetImg => {
       if (!targetImg) return null;
@@ -6145,6 +6164,8 @@ body {
     }).catch((e) => { fabricDebugErr('mask ' + src, e); return null; });
   }
   function scheduleFabricRecolor(src, key, cfg) {
+    // v31: sniff 도트·다른 포즈 스프라이트는 염색 예약도 하지 않음
+    if (isSniffSpriteSrc(src) || !cfg || !fabricRecolorEligible(cfg.info)) return;
     if (fabricRecolorCache.has(key) || fabricRecolorPending.has(key)) return;
     fabricRecolorPending.set(key, true);
     try { fabricDebugLog.sched.push(key); if (fabricDebugLog.sched.length > 20) fabricDebugLog.sched.shift(); } catch (e) {}
@@ -6208,8 +6229,12 @@ body {
   // DIY 착용 도트 src → 지금 착용 아이템 색·무늬로 염색된 dataURL (계산 전이면 원본 src + 백그라운드 계산 예약)
   function diySpriteSrc(src, mainBody, neckAcc) {
     if (!src) return src;
+    // v31: 냄새 맡기(sniff) 도트는 기준 맨몸 도트와 포즈가 달라 diff 마스크가 얼굴까지 오판 → 염색 대상에서 제외!
+    //      파일명/경로에 sniff 포함(또는 기준 맨몸과 포즈가 다른 스프라이트) = 원본 도트 그대로 렌더
+    if (isSniffSpriteSrc(src)) return src;
     const info = parseDiyOutfitSrc(src);
     if (!info) return src;   // 부티크·수면·전용 sit 도트·맨몸은 그대로 (안전 폴백)
+    if (!fabricRecolorEligible(info)) return src;   // v31: wear(서 있는 포즈) 도트만 계속 실시간 염색
     const items = fabricItemsForDiySrc(info, mainBody, neckAcc);
     const mainSpec = items.main ? fabricRecolorSpecForItem(items.main) : null;
     const neckSpec = items.neck ? fabricRecolorSpecForItem(items.neck) : null;
@@ -13077,22 +13102,19 @@ body {
     try { renderWalkGauge(); } catch (e) {}
   })();
 
-  // v20: 말풍선(#walk-my-bubble)은 기둥 오버레이에 가리지 않도록 무대의 direct 자식이에요 → 펫 위치에 맞춰 붙여 줘요
+  // v31: 말풍선(#walk-my-bubble)·집 이름표(#walk-my-house-tag)는 이제 #walk-pet-mover 안쪽 자식이에요!
+  //      → 펫이 left/bottom transition 으로 움직일 때 이름표·말풍선도 100% 같은 속도로 함께 움직여요.
+  //      (예전에는 무대 direct 자식이라 syncWalkBubblePos 가 목적지 좌표를 즉시 복사 → 클릭하면 이름표가 먼저 도착)
+  //      혹시 남아 있을 인라인 left/bottom 좌표를 지워 CSS(bottom: calc(100% + 3px) · left: 50%) 자리로 되돌려요.
   function syncWalkBubblePos() {
     const b = document.getElementById('walk-my-bubble');
     const tag = document.getElementById('walk-my-house-tag');
-    const mover = document.getElementById('walk-pet-mover');
-    if (!mover || !mover.style) return;
-    if (!b && !tag) return;
-    const lp = parseFloat(mover.style.left);
-    const bp = parseFloat(mover.style.bottom);
-    const apply = (el) => {
+    [b, tag].forEach(el => {
       if (!el || !el.style) return;
-      if (isFinite(lp)) el.style.left = lp + '%';
-      if (isFinite(bp)) el.style.bottom = (Math.round((bp + 31) * 10) / 10) + 'px';
-    };
-    apply(b);
-    apply(tag);
+      if (el.style.left) el.style.left = '';
+      if (el.style.bottom) el.style.bottom = '';
+    });
+    return true;
   }
   function showMyParkBubble(text) {
     const b = document.getElementById('walk-my-bubble');
