@@ -713,8 +713,7 @@ body {
   border: 2px solid #d8b796;
   border-radius: 16px;
   box-shadow: 0 4px 10px rgba(74, 55, 42, 0.14);
-  z-index: 45;
-}
+  z-index: 45; word-break: keep-all; text-wrap: balance; }
 .home-title-tip.show { display: flex; animation: houseTipPop 0.32s ease-out; }
 .home-title-tip::before {
   content: '';
@@ -738,7 +737,7 @@ body {
   border-right: 6px solid transparent;
   border-bottom: 6px solid #fff6e4;
 }
-.htt-text { margin: 0; font-family: 'Jua', sans-serif; font-size: 12.5px; line-height: 1.35; color: #5b3f2c; text-align: left; }
+.htt-text { margin: 0; font-family: 'Jua', sans-serif; font-size: 12.5px; line-height: 1.35; color: #5b3f2c; text-align: left; word-break: keep-all; text-wrap: balance; }
 .htt-ok {
   flex: none;
   min-height: 32px;
@@ -4619,8 +4618,8 @@ body {
 .quality-badge.q60 { background: #e9f4ef; color: #2f5e54; border-color: #a9d2c7; }
 .quality-badge.q50 { background: #efe9e0; color: #6f5b49; border-color: #cbb8a2; text-decoration: line-through wavy rgba(150, 90, 70, 0.5); }
 .closet-thumb { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.closet-thumb.q100 { filter: drop-shadow(0 0 4px rgba(255, 200, 70, 0.9)); }
-.closet-thumb.q90 { filter: drop-shadow(0 0 3px rgba(255, 232, 160, 0.85)); }
+.closet-thumb.q100 { filter: drop-shadow(0 0 3px rgba(255, 200, 70, 0.45)); }
+.closet-thumb.q90 { filter: drop-shadow(0 0 2px rgba(255, 232, 160, 0.42)); }
 /* 누더기는 옷(도트)만 살짝 바랠 뿐, 구멍(quality-fx)은 필터 밖에서 쨍하게 보여요 */
 .closet-thumb.q50 > :not(.quality-fx) { filter: saturate(0.68) brightness(0.95); }
 .closet-item-name { cursor: pointer; }
@@ -4729,10 +4728,10 @@ body {
   flex-shrink: 0;
 }
 .pet-quality.q100 {
-  filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.95)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.6));
+  filter: drop-shadow(0 0 2px rgba(255, 214, 102, 0.48)) drop-shadow(0 0 5px rgba(255, 170, 60, 0.3));
 }
 .pet-quality.q90 {
-  filter: drop-shadow(0 0 3px rgba(255, 240, 190, 0.9));
+  filter: drop-shadow(0 0 2px rgba(255, 240, 190, 0.45));
 }
 .pet-quality.q50 > :not(.quality-fx) {
   filter: saturate(0.76) brightness(0.96);
@@ -4768,10 +4767,10 @@ body {
    별은 v32 처럼 얼굴(눈·코)을 가리지 않고 실루엣 바깥 모서리에 두고 크기·명도·글로우만 강화해요.
    누더기(q50) 찢어진 구멍·tearHolesSVG 는 크기·위치·스타일 그대로 — 여기서 절대 건드리지 않아요. */
 .walk-stage.is-park .pet-quality.q90 {
-  filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) brightness(1.05);
+  filter: drop-shadow(0 0 1px rgba(255, 252, 235, 0.45)) drop-shadow(0 0 3px rgba(255, 226, 140, 0.43)) brightness(1.02);
 }
 .walk-stage.is-park .pet-quality.q100 {
-  filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) brightness(1.06);
+  filter: drop-shadow(0 0 1px rgba(255, 245, 190, 0.45)) drop-shadow(0 0 3px rgba(255, 206, 78, 0.44)) drop-shadow(0 0 6px rgba(255, 168, 44, 0.38)) brightness(1.03);
 }
 .walk-stage.is-park .pet-quality.q90::before,
 .walk-stage.is-park .pet-quality.q100::before {
@@ -4779,8 +4778,8 @@ body {
   position: absolute;
   left: 50%;
   top: 54%;
-  width: 168%;
-  height: 168%;
+  width: 118%;
+  height: 118%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
@@ -4788,21 +4787,21 @@ body {
   animation: parkQualityAura 2.2s ease-in-out infinite;
 }
 .walk-stage.is-park .pet-quality.q90::before {
-  background: radial-gradient(circle, rgba(255, 248, 220, 0.46) 0%, rgba(255, 232, 165, 0.24) 44%, rgba(255, 225, 150, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.20) 0%, rgba(255, 232, 165, 0.10) 42%, rgba(255, 225, 150, 0) 70%);
 }
 .walk-stage.is-park .pet-quality.q100::before {
-  width: 184%;
-  height: 184%;
-  background: radial-gradient(circle, rgba(255, 240, 170, 0.66) 0%, rgba(255, 205, 86, 0.38) 40%, rgba(255, 180, 50, 0) 70%);
-  box-shadow: 0 0 12px rgba(255, 215, 110, 0.65);
+  width: 126%;
+  height: 126%;
+  background: radial-gradient(circle, rgba(255, 240, 170, 0.30) 0%, rgba(255, 205, 86, 0.16) 40%, rgba(255, 180, 50, 0) 70%);
+  box-shadow: 0 0 4px rgba(255, 215, 110, 0.24);
   animation-duration: 2.0s;
 }
 .walk-stage.is-park .pet-quality.q90 > :not(.quality-fx),
 .walk-stage.is-park .pet-quality.q100 > :not(.quality-fx) { position: relative; z-index: 1; }
 .walk-stage.is-park .pet-quality .quality-fx { z-index: 2; }
 @keyframes parkQualityAura {
-  0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.94); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.03); }
 }
 .walk-stage.is-park .pet-quality.q90 .q-spark,
 .walk-stage.is-park .pet-quality.q100 .q-spark {
@@ -4834,49 +4833,49 @@ body {
 .q90 .q-spark.q-cat-top path { fill: #ffe9a8; }
 .q90 .q-spark.q-cat-acc path { fill: #ffbfd8; }
 .q90 .q-spark.q-cat-socks circle { fill: #b9f4e8; }
-.pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)); }
-.pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)); }
-.pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)); }
-.pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)); }
-.pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
-.pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
-.pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)); }
-.pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)); }
-.pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
-.pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
-.pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
-.pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
-.pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 232, 150, 0.92)) drop-shadow(0 0 3px rgba(255, 173, 206, 0.94)) drop-shadow(0 0 3px rgba(150, 240, 221, 0.95)); }
-.pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 3px rgba(255, 214, 102, 0.96)) drop-shadow(0 0 8px rgba(255, 170, 60, 0.64)) drop-shadow(0 0 3px rgba(255, 148, 196, 0.97)) drop-shadow(0 0 9px rgba(244, 104, 162, 0.78)) drop-shadow(0 0 3px rgba(118, 234, 213, 0.97)) drop-shadow(0 0 9px rgba(62, 198, 173, 0.78)); }
-.walk-stage.is-park .pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
-.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 252, 235, 1)) drop-shadow(0 0 6px rgba(255, 226, 140, 0.95)) drop-shadow(0 0 2px rgba(255, 240, 247, 1)) drop-shadow(0 0 6px rgba(255, 150, 198, 0.96)) drop-shadow(0 0 2px rgba(235, 255, 250, 1)) drop-shadow(0 0 6px rgba(130, 238, 218, 0.96)) brightness(1.05); }
-.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 245, 190, 1)) drop-shadow(0 0 6px rgba(255, 206, 78, 0.98)) drop-shadow(0 0 12px rgba(255, 168, 44, 0.85)) drop-shadow(0 0 2px rgba(255, 232, 244, 1)) drop-shadow(0 0 6px rgba(255, 124, 182, 0.98)) drop-shadow(0 0 12px rgba(240, 82, 152, 0.86)) drop-shadow(0 0 2px rgba(228, 255, 248, 1)) drop-shadow(0 0 6px rgba(98, 234, 212, 0.98)) drop-shadow(0 0 12px rgba(56, 198, 172, 0.86)) brightness(1.06); }
+.pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 232, 150, 0.46)); }
+.pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 214, 102, 0.48)) drop-shadow(0 0 5px rgba(255, 170, 60, 0.32)); }
+.pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 173, 206, 0.47)); }
+.pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 148, 196, 0.48)) drop-shadow(0 0 5px rgba(244, 104, 162, 0.39)); }
+.pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 2px rgba(150, 240, 221, 0.47)); }
+.pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 2px rgba(118, 234, 213, 0.48)) drop-shadow(0 0 5px rgba(62, 198, 173, 0.39)); }
+.pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 232, 150, 0.46)) drop-shadow(0 0 2px rgba(255, 173, 206, 0.47)); }
+.pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 214, 102, 0.48)) drop-shadow(0 0 5px rgba(255, 170, 60, 0.32)) drop-shadow(0 0 2px rgba(255, 148, 196, 0.48)) drop-shadow(0 0 5px rgba(244, 104, 162, 0.39)); }
+.pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 232, 150, 0.46)) drop-shadow(0 0 2px rgba(150, 240, 221, 0.47)); }
+.pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 214, 102, 0.48)) drop-shadow(0 0 5px rgba(255, 170, 60, 0.32)) drop-shadow(0 0 2px rgba(118, 234, 213, 0.48)) drop-shadow(0 0 5px rgba(62, 198, 173, 0.39)); }
+.pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 173, 206, 0.47)) drop-shadow(0 0 2px rgba(150, 240, 221, 0.47)); }
+.pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 148, 196, 0.48)) drop-shadow(0 0 5px rgba(244, 104, 162, 0.39)) drop-shadow(0 0 2px rgba(118, 234, 213, 0.48)) drop-shadow(0 0 5px rgba(62, 198, 173, 0.39)); }
+.pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 232, 150, 0.46)) drop-shadow(0 0 2px rgba(255, 173, 206, 0.47)) drop-shadow(0 0 2px rgba(150, 240, 221, 0.47)); }
+.pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 2px rgba(255, 214, 102, 0.48)) drop-shadow(0 0 5px rgba(255, 170, 60, 0.32)) drop-shadow(0 0 2px rgba(255, 148, 196, 0.48)) drop-shadow(0 0 5px rgba(244, 104, 162, 0.39)) drop-shadow(0 0 2px rgba(118, 234, 213, 0.48)) drop-shadow(0 0 5px rgba(62, 198, 173, 0.39)); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top { filter: drop-shadow(0 0 1px rgba(255, 252, 235, 0.45)) drop-shadow(0 0 3px rgba(255, 226, 140, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top { filter: drop-shadow(0 0 1px rgba(255, 245, 190, 0.45)) drop-shadow(0 0 3px rgba(255, 206, 78, 0.44)) drop-shadow(0 0 6px rgba(255, 168, 44, 0.38)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-acc { filter: drop-shadow(0 0 1px rgba(255, 240, 247, 0.45)) drop-shadow(0 0 3px rgba(255, 150, 198, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-acc { filter: drop-shadow(0 0 1px rgba(255, 232, 244, 0.45)) drop-shadow(0 0 3px rgba(255, 124, 182, 0.44)) drop-shadow(0 0 6px rgba(240, 82, 152, 0.39)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-socks { filter: drop-shadow(0 0 1px rgba(235, 255, 250, 0.45)) drop-shadow(0 0 3px rgba(130, 238, 218, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-socks { filter: drop-shadow(0 0 1px rgba(228, 255, 248, 0.45)) drop-shadow(0 0 3px rgba(98, 234, 212, 0.44)) drop-shadow(0 0 6px rgba(56, 198, 172, 0.39)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 1px rgba(255, 252, 235, 0.45)) drop-shadow(0 0 3px rgba(255, 226, 140, 0.43)) drop-shadow(0 0 1px rgba(255, 240, 247, 0.45)) drop-shadow(0 0 3px rgba(255, 150, 198, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc { filter: drop-shadow(0 0 1px rgba(255, 245, 190, 0.45)) drop-shadow(0 0 3px rgba(255, 206, 78, 0.44)) drop-shadow(0 0 6px rgba(255, 168, 44, 0.38)) drop-shadow(0 0 1px rgba(255, 232, 244, 0.45)) drop-shadow(0 0 3px rgba(255, 124, 182, 0.44)) drop-shadow(0 0 6px rgba(240, 82, 152, 0.39)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 252, 235, 0.45)) drop-shadow(0 0 3px rgba(255, 226, 140, 0.43)) drop-shadow(0 0 1px rgba(235, 255, 250, 0.45)) drop-shadow(0 0 3px rgba(130, 238, 218, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 245, 190, 0.45)) drop-shadow(0 0 3px rgba(255, 206, 78, 0.44)) drop-shadow(0 0 6px rgba(255, 168, 44, 0.38)) drop-shadow(0 0 1px rgba(228, 255, 248, 0.45)) drop-shadow(0 0 3px rgba(98, 234, 212, 0.44)) drop-shadow(0 0 6px rgba(56, 198, 172, 0.39)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 240, 247, 0.45)) drop-shadow(0 0 3px rgba(255, 150, 198, 0.43)) drop-shadow(0 0 1px rgba(235, 255, 250, 0.45)) drop-shadow(0 0 3px rgba(130, 238, 218, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 232, 244, 0.45)) drop-shadow(0 0 3px rgba(255, 124, 182, 0.44)) drop-shadow(0 0 6px rgba(240, 82, 152, 0.39)) drop-shadow(0 0 1px rgba(228, 255, 248, 0.45)) drop-shadow(0 0 3px rgba(98, 234, 212, 0.44)) drop-shadow(0 0 6px rgba(56, 198, 172, 0.39)) brightness(1.03); }
+.walk-stage.is-park .pet-quality.q90.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 252, 235, 0.45)) drop-shadow(0 0 3px rgba(255, 226, 140, 0.43)) drop-shadow(0 0 1px rgba(255, 240, 247, 0.45)) drop-shadow(0 0 3px rgba(255, 150, 198, 0.43)) drop-shadow(0 0 1px rgba(235, 255, 250, 0.45)) drop-shadow(0 0 3px rgba(130, 238, 218, 0.43)) brightness(1.02); }
+.walk-stage.is-park .pet-quality.q100.q-cat-top.q-cat-acc.q-cat-socks { filter: drop-shadow(0 0 1px rgba(255, 245, 190, 0.45)) drop-shadow(0 0 3px rgba(255, 206, 78, 0.44)) drop-shadow(0 0 6px rgba(255, 168, 44, 0.38)) drop-shadow(0 0 1px rgba(255, 232, 244, 0.45)) drop-shadow(0 0 3px rgba(255, 124, 182, 0.44)) drop-shadow(0 0 6px rgba(240, 82, 152, 0.39)) drop-shadow(0 0 1px rgba(228, 255, 248, 0.45)) drop-shadow(0 0 3px rgba(98, 234, 212, 0.44)) drop-shadow(0 0 6px rgba(56, 198, 172, 0.39)) brightness(1.03); }
 
 /* 공원 후광(::before)도 단일 카테고리면 그 색으로 — 여러 카테고리 혼합은 기존 금빛 후광 그대로 */
 .walk-stage.is-park .pet-quality.q90.q-cat-acc:not(.q-cat-top):not(.q-cat-socks)::before {
-  background: radial-gradient(circle, rgba(255, 236, 246, 0.48) 0%, rgba(255, 164, 204, 0.26) 44%, rgba(255, 150, 196, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 236, 246, 0.21) 0%, rgba(255, 164, 204, 0.11) 42%, rgba(255, 150, 196, 0) 70%);
 }
 .walk-stage.is-park .pet-quality.q100.q-cat-acc:not(.q-cat-top):not(.q-cat-socks)::before {
-  background: radial-gradient(circle, rgba(255, 226, 241, 0.68) 0%, rgba(255, 128, 184, 0.40) 40%, rgba(240, 92, 160, 0) 70%);
-  box-shadow: 0 0 12px rgba(255, 150, 200, 0.68);
+  background: radial-gradient(circle, rgba(255, 226, 241, 0.31) 0%, rgba(255, 128, 184, 0.17) 40%, rgba(240, 92, 160, 0) 70%);
+  box-shadow: 0 0 4px rgba(255, 150, 200, 0.25);
 }
 .walk-stage.is-park .pet-quality.q90.q-cat-socks:not(.q-cat-top):not(.q-cat-acc)::before {
-  background: radial-gradient(circle, rgba(232, 255, 249, 0.48) 0%, rgba(140, 240, 220, 0.26) 44%, rgba(110, 225, 205, 0) 70%);
+  background: radial-gradient(circle, rgba(232, 255, 249, 0.21) 0%, rgba(140, 240, 220, 0.11) 42%, rgba(110, 225, 205, 0) 70%);
 }
 .walk-stage.is-park .pet-quality.q100.q-cat-socks:not(.q-cat-top):not(.q-cat-acc)::before {
-  background: radial-gradient(circle, rgba(220, 255, 246, 0.68) 0%, rgba(100, 234, 212, 0.40) 40%, rgba(56, 198, 172, 0) 70%);
-  box-shadow: 0 0 12px rgba(110, 238, 215, 0.68);
+  background: radial-gradient(circle, rgba(220, 255, 246, 0.31) 0%, rgba(100, 234, 212, 0.17) 40%, rgba(56, 198, 172, 0) 70%);
+  box-shadow: 0 0 4px rgba(110, 238, 215, 0.25);
 }
 /* 공원 반짝이 모양별 색·테두리 (v37 금빛 규칙 위에 카테고리별로 덮어써요 — 밝은 낮·밤 배경 모두 선명) */
 .walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-top path { fill: #fff6d2; stroke: #e8a82e; stroke-width: 0.7; paint-order: stroke; }
@@ -4892,14 +4891,52 @@ body {
 .walk-stage.is-park .pet-quality.q90 .q-spark.q-cat-top,
 .walk-stage.is-park .pet-quality.q100 .q-spark.q-cat-top { filter: drop-shadow(0 0 2.5px rgba(255, 232, 150, 0.95)) drop-shadow(0 0 5px rgba(255, 200, 70, 0.75)); }
 /* 옷장 카드 썸네일 — 카테고리별 광채 색 (기존 .closet-thumb.q90/.q100 금빛은 기본값으로 유지) */
-.closet-thumb.q90.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 224, 130, 0.9)); }
-.closet-thumb.q100.q-cat-top { filter: drop-shadow(0 0 4px rgba(255, 200, 70, 0.95)); }
-.closet-thumb.q90.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 168, 205, 0.92)); }
-.closet-thumb.q100.q-cat-acc { filter: drop-shadow(0 0 4px rgba(255, 132, 186, 0.96)); }
-.closet-thumb.q90.q-cat-socks { filter: drop-shadow(0 0 3px rgba(140, 238, 218, 0.92)); }
-.closet-thumb.q100.q-cat-socks { filter: drop-shadow(0 0 4px rgba(104, 230, 208, 0.96)); }
+.closet-thumb.q90.q-cat-top { filter: drop-shadow(0 0 2px rgba(255, 224, 130, 0.45)); }
+.closet-thumb.q100.q-cat-top { filter: drop-shadow(0 0 3px rgba(255, 200, 70, 0.47)); }
+.closet-thumb.q90.q-cat-acc { filter: drop-shadow(0 0 2px rgba(255, 168, 205, 0.46)); }
+.closet-thumb.q100.q-cat-acc { filter: drop-shadow(0 0 3px rgba(255, 132, 186, 0.48)); }
+.closet-thumb.q90.q-cat-socks { filter: drop-shadow(0 0 2px rgba(140, 238, 218, 0.46)); }
+.closet-thumb.q100.q-cat-socks { filter: drop-shadow(0 0 3px rgba(104, 230, 208, 0.48)); }
 /* v42: 옷장 카드 펫 도트 미리보기 래퍼 (68px) */
 .closet-card-pet { width: 68px; height: 68px; display: flex; align-items: flex-end; justify-content: center; }
+/* ===== v43: 도안 목록 · 옷장 공용 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) ===== */
+.cat-filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 0 2px 10px; }
+.cat-filter-btn {
+  padding: 5px 11px; border-radius: 999px; border: 1.5px solid #dfd0ba; background: #fbf3e6;
+  color: #6b4f3a; font-family: 'Jua', sans-serif; font-size: 12px; line-height: 1.25; cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.cat-filter-btn.active { background: #f7e2e4; border-color: #dc7780; color: #8e343c; font-weight: 700; }
+.cat-filter-empty { grid-column: 1 / -1; padding: 18px 10px; text-align: center; color: #8a7260; font-size: 13px; line-height: 1.5; }
+/* ===== v43: 🎨 내 펫 꾸미기 (털색·눈색·코색) 모달 + 첫 시작 편집기 ===== */
+.pet-look-card { max-width: 342px; width: 92%; border-color: #d8b796; background: #fffaf2; max-height: 88vh; overflow-y: auto; }
+.pet-look-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pet-look-head .result-title { margin: 0; }
+.pet-look-sub { font-size: 11.5px; color: #8a7260; margin: 4px 0 8px; line-height: 1.45; word-break: keep-all; }
+.pet-look-preview { display: flex; justify-content: center; align-items: flex-end; min-height: 118px; margin: 2px 0 8px; }
+.pet-look-slot { margin-bottom: 6px; }
+.pet-look-group { margin-bottom: 2px; }
+.pet-look-label { font-family: 'Jua', sans-serif; font-size: 13px; color: #6b4a2f; margin: 0 0 4px 2px; }
+.pet-look-swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+.pet-look-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px 3px 4px; border-radius: 999px;
+  border: 1.5px solid #e2d1b9; background: #fffdf9; color: #6b4f3a; font-family: 'Jua', sans-serif;
+  font-size: 11px; line-height: 1.2; cursor: pointer;
+}
+.pet-look-btn.active { border-color: #dc7780; background: #f7e2e4; color: #8e343c; font-weight: 700; box-shadow: 0 0 0 2px rgba(220, 119, 128, 0.18); }
+.pl-chip {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-block; flex: 0 0 auto;
+  border: 1.5px solid rgba(74, 51, 38, 0.35); box-sizing: border-box;
+}
+.pl-chip-orig { display: inline-flex; align-items: center; justify-content: center; font-size: 8px; color: #8a7260; background: #f3ece0; border-style: dashed; }
+.pl-eye-odd { display: inline-flex; overflow: hidden; padding: 0; }
+.pl-eye-odd i { flex: 1; display: block; }
+.pl-name { white-space: nowrap; }
+.pet-look-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.pet-start-look { margin: 0 0 10px; text-align: left; max-height: 34vh; overflow-y: auto; }
+.pet-start-look .pet-look-label { font-size: 12px; margin-bottom: 3px; }
+.pet-start-look .pet-look-group { margin-bottom: 5px; }
+#pet-start-overlay .result-card { max-height: 92vh; overflow-y: auto; }
 
 /* ===== v42: 옷장 상단 제목·부제가 우측 ☰ 버튼(36px + 12px 여백)과 겹치지 않게 좌우 대칭 54px 여백 =====
    (홈 .home-title 과 같은 기준 — 360~384px 폰에서 부제가 ☰ 밑으로 들어가지 않아요) */
@@ -5205,7 +5242,6 @@ body {
           <span class="lbl">지금 입은 옷</span>
         </div>
       </div>
-      <button class="btn-primary" id="btn-home-start">체크 조끼 바로 박음질하기</button>
     </section>
 
     <!-- 도안 목록 -->
@@ -5220,6 +5256,8 @@ body {
         <div class="level-bar"><i id="patterns-level-fill"></i></div>
       </div>
       <button type="button" class="btn-secondary" id="btn-open-creator" style="display:none;">+ 내 도안 직접 만들기</button>
+      <!-- v43: 도안 목록 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) -->
+      <div class="cat-filter-tabs" id="pattern-cat-tabs" role="tablist" aria-label="도안 카테고리 필터"></div>
       <div class="pattern-grid" id="pattern-grid"></div>
     </section>
 
@@ -5393,6 +5431,8 @@ body {
         </div>
       </div>
       <div id="closet-legacy-eq"></div>
+      <!-- v43: 옷장 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) -->
+      <div class="cat-filter-tabs" id="closet-cat-tabs" role="tablist" aria-label="옷장 카테고리 필터"></div>
       <div class="closet-grid" id="closet-grid"></div>
       <div class="empty-state" id="closet-empty">
         첫 옷으로 체크 조끼나 목도리 어때요?<br>삐뚤빼뚤 박아도 그대로 내 옷장에 남아요.
@@ -5607,9 +5647,30 @@ body {
   <div class="result-card" style="max-width:340px;width:90%;border-color:#d8b796;background:#fffaf2;">
     <h3 class="result-title" style="margin-bottom:4px;">누구와 함께 시작할까요?</h3>
     <p style="font-size:12px;color:#8a7260;margin:0 0 14px;line-height:1.45;">한 번 고른 친구는 <strong>바꿀 수 없어요</strong>.<br/>평생 함께 옷 만들어 입힐 친구를 골라 주세요!</p>
-    <div id="pet-start-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;"></div>
+    <div id="pet-start-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;"></div>
+    <!-- v43: 첫 펫 선택 화면에서도 털색·눈색·코색을 바로 고를 수 있어요 -->
+    <div id="pet-start-look" class="pet-start-look" aria-label="털색·눈색·코색 고르기"></div>
     <input type="text" id="pet-start-name-input" maxlength="10" placeholder="우리 아이 이름 (비우면 기본 이름)" style="width:100%;box-sizing:border-box;padding:10px 14px;border:2px solid #e2d1b9;border-radius:14px;background:#fff;font-family:'Pretendard',sans-serif;font-size:14px;color:#4a3326;text-align:center;margin-bottom:12px;outline:none;"/>
     <button type="button" class="btn-primary" id="btn-pet-start-confirm" style="width:100%;">이 친구로 시작하기!</button>
+  </div>
+</div>
+
+<!-- v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 커스텀 모달 (☰ → ⚙️ 설정에서 열어요) -->
+<div class="result-overlay" id="pet-look-overlay" style="z-index:1295;" aria-hidden="true">
+  <div class="result-card pet-look-card" role="dialog" aria-modal="true" aria-labelledby="pet-look-title">
+    <div class="pet-look-head">
+      <h3 class="result-title" id="pet-look-title">🎨 내 펫 꾸미기</h3>
+      <button type="button" class="back-btn" id="btn-pet-look-close" aria-label="펫 꾸미기 닫기">×</button>
+    </div>
+    <p class="pet-look-sub">털색 · 눈색 · 코색을 골라 우리 아이만의 색을 만들어 보세요! 옷 100종은 그대로 입힐 수 있어요.</p>
+    <div class="pet-look-preview" id="pet-look-preview"></div>
+    <div class="pet-look-slot" id="pet-look-fur"></div>
+    <div class="pet-look-slot" id="pet-look-eye"></div>
+    <div class="pet-look-slot" id="pet-look-nose"></div>
+    <div class="pet-look-actions">
+      <button type="button" class="mini-btn" id="btn-pet-look-reset">기본으로</button>
+      <button type="button" class="btn-primary" id="btn-pet-look-save" style="flex:1.5;min-height:40px;padding:8px 14px;font-size:15px;">이대로 저장</button>
+    </div>
   </div>
 </div>
 
@@ -5874,6 +5935,14 @@ body {
         <strong class="settings-pct" id="sfx-volume-pct">80%</strong>
       </div>
     </div>
+    <!-- v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 커스텀 모달 열기 -->
+    <div class="settings-row" id="settings-row-petlook">
+      <div class="settings-row-head">
+        <span class="settings-row-label">🎨 내 펫 꾸미기</span>
+        <button type="button" class="mini-btn" id="btn-open-pet-look">털·눈·코 색 고르기</button>
+      </div>
+      <p class="settings-account-note" style="margin:2px 0 0;">털색 · 눈색 · 코색을 바꿔도 입던 옷·도안 100종은 그대로예요.</p>
+    </div>
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
     <!-- v40: 계정 삭제 (로그인한 상태에서만 활성화) — 계정 연동 영역 아래, 위험 버튼 스타일 -->
     <div class="settings-account" id="settings-account">
@@ -5893,7 +5962,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v42</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v43</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7306,7 +7375,7 @@ body {
     return Object.keys(BOUTIQUE_REAL_SPRITES).filter(pid => BOUTIQUE_REAL_SPRITES[pid] && BOUTIQUE_REAL_SPRITES[pid][itemId]);
   }
   // 실제 도트 칸 하나를 정사각 박스에 꽉 채워 보여 주는 CSS (스프라이트 시트에서 해당 칸만 잘라 표시)
-  function boutiqueSpriteStyle(petId, itemId) {
+  function boutiqueSpriteStyle(petId, itemId, lookOverride) {
     const m = BOUTIQUE_REAL_SPRITES[petId];
     const n = (m && itemId) ? m[itemId] : 0;
     if (!n) return '';
@@ -7315,7 +7384,9 @@ body {
     const row = Math.floor(i / BOUTIQUE_SHEET_COLS);
     const px = BOUTIQUE_SHEET_COLS > 1 ? (col * 100 / (BOUTIQUE_SHEET_COLS - 1)) : 0;
     const py = BOUTIQUE_SHEET_ROWS > 1 ? (row * 100 / (BOUTIQUE_SHEET_ROWS - 1)) : 0;
-    return `background-image:url('${BOUTIQUE_REAL_SHEETS[petId]}');background-repeat:no-repeat;background-size:${BOUTIQUE_SHEET_COLS * 100}% ${BOUTIQUE_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
+    // v43: 펫 털·눈·코 커스텀 — 기본이면 원본 시트 그대로, 커스텀이면 같은 칸 좌표로 리컬러된 시트 dataURL
+    const sheetUrl = petLookSheetUrl(BOUTIQUE_REAL_SHEETS[petId], petId, lookOverride);
+    return `background-image:url('${sheetUrl}');background-repeat:no-repeat;background-size:${BOUTIQUE_SHEET_COLS * 100}% ${BOUTIQUE_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
   }
   function pickBoutiqueRealSprite(petId, eq) {
     const m = BOUTIQUE_REAL_SPRITES[petId];
@@ -7544,7 +7615,7 @@ body {
     const m = BOUTIQUE_SNIFF_DONE_INDEX[petId];
     return !!(m && itemId && m[itemId]);
   }
-  function sniffSpriteStyle(petId, itemId) {
+  function sniffSpriteStyle(petId, itemId, lookOverride) {
     const n = BOUTIQUE_REAL_ITEMS.indexOf(itemId) + 1;
     if (!n || !SNIFF_SHEETS[petId]) return '';
     const i = n - 1;
@@ -7552,7 +7623,9 @@ body {
     const row = Math.floor(i / SNIFF_SHEET_COLS);
     const px = SNIFF_SHEET_COLS > 1 ? (col * 100 / (SNIFF_SHEET_COLS - 1)) : 0;
     const py = SNIFF_SHEET_ROWS > 1 ? (row * 100 / (SNIFF_SHEET_ROWS - 1)) : 0;
-    return `background-image:url('${SNIFF_SHEETS[petId]}');background-repeat:no-repeat;background-size:${SNIFF_SHEET_COLS * 100}% ${SNIFF_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
+    // v43: 펫 털·눈·코 커스텀 — 기본이면 원본 냄새맡기 시트 그대로
+    const sniffUrl = petLookSheetUrl(SNIFF_SHEETS[petId], petId, lookOverride);
+    return `background-image:url('${sniffUrl}');background-repeat:no-repeat;background-size:${SNIFF_SHEET_COLS * 100}% ${SNIFF_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
   }
 
   // 진짜 고퀄 도트 조합 스프라이트 (두 아이템을 한 몸처럼 직접 그린 그림 — SVG 블록 오버레이 대신 사용!)
@@ -7618,10 +7691,12 @@ body {
     return m.plain;
   }
 
-  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride) {
+  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride, lookOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
+    // v43: 손님(친구 집·열린 공원) 펫은 각자의 털·눈·코(petLook)로 그려요 — 안 넘기면 내 펫 커스텀(getMyPetLook)
+    const lookOv = lookOverride ? normalizePetLook(lookOverride) : null;
     /* v29: 수면(sleep)은 맨몸·DIY·부티크·조합 전부 진짜 수면 도트로!
        (서 있는 도트를 -16deg 로 눕히던 방식 폐기 · 수면 도트 위에 부티크/DIY 오버레이는 어긋나므로 깔끔하게 Z·z·z 만 얹어요) */
     if (mode === 'sleep') {
@@ -7629,7 +7704,7 @@ body {
       const sleepNeck = accItem || (item && isNeckAcc(item) ? item : null);
       const sleepSrc = pickSleepSprite(p.id, sleepMain, sleepNeck);
       return tagNatFace(`<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${sleepSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${petLookApply(sleepSrc, sleepSrc, lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${sleepZzzHTML(sz)}
         </div>`);
     }
@@ -7688,7 +7763,7 @@ body {
       const src = mode === 'sniff' ? comboHit.sniff : comboHit.normal;
       coveredSlots = comboHit.covered;
       base = `<div${bqPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${src}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${petLookApply(src, src, lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
     } else if (realId) {
       const sniffCell = mode === 'sniff' && boutiqueSniffDone(p.id, realId);
@@ -7697,17 +7772,17 @@ body {
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : '');
       if (sniffCell) {
         base = `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <div role="img" aria-label="${p.name}" style="width:100%;height:100%;${sniffSpriteStyle(p.id, realId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>
+            <div role="img" aria-label="${p.name}" style="width:100%;height:100%;${sniffSpriteStyle(p.id, realId, lookOv)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>
           </div>`;
       } else {
-        const sheetStyle = boutiqueSpriteStyle(p.id, realId);
+        const sheetStyle = boutiqueSpriteStyle(p.id, realId, lookOv);
         const cls = mode === 'sniff' ? ' class="sniff-gentle"' : bqPoseCls;
         base = `<div${cls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <div role="img" aria-label="${p.name}" style="width:100%;height:100%;${sheetStyle}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>
           </div>`;
       }
     } else {
-      base = renderPixelPetBaseHTML(pet, item, size, pose, accItem);
+      base = renderPixelPetBaseHTML(pet, item, size, pose, accItem, lookOv);
     }
     if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
@@ -8254,14 +8329,275 @@ body {
     return src;
   }
 
+  /* ===== v43: 4체형 펫 커스터마이징 — 털색 · 눈색 · 코색 (마스크 PNG + Canvas 리컬러) =====
+     · www/petmasks/<스프라이트 파일명>.png 마스크를 읽어 R=털 · G=눈(255=A, 160=B) · B=코 픽셀만 골라요.
+     · 털은 원본 밝기(L)를 펫별 3~97% 범위로 정규화해 고른 팔레트의 5단 램프(진한그늘→그늘→기본→밝음→하이라이트)로 매핑
+       → 털결·주름·치즈 태비 줄무늬까지 그대로 살아 있어요.
+     · 눈·코는 마스크 안 픽셀의 밝기 비율만 곱해 색을 입혀요 (흰 하이라이트 픽셀은 마스크 밖 = 원본 유지).
+     · 옷·외곽선·혀·속귀는 마스크에 없음 → 절대 오염되지 않아요. 기본('original')이면 리컬러를 아예 하지 않아
+       기존 4펫 원본 도트와 100% 동일해요(하위 호환).
+     · Canvas 를 못 쓰는 환경(검증용 quickjs 등)에서는 원본 도트로 안전 폴백. */
+  const PET_LOOK_KEY = 'mungotjang_pet_look';
+  const PET_LOOK_MASK_DIR = 'petmasks/';
+  const PET_LOOK_SRC_STOPS = { bori: [170, 245], kkami: [34, 68], dubu: [161, 252], cheese: [126, 232] };
+  const PET_FUR_PALETTE = [
+    { id: 'original', name: '기본' },
+    { id: 'cream', name: '크림', deep: '#cf9f66', shade: '#e6bd88', base: '#f4d7ac', light: '#fbeacb', hi: '#fff8e8' },
+    { id: 'white', name: '화이트', deep: '#b7b1aa', shade: '#d6d1c9', base: '#efebe3', light: '#fbf8f2', hi: '#ffffff' },
+    { id: 'gold', name: '살구', deep: '#b06e33', shade: '#d08c4c', base: '#eba966', light: '#f8c893', hi: '#ffe4bd' },
+    { id: 'choco', name: '초코', deep: '#3a2114', shade: '#5c351f', base: '#84502f', light: '#ad7348', hi: '#d6a377' },
+    { id: 'charcoal', name: '차콜', deep: '#17151a', shade: '#2c2a31', base: '#48454f', light: '#6c6874', hi: '#a8a2af' },
+    { id: 'black', name: '블랙', deep: '#0c0b0e', shade: '#18171b', base: '#242328', light: '#3a383f', hi: '#6e6976' },
+    { id: 'lavender', name: '라벤더', deep: '#8f86b8', shade: '#b3aad6', base: '#d3ccec', light: '#e8e2f7', hi: '#f8f5ff' },
+    { id: 'grey', name: '그레이', deep: '#5e6068', shade: '#83858e', base: '#a9abb4', light: '#c8cad2', hi: '#e8e9ef' },
+    { id: 'cheese', name: '치즈', deep: '#a8561f', shade: '#cf7d38', base: '#eda659', light: '#f7c985', hi: '#ffe9bd' },
+    { id: 'pink', name: '핑크', deep: '#b26b86', shade: '#d892ab', base: '#f2bfd1', light: '#fadbe7', hi: '#fff2f7' },
+    { id: 'mint', name: '민트', deep: '#63a99b', shade: '#8cc7b9', base: '#b5e0d4', light: '#d6f1e9', hi: '#f2fbf8' }
+  ];
+  const PET_EYE_PALETTE = [
+    { id: 'original', name: '기본' },
+    { id: 'black', name: '검정', color: '#241b17' },
+    { id: 'brown', name: '갈색', color: '#6b3f22' },
+    { id: 'amber', name: '호박', color: '#d98a1e' },
+    { id: 'blue', name: '파랑', color: '#3f7fd6' },
+    { id: 'green', name: '초록', color: '#3f9a54' },
+    { id: 'grey', name: '회색', color: '#7b7f88' },
+    { id: 'odd', name: '오드아이', color: '#3f7fd6', color2: '#d98a1e' }
+  ];
+  const PET_NOSE_PALETTE = [
+    { id: 'original', name: '기본' },
+    { id: 'black', name: '검정', color: '#2a2124' },
+    { id: 'pink', name: '핑크', color: '#e08a9c' },
+    { id: 'brown', name: '갈색', color: '#7a4a35' },
+    { id: 'lightgrey', name: '연회색', color: '#b9b3b8' }
+  ];
+  function petLookPaletteFind(list, id) {
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
+  }
+  function normalizePetLook(look) {
+    const src = (look && typeof look === 'object') ? look : {};
+    return {
+      fur: petLookPaletteFind(PET_FUR_PALETTE, src.fur).id,
+      eye: petLookPaletteFind(PET_EYE_PALETTE, src.eye).id,
+      nose: petLookPaletteFind(PET_NOSE_PALETTE, src.nose).id
+    };
+  }
+  function getMyPetLook() {
+    try { return normalizePetLook(JSON.parse(localStorage.getItem(PET_LOOK_KEY) || '{}')); }
+    catch (e) { return { fur: 'original', eye: 'original', nose: 'original' }; }
+  }
+  function saveMyPetLook(look) {
+    const n = normalizePetLook(look);
+    setLS(PET_LOOK_KEY, JSON.stringify(n));
+    return n;
+  }
+  function petLookKey(look) { const l = normalizePetLook(look); return l.fur + '|' + l.eye + '|' + l.nose; }
+  function petLookIsDefault(look) { const l = normalizePetLook(look); return l.fur === 'original' && l.eye === 'original' && l.nose === 'original'; }
+  function petLookPetOfSrc(src) {
+    const base = String(src || '').split('/').pop().split('?')[0];
+    if (base.indexOf('pet-') === 0) return base.slice(4, -4);
+    const m = /^(bori|kkami|dubu|cheese)-/.exec(base);
+    return m ? m[1] : '';
+  }
+  function petLookMaskUrl(origSrc) { return PET_LOOK_MASK_DIR + String(origSrc || '').split('/').pop().split('?')[0]; }
+  function petLookHexRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  // 털 램프 조회 — t(0..1) → [r,g,b] (5단: deep→shade→base→light→hi)
+  function petLookRampAt(furDef, t) {
+    const stops = [[0, petLookHexRgb(furDef.deep)], [0.3, petLookHexRgb(furDef.shade)], [0.55, petLookHexRgb(furDef.base)], [0.8, petLookHexRgb(furDef.light)], [1, petLookHexRgb(furDef.hi)]];
+    const tt = Math.max(0, Math.min(1, t));
+    for (let i = 0; i < stops.length - 1; i++) {
+      const p0 = stops[i][0], p1 = stops[i + 1][0];
+      if (tt <= p1 || i === stops.length - 2) {
+        const u = (tt - p0) / Math.max(1e-6, p1 - p0);
+        const a = stops[i][1], b = stops[i + 1][1];
+        return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+      }
+    }
+    return petLookHexRgb(furDef.base);
+  }
+  // 순수 함수: 스프라이트 픽셀(px) + 마스크 픽셀(maskPx) → 리컬러 결과 Uint8ClampedArray (검증에서 직접 호출)
+  //   마스크 인코딩: alpha>=128 인 픽셀만 유효 · R>127=털 · G>40=눈(>=200 눈A, <200 눈B) · B>127=코
+  function petLookApplyPixels(px, maskPx, width, height, petId, look) {
+    const out = new Uint8ClampedArray(px);
+    const l = normalizePetLook(look);
+    if (petLookIsDefault(l)) return out;
+    const furDef = petLookPaletteFind(PET_FUR_PALETTE, l.fur);
+    const eyeDef = petLookPaletteFind(PET_EYE_PALETTE, l.eye);
+    const noseDef = petLookPaletteFind(PET_NOSE_PALETTE, l.nose);
+    const stops = PET_LOOK_SRC_STOPS[petId] || PET_LOOK_SRC_STOPS.bori;
+    const L0 = stops[0], L1 = stops[1];
+    const doFur = l.fur !== 'original' && !!(furDef && furDef.base);
+    const doEye = l.eye !== 'original' && !!(eyeDef && eyeDef.color);
+    const doNose = l.nose !== 'original' && !!(noseDef && noseDef.color);
+    if (!doFur && !doEye && !doNose) return out;
+    const n = width * height;
+    let eyeSum = 0, eyeCnt = 0, noseSum = 0, noseCnt = 0;
+    if (doEye || doNose) {
+      for (let i = 0; i < n; i++) {
+        const p = i * 4;
+        if (maskPx[p + 3] < 128) continue;
+        const mg = maskPx[p + 1], mb = maskPx[p + 2];
+        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+        if (doEye && mg > 40) { eyeSum += L; eyeCnt++; }
+        if (doNose && mb > 127) { noseSum += L; noseCnt++; }
+      }
+    }
+    const eyeRef = eyeCnt ? eyeSum / eyeCnt : 90;
+    const noseRef = noseCnt ? noseSum / noseCnt : 60;
+    const eye1 = doEye ? petLookHexRgb(eyeDef.color) : null;
+    const eye2 = doEye ? petLookHexRgb(eyeDef.color2 || eyeDef.color) : null;
+    const noseC = doNose ? petLookHexRgb(noseDef.color) : null;
+    for (let i = 0; i < n; i++) {
+      const p = i * 4;
+      if (px[p + 3] < 16) continue;
+      if (maskPx[p + 3] < 128) continue;
+      const mr = maskPx[p], mg = maskPx[p + 1], mb = maskPx[p + 2];
+      if (doFur && mr > 127) {
+        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+        let t = (L - L0) / Math.max(1e-6, L1 - L0);
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        t = Math.pow(t, 0.9);
+        const c = petLookRampAt(furDef, t);
+        out[p] = Math.round(c[0]); out[p + 1] = Math.round(c[1]); out[p + 2] = Math.round(c[2]);
+      } else if (doEye && mg > 40) {
+        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+        let ratio = L / Math.max(1e-6, eyeRef); ratio = ratio < 0.55 ? 0.55 : (ratio > 1.25 ? 1.25 : ratio);
+        const c = (mg < 200 && eye2) ? eye2 : eye1;
+        out[p] = Math.max(0, Math.min(255, Math.round(c[0] * ratio)));
+        out[p + 1] = Math.max(0, Math.min(255, Math.round(c[1] * ratio)));
+        out[p + 2] = Math.max(0, Math.min(255, Math.round(c[2] * ratio)));
+      } else if (doNose && mb > 127) {
+        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+        let ratio = L / Math.max(1e-6, noseRef); ratio = ratio < 0.55 ? 0.55 : (ratio > 1.25 ? 1.25 : ratio);
+        out[p] = Math.max(0, Math.min(255, Math.round(noseC[0] * ratio)));
+        out[p + 1] = Math.max(0, Math.min(255, Math.round(noseC[1] * ratio)));
+        out[p + 2] = Math.max(0, Math.min(255, Math.round(noseC[2] * ratio)));
+      }
+    }
+    return out;
+  }
+  // --- Canvas 로딩·캐시 ---
+  const petLookImgCache = new Map();      // src -> Promise<Image|null>
+  const petLookMaskCache = new Map();     // maskUrl -> Promise<{width,height,data}|null>
+  const petLookRecolorCache = new Map();  // key -> dataURL
+  const petLookPending = new Map();       // key -> true
+  const petLookDebug = { sched: [], done: [], err: [] };
+  try { if (typeof window !== 'undefined') window.__mungoPetLookDebug = petLookDebug; } catch (e) {}
+  function petLookErr(where, e) { try { petLookDebug.err.push(where + ': ' + String((e && (e.stack || e.message)) || e)); if (petLookDebug.err.length > 20) petLookDebug.err.shift(); } catch (x) {} }
+  function petLookLoadImage(src) {
+    if (petLookImgCache.has(src)) return petLookImgCache.get(src);
+    const pr = new Promise((resolve) => {
+      try {
+        if (typeof Image === 'undefined') { resolve(null); return; }
+        const img = new Image();
+        try { img.crossOrigin = 'anonymous'; } catch (e) {}
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      } catch (e) { resolve(null); }
+    });
+    petLookImgCache.set(src, pr);
+    return pr;
+  }
+  function petLookLoadMask(origSrc) {
+    const url = petLookMaskUrl(origSrc);
+    if (petLookMaskCache.has(url)) return petLookMaskCache.get(url);
+    const pr = petLookLoadImage(url).then(img => {
+      if (!img) return null;
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return null;
+      const px = fabricDrawToPixels(img, w, h);
+      if (!px) return null;
+      return { width: w, height: h, data: px };
+    }).catch(e => { petLookErr('mask ' + url, e); return null; });
+    petLookMaskCache.set(url, pr);
+    return pr;
+  }
+  let petLookNotifyTimer = null;
+  function notifyPetLookReady() {
+    if (petLookNotifyTimer) return;
+    const fire = () => {
+      petLookNotifyTimer = null;
+      try { refreshSummaryViews(); } catch (e) {}
+      try { renderPatternGrid(); } catch (e) {}
+      try { renderShop(); } catch (e) {}
+      try { refreshResultOverlaySprite(); } catch (e) {}
+      try { if (parkJoined) parkRefreshAllVisitors(); } catch (e) {}
+      try { if (typeof renderPetLookPreview === 'function') renderPetLookPreview(); } catch (e) {}
+    };
+    try { petLookNotifyTimer = setTimeout(fire, 40); } catch (e) { fire(); }
+  }
+  function schedulePetLookRecolor(src, origSrc, petId, look, key) {
+    if (petLookRecolorCache.has(key) || petLookPending.has(key)) return;
+    petLookPending.set(key, true);
+    try { petLookDebug.sched.push(key); if (petLookDebug.sched.length > 12) petLookDebug.sched.shift(); } catch (e) {}
+    Promise.all([petLookLoadImage(src), petLookLoadMask(origSrc)]).then(res => {
+      const img = res[0], mask = res[1];
+      if (!img || !mask) { petLookErr('no img/mask', key); return null; }
+      const w = mask.width, h = mask.height;
+      const px = fabricDrawToPixels(img, w, h);
+      if (!px) { petLookErr('pixels', key); return null; }
+      const out = petLookApplyPixels(px, mask.data, w, h, petId, look);
+      const c = fabricMakeCanvas(w, h);
+      const ctx = c.getContext('2d');
+      if (!ctx || typeof ctx.createImageData !== 'function') return null;
+      const id = ctx.createImageData(w, h);
+      id.data.set(out);
+      ctx.putImageData(id, 0, 0);
+      const dataUrl = c.toDataURL('image/png');
+      return (typeof dataUrl === 'string' && dataUrl.indexOf('data:image') === 0) ? dataUrl : null;
+    }).then(dataUrl => {
+      petLookPending.delete(key);
+      if (dataUrl) {
+        petLookRecolorCache.set(key, dataUrl);
+        while (petLookRecolorCache.size > 24) { const first = petLookRecolorCache.keys().next().value; petLookRecolorCache.delete(first); }
+        try { petLookDebug.done.push(key); if (petLookDebug.done.length > 12) petLookDebug.done.shift(); } catch (e) {}
+        notifyPetLookReady();
+      }
+    }).catch(e => { petLookPending.delete(key); petLookErr('schedule ' + key, e); });
+  }
+  // 표시용 이미지 URL: 기본이면 원본, 커스텀이면 리컬러된 dataURL (계산 전이면 원본 + 백그라운드 예약)
+  function petLookApply(src, origSrc, lookOverride) {
+    if (!src) return src;
+    const look = lookOverride ? normalizePetLook(lookOverride) : getMyPetLook();
+    if (petLookIsDefault(look)) return src;
+    const orig = origSrc || (String(src).indexOf('data:') === 0 ? '' : src);
+    if (!orig) return src;
+    const petId = petLookPetOfSrc(orig);
+    if (!petId || !PET_LOOK_SRC_STOPS[petId]) return src;
+    const key = src + '|' + petId + '|' + petLookKey(look);
+    if (petLookRecolorCache.has(key)) return petLookRecolorCache.get(key);
+    schedulePetLookRecolor(src, orig, petId, look, key);
+    return src;
+  }
+  // 부티크·냄새맡기 스프라이트 시트 배경 URL (1280×1280·960×960 한 장을 통째로 리컬러해 캐시)
+  function petLookSheetUrl(sheetSrc, petId, lookOverride) {
+    const look = lookOverride ? normalizePetLook(lookOverride) : getMyPetLook();
+    if (petLookIsDefault(look)) return sheetSrc;
+    const key = sheetSrc + '|' + petId + '|' + petLookKey(look);
+    if (petLookRecolorCache.has(key)) return petLookRecolorCache.get(key);
+    schedulePetLookRecolor(sheetSrc, sheetSrc, petId, look, key);
+    return sheetSrc;
+  }
+
   // v41: 마지막으로 그린 베이스가 '진짜 고개 숙인 sniff 도트(하단 정렬)' 인지 — 
   //   sniff 모드 오버레이가 실제 도트 파츠 시트(서 있는 좌표계) vs sniff 템플릿 앵커 중 무엇을 쓸지 결정해요.
   let petBaseSniffArt = false;
-  function renderPixelPetBaseHTML(pet, item, size, pose, accItem) {
+  function renderPixelPetBaseHTML(pet, item, size, pose, accItem, look) {
     petBaseSniffArt = false;
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
+    // v43: 털·눈·코 커스텀 — 기본이면 원본 파일명 그대로(100% 동일), 커스텀이면 리컬러 dataURL
+    const lookNow = look ? normalizePetLook(look) : getMyPetLook();
+    const lookSrc = (s) => petLookApply(s, s, lookNow);
+    const lookDiy = (s, mb, na) => petLookApply(diySpriteSrc(s, mb, na), s, lookNow);
     const sleepStyle = ''; // v29: 수면은 renderPixelPetSVG의 진짜 수면 도트 분기에서 처리 (기울임 폐기)
     const sniffStyle = mode === 'sniff' ? 'transform-origin:center bottom;animation:sniffNod 0.5s ease-in-out infinite;' : '';
     const mainBody = item && !isNeckAcc(item) ? item : null;
@@ -8274,7 +8610,7 @@ body {
         const dedicatedSit = BORI_SIT[comboKey] || ((!mainBody && !neckAcc) ? BORI_SIT.plain : '');
         if (dedicatedSit) {
           return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${diySpriteSrc(dedicatedSit, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${lookDiy(dedicatedSit, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
         // v25: 전용 앉기 그림이 없는 모든 DIY 옷(패딩·체크 조끼 등)은 입은 도트 그대로 .boutique-sit(살짝 낮게 웅크린 앉기)!
@@ -8285,12 +8621,12 @@ body {
           const sitNeckInBase = (!mainBody && neckAcc && !!BORI_OUTFITS[neckAcc.patternId]);
           const sitAccLayer = (neckAcc && !sitComboSrc && !sitNeckInBase) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
           return `<div class="boutique-sit" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${diySpriteSrc(sitOutfitSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${lookDiy(sitOutfitSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
             ${sitAccLayer}
           </div>`;
         }
         return `<div class="boutique-sit" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookSrc(p.sprite)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${mainBody ? sideOutfitSVG(p.id, mainBody, sz) : ''}${neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : ''}
         </div>`;
       }
@@ -8298,7 +8634,7 @@ body {
         // v29: 진짜 수면 도트 — 착장 수면 도트(비옷+목도리) 또는 맨몸 수면 도트
         const sleepSrc = pickSleepSprite(p.id, mainBody, neckAcc);
         return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${sleepSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookSrc(sleepSrc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (mode === 'sniff') {
@@ -8308,7 +8644,7 @@ body {
         if (dedicatedCombo) {
           petBaseSniffArt = true;
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${diySpriteSrc(dedicatedCombo, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${lookDiy(dedicatedCombo, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
         // v27: 상의 단독 · 목소품 단독 · 조합(전용 조합 도트가 없는 경우)에도 전용 킁킁 도트를 우선 사용해요
@@ -8318,7 +8654,7 @@ body {
           petBaseSniffArt = true;
           const sniffAccLayer2 = (mainBody && neckAcc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${diySpriteSrc(dedicatedSingle, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${lookDiy(dedicatedSingle, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
             ${sniffAccLayer2}
           </div>`;
         }
@@ -8336,25 +8672,25 @@ body {
           sniffAccLayer = (mainBody ? sideOutfitSVG(p.id, mainBody, sz) : '') + (neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '');
         }
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sniffStyle}">
-          <img src="${diySpriteSrc(sniffBase, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(sniffBase, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${sniffAccLayer}
         </div>`;
       }
       if (mainBody && neckAcc && BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`]) {
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${diySpriteSrc(BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(BORI_COMBOS[`${mainBody.patternId}_${neckAcc.patternId}`], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (mainBody && BORI_OUTFITS[mainBody.patternId]) {
         const accLayer = neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '';
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${diySpriteSrc(BORI_OUTFITS[mainBody.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(BORI_OUTFITS[mainBody.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           ${accLayer}
         </div>`;
       }
       if (!mainBody && neckAcc && BORI_OUTFITS[neckAcc.patternId]) {
         return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${sleepStyle}">
-          <img src="${diySpriteSrc(BORI_OUTFITS[neckAcc.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(BORI_OUTFITS[neckAcc.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
     }
@@ -8385,7 +8721,7 @@ body {
         if (sniffSrc) {
           petBaseSniffArt = true;
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-            <img src="${diySpriteSrc(sniffSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+            <img src="${lookDiy(sniffSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
         }
       }
@@ -8393,7 +8729,7 @@ body {
         // v29: 진짜 수면 도트 — 착장 수면 도트(까미 비옷+목도리) 또는 맨몸 수면 도트(kkami/cheese/dubu-sleep.png)
         const sleepSrc = pickSleepSprite(p.id, mainBody, neckAcc);
         return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${sleepSrc}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookSrc(sleepSrc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       // v25: 전용 앉기 그림이 없는 다른 펫(까미·두부·치즈)도 poseClass 로 일관된 앉기 모션
@@ -8401,30 +8737,30 @@ body {
       if (comboKey && PET_COMBOS[p.id] && PET_COMBOS[p.id][comboKey]) {
         const poseStyle = mode === 'sniff' ? sniffStyle : '';
         return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
-          <img src="${diySpriteSrc(PET_COMBOS[p.id][comboKey], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(PET_COMBOS[p.id][comboKey], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (targetItem && petSet[targetItem.patternId]) {
         const poseStyle = mode === 'sniff' ? sniffStyle : '';
         return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${poseStyle}">
-          <img src="${diySpriteSrc(petSet[targetItem.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookDiy(petSet[targetItem.patternId], mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       if (mode === 'sniff' && PET_SNIFF[p.id]) {
         petBaseSniffArt = true;
         return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${PET_SNIFF[p.id]}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${lookSrc(PET_SNIFF[p.id])}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
       }
       return `<div${petPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-        <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+        <img src="${lookSrc(p.sprite)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
       </div>`;
     }
     const wearLayer = mainBody ? sideOutfitSVG(p.id, mainBody, sz) : '';
     const accLayer = neckAcc ? sideOutfitSVG(p.id, neckAcc, sz) : '';
     const lastPoseCls = mode === 'sniff' ? '' : (mode === 'sit' ? ' class="boutique-sit"' : '');
     return `<div${lastPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;${mode === 'sniff' ? sniffStyle : ''}">
-      <img src="${p.sprite}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+      <img src="${lookSrc(p.sprite)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
       ${wearLayer}${accLayer}
     </div>`;
   }
@@ -8467,6 +8803,8 @@ body {
     const confirmBtn = document.getElementById('btn-pet-start-confirm');
     if (!ov || !grid || !confirmBtn || isPetLocked()) return;
     let picked = currentPetId || 'bori';
+    // v43: 첫 시작에서도 털색·눈색·코색을 고를 수 있어요 (미리보기에 바로 반영)
+    let startLook = { fur: 'original', eye: 'original', nose: 'original' };
     const updateConfirmLabel = () => {
       const chosen = PETS.find(x => x.id === picked) || PETS[0];
       const typed = (nameInput && nameInput.value || '').trim();
@@ -8479,7 +8817,7 @@ body {
         b.type = 'button';
         const active = p.id === picked;
         b.style.cssText = `display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:18px;border:2.5px solid ${active ? '#dc7780' : '#e2d1b9'};background:${active ? '#fff2f3' : '#fff'};cursor:pointer;font-family:'Jua',sans-serif;font-size:15px;color:#4a3326;`;
-        b.innerHTML = `${renderPixelPetSVG(p, null, 60, 'sit', null, null, true)}<span>${p.name}</span>`;
+        b.innerHTML = `${renderPixelPetSVG(p, null, 60, 'sit', null, null, true, undefined, undefined, startLook)}<span>${p.name}</span>`;
         b.addEventListener('click', () => {
           picked = p.id;
           playTick(540, 0.06);
@@ -8487,6 +8825,11 @@ body {
           paint();
         });
         grid.appendChild(b);
+      });
+      // v43: 첫 시작 털색·눈색·코색 편집기 (고르는 즉시 위 미리보기 갱신)
+      renderStartLookEditor(startLook, (kind, id) => {
+        startLook = Object.assign({}, startLook, { [kind]: id });
+        paint();
       });
       updateConfirmLabel();
     };
@@ -8498,6 +8841,7 @@ body {
       const typed = (nameInput && nameInput.value || '').trim().slice(0, 10);
       if (typed) setLS(PET_NAME_KEY, typed);
       else removeLS(PET_NAME_KEY);
+      saveMyPetLook(startLook);   // v43: 첫 시작에서 고른 털색·눈색·코색 저장
       playTick(680, 0.09);
       setTimeout(() => playTick(880, 0.09), 80);
       ov.classList.remove('show');
@@ -8509,6 +8853,106 @@ body {
     });
     paint();
     ov.classList.add('show');
+  }
+
+  /* ===== v43: 🎨 내 펫 꾸미기 — 털색·눈색·코색 스와치 UI (모달 + 첫 시작 화면 공용) ===== */
+  let petLookEdit = null;
+  function petLookSwatchChip(kind, def) {
+    if (def.id === 'original') return '<span class="pl-chip pl-chip-orig">기본</span>';
+    if (kind === 'fur') {
+      return `<span class="pl-chip" style="background:linear-gradient(135deg, ${def.deep} 0%, ${def.base} 52%, ${def.hi} 100%);"></span>`;
+    }
+    if (kind === 'eye' && def.color2) {
+      return `<span class="pl-chip pl-eye-odd"><i style="background:${def.color};"></i><i style="background:${def.color2};"></i></span>`;
+    }
+    return `<span class="pl-chip" style="background:${def.color || def.base || '#ccc'};"></span>`;
+  }
+  function buildLookGroup(kind, label, list, cur, onPick) {
+    const box = document.createElement('div');
+    box.className = 'pet-look-group';
+    box.setAttribute('data-kind', kind);
+    const lab = document.createElement('div'); lab.className = 'pet-look-label'; lab.textContent = label; box.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'pet-look-swatches';
+    list.forEach(def => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pet-look-btn' + (cur === def.id ? ' active' : '');
+      b.setAttribute('data-kind', kind);
+      b.setAttribute('data-id', def.id);
+      b.setAttribute('aria-pressed', cur === def.id ? 'true' : 'false');
+      b.innerHTML = petLookSwatchChip(kind, def) + `<span class="pl-name">${def.name}</span>`;
+      b.addEventListener('click', () => { try { playTick(560, 0.05); } catch (e) {} if (typeof onPick === 'function') onPick(def.id); });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    return box;
+  }
+  function renderStartLookEditor(lookObj, onPick) {
+    const box = document.getElementById('pet-start-look');
+    if (!box) return;
+    box.innerHTML = '';
+    const cur = normalizePetLook(lookObj);
+    [['fur', '털색', PET_FUR_PALETTE], ['eye', '눈색', PET_EYE_PALETTE], ['nose', '코색', PET_NOSE_PALETTE]].forEach(([kind, label, list]) => {
+      box.appendChild(buildLookGroup(kind, label, list, cur[kind], (id) => { if (typeof onPick === 'function') onPick(kind, id); }));
+    });
+  }
+  function renderPetLookPreview() {
+    const box = document.getElementById('pet-look-preview');
+    if (!box) return;
+    const look = normalizePetLook(petLookEdit || getMyPetLook());
+    try { box.innerHTML = renderPixelPetSVG(getPet(), null, 112, 'sit', null, null, true, undefined, undefined, look); } catch (e) {}
+  }
+  function renderPetLookModal() {
+    const ed = normalizePetLook(petLookEdit || getMyPetLook());
+    [['fur', '털색', PET_FUR_PALETTE, 'pet-look-fur'], ['eye', '눈색', PET_EYE_PALETTE, 'pet-look-eye'], ['nose', '코색', PET_NOSE_PALETTE, 'pet-look-nose']].forEach(([kind, label, list, boxId]) => {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.innerHTML = '';
+      box.appendChild(buildLookGroup(kind, label, list, ed[kind], (id) => {
+        petLookEdit = Object.assign({}, ed, { [kind]: id });
+        renderPetLookModal();
+      }));
+    });
+    renderPetLookPreview();
+  }
+  function openPetLookModal() {
+    petLookEdit = getMyPetLook();
+    const ov = document.getElementById('pet-look-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    renderPetLookModal();
+  }
+  function closePetLookModal() {
+    const ov = document.getElementById('pet-look-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    petLookEdit = null;
+  }
+  function savePetLookFromModal() {
+    const saved = saveMyPetLook(petLookEdit || getMyPetLook());
+    closePetLookModal();
+    try { refreshSummaryViews(); } catch (e) {}
+    try { renderPatternGrid(); } catch (e) {}
+    try { renderShop(); } catch (e) {}
+    try { scheduleHouseSync(0); } catch (e) {}
+    try { if (parkJoined) parkQueueWrite(parkPose, true); } catch (e) {}
+    try { alert_toast('우리 아이 색을 저장했어요! 🎨'); } catch (e) {}
+    return saved;
+  }
+  function initPetLookModal() {
+    const ov = document.getElementById('pet-look-overlay');
+    if (!ov) return;
+    const closeBtn = document.getElementById('btn-pet-look-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} closePetLookModal(); });
+    const saveBtn = document.getElementById('btn-pet-look-save');
+    if (saveBtn) saveBtn.addEventListener('click', () => { try { playTick(680, 0.08); } catch (e) {} savePetLookFromModal(); });
+    const resetBtn = document.getElementById('btn-pet-look-reset');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      petLookEdit = { fur: 'original', eye: 'original', nose: 'original' };
+      try { playTick(520, 0.05); } catch (e) {}
+      renderPetLookModal();
+    });
+    ov.addEventListener('click', (e) => { if (e.target === ov) closePetLookModal(); });
+    const openBtn = document.getElementById('btn-open-pet-look');
+    if (openBtn) openBtn.addEventListener('click', () => { try { playTick(560, 0.05); } catch (e) {} openPetLookModal(); });
   }
 
   function initPetRenameModal() {
@@ -8782,7 +9226,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v42';
+  const APP_VERSION = 'v43';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -9430,12 +9874,22 @@ body {
     const grid = document.getElementById('closet-grid');
     const empty = document.getElementById('closet-empty');
     grid.innerHTML = '';
+    // v43: 옷장 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) + 개수 표시
+    const closetCatCounts = listCatCounts(items.map(it => closetListCategory(it)));
+    renderListCatTabs('closet-cat-tabs', closetCatFilter, closetCatCounts, (k) => { closetCatFilter = k; try { playTick(520, 0.05); } catch (e) {} refreshSummaryViews(); });
     if (totalClosetCount === 0) {
       empty.style.display = 'block';
     } else {
       empty.style.display = 'none';
+      const closetVisibleItems = items.filter(it => listCatMatch(closetListCategory(it), closetCatFilter));
+      if (!closetVisibleItems.length) {
+        const em = document.createElement('div');
+        em.className = 'cat-filter-empty';
+        em.textContent = '이 카테고리에는 아직 옷이 없어요 · 다른 카테고리를 눌러 보세요!';
+        grid.appendChild(em);
+      }
       // 직접 만든 옷들만 차곡차곡! (부티크 도안으로 만든 옷도 여기에) — 팔기·삭제 버튼은 직접 만들어 완성한 옷에만 붙어요.
-      items.forEach(item => {
+      closetVisibleItems.forEach(item => {
         const isOn = (item.id === wearId) || (item.id === accId) || (item.id === hatId) || isBoutiqueMadeWorn(item);
         const sKey = getItemSlot(item);
         const slotTag = sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'shoes' ? '신발' : (sKey === 'acc' ? '소품' : '상의')));
@@ -9777,12 +10231,81 @@ body {
     return `<svg viewBox="0 0 440 300" width="84" height="74" style="display:block;margin:0 auto;">${segs.join('')}</svg>`;
   }
 
+  /* ===== v43: 도안 목록 · 옷장 공용 서브 카테고리 필터 (전체 · 악세사리 · 옷 · 신발) =====
+     · 상점(v42 boutiqueShopCategory)과 똑같은 3분류: 악세사리(acc) · 옷(top) · 신발(socks)
+     · 도안: 부티크 도안은 boutiqueShopCategory, DIY 도안은 상의 4종(체크 조끼·후드 비옷·멜빵바지·패딩 점퍼)만 옷,
+       목도리·손수건·커스텀 모자/목소품은 악세사리로 분류해요 (예전 hat·neck·acc·shoes 슬롯 키와 100% 호환)
+     · 옷장: 아이템의 실제 슬롯(qualityCategoryOfItem) 그대로 — boutiqueId→상점 분류, shoes→신발, top→옷, 그 밖(hat·neck·acc)→악세사리 */
+  let patternCatFilter = 'all';
+  let closetCatFilter = 'all';
+  const LIST_CAT_DEFS = [['all', '전체'], ['acc', '악세사리'], ['top', '옷'], ['socks', '신발']];
+  function listCatNormalize(filter) {
+    if (filter === 'hat' || filter === 'neck' || filter === 'acc') return 'acc';   // 예전 슬롯 키 호환
+    if (filter === 'shoes' || filter === 'socks') return 'socks';
+    if (filter === 'top') return 'top';
+    return 'all';
+  }
+  function patternListCategory(p) {
+    if (!p || typeof p !== 'object') return 'acc';
+    if (p.boutiqueId) {
+      const bi = boutiqueItemById(p.boutiqueId);
+      if (bi) return boutiqueShopCategory(bi);
+    }
+    if (p.slot === 'top') return 'top';
+    if (p.slot === 'hat' || p.slot === 'neck' || p.slot === 'acc' || p.slot === 'shoes') return p.slot === 'shoes' ? 'socks' : 'acc';
+    if (p.id === 'vest' || p.id === 'raincoat' || p.id === 'overalls' || p.id === 'padding') return 'top';
+    return 'acc';   // 목도리(scarf) · 손수건(bandana) = 목 소품 → 악세사리
+  }
+  function closetListCategory(item) {
+    const c = (typeof qualityCategoryOfItem === 'function') ? qualityCategoryOfItem(item) : 'top';
+    return (c === 'top' || c === 'socks') ? c : 'acc';
+  }
+  function listCatMatch(cat, filter) {
+    const f = listCatNormalize(filter);
+    return f === 'all' || cat === f;
+  }
+  function listCatCounts(cats) {
+    const out = { all: 0, acc: 0, top: 0, socks: 0 };
+    (cats || []).forEach(c => { out.all += 1; if (out[c] !== undefined) out[c] += 1; });
+    return out;
+  }
+  function renderListCatTabs(boxId, activeFilter, counts, onPick) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.innerHTML = '';
+    const active = listCatNormalize(activeFilter);
+    LIST_CAT_DEFS.forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-filter-btn' + (key === active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', key === active ? 'true' : 'false');
+      b.setAttribute('data-cat', key);
+      b.textContent = `${label} (${counts[key] || 0})`;
+      b.addEventListener('click', () => { if (typeof onPick === 'function') onPick(key); });
+      box.appendChild(b);
+    });
+  }
+
   function renderPatternGrid() {
     const grid = document.getElementById('pattern-grid');
     grid.innerHTML = '';
     const gridPet = getPet();
     // 부티크 도안 상점에서 산 도안 — 여기서 원단 고르기 → 재단 → 박음질로 만들어 입어요!
-    getBoutiqueOwned().map(id => SHOP_BOUTIQUE.find(x => x.id === id)).filter(Boolean).forEach(it => {
+    const bqOwnedList = getBoutiqueOwned().map(id => SHOP_BOUTIQUE.find(x => x.id === id)).filter(Boolean);
+    const diyAllList = getAllPatterns();
+    // v43: 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) + 개수 표시
+    const patCounts = listCatCounts(bqOwnedList.map(it => patternListCategory(it)).concat(diyAllList.map(p => patternListCategory(p))));
+    renderListCatTabs('pattern-cat-tabs', patternCatFilter, patCounts, (k) => { patternCatFilter = k; try { playTick(520, 0.05); } catch (e) {} renderPatternGrid(); });
+    const bqShowList = bqOwnedList.filter(it => listCatMatch(patternListCategory(it), patternCatFilter));
+    const diyShowList = diyAllList.filter(p => listCatMatch(patternListCategory(p), patternCatFilter));
+    if (!bqShowList.length && !diyShowList.length) {
+      const em = document.createElement('div');
+      em.className = 'cat-filter-empty';
+      em.textContent = '이 카테고리에는 아직 도안이 없어요 · 다른 카테고리를 눌러 보세요!';
+      grid.appendChild(em);
+    }
+    bqShowList.forEach(it => {
       const realHere = boutiqueHasReal(gridPet.id, it.id);
       const wrap = document.createElement('div');
       wrap.style.cssText = 'position:relative;display:flex;flex-direction:column;';
@@ -9808,7 +10331,7 @@ body {
       wrap.appendChild(btn);
       grid.appendChild(wrap);
     });
-    getAllPatterns().forEach(p => {
+    diyShowList.forEach(p => {
       const f = FABRICS.find(x => x.id === p.defaultFabric) || FABRICS[0];
       const wrap = document.createElement('div');
       wrap.style.cssText = 'position:relative;display:flex;flex-direction:column;';
@@ -12785,7 +13308,6 @@ body {
     });
   });
 
-  document.getElementById('btn-home-start').addEventListener('click', () => openStudio(PATTERNS[2]));
   document.getElementById('btn-studio-back').addEventListener('click', () => {
     pedalHeld = false;
     showScreen('patterns');
@@ -14680,12 +15202,13 @@ body {
       if (!Array.isArray(raw)) return [];
       const out = [];
       raw.forEach(f => {
-        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', houseName: '', boutiqueEq: {}, boutiqueAcc: null, decorState: null, decorPos: null });
+        if (typeof f === 'string' && f) out.push({ code: f, petId: 'bori', petName: '', petLook: null, houseName: '', boutiqueEq: {}, boutiqueAcc: null, decorState: null, decorPos: null });
         else if (f && typeof f.code === 'string' && f.code) {
           out.push({
             code: f.code,
             petId: typeof f.petId === 'string' ? f.petId : 'bori',
             petName: typeof f.petName === 'string' ? f.petName : '',
+            petLook: f.petLook ? normalizePetLook(f.petLook) : null,   // v43: 친구 펫 털·눈·코
             houseName: typeof f.houseName === 'string' ? f.houseName : '',
             boutiqueEq: normalizeBoutiqueEq(f.boutiqueEq),
             boutiqueAcc: (f.boutiqueAcc && typeof f.boutiqueAcc === 'object') ? f.boutiqueAcc : null,
@@ -14707,6 +15230,7 @@ body {
       code: getMyFriendCode(),
       petId: pet.id,
       petName: pet.name,
+      petLook: getMyPetLook(),   // v43: 털색·눈색·코색 — 친구 집에서도 내 펫 색으로 보여요
       houseName: getHouseName(),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
       boutiqueAcc: getMyBoutiqueAcc(),
@@ -14836,6 +15360,7 @@ body {
         petName: typeof d.petName === 'string' ? d.petName : '',
         houseName: typeof d.houseName === 'string' ? d.houseName : '',
         boutiqueEq: normalizeBoutiqueEq(d.boutiqueEq),
+        petLook: d.petLook ? normalizePetLook(d.petLook) : null,
         boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : null,
         decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : null,
         decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : null
@@ -14875,7 +15400,7 @@ body {
 
       const icon = document.createElement('div');
       icon.className = 'friend-pet-icon';
-      icon.innerHTML = renderPixelPetSVG(petDef, null, 38, 'sit', null, null, false, normalizeBoutiqueEq(f.boutiqueEq));
+      icon.innerHTML = renderPixelPetSVG(petDef, null, 38, 'sit', null, null, false, normalizeBoutiqueEq(f.boutiqueEq), null, f.petLook);
 
       const info = document.createElement('div');
       info.className = 'friend-row-info';
@@ -14937,6 +15462,7 @@ body {
           petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
           houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
           boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
+          petLook: d.petLook ? normalizePetLook(d.petLook) : (list[idx].petLook || null),
           boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : list[idx].boutiqueAcc,
           decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
           decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
@@ -15141,7 +15667,7 @@ body {
     if (titleEl) titleEl.textContent = '🏠 ' + houseTitle(data);
 
     const spriteEl = document.getElementById('visit-pet-sprite');
-    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq, data.boutiqueAcc || null);
+    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq, data.boutiqueAcc || null, data.petLook);
 
     const badgeEl = document.getElementById('visit-pet-badge');
     if (badgeEl) {
@@ -15287,7 +15813,8 @@ body {
             petName: typeof d.petName === 'string' ? d.petName : list[idx].petName,
             houseName: typeof d.houseName === 'string' ? d.houseName : (list[idx].houseName || ''),
             boutiqueEq: d.boutiqueEq ? normalizeBoutiqueEq(d.boutiqueEq) : list[idx].boutiqueEq,
-            boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : list[idx].boutiqueAcc,
+            petLook: d.petLook ? normalizePetLook(d.petLook) : (list[idx].petLook || null),
+          boutiqueAcc: (d.boutiqueAcc && typeof d.boutiqueAcc === 'object') ? d.boutiqueAcc : list[idx].boutiqueAcc,
             decorState: (d.decorState && typeof d.decorState === 'object') ? d.decorState : list[idx].decorState,
             decorPos: (d.decorPos && typeof d.decorPos === 'object') ? d.decorPos : list[idx].decorPos
           });
@@ -15733,6 +16260,7 @@ body {
       wearingHat: parkSafeOutfit(src.wearingHat),
       boutiqueEq: parkSafeBoutiqueEq(src.boutiqueEq),
       boutiqueAcc: parkSafeBoutiqueAcc(src.boutiqueAcc),
+      petLook: normalizePetLook(src.petLook),   // v43: 털색·눈색·코색 (아는 id 만 — 이상한 값은 'original')
       x: parkClampX(src.x),
       y: parkClampY(src.y),
       pose: src.pose === 'sniff' ? 'sniff' : 'walk',
@@ -15763,6 +16291,7 @@ body {
       wearingHat: parkSafeOutfit(d.wearingHat),
       boutiqueEq: parkSafeBoutiqueEq(d.boutiqueEq),
       boutiqueAcc: parkSafeBoutiqueAcc(d.boutiqueAcc),
+      petLook: normalizePetLook(d.petLook),
       x: parkClampX(d.x),
       y: parkClampY(d.y),
       pose: d.pose === 'sniff' ? 'sniff' : 'walk',
@@ -15814,6 +16343,7 @@ body {
       wearingHat: look.wearingHat,
       boutiqueEq: look.boutiqueEq,
       boutiqueAcc: look.boutiqueAcc,
+      petLook: getMyPetLook(),
       x: xy.x,
       y: xy.y,
       pose: pose === 'sniff' ? 'sniff' : 'walk',
@@ -16007,10 +16537,10 @@ body {
     // v28: 방문자 걷기 모션(pawTrot·퍼프) 제거 — 위치 트랜지션만으로 담백하게 이동
     // 2) 코디·자세가 바뀌었을 때만 도트를 다시 그려요 (eqOverride → 내 착장과 분리!)
     const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, v.boutiqueEq);
-    const sig = JSON.stringify([v.petId, v.pose, v.wearing, v.wearingAcc, v.wearingHat, eq, v.boutiqueAcc]);
+    const sig = JSON.stringify([v.petId, v.pose, v.wearing, v.wearingAcc, v.wearingHat, eq, v.boutiqueAcc, v.petLook]);
     if (sig !== entry.sig) {
       const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
-      entry.inner.innerHTML = renderPixelPetSVG(petDef, v.wearing, 28, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
+      entry.inner.innerHTML = renderPixelPetSVG(petDef, v.wearing, 28, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc, v.petLook);
       entry.inner.classList.toggle('walking', v.pose === 'walk');
       entry.inner.classList.toggle('sniffing', v.pose === 'sniff');
       entry.sig = sig;
@@ -16054,6 +16584,18 @@ body {
       parkHideBubble(entry);
     }
     entry.data = v;
+  }
+
+  // v43: 방문자 펫 털·눈·코 리컬러(dataURL)가 준비되면 공원의 방문자 도트를 다시 그려요
+  function parkRefreshAllVisitors() {
+    if (typeof parkVisitors === 'undefined' || !parkVisitors || !parkVisitors.forEach) return;
+    parkVisitors.forEach((entry) => {
+      if (!entry || !entry.data || !entry.inner) return;
+      const v = entry.data;
+      const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, v.boutiqueEq);
+      const petDef = PETS.find(p => p.id === v.petId) || PETS[0];
+      entry.inner.innerHTML = renderPixelPetSVG(petDef, v.wearing, 28, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc, v.petLook);
+    });
   }
 
   function parkSweepStale() {
@@ -17079,7 +17621,7 @@ body {
     const spriteEl = document.getElementById('park-card-sprite');
     if (spriteEl) {
       const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, v.boutiqueEq);
-      spriteEl.innerHTML = renderPixelPetSVG(petDef, v.wearing, 76, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc);
+      spriteEl.innerHTML = renderPixelPetSVG(petDef, v.wearing, 76, v.pose, v.wearingAcc, v.wearingHat, false, eq, v.boutiqueAcc, v.petLook);
     }
     const nameEl = document.getElementById('park-card-pet-name');
     if (nameEl) nameEl.textContent = v.petName;
@@ -17111,6 +17653,7 @@ body {
       houseName: v.houseName,
       boutiqueEq: normalizeBoutiqueEq(v.boutiqueEq),
       boutiqueAcc: v.boutiqueAcc || null,
+      petLook: v.petLook ? normalizePetLook(v.petLook) : null,
       decorState: null,
       decorPos: null
     };
@@ -17389,6 +17932,11 @@ body {
           let barr = [];
           try { barr = JSON.parse(v); } catch (e) { barr = []; }
           v = JSON.stringify(normalizeBlockedCodes(barr));
+        } else if (k === 'mungotjang_pet_look') {
+          // v43: 펫 털·눈·코 커스텀 — 아는 팔레트 id 만 남기고 정규화 (이상한 서버 값은 기본값으로)
+          let plk = null;
+          try { plk = JSON.parse(v); } catch (e) { plk = null; }
+          v = JSON.stringify(normalizePetLook(plk));
         } else if (k === 'mungotjang_gold_frame_photo') {
           // v37: 내 사진은 나만 보기 — 빈 값·SVG·비이미지·60KB 초과 값은 무시해 기존 사진을 지우지 않아요
           if (!isValidGoldFramePhoto(v)) return;
@@ -18463,6 +19011,7 @@ body {
       ['cloud-conflict-overlay', () => { try { closeCloudConflict(); } catch (e) { const o = document.getElementById('cloud-conflict-overlay'); if (o) o.classList.remove('show'); } }],
       ['delete-overlay', () => { pendingDeleteItem = null; const o = document.getElementById('delete-overlay'); if (o) o.classList.remove('show'); }],
       ['result-overlay', () => { const o = document.getElementById('result-overlay'); if (o) o.classList.remove('show'); }],
+      ['pet-look-overlay', () => { try { closePetLookModal(); } catch (e) { const o = document.getElementById('pet-look-overlay'); if (o) o.classList.remove('show'); } }],
       ['pet-rename-overlay', () => { const o = document.getElementById('pet-rename-overlay'); if (o) o.classList.remove('show'); }]
     ];
     for (let i = 0; i < closers.length; i++) {
@@ -18578,6 +19127,7 @@ body {
   updateRipperUI();
   initFirstLaunchPetPicker();
   try { maybeShowHomeTitleTip(); } catch (e) {}
+  try { initPetLookModal(); } catch (e) {}
   initPetRenameModal();
   initFriendsFeature();
   initAppMenu();
