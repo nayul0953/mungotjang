@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>v42 seed (임시)</title></head>
+<body style="font-family:sans-serif;padding:24px">
+<p id="msg">v42 테스트 데이터 준비 중…</p>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var scene = q.get('scene') || 'closet';
+  var ITEM = 'mungotjang_item_';
+  try { localStorage.clear(); } catch (e) {}
+  function set(k, v) { localStorage.setItem(k, v); }
+  function setItem(o) {
+    o.threadColor = o.threadColor || '#c84f58';
+    o.stitchCount = o.stitchCount || 42;
+    o.createdAt = o.createdAt || Date.now();
+    set(ITEM + o.id, JSON.stringify(o));
+  }
+  set('mungotjang_pet', 'bori');
+  set('mungotjang_pet_locked', '1');
+  set('mungotjang_coins', scene === 'levelup' ? '40' : '320');
+  set('mungotjang_boutique_eq', JSON.stringify({ hat:'', neck:'', top:'', acc:'', shoes:'' }));
+  set('mungotjang_wearing_acc', '');
+  set('mungotjang_wearing_hat', '');
+
+  if (scene === 'levelup') {
+    set('mungotjang_xp', '29');
+    set('mungotjang_level_granted', '1');
+    set('mungotjang_boutique_owned', JSON.stringify([]));
+    set('mungotjang_snacks_owned', JSON.stringify({ milk: 1 }));
+    set('mungotjang_wearing', '');
+    location.replace('./?v=42seed-levelup');
+    return;
+  }
+
+  // closet / shop / glow 장면 공통 — 차콜 무지 패딩(93점) + 카테고리별 90·100점 아이템
+  set('mungotjang_xp', '520');
+  set('mungotjang_level_granted', '9');
+  set('mungotjang_boutique_owned', JSON.stringify(['a01','a07','a08','a09','a10','a11','a12','a13','a19','a20','a25','n01','n11','n21','n22','h01','t01','t06']));
+  setItem({ id:'v42pad', patternId:'padding', patternName:'패딩 점퍼', fabricId:'ivory_sherpa', fabricName:'아이보리 뽀글이',
+    fabricColor:'#5a5b63', fabricStripe:'#3a3b42', fabricColorName:'차콜', fabricPattern:'plain',
+    cutScore:96, sewScore:90, accuracy:93, createdAt: 1767000100000 });
+  setItem({ id:'v42scarf', patternId:'scarf', patternName:'목도리', fabricId:'pink_stripe', fabricName:'분홍 스트라이프',
+    fabricColor:'#f8d5d9', fabricStripe:'#eba8b1', fabricColorName:'', cutScore:94, sewScore:90, accuracy:92, createdAt: 1767000200000 });
+  setItem({ id:'v42vest', patternId:'vest', patternName:'체크 조끼', fabricId:'yellow_check', fabricName:'노랑 체크',
+    fabricColor:'#f7e59d', fabricStripe:'#ebd06b', fabricColorName:'레몬', fabricPattern:'plain', cutScore:100, sewScore:100, accuracy:100, createdAt: 1767000300000 });
+  setItem({ id:'v42sock', patternId:'bandana', patternName:'니트 발토시', boutiqueId:'a25', fabricId:'mint_check', fabricName:'민트 체크',
+    fabricColor:'#cfe8e1', fabricStripe:'#a3d3c6', fabricColorName:'', cutScore:96, sewScore:92, accuracy:94, createdAt: 1767000400000 });
+  setItem({ id:'v42pin', patternId:'bandana', patternName:'곰돌이 똑딱핀', boutiqueId:'a12', fabricId:'mint_check', fabricName:'민트 체크',
+    fabricColor:'#cfe8e1', fabricStripe:'#a3d3c6', fabricColorName:'', cutScore:95, sewScore:91, accuracy:93, createdAt: 1767000500000 });
+  setItem({ id:'v42coat', patternId:'top', patternName:'떡볶이 더플코트', boutiqueId:'t06', fabricId:'berry_velvet', fabricName:'베리 벨벳',
+    fabricColor:'#9c435a', fabricStripe:'#6e273a', fabricColorName:'', cutScore:100, sewScore:100, accuracy:100, createdAt: 1767000600000 });
+  setItem({ id:'v42glove', patternId:'scarf', patternName:'목도리', fabricId:'plain_linen', fabricName:'무지 린넨',
+    fabricColor:'#4d6088', fabricStripe:'#33456a', fabricColorName:'네이비', fabricPattern:'plain', cutScore:92, sewScore:90, accuracy:91, createdAt: 1767000700000 });
+
+  // 착용 상태: 기본은 차콜 무지 패딩만 (히어로: 패딩 점퍼 코디 중!)
+  if (scene === 'glow') {
+    // 옷(93 차콜 패딩) + 악세사리(핀 a12 93) + 신발(발토시 a25 94) 3카테고리 동시
+    set('mungotjang_wearing', 'v42pad');
+    set('mungotjang_boutique_eq', JSON.stringify({ hat:'', neck:'', top:'', acc:'a12', shoes:'a25', _last:'shoes' }));
+  } else {
+    set('mungotjang_wearing', 'v42pad');
+  }
+  var msg = document.getElementById('msg');
+  if (msg) msg.textContent = 'v42 seed 완료 (' + scene + ') — 이동 중…';
+  location.replace('./?v=42seed-' + scene);
+})();
+</script>
+</body>
+</html>
