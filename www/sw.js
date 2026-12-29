@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v34';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v34: 두 번째 재화 '금색 보빈'(mungotjang_bobbins) · 상점 프리미엄 탭(충전 패키지 4종 + 전용 상품) · items/gold-bobbin.png 프리캐시 · 클라우드 병합에 보빈 포함 · ☰ → ⚙️ 설정(효과음·배경음악 ON/OFF + 0~100% 음량) · audio/bgm-cozy.mp3 배경음악 프리캐시
+const CACHE_VERSION = 'v35';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v35: 프리미엄 4종 진짜 도트 PNG(prem-royal-sofa · prem-chandelier · prem-gold-frame · prem-royal-cape) · 금보빈 실제 구매 + 방 배치/드래그/회전/친구 집 동기화 · 은보빈(silver-bobbin.png) 아이콘 + 전 재화 표기 통일 · 🧪 테스트용 보빈 +50(DEV_TEST_MODE) · 배지 아이콘+숫자 통일
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
@@ -126,6 +126,11 @@ const PRECACHE_URLS = [
   './items/toy-carrot.png',
   './items/toy-laser.png',
   './items/gold-bobbin.png',
+  './items/silver-bobbin.png',
+  './items/prem-royal-sofa.png',
+  './items/prem-chandelier.png',
+  './items/prem-gold-frame.png',
+  './items/prem-royal-cape.png',
   './audio/bgm-cozy.mp3',
 ];
 

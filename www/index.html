@@ -943,7 +943,7 @@ body {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
 }
 
-/* v16: 열린 공원 분수대 인터랙션 — 첨벙 물방울 · 동심원 물결 · 폴짝 점프 · 하루 1회 행운의 단추 */
+/* v16: 열린 공원 분수대 인터랙션 — 첨벙 물방울 · 동심원 물결 · 폴짝 점프 · 하루 1회 행운의 은보빈 */
 .fountain-fx {
   position: absolute;
   width: 0;
@@ -2199,33 +2199,151 @@ body {
   flex-wrap: wrap;
   margin: 2px 0 4px;
 }
+/* v35: '은보빈' 배지와 '금보빈' 배지 — 글자 없이 아이콘 + 숫자만! 둘 다 height 30px · padding 0 12px · font 13px · 아이콘 16px 완전 동일 */
 .shop-currency-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  box-sizing: border-box;
   border-radius: 999px;
-  padding: 4px 12px;
   font-family: 'Jua', sans-serif;
   font-size: 13px;
-  line-height: 1.1;
+  line-height: 1;
   border: 2px solid #e2cbb0;
   background: #fffaf1;
   color: #6b5140;
   white-space: nowrap;
 }
-.shop-currency-pill strong { font-size: 14px; }
-.shop-currency-pill .currency-label { font-size: 12px; opacity: 0.9; }
+.shop-currency-pill strong { font-size: 13px; line-height: 1; }
+.shop-currency-pill img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+.shop-currency-pill.silver {
+  border-color: #b9c3cc;
+  background: linear-gradient(180deg, #fdfeff, #eaf0f5);
+  color: #46525e;
+}
 .shop-currency-pill.bobbin {
   border-color: #e0b552;
   background: linear-gradient(180deg, #fff8df, #ffedb8);
   color: #7a4d07;
-  box-shadow: 0 2px 0 rgba(201, 139, 30, 0.35);
 }
 .shop-currency-pill.bobbin img {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
   image-rendering: pixelated;
+  display: block;
+}
+/* v35: 가격·판매 버튼 안의 작은 보빈 아이콘 (14px 내외) */
+.bobbin-ico {
+  display: inline-block;
+  vertical-align: -3px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  margin: 0 1px;
+}
+/* v35: 홈 방 은보빈 배지 — 아이콘 + 숫자만 (짧고 아담) */
+.room-coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.room-coin-pill img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+/* v35: 프리미엄 상품 카드 — 진짜 도트 PNG 아이콘 · 보유/배치/부족 버튼 상태 */
+.premium-item-art {
+  width: 52px;
+  height: 52px;
+}
+.premium-item-art img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+  pointer-events: none;
+}
+.premium-item-btn.owned {
+  border-style: solid;
+  border-color: #c9a24a;
+  background: #fdeebc;
+  color: #6b4608;
+}
+.premium-item-btn.buy {
+  border-style: solid;
+  border-color: #d99a25;
+  background: linear-gradient(180deg, #f6cf5c, #e2a72c);
+  color: #4d3103;
+  box-shadow: 0 2px 0 #a86f12;
+}
+.premium-item-btn.short {
+  border-color: #e0c99a;
+  background: #f7efe0;
+  color: #a08c6a;
+}
+/* v35: 🧪 테스트용 보빈 +50 버튼 (DEV_TEST_MODE === true 일 때만 표시 · 출시 전 삭제) */
+.dev-test-bobbin-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 30px;
+  margin: 6px 0 2px;
+  padding: 0 12px;
+  border: 1.5px dashed #b99a63;
+  border-radius: 999px;
+  background: #fbf3e2;
+  color: #7a6747;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dev-test-bobbin-btn:active { transform: translateY(1px); }
+/* v35: 별빛 샹들리에 — 천장 공중 가구라 접지 그림자 제외 + 은은한 금빛 방사형 불빛 */
+.cozy-room .room-furni.no-ground-shadow::after,
+.visit-room .room-furni.no-ground-shadow::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+.room-furni.prem-chandelier img {
+  filter: drop-shadow(0 0 5px rgba(255, 224, 130, 0.72)) drop-shadow(0 0 10px rgba(255, 205, 90, 0.42));
+  animation: chandelierGlow 3.2s ease-in-out infinite;
+}
+.room-furni.prem-chandelier .chandelier-glow {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 220%;
+  height: 165%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 231, 150, 0.42) 0%, rgba(255, 214, 110, 0.22) 34%, rgba(255, 214, 110, 0) 68%);
+  pointer-events: none;
+  z-index: -1;
+  animation: chandelierHalo 3.6s ease-in-out infinite;
+}
+@keyframes chandelierGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 224, 130, 0.62)) drop-shadow(0 0 9px rgba(255, 205, 90, 0.36)); }
+  50% { filter: drop-shadow(0 0 7px rgba(255, 230, 150, 0.9)) drop-shadow(0 0 14px rgba(255, 205, 90, 0.55)); }
+}
+@keyframes chandelierHalo {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 .premium-banner {
   background: linear-gradient(135deg, #fff6dc, #ffe8ad);
@@ -4293,7 +4411,7 @@ body {
         <div class="room-dish" id="room-dish"></div>
         <div class="room-ball toy-draggable" id="room-ball" data-decor="ball"></div>
         <div class="room-toy toy-draggable" id="room-toy" data-decor="toy" aria-hidden="true"></div>
-        <div class="room-coin-pill" id="room-coins">단추 0</div>
+        <div class="room-coin-pill" id="room-coins"><img src="items/silver-bobbin.png" alt="" aria-hidden="true" draggable="false"/><span id="room-coin-count">0</span></div>
         <div class="room-pet-wrap" id="home-pet-mover">
           <div class="room-mood-pop" id="home-pet-mood"></div>
           <div class="room-pet-inner pet-avatar resting" id="home-pet-sprite"></div>
@@ -4522,13 +4640,13 @@ body {
 
     <!-- 상점 -->
     <section id="screen-shop" class="screen">
-      <h1 class="title">단추 상점</h1>
-      <!-- v34: 재화 배지 — 단추 배지 옆에 금색 보빈 배지(gold-bobbin.png + 숫자) -->
+      <h1 class="title">보빈 상점</h1>
+      <!-- v35: 재화 배지 — 은보빈 배지(silver-bobbin.png) 옆에 금보빈 배지(gold-bobbin.png) · 글자 없이 아이콘 + 숫자만, 두 배지 완전히 같은 크기 -->
       <div class="shop-currency-row" id="shop-currency-row" aria-label="보유 재화">
-        <div class="shop-currency-pill" id="shop-coin-pill"><span class="currency-label">단추</span> <strong id="shop-coin-count">0</strong></div>
-        <div class="shop-currency-pill bobbin" id="shop-bobbin-pill"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/><span class="currency-label">금색 보빈</span> <strong id="shop-bobbin-count">0</strong></div>
+        <div class="shop-currency-pill silver" id="shop-coin-pill"><img src="items/silver-bobbin.png" alt="" aria-hidden="true"/><strong id="shop-coin-count">0</strong></div>
+        <div class="shop-currency-pill bobbin" id="shop-bobbin-pill"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/><strong id="shop-bobbin-count">0</strong></div>
       </div>
-      <p class="subtitle" id="shop-balance">보유 단추: 0개 · 금색 보빈 0개 · 간식 0개</p>
+      <p class="subtitle" id="shop-balance">보유 은보빈: 0개 · 금보빈 0개 · 간식 0개</p>
       <div class="shop-cat-tabs" id="shop-cat-tabs">
         <button type="button" class="shop-cat-btn active" data-cat="all">전체</button>
         <button type="button" class="shop-cat-btn" data-cat="pattern">도안</button>
@@ -4558,16 +4676,18 @@ body {
         <div class="shop-section-title" id="shop-pet-title">장난감 · 간식</div>
         <div class="shop-grid" id="shop-pet"></div>
       </div>
-      <!-- v34: 프리미엄 탭 — 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품(출시 준비 중 미리보기 UI) -->
+      <!-- v34/v35: 프리미엄 탭 — 금보빈 충전 패키지 4종 + 금보빈 전용 프리미엄 상품 4종(금보빈으로 실제 구매 가능) -->
       <div class="shop-section premium-section" id="shop-sec-premium">
         <div class="premium-banner" id="premium-banner">
           <strong class="premium-banner-title">✨ 프리미엄 상점</strong>
           <span class="premium-banner-text">구글 플레이 정식 출시 후 실제 결제로 충전할 수 있어요! (현재 미리보기 UI)</span>
         </div>
-        <div class="shop-section-title premium-title"><img src="items/gold-bobbin.png" alt="" class="premium-title-ico" aria-hidden="true"/>금색 보빈 충전 패키지</div>
+        <!-- v35: 출시 전 테스트용 보빈 지급 버튼 — DEV_TEST_MODE === true 일 때만 표시, 출시 전 DEV_TEST_MODE=false 로 비활성화 -->
+        <button type="button" class="dev-test-bobbin-btn" id="btn-dev-test-bobbin">🧪 테스트용 보빈 +50 (출시 전 삭제)</button>
+        <div class="shop-section-title premium-title"><img src="items/gold-bobbin.png" alt="" class="premium-title-ico" aria-hidden="true"/>금보빈 충전 패키지</div>
         <div class="premium-pack-grid" id="shop-premium-packs"></div>
-        <div class="shop-section-title premium-title">👑 금색 보빈 전용 프리미엄 상품</div>
-        <p class="shop-hint">금색 보빈으로만 만날 수 있는 스페셜 코디 · 가구 · 소품이에요. 정식 출시와 함께 열려요!</p>
+        <div class="shop-section-title premium-title">👑 금보빈 전용 프리미엄 상품</div>
+        <p class="shop-hint">금보빈으로 구매하는 스페셜 코디 · 가구 · 소품이에요. 가구는 사면 홈 방에 바로 배치돼요!</p>
         <div class="premium-item-grid" id="shop-premium-items"></div>
       </div>
     </section>
@@ -4644,7 +4764,7 @@ body {
         </button>
         <div class="account-body" id="account-body">
           <div class="account-panel" id="account-signed-out">
-            <p class="account-intro">이메일로 로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫·단추·레벨·옷장·가구·친구가 그대로 유지돼요!</p>
+            <p class="account-intro">이메일로 로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫·은보빈·레벨·옷장·가구·친구가 그대로 유지돼요!</p>
             <div class="account-fields">
               <label class="account-field-label" for="account-email-input">이메일</label>
               <input type="email" id="account-email-input" class="account-input" placeholder="example@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"/>
@@ -4871,7 +4991,7 @@ body {
     <div class="treasure-burst" id="treasure-burst" aria-hidden="true"></div>
     <div class="treasure-icon" aria-hidden="true">🎁</div>
     <h3 class="treasure-title" id="treasure-title">🎉 보물상자 발견!</h3>
-    <p class="treasure-reward" id="treasure-reward">🪙 단추 +0개 + 간식 1개!</p>
+    <p class="treasure-reward" id="treasure-reward">은보빈 +0개 + 간식 1개!</p>
     <p class="treasure-sub" id="treasure-sub">간식은 홈의 '간식 주기'에서 바로 줄 수 있어요!</p>
     <button type="button" class="mini-btn coral" id="btn-treasure-close">신나요!</button>
   </div>
@@ -5003,6 +5123,9 @@ body {
 
 <script>
 (function() {
+  /* v35: 출시 전 테스트 모드 플래그 — 구글 플레이 출시 전 false 한 줄로 완전 비활성화!
+     true 일 때만 상점 프리미엄 탭 상단에 '🧪 테스트용 보빈 +50 (출시 전 삭제)' 버튼이 보여요. */
+  const DEV_TEST_MODE = true;
   const PATTERNS = [
     { id: 'scarf', name: '목도리', diff: '쉬움', cls: 'diff-easy', curve: 18, bg: '#f8e3df', defaultFabric: 'pink_stripe', desc: '직선 박기', sewGuide: 'straight' },
     { id: 'bandana', name: '손수건', diff: '쉬움', cls: 'diff-easy', curve: 26, bg: '#f5e7d5', defaultFabric: 'ivory_sherpa', desc: '테두리 박기', sewGuide: 'arch' },
@@ -5142,10 +5265,17 @@ body {
   function addBobbins(n) {
     return setBobbins(getBobbins() + (parseInt(n, 10) || 0));
   }
-  /* v34: 재화 배지 갱신 — 홈 방 단추 배지 + 상점 헤더 단추 배지 옆 금색 보빈 배지 */
+  /* v35: 가격·판매 버튼 안의 작은 보빈 아이콘 — 'silver' 은보빈 / 'gold' 금보빈 (기본 14px) */
+  function bobbinIcoHTML(kind, size) {
+    const px = size || 14;
+    const src = kind === 'gold' ? 'items/gold-bobbin.png' : 'items/silver-bobbin.png';
+    return `<img src="${src}" alt="" aria-hidden="true" class="bobbin-ico" draggable="false" style="width:${px}px;height:${px}px"/>`;
+  }
+  /* v35: 재화 배지 갱신 — 홈 방 은보빈 배지(#room-coin-count) + 상점 헤더 은보빈·금보빈 배지 */
   function updateCurrencyBadges() {
     const roomCoins = document.getElementById('room-coins');
-    if (roomCoins) roomCoins.textContent = `단추 ${getCoins()}`;
+    const roomCoinCount = document.getElementById('room-coin-count');
+    if (roomCoinCount) roomCoinCount.textContent = String(getCoins());
     const coinEl = document.getElementById('shop-coin-count');
     if (coinEl) coinEl.textContent = String(getCoins());
     const bobbinEl = document.getElementById('shop-bobbin-count');
@@ -5297,8 +5427,9 @@ body {
     if (lp) { lp.style.display = st.lamp ? 'block' : 'none'; applyPos(lp, 'lamp'); }
     if (fr) { fr.style.display = st.frame ? 'block' : 'none'; applyPos(fr, 'frame'); }
     // v22: 새 가구 10종 — decorState.furni[key] 가 true 면 방에 배치 (위치·회전은 decorPos[key] 공통)
+    // v35: 프리미엄 가구 3종(로열 골드 소파 · 별빛 샹들리에 · 골드 액자)도 같은 방식으로 배치
     const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
-    FURNI_DEFS.forEach(def => {
+    ROOM_FURNI_DEFS.forEach(def => {
       const el = document.getElementById('decor-' + def.key);
       if (!el) return;
       el.style.display = furniOn[def.key] ? 'block' : 'none';
@@ -5310,12 +5441,13 @@ body {
   }
 
   // v22: 새 가구 DOM 은 FURNI_DEFS 에서 한 번에 만들어요 (홈 방 · 친구 집 방 둘 다)
+  // v35: 프리미엄 가구 3종(ROOM_FURNI_DEFS)도 같이 만들어 드래그 · 회전 · 방문 동기화 대상에 포함
   let furniElsReady = false;
   function makeFurniElement(key, isVisit) {
     const def = FURNI_BY_KEY[key];
     const scale = isVisit ? FURNI_VISIT_SCALE : 1;
     const el = document.createElement('div');
-    el.className = 'room-furni draggable-decor';
+    el.className = 'room-furni draggable-decor' + (def && def.cls ? ' ' + def.cls : '');
     el.id = (isVisit ? 'visit-' : 'decor-') + key;
     if (el.setAttribute) el.setAttribute('data-decor', key);
     if (el.dataset) el.dataset.decor = key;
@@ -5327,13 +5459,22 @@ body {
       el.style.zIndex = String(def.z || 2);
     }
     el.innerHTML = furniRoomHTML(key);
+    // v35: 로열 골드 소파 — 일반 소파(decor-sofa)처럼 탭하면 펫이 걸어가 앉아서 잠들어요 (꾸미기 중엔 선택/회전)
+    if (!isVisit && def && def.sleep && typeof el.addEventListener === 'function') {
+      el.addEventListener('click', (e) => {
+        if (decorMode) return;
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        walkPetToSofa(el, 8000);
+        playTick(520, 0.06);
+      });
+    }
     return el;
   }
   function ensureFurniElements() {
     if (furniElsReady) return true;
     const home = document.getElementById('cozy-room');
     const visit = document.getElementById('friend-visit-room');
-    FURNI_DEFS.forEach(def => {
+    ROOM_FURNI_DEFS.forEach(def => {
       if (home && typeof home.appendChild === 'function' && !document.getElementById('decor-' + def.key)) home.appendChild(makeFurniElement(def.key, false));
       if (visit && typeof visit.appendChild === 'function' && !document.getElementById('visit-' + def.key)) visit.appendChild(makeFurniElement(def.key, true));
     });
@@ -5712,7 +5853,7 @@ body {
     const next = LEVEL_CUTS[level];
     return { level, total, base, next, need: next - base, cur: total - base, pct: Math.max(0, Math.min(100, ((total - base) / (next - base)) * 100)), isMax: false };
   }
-  // 완성도 점수(0~100) → 판매 단추: 100점에 가까울수록 확 오르는 곡선 (60 이하→10, 75→14, 85→24, 95→42, 100→55)
+  // 완성도 점수(0~100) → 판매 은보빈: 100점에 가까울수록 확 오르는 곡선 (60 이하→10, 75→14, 85→24, 95→42, 100→55)
   function sellPriceForAccuracy(accuracy) {
     const acc = Number(accuracy) || 0;
     return Math.max(10, Math.round(10 + Math.pow(Math.max(0, acc - 60) / 40, 2.5) * 45));
@@ -7750,7 +7891,7 @@ body {
 
     document.getElementById('home-count').textContent = `${totalClosetCount}벌`;
     document.getElementById('home-wearing').textContent = comboLabel;
-    updateCurrencyBadges();   // v34: 홈 방 단추 배지 + 상점 헤더 단추·금색 보빈 배지 함께 갱신
+    updateCurrencyBadges();   // v35: 홈 방 은보빈 배지 + 상점 헤더 은보빈·금보빈 배지 함께 갱신
     const homeSpriteSize = pet.kind === 'cat' ? 50 : 36;
     const homeMoverEl = document.getElementById('home-pet-mover');
     if (homeMoverEl) { homeMoverEl.style.width = homeSpriteSize + 'px'; homeMoverEl.style.height = homeSpriteSize + 'px'; }
@@ -7841,7 +7982,7 @@ body {
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
             <div class="closet-sub-actions">
-              <button class="sell-btn" type="button"${locked ? ' disabled' : ''}>팔기 +${sellPrice}</button>
+              <button class="sell-btn" type="button"${locked ? ' disabled' : ''}>팔기 +${bobbinIcoHTML('silver', 13)}${sellPrice}</button>
               <button class="del-btn" type="button"${locked ? ' disabled' : ''}>×</button>
             </div>
           </div>
@@ -7968,7 +8109,7 @@ body {
       metaEl.innerHTML =
         `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''} <strong>${item.accuracy}점</strong><br>` +
         `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
-        `팔면 <strong>+${sellPriceForAccuracy(item.accuracy)}단추</strong>` +
+        `팔면 <strong>+${bobbinIcoHTML('silver', 14)}${sellPriceForAccuracy(item.accuracy)}</strong>` +
         (wornNow ? '<br><span style="color:#2f5e54;font-weight:700">지금 입고 있어요!</span>' : '');
     }
     const wearBtn = document.getElementById('btn-closet-preview-wear');
@@ -8469,10 +8610,17 @@ body {
   function itemImgHTML(src, size) {
     return `<img src="${src}" alt="" aria-hidden="true" draggable="false" style="width:${size}px;height:${size}px;max-width:100%;max-height:100%;object-fit:contain;display:block;image-rendering:pixelated;pointer-events:none;"/>`;
   }
-  function furniImgSrc(key) { return 'items/furni-' + key + '.png'; }
+  /* v35: 프리미엄 전용 가구 3종은 자기 PNG 경로(def.img)를 써요 — 없으면 기존 items/furni-<key>.png */
+  function furniImgSrc(key) {
+    if (typeof FURNI_BY_KEY !== 'undefined' && FURNI_BY_KEY[key] && FURNI_BY_KEY[key].img) return FURNI_BY_KEY[key].img;
+    return 'items/furni-' + key + '.png';
+  }
   function toyImgSrc(key) { return 'items/toy-' + key + '.png'; }
   function furniRoomHTML(key) {
-    return `<img src="${furniImgSrc(key)}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
+    const def = (typeof FURNI_BY_KEY !== 'undefined') ? FURNI_BY_KEY[key] : null;
+    // v35: 별빛 샹들리에 — img 위에 은은한 방사형 불빛 글로우 span (::after 접지 그림자와 충돌 없음)
+    const glow = (def && def.glow) ? '<span class="chandelier-glow" aria-hidden="true"></span>' : '';
+    return `${glow}<img src="${furniImgSrc(key)}" alt="" aria-hidden="true" draggable="false" style="width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated;"/>`;
   }
 
   // 가구 정의: 홈 방·친구 집 방에 배치되는 크기(w·h px) · 기본 위치(ax·ay %) · 깊이(z)
@@ -8488,8 +8636,16 @@ body {
     { key: 'clock', name: '벽시계', desc: '딸깍딸깍 벽시계', price: 18, w: 34, h: 34, ax: 50, ay: 14, z: 1 },
     { key: 'famframe', name: '가족 액자', desc: '우리 가족 사진 액자', price: 20, w: 48, h: 40, ax: 68, ay: 16, z: 1 }
   ];
+  /* v35: 금색 보빈 전용 프리미엄 가구 3종 — FURNI_DEFS 와 똑같은 규칙(홈 방 드래그 · rotateY 미세 회전 · 접지 그림자 · 친구 집 방문 동기화)으로 배치!
+     보빈 상점(SHOP_DECOR)에는 넣지 않아요 — 금보빈 전용 상품이라 PREMIUM_SHOP_ITEMS 에서만 구매해요. */
+  const PREMIUM_FURNI_DEFS = [
+    { key: 'royalsofa', name: '로열 골드 소파', desc: '반짝이는 골드 벨벳 소파', price: 0, w: 112, h: 80, ax: 76, ay: 50, z: 2, img: 'items/prem-royal-sofa.png', cls: 'prem-sofa', premium: true, sleep: true },
+    { key: 'chandelier', name: '별빛 샹들리에', desc: '별이 반짝이는 천장 조명', price: 0, w: 72, h: 94, ax: 50, ay: 13, z: 3, img: 'items/prem-chandelier.png', cls: 'prem-chandelier no-ground-shadow', premium: true, glow: true },
+    { key: 'goldframe', name: '골드 액자 소품', desc: '방을 더욱 고급스럽게 꾸며요', price: 0, w: 54, h: 64, ax: 30, ay: 20, z: 1, img: 'items/prem-gold-frame.png', cls: 'prem-goldframe', premium: true }
+  ];
+  const ROOM_FURNI_DEFS = FURNI_DEFS.concat(PREMIUM_FURNI_DEFS);
   const FURNI_BY_KEY = {};
-  FURNI_DEFS.forEach(f => { FURNI_BY_KEY[f.key] = f; });
+  ROOM_FURNI_DEFS.forEach(f => { FURNI_BY_KEY[f.key] = f; });
   const FURNI_VISIT_SCALE = 0.62;
 
   // 장난감 정의: act = 반응 모션 클래스 · bubble = 반응 말풍선 · tick = 효과음
@@ -8564,7 +8720,7 @@ body {
     return saved[key] || 0;
   }
 
-  /* 단추 상점 (집꾸미기 + 장난감 + 간식) */
+  /* 보빈 상점 (집꾸미기 + 장난감 + 간식) — 일반 재화 은보빈(내부 키 mungotjang_coins) */
   const SHOP_DECOR = [
     { id: 'rug_pink', type: 'rug', val: 'pink', name: '핑크 러그', desc: '포근한 분홍빛 러그', price: 20, img: 'rug-pink.png' },
     { id: 'rug_mint', type: 'rug', val: 'mint', name: '민트 러그', desc: '산뜻한 민트 러그', price: 25, img: 'rug-mint.png' },
@@ -8593,19 +8749,88 @@ body {
 
   /* v34: 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품 (정식 출시 준비 중 — Google Play Billing 연결 지점) */
   const BOBBIN_PACKS = [
-    { id: 'bobbin_10', bobbins: 10, price: 1100, priceText: '₩1,100', badge: '', label: '보빈 10개' },
-    { id: 'bobbin_30', bobbins: 30, price: 2900, priceText: '₩2,900', badge: '인기!', label: '보빈 30개' },
-    { id: 'bobbin_65', bobbins: 65, price: 5500, priceText: '₩5,500', badge: '보너스 +5', label: '보빈 65개', bonus: 5 },
-    { id: 'bobbin_150', bobbins: 150, price: 11000, priceText: '₩11,000', badge: '최고 혜택!', label: '보빈 150개' }
+    { id: 'bobbin_10', bobbins: 10, price: 1100, priceText: '₩1,100', badge: '', label: '금보빈 10개' },
+    { id: 'bobbin_30', bobbins: 30, price: 2900, priceText: '₩2,900', badge: '인기!', label: '금보빈 30개' },
+    { id: 'bobbin_65', bobbins: 65, price: 5500, priceText: '₩5,500', badge: '보너스 +5', label: '금보빈 65개', bonus: 5 },
+    { id: 'bobbin_150', bobbins: 150, price: 11000, priceText: '₩11,000', badge: '최고 혜택!', label: '금보빈 150개' }
   ];
-  /* 향후 금색 보빈 전용 상품 — 출시 준비 중, 결제·지급 연동 전 미리보기 자리 */
+  /* v35: 금색 보빈 전용 프리미엄 상품 4종 — 이제 금색 보빈으로 실제 구매할 수 있어요!
+     가구 3종(furniKey)은 구매 즉시 홈 방에 배치 + 드래그/회전/친구 집 동기화, 코디 1종은 보유 후 '착용 도트 곧 추가 예정' 안내 */
   const PREMIUM_SHOP_ITEMS = [
-    { id: 'prem_crown_cape', kind: '코디', name: '왕관 망토 코디', desc: '금실로 수놓은 스페셜 코디', priceBobbins: 18, status: 'soon', icon: '👑' },
-    { id: 'prem_gold_sofa', kind: '가구', name: '로열 골드 소파', desc: '반짝이는 골드 벨벳 소파', priceBobbins: 12, status: 'soon', icon: '🛋️' },
-    { id: 'prem_star_chandelier', kind: '가구', name: '별빛 샹들리에', desc: '별이 반짝이는 천장 조명', priceBobbins: 15, status: 'soon', icon: '✨' },
-    { id: 'prem_gold_frame', kind: '소품', name: '골드 액자 소품', desc: '방을 더욱 고급스럽게 꾸며요', priceBobbins: 8, status: 'soon', icon: '🖼️' }
+    { id: 'prem_crown_cape', kind: '코디', name: '왕관 망토 코디', desc: '금실로 수놓은 스페셜 코디', priceBobbins: 18, img: 'items/prem-royal-cape.png', icon: '👑', wearableSoon: true },
+    { id: 'prem_gold_sofa', kind: '가구', name: '로열 골드 소파', desc: '반짝이는 골드 벨벳 소파', priceBobbins: 12, img: 'items/prem-royal-sofa.png', icon: '🛋️', furniKey: 'royalsofa' },
+    { id: 'prem_star_chandelier', kind: '가구', name: '별빛 샹들리에', desc: '별이 반짝이는 천장 조명', priceBobbins: 15, img: 'items/prem-chandelier.png', icon: '✨', furniKey: 'chandelier' },
+    { id: 'prem_gold_frame', kind: '소품', name: '골드 액자 소품', desc: '방을 더욱 고급스럽게 꾸며요', priceBobbins: 8, img: 'items/prem-gold-frame.png', icon: '🖼️', furniKey: 'goldframe' }
   ];
   const PREMIUM_COMING_MSG = '정식 출시 준비 중이에요! 구글 플레이 출시 후 실제 결제로 충전할 수 있어요.';
+  const PREMIUM_CAPE_SOON_MSG = '왕관 망토 코디를 보유하고 있어요! 실제 착용 도트는 곧 추가 예정이에요. 그동안 부티크의 왕관·스카프로 먼저 꾸며 보세요 ♥';
+  /* v35: 보유 중인 프리미엄 상품 id 목록 — setLS 로 저장해 users/{uid} 클라우드 동기화에 자동 포함 */
+  const PREMIUM_OWNED_KEY = 'mungotjang_premium_owned';
+  function getPremiumOwned() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PREMIUM_OWNED_KEY) || '[]');
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(id => typeof id === 'string' && PREMIUM_SHOP_ITEMS.some(it => it.id === id));
+    } catch (e) { return []; }
+  }
+  function isPremiumOwned(id) { return getPremiumOwned().indexOf(id) >= 0; }
+  function savePremiumOwned(arr) {
+    const clean = (Array.isArray(arr) ? arr : []).filter((id, i, a) => typeof id === 'string' && PREMIUM_SHOP_ITEMS.some(it => it.id === id) && a.indexOf(id) === i);
+    setLS(PREMIUM_OWNED_KEY, JSON.stringify(clean));
+    return clean;
+  }
+  /* v35: 금색 보빈으로 프리미엄 상품 실제 구매 — 보빈 차감(getBobbins() >= priceBobbins) → setLS 저장 → 클라우드 동기화
+     · 가구(furniKey)는 구매 즉시 decorState.furni[key]=true 로 홈 방에 배치(saveDecorState → applyRoomDecor + 집 동기화)
+     · 반환: { ok, reason, item, spent, bobbins, placed } (reason: 'ok' | 'unknown' | 'owned' | 'bobbins') */
+  function buyPremiumItem(id) {
+    const it = PREMIUM_SHOP_ITEMS.find(x => x && x.id === id) || null;
+    if (!it) return { ok: false, reason: 'unknown', item: null, spent: 0, bobbins: getBobbins(), placed: false };
+    if (isPremiumOwned(it.id)) return { ok: false, reason: 'owned', item: it, spent: 0, bobbins: getBobbins(), placed: false };
+    if (getBobbins() < it.priceBobbins) {
+      alert_toast(`금보빈이 부족해요! (${it.priceBobbins}개 필요 · 보유 ${getBobbins()}개)`);
+      try { playTick(240, 0.07); } catch (e) {}
+      return { ok: false, reason: 'bobbins', item: it, spent: 0, bobbins: getBobbins(), placed: false };
+    }
+    addBobbins(-it.priceBobbins);   // setBobbins → 0 미만 방지 + setLS 저장 + 배지 갱신
+    savePremiumOwned(getPremiumOwned().concat([it.id]));
+    let placed = false;
+    if (it.furniKey) {
+      const st = getDecorState();
+      if (!st.furni || typeof st.furni !== 'object') st.furni = {};
+      st.furni[it.furniKey] = true;   // 구매 즉시 홈 방에 배치!
+      saveDecorState(st);              // setLS + applyRoomDecor + scheduleHouseSync(친구 집 방문 동기화)
+      placed = true;
+    }
+    try { playTick(680, 0.08); if (typeof setTimeout === 'function') setTimeout(() => playTick(880, 0.08), 80); } catch (e) {}
+    renderPremiumShop();
+    if (it.furniKey) alert_toast(`'${it.name}'을(를) 샀어요! 홈 방에 배치했어요 — 꾸미기로 옮겨 보세요`);
+    else alert_toast(`'${it.name}'을(를) 샀어요! ${PREMIUM_CAPE_SOON_MSG}`);
+    return { ok: true, reason: 'ok', item: it, spent: it.priceBobbins, bobbins: getBobbins(), placed: placed };
+  }
+  /* v35: 이미 보유한 상품 버튼 클릭 — 가구: 방 배치 ↔ 치우기 토글 / 코디: '곧 추가 예정' 안내 모달 */
+  function usePremiumItem(id) {
+    const it = PREMIUM_SHOP_ITEMS.find(x => x && x.id === id) || null;
+    if (!it) return false;
+    if (it.furniKey) {
+      const st = getDecorState();
+      if (!st.furni || typeof st.furni !== 'object') st.furni = {};
+      st.furni[it.furniKey] = !st.furni[it.furniKey];
+      saveDecorState(st);
+      try { playTick(600, 0.08); } catch (e) {}
+      renderPremiumShop();
+      alert_toast(st.furni[it.furniKey] ? `'${it.name}'을(를) 홈 방에 다시 배치했어요! 꾸미기로 옮겨 보세요` : `'${it.name}'을(를) 치워 두었어요`);
+      return true;
+    }
+    showPremiumComingModal({ title: `${it.name} — 보유 중!`, body: PREMIUM_CAPE_SOON_MSG, itemId: it.id });
+    try { playTick(620, 0.06); } catch (e) {}
+    return true;
+  }
+  /* v35: 프리미엄 상품 카드 클릭 — 미보유면 구매(buyPremiumItem), 보유 중이면 usePremiumItem */
+  function handlePremiumItemClick(id) {
+    if (isPremiumOwned(id)) return usePremiumItem(id);
+    const res = buyPremiumItem(id);
+    return !!res.ok;
+  }
 
   function showPremiumComingModal(opts) {
     const o = opts || {};
@@ -8626,7 +8851,7 @@ body {
   function buyBobbinPack(packId) {
     const pack = BOBBIN_PACKS.find(p => p && p.id === packId);
     if (!pack) return false;
-    showPremiumComingModal({ title: `금색 보빈 ${pack.bobbins}개 충전`, body: PREMIUM_COMING_MSG, packId: pack.id });
+    showPremiumComingModal({ title: `금보빈 ${pack.bobbins}개 충전`, body: PREMIUM_COMING_MSG, packId: pack.id });
     try { playTick(620, 0.07); } catch (e) {}
     return false;   // 실제 결제·지급 없음 (미리보기 UI)
   }
@@ -8641,8 +8866,8 @@ body {
         card.dataset.packId = pack.id;
         card.innerHTML = `
           ${pack.badge ? `<span class="premium-pack-badge">${pack.badge}</span>` : ''}
-          <img src="items/gold-bobbin.png" alt="금색 보빈" class="premium-pack-ico"/>
-          <div class="premium-pack-name">${pack.label || `보빈 ${pack.bobbins}개`}</div>
+          <img src="items/gold-bobbin.png" alt="금보빈" class="premium-pack-ico"/>
+          <div class="premium-pack-name">${pack.label || `금보빈 ${pack.bobbins}개`}</div>
           <div class="premium-pack-price">${pack.priceText}</div>
           <button type="button" class="premium-pack-btn">충전하기</button>
         `;
@@ -8653,24 +8878,43 @@ body {
     const itemsBox = document.getElementById('shop-premium-items');
     if (itemsBox) {
       itemsBox.innerHTML = '';
+      const ownedIds = getPremiumOwned();
+      const bob = getBobbins();
+      const furniOnNow = (getDecorState().furni && typeof getDecorState().furni === 'object') ? getDecorState().furni : {};
       PREMIUM_SHOP_ITEMS.forEach(it => {
+        const owned = ownedIds.indexOf(it.id) >= 0;
+        const placed = !!(it.furniKey && furniOnNow[it.furniKey]);
+        const short = !owned && bob < it.priceBobbins;
+        let btnLabel, btnCls;
+        if (owned) {
+          btnLabel = it.furniKey ? (placed ? '배치 중 ✓ (탭해서 치우기)' : '방에 배치하기') : '보유 중 ✓ (착용 곧 추가)'; 
+          btnCls = placed ? ' owned placed' : ' owned';
+        } else if (short) {
+          btnLabel = `${bobbinIcoHTML('gold', 14)} ${bob}/${it.priceBobbins} 부족`;
+          btnCls = ' short';
+        } else {
+          btnLabel = `${bobbinIcoHTML('gold', 14)} ${it.priceBobbins}개로 구매`;
+          btnCls = ' buy';
+        }
         const card = document.createElement('div');
-        card.className = 'premium-item-card';
+        card.className = 'premium-item-card' + (owned ? ' owned' : '') + (placed ? ' placed' : '');
         card.dataset.itemId = it.id;
         card.innerHTML = `
-          <div class="premium-item-art" aria-hidden="true">${it.icon || '✨'}</div>
-          <span class="premium-item-tag"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/>보빈 ${it.priceBobbins}개</span>
+          <div class="premium-item-art" aria-hidden="true"><img src="${it.img}" alt="" draggable="false"/></div>
+          <span class="premium-item-tag"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/>${it.priceBobbins}</span>
           <div class="premium-item-name">${it.name}</div>
           <div class="premium-item-desc">${it.kind} · ${it.desc}</div>
-          <button type="button" class="premium-item-btn">출시 준비 중</button>
+          <button type="button" class="premium-item-btn${btnCls}">${btnLabel}</button>
         `;
         card.querySelector('button').addEventListener('click', () => {
-          showPremiumComingModal({ title: `${it.name} — 출시 준비 중`, body: PREMIUM_COMING_MSG, itemId: it.id });
-          try { playTick(420, 0.05); } catch (e) {}
+          handlePremiumItemClick(it.id);
         });
         itemsBox.appendChild(card);
       });
     }
+    // v35: 🧪 테스트용 보빈 +50 버튼은 DEV_TEST_MODE === true 일 때만 표시 (출시 전 false 로 비활성화)
+    const devBtn = document.getElementById('btn-dev-test-bobbin');
+    if (devBtn && devBtn.style) devBtn.style.display = DEV_TEST_MODE ? '' : 'none';
     return { packs: BOBBIN_PACKS.length, items: PREMIUM_SHOP_ITEMS.length };
   }
   (function bindPremiumShopFeature() {
@@ -8678,10 +8922,22 @@ body {
     if (closeBtn) closeBtn.addEventListener('click', () => { playTick(560, 0.05); closePremiumComingModal(); });
     const ov = document.getElementById('premium-coming-overlay');
     if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closePremiumComingModal(); });
+    // v35: 🧪 테스트용 보빈 +50 (출시 전 삭제) — DEV_TEST_MODE === true 일 때만 동작
+    const devBtn = document.getElementById('btn-dev-test-bobbin');
+    if (devBtn) {
+      if (devBtn.style) devBtn.style.display = DEV_TEST_MODE ? '' : 'none';
+      devBtn.addEventListener('click', () => {
+        if (!DEV_TEST_MODE) return;
+        addBobbins(50);
+        try { playTick(880, 0.08); } catch (e) {}
+        renderPremiumShop();
+        alert_toast('테스트용 금보빈 50개를 받았어요!');
+      });
+    }
   })();
 
   function shopBalanceText() {
-    return `보유 단추: ${getCoins()}개 · 금색 보빈 ${getBobbins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
+    return `보유 은보빈: ${getCoins()}개 · 금보빈 ${getBobbins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
   }
 
   function renderShop() {
@@ -8751,10 +9007,10 @@ body {
       const card = document.createElement('div');
       card.className = 'shop-item';
       let btnText;
-      if (isConsumable) btnText = `구매 (${entry.price}단추)`;
-      else if (isFurni) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${entry.price}단추)`);
-      else if (isToy) btnText = owned ? '보유 중' : `구매 (${entry.price}단추)`;
-      else btnText = equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${entry.price}단추)`);
+      if (isConsumable) btnText = `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`;
+      else if (isFurni) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`);
+      else if (isToy) btnText = owned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`;
+      else btnText = equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`);
       const imgTag = isRipper
         ? `<div class="shop-ripper-ico">${ripperSVG('shop')}</div>`
         : (isEraser ? `<div class="shop-ripper-ico" style="transform:none;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;">🧽</div>`
@@ -8769,7 +9025,7 @@ body {
       `;
       card.querySelector('button').addEventListener('click', () => {
         if (isRipper) {
-          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
           setRipperExtra(getRipperExtra() + entry.val);
           playTick(680, 0.08);
@@ -8779,7 +9035,7 @@ body {
           return;
         }
         if (isEraser) {
-          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
           setEraserExtra(getEraserExtra() + entry.val);
           playTick(680, 0.08);
@@ -8789,7 +9045,7 @@ body {
           return;
         }
         if (isSnack) {
-          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
           setSnacks(getSnacks() + entry.val);
           playTick(680, 0.08);
@@ -8797,7 +9053,7 @@ body {
           return;
         }
         if (isTreat) {
-          if (getCoins() < entry.price) { showHomeMood('단추 부족!'); alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
           addSnackOwned(entry.val, 1);
           playTick(680, 0.08);
@@ -8808,7 +9064,7 @@ body {
         }
         if (isToy) {
           if (!owned) {
-            if (getCoins() < entry.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+            if (getCoins() < entry.price) { alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
             addCoins(-entry.price);
             saveToysOwned(toysOwned.concat([entry.id]));
             playTick(600, 0.08);
@@ -8822,7 +9078,7 @@ body {
         }
         if (isFurni) {
           if (!owned) {
-            if (getCoins() < entry.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+            if (getCoins() < entry.price) { alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
             addCoins(-entry.price);
             st.owned.push(entry.id);
           }
@@ -8835,7 +9091,7 @@ body {
           return;
         }
         if (!owned) {
-          if (getCoins() < entry.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          if (getCoins() < entry.price) { alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
           st.owned.push(entry.id);
         }
@@ -8859,11 +9115,11 @@ body {
         <div style="width:44px;height:44px;border-radius:12px;border:2px solid #5e4535;background:${fabricSwatchCSS(f)};margin-bottom:2px;"></div>
         <div class="shop-item-name">${f.name}</div>
         <div class="shop-item-desc">${patLabel} 원단</div>
-        <button type="button" class="shop-buy-btn ${isOwned ? 'equipped' : ''}">${isOwned ? '보유 중' : `구매 (${f.price}단추)`}</button>
+        <button type="button" class="shop-buy-btn ${isOwned ? 'equipped' : ''}">${isOwned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${f.price})`}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
         if (isOwned) return;
-        if (getCoins() < f.price) { alert_toast('단추가 부족해요! 옷을 팔아 모아 보세요.'); return; }
+        if (getCoins() < f.price) { alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
         addCoins(-f.price);
         const next = getUnlockedFabrics();
         if (!next.includes(f.id)) next.push(f.id);
@@ -8950,7 +9206,7 @@ body {
           : (realHere
               ? (owned ? `${it.slotLabel} · 도안 보유 · 만들기 OK!` : `${it.slotLabel} · 도안 사서 직접 만들기`)
               : `${it.slotLabel} · 홈·산책 도트 제작중`);
-        const btnLabel = locked ? '🔒 잠긴 도안' : (!realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (단추 ${it.price})`));
+        const btnLabel = locked ? '🔒 잠긴 도안' : (!realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (${bobbinIcoHTML('silver', 14)}${it.price})`));
         const btnClass = locked ? 'locked' : (!realHere ? 'soon' : (owned ? 'owned' : ''));
         card.innerHTML = `
           <div style="height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;${locked ? 'filter:grayscale(0.55);opacity:0.62;' : ''}">${preview}</div>
@@ -8975,7 +9231,7 @@ body {
             return;
           }
           if (getCoins() < it.price) {
-            alert_toast(`단추가 부족해요! (${it.price}개 필요)`);
+            alert_toast(`은보빈이 부족해요! (${it.price}개 필요)`);
             return;
           }
           addCoins(-it.price);
@@ -10761,8 +11017,8 @@ body {
       : '';
     meta.innerHTML =
       `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
-      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (단추 +${reward}개 획득!)<br>` +
-      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${estSell}단추</strong><br>` +
+      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (은보빈 +${reward}개 획득!)<br>` +
+      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · 예상 판매가 <strong>+${bobbinIcoHTML('silver', 14)}${estSell}</strong><br>` +
       `${item.fabricName}${colorName ? ' · ' + colorName : ''} · 총 ${item.stitchCount}땀` +
       levelLine +
       (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
@@ -11219,7 +11475,7 @@ body {
         const foundCoin = Math.random() < 0.35;
         if (foundCoin) {
           addCoins(2);
-          sniffPop.textContent = '킁킁! 단추 +2';
+          sniffPop.textContent = '킁킁! 은보빈 +2';
         } else {
           sniffPop.textContent = ['킁킁~', '풀냄새 좋다', '킁킁..', '발견!'][Math.floor(Math.random() * 4)];
         }
@@ -11453,7 +11709,7 @@ body {
     homeEatTimer = setTimeout(() => {
       if (o.withFood) setHomePetPose('eat', spot.x, spot.y, o.bubble || '냠냠 냠냠 ♥', 'right');
       else setHomePetPose('eat', spot.x, spot.y, '그릇이 비었어요…', 'right');
-      // v22: 간식별 소폭 보너스 (단추 · 경험치)
+      // v22: 간식별 소폭 보너스 (은보빈 · 경험치)
       if (o.withFood) {
         const gainCoins = Number(o.bonusCoins) || 0;
         const gainXp = Number(o.bonusXp) || 0;
@@ -11768,7 +12024,7 @@ body {
       if (n <= 0) return;
       rows.push({
         key: s.key, kind: 'treat', name: s.name,
-        desc: s.bubble + ' · 경험치 +' + s.xp + (s.coins ? ' · 단추 +' + s.coins : ''),
+        desc: s.bubble + ' · 경험치 +' + s.xp + (s.coins ? ' · 은보빈 +' + s.coins : ''),
         count: n, badge: '×' + n, art: SNACK_ART[s.key], img: null
       });
     });
@@ -13057,7 +13313,7 @@ body {
     );
     const pos = (data.decorPos && typeof data.decorPos === 'object') ? data.decorPos : {};
     const anchors = { rug: [50, 72], sofa: [76, 50], frame: [44, 22], lamp: [86, 42], plant: [16, 62] };
-    FURNI_DEFS.forEach(def => { anchors[def.key] = [def.ax, def.ay]; });
+    ROOM_FURNI_DEFS.forEach(def => { anchors[def.key] = [def.ax, def.ay]; });
     try { ensureFurniElements(); } catch (e) {}
     const visitRoomEl = document.getElementById('friend-visit-room');
     const applyPos = (el, key) => {
@@ -13110,8 +13366,9 @@ body {
       ballEl.style.top = '66%';
     }
     // v22: 친구 집에도 새 가구 10종을 같은 규칙(decorState.furni · decorPos)으로 그려요
+    // v35: 친구 집 방문 방에도 프리미엄 가구 3종(로열 골드 소파 · 별빛 샹들리에 · 골드 액자)을 같은 규칙으로 그려요
     const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
-    FURNI_DEFS.forEach(def => {
+    ROOM_FURNI_DEFS.forEach(def => {
       const el = document.getElementById('visit-' + def.key);
       if (!el) return;
       el.style.display = furniOn[def.key] ? 'block' : 'none';
@@ -14073,7 +14330,7 @@ body {
      - 혼자 산책·열린 공원에서 펫을 탭해 이동할 때마다 고정 +2% (1.5초 쿨다운으로 제자리 광콜 방지 — 약 50번 산책에 100%)
      - 열린 공원 분수대 물장구(첨벙) 시 추가 +4%
      - localStorage 키 mungotjang_walk_gauge (0~100) — setLS 래퍼 → users/{uid} 클라우드 동기화 자동 포함
-     - 100%일 때만 🎁 보물상자 열기: 단추 +5~15개 + 상점 간식 1종 +1개 → 게이지 0으로 리셋 */
+     - 100%일 때만 🎁 보물상자 열기: 은보빈 +5~15개 + 상점 간식 1종 +1개 → 게이지 0으로 리셋 */
   const WALK_GAUGE_KEY = 'mungotjang_walk_gauge';
   const WALK_GAUGE_MAX = 100;
   const WALK_GAUGE_COOLDOWN_MS = 1500;
@@ -14198,7 +14455,7 @@ body {
     const rewardEl = document.getElementById('treasure-reward');
     const subEl = document.getElementById('treasure-sub');
     if (titleEl) titleEl.textContent = WALK_TREASURE_TITLE;
-    if (rewardEl) rewardEl.textContent = `🪙 단추 +${coins}개 + ${snack.name} 1개!`;
+    if (rewardEl) rewardEl.textContent = `은보빈 +${coins}개 + ${snack.name} 1개!`;
     if (subEl) subEl.textContent = "간식은 홈의 '간식 주기'에서 바로 줄 수 있어요!";
     if (burst) burst.innerHTML = buildTreasureSparksHTML(rng);
     if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
@@ -14213,7 +14470,7 @@ body {
     return {
       opened: true, coins: coins, snackKey: snack.key, snackName: snack.name,
       beforeCoins: beforeCoins, afterCoins: getCoins(), gauge: getWalkGauge(),
-      rewardText: `🪙 단추 +${coins}개 + ${snack.name} 1개!`
+      rewardText: `은보빈 +${coins}개 + ${snack.name} 1개!`
     };
   }
   function closeWalkTreasureBox() {
@@ -14447,12 +14704,12 @@ body {
     });
   }
 
-  /* ===== v16: 열린 공원 분수대 인터랙션 (물방울 + 폴짝 점프 + 하루 1회 행운의 단추) =====
+  /* ===== v16: 열린 공원 분수대 인터랙션 (물방울 + 폴짝 점프 + 하루 1회 행운의 은보빈) =====
      - 열린 공원(is-park · parkMode === 'park')에서만 동작해요. 혼자 산책에서는 절대 발동하지 않아요.
      - 배경 park-open-*.png(1280×640, cover + center bottom) 위에서 분수대 수반(물)의 실제 화면 위치를
        무대 크기에 맞춰 계산해서, 탭 좌표와 펫 좌표(x %, bottom px) 모두 같은 기준으로 판정해요.
      - 하루 1번(mungotjang_fountain_bonus_date, setLS 래퍼 → users/{uid} 자동 동기화)은
-       행운의 단추 +3~10개를 더 줘요. 같은 날에는 다시 주지 않아요. */
+       행운의 은보빈 +3~10개를 더 줘요. 같은 날에는 다시 주지 않아요. */
   const FOUNTAIN_BONUS_KEY = 'mungotjang_fountain_bonus_date';
   const FOUNTAIN_IMG_W = 1280;
   const FOUNTAIN_IMG_H = 640;
@@ -14464,8 +14721,8 @@ body {
   const FOUNTAIN_BONUS_MIN = 3;
   const FOUNTAIN_BONUS_MAX = 10;
   const FOUNTAIN_SPLASH_LINES = ['첨벙! 시원해~', '와, 물장구다!', '물이 차가워!', '물보라 쏴아~', '여기 분수대 최고!'];
-  const FOUNTAIN_DONE_LINE = '오늘은 행운의 단추를 이미 받았어요! (내일 다시)';
-  const FOUNTAIN_DONE_BUBBLE = '행운의 단추는 내일 또!';
+  const FOUNTAIN_DONE_LINE = '오늘은 행운의 은보빈을 이미 받았어요! (내일 다시)';
+  const FOUNTAIN_DONE_BUBBLE = '행운의 은보빈은 내일 또!';
   let fountainLastAt = 0;
   let fountainJumpTimer = null;
   let fountainArriveTimer = null;
@@ -14547,7 +14804,7 @@ body {
     return list[Math.max(0, Math.min(list.length - 1, i))];
   }
 
-  // 하루 1회 행운의 단추 — 오늘 아직 안 받았으면 +3~10개 지급하고 날짜를 setLS 로 저장해요(→ users/{uid} 동기화)
+  // 하루 1회 행운의 은보빈 — 오늘 아직 안 받았으면 +3~10개 지급하고 날짜를 setLS 로 저장해요(→ users/{uid} 동기화)
   function claimParkFountainBonus(dayKey, rng) {
     const key = (typeof dayKey === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dayKey)) ? dayKey : todayKey();
     let prev = '';
@@ -14623,7 +14880,7 @@ body {
       counts.drops++;
       if (i % 3 === 2) counts.whiteDrops++;
     }
-    // 3) 행운의 단추 보너스: 황금 반짝임 5~6개 + 떠오르는 '🪙 +N'
+    // 3) 행운의 은보빈 보너스: 황금 반짝임 5~6개 + 떠오르는 '🪙 +N'
     const bonus = (o.bonus && o.bonus.claimed) ? o.bonus : null;
     if (bonus) {
       const spCount = fountainRand(5, 6, rng);
@@ -14726,10 +14983,10 @@ body {
       walkBusy = false;
     }, FOUNTAIN_JUMP_MS);
 
-    // 말풍선: 보너스를 받으면 '행운의 단추 +N개!', 이미 받은 날이면 첨벙 멘트 + 가벼운 안내 토스트
+    // 말풍선: 보너스를 받으면 '행운의 은보빈 +N개!', 이미 받은 날이면 첨벙 멘트 + 가벼운 안내 토스트
     const splashLine = fountainPick(FOUNTAIN_SPLASH_LINES, o.rng);
     let bubble = splashLine;
-    if (bonus.claimed) bubble = '행운의 단추 +' + bonus.amount + '개!';
+    if (bonus.claimed) bubble = '행운의 은보빈 +' + bonus.amount + '개!';
     else if (bonus.already) bubble = FOUNTAIN_DONE_BUBBLE;
     showMyParkBubble(bubble);
     if (bonus.already) showFriendToast(FOUNTAIN_DONE_LINE);
@@ -15183,10 +15440,10 @@ body {
   }
   function cloudSummaryText(data) {
     const s = summarizeCloudData(data);
-    return 'Lv.' + s.level + ' · 옷 ' + s.clothes + '벌 · 단추 ' + s.coins;
+    return 'Lv.' + s.level + ' · 옷 ' + s.clothes + '벌 · 은보빈 ' + s.coins;
   }
 
-  // 아직 아무것도 안 한 새 기기인지 (첫 실행 펫 선택 전 · 옷 0벌 · XP/단추 0)
+  // 아직 아무것도 안 한 새 기기인지 (첫 실행 펫 선택 전 · 옷 0벌 · XP/은보빈 0)
   function isLocalStateEmpty() {
     try {
       if (localStorage.getItem('mungotjang_pet_locked') || localStorage.getItem('mungotjang_pet')) return false;
@@ -15228,6 +15485,13 @@ body {
           v = String(Math.min(100, Math.max(0, pn)));
         } else if (k === 'mungotjang_sound_enabled' || k === 'mungotjang_bgm_enabled') {
           v = (v === '0' || v === 'false') ? '0' : '1';
+        } else if (k === 'mungotjang_premium_owned') {
+          // v35: 금보빈 프리미엄 상품 보유 목록 — 아는 상품 id 만 남기고 중복 제거 (이상한 서버 값은 버림)
+          let parr = [];
+          try { parr = JSON.parse(v); } catch (e) { parr = []; }
+          if (!Array.isArray(parr)) parr = [];
+          parr = parr.filter((id, i, a) => typeof id === 'string' && PREMIUM_SHOP_ITEMS.some(it => it.id === id) && a.indexOf(id) === i);
+          v = JSON.stringify(parr);
         }
         try { localStorage.setItem(k, v); count++; } catch (e) {}
       });
