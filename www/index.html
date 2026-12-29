@@ -1325,6 +1325,37 @@ body {
   cursor: pointer;
 }
 .park-chat-send:active { transform: scale(0.96); }
+/* v40: 공원 채팅 신고·차단 작은 버튼 + 운영 안내 한 줄 */
+.park-chat-acts {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 5px;
+  vertical-align: baseline;
+}
+.park-chat-act,
+.guestbook-act {
+  border: none;
+  background: none;
+  padding: 1px 3px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: #8a9a94;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.park-chat-act.report,
+.guestbook-act.report { color: #b8625e; }
+.park-chat-act.block,
+.guestbook-act.block { color: #5f7b8f; }
+.park-chat-rule {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  color: #8a9a94;
+  text-align: center;
+  margin: 6px 0 0;
+  line-height: 1.35;
+}
 .park-visitor-overlay {
   z-index: 1250;
 }
@@ -3512,6 +3543,254 @@ body {
   color: #a58a70;
   letter-spacing: 0.2px;
 }
+/* ===== v40: 설정 — 계정 삭제 · 차단 목록 관리 / 신고 모달 / 계정 삭제 모달 ===== */
+.mini-btn.danger {
+  background: #fff1f0;
+  border-color: #e0908c;
+  color: #b3453c;
+}
+.mini-btn.danger:disabled,
+.mini-btn.danger.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.settings-account,
+.settings-blocked {
+  border: 2px solid #f1dfd0;
+  border-radius: 16px;
+  background: #fffdf9;
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+  text-align: left;
+}
+.settings-account-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: #8a5a2b;
+  margin-bottom: 6px;
+}
+.settings-account-status {
+  font-size: 12px;
+  color: var(--ink);
+  margin: 0 0 6px;
+  word-break: break-all;
+}
+.settings-account-note {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+.settings-danger-btn { width: 100%; }
+.settings-blocked-count {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  color: #a08a76;
+  margin-left: 4px;
+}
+.settings-blocked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.settings-blocked-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #eadcc8;
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+.settings-blocked-code {
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.settings-unblock-btn {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+.settings-blocked-empty {
+  font-size: 11.5px;
+  color: #a08a76;
+  text-align: center;
+  margin: 2px 0 0;
+}
+.report-card {
+  max-width: 340px;
+  border-color: #e8c0bd;
+}
+.report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.report-head .result-title { margin: 0; font-size: 20px; }
+.report-target {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin: 0 0 4px;
+  text-align: left;
+}
+.report-preview {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff6ee;
+  border: 1px solid #f0dfcc;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.report-label {
+  display: block;
+  font-size: 12px;
+  color: #8a5a2b;
+  font-weight: 700;
+  margin: 8px 0 4px;
+  text-align: left;
+}
+.report-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.report-chip {
+  border: 1.5px solid #e6d6bd;
+  border-radius: 999px;
+  background: #fffdf9;
+  color: var(--ink-muted);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.report-chip.active {
+  border-color: #c06a73;
+  background: #ffeef0;
+  color: #a5454f;
+  font-weight: 700;
+}
+.report-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #e6d6bd;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fffdf9;
+  outline: none;
+}
+.report-input:focus { outline: none; border-color: #c06a73; }
+.report-note {
+  min-height: 15px;
+  font-size: 11.5px;
+  color: #8a5a2b;
+  margin: 6px 2px 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+.report-note.error { color: #c2452d; }
+.report-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.account-delete-card {
+  max-width: 340px;
+  border-color: #e8b7b3;
+}
+.account-delete-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.account-delete-head .result-title { margin: 0; font-size: 20px; }
+.account-delete-lead {
+  font-size: 13px;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+.account-delete-list {
+  margin: 0 0 10px;
+  padding: 8px 10px 8px 24px;
+  background: #fff6f4;
+  border: 1px solid #f0d3cf;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #7a4640;
+  text-align: left;
+  line-height: 1.7;
+}
+.account-delete-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  text-align: left;
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.account-delete-check input { margin-top: 2px; }
+.account-delete-check span {
+  flex-basis: 100%;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+.account-delete-summary {
+  font-size: 12px;
+  color: var(--ink);
+  text-align: left;
+  background: #fffaf2;
+  border: 1.5px solid #eadcc8;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 0 0 8px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+.account-delete-field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8a5a2b;
+  text-align: left;
+  margin: 0 0 4px;
+}
+.account-delete-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-align: left;
+  line-height: 1.45;
+  margin: 5px 0 0;
+}
+.account-delete-status {
+  min-height: 15px;
+  font-size: 11.5px;
+  color: #8a5a2b;
+  margin: 6px 2px 8px;
+  text-align: center;
+  line-height: 1.4;
+}
+.account-delete-status.error { color: #c2452d; }
+.account-delete-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
 .friends-top-bar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
 .room-frame {
   position: absolute;
@@ -3842,6 +4121,13 @@ body {
   word-break: break-word;
   user-select: text;
   -webkit-user-select: text;
+}
+/* v40: 방명록 항목별 신고·차단 버튼 (내 글 제외 · 호스트 × 삭제 버튼은 그대로) */
+.guestbook-acts {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 2px;
 }
 
 /* ===== v15: 이메일 계정 연동 · 클라우드 저장 ===== */
@@ -5055,6 +5341,7 @@ body {
           <input type="text" id="park-chat-input" class="park-chat-input" maxlength="40" placeholder="공원에 말 걸기… (최대 40자)" autocomplete="off" autocapitalize="off" aria-label="공원 채팅 입력"/>
           <button type="button" id="park-chat-send" class="park-chat-send">보내기</button>
         </div>
+        <p class="park-chat-rule" id="park-chat-rule">서로 배려해 주세요 · 부적절한 글은 신고·차단할 수 있어요</p>
       </div>
       <p class="subtitle" id="walk-msg" style="margin-top:0">옷장에서 만든 옷을 입히고 산책해 보세요.</p>
       <button class="btn-secondary" id="btn-walk-make" style="width:100%">새 옷 만들러 가기</button>
@@ -5417,12 +5704,25 @@ body {
       </div>
     </div>
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
+    <!-- v40: 계정 삭제 (로그인한 상태에서만 활성화) — 계정 연동 영역 아래, 위험 버튼 스타일 -->
+    <div class="settings-account" id="settings-account">
+      <div class="settings-account-title">🔐 계정 연동</div>
+      <p class="settings-account-status" id="settings-account-status">로그인하면 계정을 삭제할 수 있어요.</p>
+      <button type="button" class="mini-btn danger settings-danger-btn" id="btn-account-delete" disabled>계정 삭제</button>
+      <p class="settings-account-note">계정을 삭제하면 클라우드 저장 데이터·내 집 정보·로그인 정보가 모두 사라지며 되돌릴 수 없어요.</p>
+    </div>
+    <!-- v40: 차단 목록 관리 — 차단 인원 수 + 차단 해제 버튼 -->
+    <div class="settings-blocked" id="settings-blocked">
+      <div class="settings-account-title">🚫 차단 목록 관리 <span class="settings-blocked-count" id="settings-blocked-count">0명</span></div>
+      <div class="settings-blocked-list" id="settings-blocked-list"></div>
+      <p class="settings-blocked-empty" id="settings-blocked-empty">차단한 사람이 없어요.</p>
+    </div>
     <!-- v36: 앱 정보 (제작자 크레딧) — 이메일 주소는 절대 표기하지 않아요! -->
     <div class="settings-about" id="settings-about">
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v39</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v40</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -5454,6 +5754,71 @@ body {
     <div class="bug-report-actions">
       <button type="button" class="mini-btn" id="btn-bug-report-cancel">닫기</button>
       <button type="button" class="mini-btn coral" id="btn-bug-report-submit">제보 보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v40: 🚨 신고하기 모달 — 열린 공원 채팅 · 친구 집 방명록 (Firestore reports 컬렉션에만 접수) -->
+<div class="result-overlay report-overlay" id="report-overlay" style="z-index:1300;" aria-hidden="true">
+  <div class="result-card report-card" role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="report-head">
+      <h3 class="result-title" id="report-title">🚨 신고하기</h3>
+      <button type="button" class="back-btn" id="btn-report-close" aria-label="신고 닫기">×</button>
+    </div>
+    <p class="report-target" id="report-target-line"></p>
+    <blockquote class="report-preview" id="report-preview"></blockquote>
+    <span class="report-label" id="report-reason-label">어떤 점이 문제인가요?</span>
+    <div class="report-chips" id="report-chips" role="radiogroup" aria-labelledby="report-reason-label">
+      <button type="button" class="report-chip active" data-reason="abuse" role="radio" aria-checked="true">욕설/비속어</button>
+      <button type="button" class="report-chip" data-reason="spam" role="radio" aria-checked="false">광고/스팸</button>
+      <button type="button" class="report-chip" data-reason="inappropriate" role="radio" aria-checked="false">부적절한 내용</button>
+      <button type="button" class="report-chip" data-reason="etc" role="radio" aria-checked="false">기타</button>
+    </div>
+    <label class="report-label" for="report-note-input">추가 설명 (선택)</label>
+    <input type="text" class="report-input" id="report-note-input" maxlength="200" placeholder="어떤 점이 불편했는지 적어 주세요 — 비워 둬도 괜찮아요" autocomplete="off"/>
+    <p class="report-note" id="report-note" role="status" aria-live="polite"></p>
+    <div class="report-actions">
+      <button type="button" class="mini-btn" id="btn-report-cancel">닫기</button>
+      <button type="button" class="mini-btn coral" id="btn-report-submit">신고 보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v40: 회원 탈퇴(계정 삭제) — 2단계 확인 모달 (클라우드 → 로그인 정보 → 기기 정리 순서) -->
+<div class="result-overlay account-delete-overlay" id="account-delete-overlay" style="z-index:1320;" aria-hidden="true">
+  <div class="result-card account-delete-card" role="dialog" aria-modal="true" aria-labelledby="account-delete-title">
+    <div class="account-delete-head">
+      <h3 class="result-title" id="account-delete-title">계정 삭제</h3>
+      <button type="button" class="back-btn" id="btn-account-delete-close" aria-label="계정 삭제 닫기">×</button>
+    </div>
+    <div id="account-delete-step1">
+      <p class="account-delete-lead">정말 계정을 삭제할까요? 아래 정보가 모두 삭제되며 <strong>되돌릴 수 없어요.</strong></p>
+      <ul class="account-delete-list">
+        <li>☁️ 클라우드 저장 데이터 — 펫·레벨·은보빈·옷장·가구·설정</li>
+        <li>🏠 내 집 정보 — 집 이름·꾸미기·방명록</li>
+        <li>🔐 계정 로그인 정보 — 이메일 계정(다시 로그인할 수 없어요)</li>
+      </ul>
+      <label class="account-delete-check" for="account-delete-reset-device">
+        <input type="checkbox" id="account-delete-reset-device"/> 이 기기의 게임 데이터도 함께 초기화할게요
+        <span>체크하지 않으면 계정 연동만 해제되고, 이 기기에 남은 게임 기록은 그대로 유지돼요.</span>
+      </label>
+      <p class="account-delete-status" id="account-delete-status" role="status" aria-live="polite"></p>
+      <div class="account-delete-actions">
+        <button type="button" class="mini-btn" id="btn-account-delete-cancel">취소</button>
+        <button type="button" class="mini-btn danger" id="btn-account-delete-next">다음 단계</button>
+      </div>
+    </div>
+    <div id="account-delete-step2" style="display:none;">
+      <p class="account-delete-lead">마지막 확인이에요! <strong>삭제한 계정과 데이터는 되돌릴 수 없어요.</strong></p>
+      <div class="account-delete-summary" id="account-delete-summary"></div>
+      <label class="account-delete-field-label" for="account-delete-password">비밀번호 (본인 확인 · 선택)</label>
+      <input type="password" class="account-input" id="account-delete-password" maxlength="64" placeholder="최근 로그인이 아니면 비밀번호를 한 번 더 입력해 주세요" autocomplete="current-password"/>
+      <p class="account-delete-hint">보안을 위해 다시 로그인이 필요할 때 비밀번호를 확인해요. 비밀번호를 모르시면 로그아웃 후 다시 로그인해서 계정 삭제를 다시 시도해 주세요.</p>
+      <p class="account-delete-status" id="account-delete-status2" role="status" aria-live="polite"></p>
+      <div class="account-delete-actions">
+        <button type="button" class="mini-btn" id="btn-account-delete-back">← 이전</button>
+        <button type="button" class="mini-btn danger" id="btn-account-delete-confirm">계정 삭제하기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -7940,6 +8305,8 @@ body {
     const bgmSl = document.getElementById('bgm-volume-slider'); if (bgmSl) bgmSl.value = String(bv);
     const bgmPct = document.getElementById('bgm-volume-pct'); if (bgmPct) bgmPct.textContent = bv + '%';
     const verEl = document.getElementById('settings-app-version'); if (verEl) verEl.textContent = APP_VERSION;   // v36: 앱 정보 버전 연동
+    try { updateSettingsAccountUI(); } catch (e) {}   // v40: 설정 안 계정 삭제 버튼 활성/비활성
+    try { renderBlockedListUI(); } catch (e) {}   // v40: 차단 목록 관리
     return { soundEnabled: se, soundVolume: sv, bgmEnabled: be, bgmVolume: bv };
   }
   function openSettingsPanel() {
@@ -7999,7 +8366,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v39';
+  const APP_VERSION = 'v40';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -14072,9 +14439,15 @@ body {
   function renderGuestbookEntries(listEl, emptyEl, entries, opts) {
     if (!listEl) return;
     const options = opts || {};
+    const all = Array.isArray(entries) ? entries : [];
+    // v40: 차단한 친구 코드의 글은 화면에서 즉시 숨김 (차단 해제하면 다시 보여요)
+    const visible = all.filter(e => !(e && e.authorCode && isBlockedCode(e.authorCode)));
+    listEl.__gbEntries = all;
+    listEl.__gbOpts = options;
     listEl.innerHTML = '';
-    if (emptyEl) emptyEl.style.display = entries.length ? 'none' : 'block';
-    entries.forEach(e => {
+    if (emptyEl) emptyEl.style.display = visible.length ? 'none' : 'block';
+    const myCode = getMyFriendCode();
+    visible.forEach(e => {
       const item = document.createElement('div');
       item.className = 'guestbook-item';
 
@@ -14086,6 +14459,7 @@ body {
       author.textContent = filterProfanity((typeof e.authorName === 'string' && e.authorName.trim()) ? e.authorName.trim() : '익명');
       top.appendChild(author);
 
+      const authorCode = (typeof e.authorCode === 'string') ? String(e.authorCode).trim().toUpperCase() : '';
       if (typeof e.authorCode === 'string' && e.authorCode) {
         const codeEl = document.createElement('span');
         codeEl.className = 'guestbook-code';
@@ -14116,6 +14490,32 @@ body {
 
       item.appendChild(top);
       item.appendChild(msg);
+
+      // v40: 다른 사람이 남긴 방명록 항목에만 작은 신고/차단 버튼 (내 글은 제외 · 호스트 삭제 × 버튼은 그대로)
+      const isMine = !!(myCode && authorCode && authorCode === myCode);
+      if (!isMine) {
+        const acts = document.createElement('div');
+        acts.className = 'guestbook-acts';
+        const repBtn = document.createElement('button');
+        repBtn.type = 'button';
+        repBtn.className = 'guestbook-act report';
+        repBtn.textContent = '신고';
+        repBtn.setAttribute('aria-label', '방명록 신고');
+        repBtn.addEventListener('click', () => {
+          openReportModal({ type: 'guestbook', targetHouseCode: authorCode, targetText: (typeof e.message === 'string' ? e.message : ''), msgId: e.id || '', authorName: (typeof e.authorName === 'string' ? e.authorName : '') });
+        });
+        acts.appendChild(repBtn);
+        if (FRIEND_CODE_RE.test(authorCode)) {
+          const blkBtn = document.createElement('button');
+          blkBtn.type = 'button';
+          blkBtn.className = 'guestbook-act block';
+          blkBtn.textContent = '차단';
+          blkBtn.setAttribute('aria-label', '방명록 작성자 차단');
+          blkBtn.addEventListener('click', () => { blockCode(authorCode); });
+          acts.appendChild(blkBtn);
+        }
+        item.appendChild(acts);
+      }
       listEl.appendChild(item);
     });
   }
@@ -15490,11 +15890,13 @@ body {
     logEl.innerHTML = '';
     const myCode = getMyFriendCode();
     const now = Date.now();
-    const list = parkChatMessages.filter(m => m && m.text && m.createdAt > 0 && (now - m.createdAt) <= PARK_CHAT_TTL_MS).slice(0, PARK_CHAT_LIMIT);
+    // v40: 차단한 친구 코드의 채팅은 화면에서 즉시 숨김 (차단 해제하면 다시 보여요)
+    const list = parkChatMessages.filter(m => m && m.text && m.createdAt > 0 && (now - m.createdAt) <= PARK_CHAT_TTL_MS && !(m.code && isBlockedCode(m.code))).slice(0, PARK_CHAT_LIMIT);
     if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
     list.forEach(m => {
       const row = document.createElement('div');
-      row.className = 'park-chat-row' + (myCode && m.code === myCode ? ' mine' : '');
+      const mine = !!(myCode && m.code === myCode);
+      row.className = 'park-chat-row' + (mine ? ' mine' : '');
       const who = document.createElement('span');
       who.className = 'park-chat-who';
       who.textContent = '[' + filterProfanity(m.petName) + ']';
@@ -15507,6 +15909,34 @@ body {
       row.appendChild(who);
       row.appendChild(text);
       row.appendChild(time);
+      // v40: 내 메시지를 뺀 각 메시지에 작은 신고/차단 버튼
+      if (!mine) {
+        const acts = document.createElement('span');
+        acts.className = 'park-chat-acts';
+        const repBtn = document.createElement('button');
+        repBtn.type = 'button';
+        repBtn.className = 'park-chat-act report';
+        repBtn.textContent = '신고';
+        repBtn.setAttribute('aria-label', '공원 채팅 신고');
+        repBtn.addEventListener('click', (ev) => {
+          if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+          openReportModal({ type: 'park_chat', targetHouseCode: m.code || '', targetText: m.text || '', msgId: m.id || '', authorName: m.petName || '' });
+        });
+        acts.appendChild(repBtn);
+        if (m.code && FRIEND_CODE_RE.test(m.code)) {
+          const blkBtn = document.createElement('button');
+          blkBtn.type = 'button';
+          blkBtn.className = 'park-chat-act block';
+          blkBtn.textContent = '차단';
+          blkBtn.setAttribute('aria-label', '공원 채팅 작성자 차단');
+          blkBtn.addEventListener('click', (ev) => {
+            if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+            blockCode(m.code);
+          });
+          acts.appendChild(blkBtn);
+        }
+        row.appendChild(acts);
+      }
       logEl.appendChild(row);
     });
   }
@@ -16416,6 +16846,11 @@ body {
           if (!Array.isArray(parr)) parr = [];
           parr = parr.filter((id, i, a) => typeof id === 'string' && PREMIUM_SHOP_ITEMS.some(it => it.id === id) && a.indexOf(id) === i);
           v = JSON.stringify(parr);
+        } else if (k === 'mungotjang_blocked_codes') {
+          // v40: 차단 목록 — 6자리 친구 코드 배열만 남기고 중복 제거 (이상한 서버 값은 버림)
+          let barr = [];
+          try { barr = JSON.parse(v); } catch (e) { barr = []; }
+          v = JSON.stringify(normalizeBlockedCodes(barr));
         } else if (k === 'mungotjang_gold_frame_photo') {
           // v37: 내 사진은 나만 보기 — 빈 값·SVG·비이미지·60KB 초과 값은 무시해 기존 사진을 지우지 않아요
           if (!isValidGoldFramePhoto(v)) return;
@@ -16466,6 +16901,7 @@ body {
     if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/invalid-login-credentials') return '이메일이나 비밀번호가 맞지 않아요.';
     if (code === 'auth/user-not-found') return '가입된 적 없는 이메일이에요. 회원가입을 눌러 주세요.';
     if (code === 'auth/too-many-requests') return '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    if (code === 'auth/requires-recent-login') return '보안을 위해 다시 로그인해야 해요. 비밀번호를 다시 입력하거나 로그아웃 후 다시 로그인해 주세요.';
     if (code === 'auth/network-request-failed') return '인터넷 연결이 불안정해요. 연결을 확인한 뒤 다시 시도해 주세요.';
     if (code === 'auth/user-disabled') return '지금은 사용할 수 없는 계정이에요.';
     if (code === 'auth/operation-not-allowed') return '지금은 이메일 로그인이 꺼져 있어요. 잠시 후 다시 시도해 주세요.';
@@ -16521,6 +16957,7 @@ body {
       else syncEl.textContent = formatCloudSyncStatus(cloudMeta.lastSyncAt);
       syncEl.classList.toggle('saving', !!cloudBusy);
     }
+    try { updateSettingsAccountUI(); } catch (e) {}   // v40: 설정 계정 영역 상태 동기화
     setAccountExpanded(accountExpanded);
   }
 
@@ -16901,6 +17338,533 @@ body {
     try { fbAuth.onAuthStateChanged(onCloudAuthState); } catch (e) {}
   }
 
+  /* ===== v40: 회원 탈퇴(계정 삭제) · UGC 신고/차단 (열린 공원 채팅 · 친구 집 방명록) =====
+     - 신고: reports 컬렉션에만 쓰기(create) — type · targetHouseCode · targetText(≤200) · reason · note(≤200) ·
+       reporterHouseCode · reporterUid(로그인한 경우에만) · appVersion · createdAt. 10초 쿨다운 + 같은 글 중복 신고 방지.
+     - 차단: 상대의 6자리 친구 코드를 mungotjang_blocked_codes 에 저장(클라우드 동기화 포함) → 채팅·방명록에서 즉시 숨김.
+       ☰ → ⚙️ 설정에서 차단 인원 수 확인 + 차단 해제.
+     - 계정 삭제: 2단계 확인 → ① Firestore users/{uid} · houses/{code}(방명록 포함) · park/{code} 삭제
+       ② Firebase Auth deleteUser ③ 로컬 계정 연동 상태 정리(기본: 게임 기록 유지 / 체크 시 기기 데이터 초기화). */
+  const REPORTS_COLLECTION = 'reports';
+  const REPORT_TYPES = { park_chat: '열린 공원 채팅', guestbook: '방명록' };
+  const REPORT_REASONS = [
+    { id: 'abuse', label: '욕설/비속어' },
+    { id: 'spam', label: '광고/스팸' },
+    { id: 'inappropriate', label: '부적절한 내용' },
+    { id: 'etc', label: '기타' }
+  ];
+  const REPORT_DEFAULT_REASON = 'abuse';
+  const REPORT_NOTE_MAX = 200;
+  const REPORT_TARGET_TEXT_MAX = 200;
+  const REPORT_COOLDOWN_MS = 10000;
+  const REPORT_SUCCESS_MSG = '신고를 접수했어요. 확인 후 조치할게요!';
+  const REPORT_FAIL_MSG = '잠시 후 다시 시도해 주세요';
+  const BLOCKED_CODES_KEY = 'mungotjang_blocked_codes';
+  const BLOCKED_CODES_MAX = 100;
+  let reportTarget = null;
+  let reportReason = REPORT_DEFAULT_REASON;
+  let reportSubmitting = false;
+  let reportLastSentAt = 0;
+  let reportSentSigs = {};
+  let accountDeleteStep = 1;
+  let accountDeleteBusy = false;
+  let accountDeleteResetDevice = false;
+  let accountDeleteNeedsReauth = false;
+
+  /* ---------- v40: 신고 모달 ---------- */
+  function reportReasonLabel(id) {
+    const r = REPORT_REASONS.find(x => x.id === id);
+    return r ? r.label : REPORT_REASONS[0].label;
+  }
+  function setReportNote(text, isError) {
+    const el = document.getElementById('report-note');
+    if (!el) return;
+    el.textContent = text || '';
+    if (el.classList) el.classList.toggle('error', !!isError);
+  }
+  function setReportReason(id) {
+    if (!REPORT_REASONS.some(x => x.id === id)) id = REPORT_DEFAULT_REASON;
+    reportReason = id;
+    const box = document.getElementById('report-chips');
+    if (box && box.children) {
+      for (let i = 0; i < box.children.length; i++) {
+        const chip = box.children[i];
+        const on = !!(chip.dataset && chip.dataset.reason === id);
+        if (chip.classList) chip.classList.toggle('active', on);
+        chip.setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+    }
+    return reportReason;
+  }
+  function resetReportForm() {
+    reportSubmitting = false;
+    reportReason = REPORT_DEFAULT_REASON;
+    const noteEl = document.getElementById('report-note-input');
+    if (noteEl) noteEl.value = '';
+    setReportReason(REPORT_DEFAULT_REASON);
+    setReportNote('', false);
+  }
+  function openReportModal(target) {
+    const t = (target && typeof target === 'object') ? target : {};
+    const type = (t.type === 'guestbook') ? 'guestbook' : 'park_chat';
+    const code = String(t.targetHouseCode == null ? '' : t.targetHouseCode).trim().toUpperCase();
+    reportTarget = {
+      type: type,
+      targetHouseCode: FRIEND_CODE_RE.test(code) ? code : '',
+      targetText: String(t.targetText == null ? '' : t.targetText).trim().slice(0, REPORT_TARGET_TEXT_MAX),
+      msgId: String(t.msgId == null ? '' : t.msgId).slice(0, 120),
+      authorName: filterProfanity(String(t.authorName == null ? '' : t.authorName).trim().slice(0, 20))
+    };
+    resetReportForm();
+    const targetEl = document.getElementById('report-target-line');
+    if (targetEl) {
+      const parts = [(REPORT_TYPES[type] || REPORT_TYPES.park_chat) + ' 글 신고'];
+      if (reportTarget.authorName) parts.push(reportTarget.authorName);
+      if (reportTarget.targetHouseCode) parts.push(reportTarget.targetHouseCode);
+      targetEl.textContent = parts.join(' · ');
+    }
+    const prevEl = document.getElementById('report-preview');
+    if (prevEl) prevEl.textContent = reportTarget.targetText || '(내용 없음)';
+    const ov = document.getElementById('report-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    try { playTick(620, 0.05); } catch (e) {}
+    return true;
+  }
+  function closeReportModal() {
+    const ov = document.getElementById('report-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    reportTarget = null;
+    reportSubmitting = false;
+    const btn = document.getElementById('btn-report-submit');
+    if (btn) btn.disabled = false;
+    return true;
+  }
+  function buildReportPayload(now) {
+    const t = reportTarget || {};
+    const type = (t.type === 'guestbook') ? 'guestbook' : 'park_chat';
+    const code = String(t.targetHouseCode || '').trim().toUpperCase();
+    const noteEl = document.getElementById('report-note-input');
+    const noteRaw = noteEl ? String(noteEl.value || '') : '';
+    const note = noteRaw.replace(/\s+/g, ' ').trim().slice(0, REPORT_NOTE_MAX);
+    let ts;
+    try {
+      if (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue && firebase.firestore.FieldValue.serverTimestamp) ts = firebase.firestore.FieldValue.serverTimestamp();
+      else ts = (typeof now === 'number' && isFinite(now)) ? Math.floor(now) : Date.now();
+    } catch (e) { ts = (typeof now === 'number' && isFinite(now)) ? Math.floor(now) : Date.now(); }
+    const payload = {
+      type: type,
+      targetHouseCode: FRIEND_CODE_RE.test(code) ? code : '',
+      targetText: String(t.targetText == null ? '' : t.targetText).trim().slice(0, REPORT_TARGET_TEXT_MAX),
+      reason: reportReasonLabel(reportReason),
+      note: note,
+      reporterHouseCode: getMyFriendCode(),
+      appVersion: APP_VERSION,
+      createdAt: ts
+    };
+    if (cloudUser && cloudUser.uid) payload.reporterUid = String(cloudUser.uid).slice(0, 128);
+    return payload;
+  }
+  function submitReport() {
+    if (reportSubmitting) return Promise.resolve(false);
+    if (!reportTarget || !reportTarget.targetText) {
+      setReportNote('신고할 글을 찾을 수 없어요.', true);
+      return Promise.resolve(false);
+    }
+    const btn = document.getElementById('btn-report-submit');
+    const now = Date.now();
+    const sig = [reportTarget.type, reportTarget.targetHouseCode || '', reportTarget.msgId || '', reportTarget.targetText].join('|');
+    if (reportSentSigs[sig]) {
+      setReportNote('이미 신고한 글이에요.', true);
+      return Promise.resolve(false);
+    }
+    if (reportLastSentAt && (now - reportLastSentAt) < REPORT_COOLDOWN_MS) {
+      const wait = Math.ceil((REPORT_COOLDOWN_MS - (now - reportLastSentAt)) / 1000);
+      setReportNote('방금 신고를 보냈어요! ' + wait + '초 뒤에 다시 보내 주세요.', true);
+      return Promise.resolve(false);
+    }
+    if (!fbReady && !initFirebase()) {
+      updateConnBadge();
+      setReportNote('오프라인 상태예요. 인터넷 연결을 확인하신 뒤 ' + REPORT_FAIL_MSG + '.', true);
+      return Promise.resolve(false);
+    }
+    const payload = buildReportPayload(now);
+    reportSubmitting = true;
+    if (btn) btn.disabled = true;
+    setReportNote('신고를 보내는 중...', false);
+    let p;
+    try {
+      p = fbDb.collection(REPORTS_COLLECTION).add(payload);
+    } catch (e) {
+      reportSubmitting = false;
+      if (btn) btn.disabled = false;
+      setReportNote('연결에 문제가 생겼어요. ' + REPORT_FAIL_MSG + '.', true);
+      return Promise.resolve(false);
+    }
+    return Promise.resolve(p).then(() => {
+      reportSubmitting = false;
+      if (btn) btn.disabled = false;
+      reportLastSentAt = Date.now();
+      reportSentSigs[sig] = reportLastSentAt;
+      setReportNote('', false);
+      try { playTick(760, 0.07); } catch (e) {}
+      try { alert_toast(REPORT_SUCCESS_MSG); } catch (e) { try { showFriendToast(REPORT_SUCCESS_MSG); } catch (e2) {} }
+      closeReportModal();
+      return true;
+    }).catch(err => {
+      reportSubmitting = false;
+      if (btn) btn.disabled = false;
+      let online = true;
+      try { online = navigator.onLine !== false; } catch (e) {}
+      const netNote = online ? friendlyError(err) : '오프라인 상태예요. 인터넷 연결을 확인해 주세요.';
+      setReportNote(netNote + ' ' + REPORT_FAIL_MSG + '.', true);
+      try { playTick(300, 0.06); } catch (e) {}
+      return false;
+    });
+  }
+  function initReportFeature() {
+    const chips = document.getElementById('report-chips');
+    if (chips && chips.children) {
+      for (let i = 0; i < chips.children.length; i++) {
+        const chip = chips.children[i];
+        chip.addEventListener('click', () => { try { playTick(560, 0.05); } catch (e) {} setReportReason(chip.dataset ? chip.dataset.reason : ''); });
+      }
+    }
+    const ov = document.getElementById('report-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeReportModal(); });
+    const closeBtn = document.getElementById('btn-report-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} closeReportModal(); });
+    const cancelBtn = document.getElementById('btn-report-cancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} closeReportModal(); });
+    const submitBtn = document.getElementById('btn-report-submit');
+    if (submitBtn) submitBtn.addEventListener('click', () => { submitReport(); });
+    setReportReason(REPORT_DEFAULT_REASON);
+  }
+
+  /* ---------- v40: 차단 목록 (mungotjang_blocked_codes) ---------- */
+  function normalizeBlockedCodes(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(c => {
+      const code = String(c == null ? '' : c).trim().toUpperCase();
+      if (FRIEND_CODE_RE.test(code) && out.indexOf(code) < 0) out.push(code);
+    });
+    return out.slice(0, BLOCKED_CODES_MAX);
+  }
+  function getBlockedCodes() {
+    try {
+      const raw = localStorage.getItem(BLOCKED_CODES_KEY);
+      if (!raw) return [];
+      return normalizeBlockedCodes(JSON.parse(raw));
+    } catch (e) { return []; }
+  }
+  function saveBlockedCodes(list) {
+    const clean = normalizeBlockedCodes(list);
+    setLS(BLOCKED_CODES_KEY, JSON.stringify(clean));
+    return clean;
+  }
+  function isBlockedCode(code) {
+    const c = String(code == null ? '' : code).trim().toUpperCase();
+    if (!c) return false;
+    return getBlockedCodes().indexOf(c) >= 0;
+  }
+  function rerenderGuestbookList(listId, emptyId) {
+    const listEl = document.getElementById(listId);
+    if (!listEl) return;
+    renderGuestbookEntries(listEl, document.getElementById(emptyId), listEl.__gbEntries || [], listEl.__gbOpts || {});
+  }
+  function refreshUgcAfterBlockChange() {
+    try { renderParkChatLog(); } catch (e) {}
+    try { rerenderGuestbookList('my-guestbook-list', 'my-guestbook-empty'); } catch (e) {}
+    try { rerenderGuestbookList('visit-guestbook-list', 'visit-guestbook-empty'); } catch (e) {}
+    try { renderBlockedListUI(); } catch (e) {}
+  }
+  function blockCode(code) {
+    const c = String(code == null ? '' : code).trim().toUpperCase();
+    if (!FRIEND_CODE_RE.test(c)) return false;
+    if (c === getMyFriendCode()) return false;   // 나 자신은 차단할 수 없어요
+    const list = getBlockedCodes();
+    const had = list.indexOf(c) >= 0;
+    if (!had) { list.push(c); saveBlockedCodes(list); }
+    refreshUgcAfterBlockChange();
+    if (!had) { try { showFriendToast('차단했어요. ☰ → ⚙️ 설정에서 차단 해제할 수 있어요.'); } catch (e) {} }
+    return true;
+  }
+  function unblockCode(code) {
+    const c = String(code == null ? '' : code).trim().toUpperCase();
+    const before = getBlockedCodes();
+    const after = before.filter(x => x !== c);
+    if (after.length === before.length) return false;
+    saveBlockedCodes(after);
+    refreshUgcAfterBlockChange();
+    try { showFriendToast('차단을 해제했어요.'); } catch (e) {}
+    return true;
+  }
+  function renderBlockedListUI() {
+    const list = getBlockedCodes();
+    const countEl = document.getElementById('settings-blocked-count');
+    if (countEl) countEl.textContent = list.length + '명';
+    const box = document.getElementById('settings-blocked-list');
+    const emptyEl = document.getElementById('settings-blocked-empty');
+    if (box) {
+      box.innerHTML = '';
+      list.forEach(code => {
+        const row = document.createElement('div');
+        row.className = 'settings-blocked-row';
+        const codeEl = document.createElement('span');
+        codeEl.className = 'settings-blocked-code';
+        codeEl.textContent = code;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-btn settings-unblock-btn';
+        btn.textContent = '차단 해제';
+        btn.setAttribute('aria-label', code + ' 차단 해제');
+        btn.addEventListener('click', () => { unblockCode(code); });
+        row.appendChild(codeEl);
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+    }
+    if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
+    return list;
+  }
+
+  /* ---------- v40: 계정 삭제 (2단계 확인 → Firestore → Auth → 로컬 정리) ---------- */
+  function updateSettingsAccountUI() {
+    const signedIn = !!(cloudUser && cloudUser.uid);
+    const statusEl = document.getElementById('settings-account-status');
+    if (statusEl) statusEl.textContent = signedIn ? ('로그인됨 · ' + (cloudUser.email || '')) : '로그인하면 계정을 삭제할 수 있어요.';
+    const btn = document.getElementById('btn-account-delete');
+    if (btn) {
+      btn.disabled = !signedIn;
+      if (btn.classList) btn.classList.toggle('disabled', !signedIn);
+    }
+    return signedIn;
+  }
+  function clearAccountDeleteStatus() {
+    ['account-delete-status', 'account-delete-status2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = ''; if (el.classList) el.classList.remove('error'); }
+    });
+  }
+  function setAccountDeleteStatus(text, isError) {
+    const id = (accountDeleteStep === 2) ? 'account-delete-status2' : 'account-delete-status';
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text || '';
+    if (el.classList) el.classList.toggle('error', !!isError);
+  }
+  function setAccountDeleteStep(step) {
+    accountDeleteStep = (step === 2) ? 2 : 1;
+    const s1 = document.getElementById('account-delete-step1');
+    const s2 = document.getElementById('account-delete-step2');
+    if (s1) s1.style.display = accountDeleteStep === 1 ? 'block' : 'none';
+    if (s2) s2.style.display = accountDeleteStep === 2 ? 'block' : 'none';
+    clearAccountDeleteStatus();
+    if (accountDeleteStep === 2) {
+      const sum = document.getElementById('account-delete-summary');
+      if (sum) sum.textContent = '삭제할 계정: ' + ((cloudUser && cloudUser.email) || '') + ' · 기기 게임 데이터: ' + (accountDeleteResetDevice ? '함께 초기화' : '이 기기에 유지');
+    }
+    return accountDeleteStep;
+  }
+  function setAccountDeleteButtonsDisabled(disabled) {
+    ['btn-account-delete-next', 'btn-account-delete-back', 'btn-account-delete-confirm'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = !!disabled;
+    });
+  }
+  function accountDeleteSyncCheckbox() {
+    const cb = document.getElementById('account-delete-reset-device');
+    accountDeleteResetDevice = !!(cb && cb.checked);
+    return accountDeleteResetDevice;
+  }
+  function openAccountDeleteModal() {
+    if (!cloudUser || !cloudUser.uid) {
+      try { showFriendToast('로그인하면 계정을 삭제할 수 있어요.'); } catch (e) {}
+      return false;
+    }
+    accountDeleteBusy = false;
+    accountDeleteResetDevice = false;
+    accountDeleteNeedsReauth = false;
+    const cb = document.getElementById('account-delete-reset-device');
+    if (cb) cb.checked = false;
+    const pwEl = document.getElementById('account-delete-password');
+    if (pwEl) pwEl.value = '';
+    setAccountDeleteStep(1);
+    try { closeSettingsPanel(); } catch (e) {}
+    const ov = document.getElementById('account-delete-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    try { playTick(560, 0.05); } catch (e) {}
+    return true;
+  }
+  function closeAccountDeleteModal() {
+    const ov = document.getElementById('account-delete-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    accountDeleteBusy = false;
+    const pwEl = document.getElementById('account-delete-password');
+    if (pwEl) pwEl.value = '';
+    return true;
+  }
+  function accountDeleteNext() {
+    accountDeleteSyncCheckbox();
+    setAccountDeleteStep(2);
+    try { playTick(560, 0.05); } catch (e) {}
+    return 2;
+  }
+  function accountDeleteBack() {
+    accountDeleteSyncCheckbox();
+    if (accountDeleteBusy) return accountDeleteStep;
+    setAccountDeleteStep(1);
+    return 1;
+  }
+  function deleteAccountOwnedDocs(uid, code) {
+    if (!initFirebase() || !fbDb) return Promise.reject({ code: 'unavailable' });
+    const u = String(uid || '');
+    const c = String(code || '').trim().toUpperCase();
+    let chain = Promise.resolve();
+    if (u) chain = chain.then(() => fbDb.collection(CLOUD_USERS_COLLECTION).doc(u).delete());
+    if (FRIEND_CODE_RE.test(c)) {
+      // ① 내 집 방명록 하위 문서 먼저 (문서 삭제만으로는 하위 컬렉션이 남아요)
+      chain = chain.then(() => {
+        const gbCol = fbDb.collection('houses').doc(c).collection('guestbook');
+        if (gbCol && typeof gbCol.get === 'function') {
+          return Promise.resolve(gbCol.get()).then(snap => {
+            const docs = (snap && snap.docs) ? snap.docs : [];
+            let dels = Promise.resolve();
+            docs.forEach(d => {
+              dels = dels.then(() => fbDb.collection('houses').doc(c).collection('guestbook').doc(d.id).delete());
+            });
+            return dels;
+          });
+        }
+        return null;
+      });
+      chain = chain.then(() => fbDb.collection('houses').doc(c).delete());
+      chain = chain.then(() => fbDb.collection('park').doc(c).delete());
+    }
+    return chain;
+  }
+  function reauthCloudUser(password) {
+    const pw = String(password == null ? '' : password);
+    if (!pw) return Promise.reject({ code: 'auth/missing-password' });
+    const user = (fbAuth && fbAuth.currentUser) || cloudUser;
+    if (!user || !user.email) return Promise.reject({ code: 'auth/no-current-user' });
+    let cred = null;
+    try {
+      if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth.EmailAuthProvider && typeof firebase.auth.EmailAuthProvider.credential === 'function') {
+        cred = firebase.auth.EmailAuthProvider.credential(user.email, pw);
+      }
+    } catch (e) { cred = null; }
+    if (!cred || typeof user.reauthenticateWithCredential !== 'function') return Promise.reject({ code: 'auth/operation-not-allowed' });
+    try {
+      return Promise.resolve(user.reauthenticateWithCredential(cred));
+    } catch (e) { return Promise.reject(e); }
+  }
+  function deleteAuthUser() {
+    const user = (fbAuth && fbAuth.currentUser) || cloudUser;
+    if (!fbAuth || !user || !user.uid) return Promise.reject({ code: 'auth/no-current-user' });
+    try {
+      if (typeof fbAuth.deleteUser === 'function') return Promise.resolve(fbAuth.deleteUser(user));
+      if (typeof user.delete === 'function') return Promise.resolve(user.delete());
+    } catch (e) { return Promise.reject(e); }
+    return Promise.reject({ code: 'auth/operation-not-allowed' });
+  }
+  function finishAccountDeleteLocal(resetDevice) {
+    if (cloudAutoSaveTimer) { clearTimeout(cloudAutoSaveTimer); cloudAutoSaveTimer = null; }
+    if (cloudPendingConflict) { try { closeCloudConflict(); } catch (e) {} }
+    cloudUser = null;
+    cloudHadUser = false;
+    cloudBusy = false;
+    cloudLastUploadSig = '';
+    cloudLastUploadAt = 0;
+    cloudMeta = { email: '', lastSyncAt: 0, pendingConflictUid: '' };
+    removeLS(CLOUD_META_KEY);   // 계정 연동 상태 제거 (기본: 게임 기록은 기기에 남아요)
+    if (resetDevice) {
+      // 체크한 경우에만: 이 기기의 게임 데이터(mungotjang_*)를 전부 지워요
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf('mungotjang_') === 0) keys.push(k);
+      }
+      keys.forEach(k => removeLS(k));
+      myFriendCode = '';
+      currentPetId = 'bori';
+    }
+    try { renderAccountUI(); } catch (e) {}
+    try { refreshAllAfterCloudRestore(); } catch (e) {}
+    return true;
+  }
+  function accountDeleteConfirm() {
+    if (accountDeleteBusy) return Promise.resolve(false);
+    accountDeleteSyncCheckbox();
+    const user = cloudUser;
+    if (!user || !user.uid) { setAccountDeleteStatus('로그인한 계정이 없어요.', true); return Promise.resolve(false); }
+    if (!initFirebase() || !fbDb || !fbAuth) { setAccountDeleteStatus('오프라인 상태예요. 인터넷이 연결되면 다시 시도해 주세요.', true); return Promise.resolve(false); }
+    const pwEl = document.getElementById('account-delete-password');
+    const pw = pwEl ? String(pwEl.value || '') : '';
+    const uid = String(user.uid);
+    const code = getMyFriendCode();
+    const resetDevice = !!accountDeleteResetDevice;
+    accountDeleteBusy = true;
+    setAccountDeleteButtonsDisabled(true);
+    setAccountDeleteStatus('계정을 삭제하는 중...', false);
+    // 비밀번호를 입력했으면 먼저 본인 확인(재인증) — auth/requires-recent-login 대비
+    const pre = pw ? reauthCloudUser(pw) : Promise.resolve();
+    return pre
+      .then(() => deleteAccountOwnedDocs(uid, code))
+      .then(() => deleteAuthUser())
+      .then(() => {
+        accountDeleteBusy = false;
+        setAccountDeleteButtonsDisabled(false);
+        accountDeleteNeedsReauth = false;
+        closeAccountDeleteModal();
+        finishAccountDeleteLocal(resetDevice);
+        try { showScreen('home'); } catch (e) {}
+        try { alert_toast('계정을 삭제했어요. 그동안 함께해 주셔서 고마워요!'); } catch (e) { try { showFriendToast('계정을 삭제했어요.'); } catch (e2) {} }
+        try { playTick(680, 0.07); } catch (e) {}
+        return true;
+      })
+      .catch(err => {
+        accountDeleteBusy = false;
+        setAccountDeleteButtonsDisabled(false);
+        const c = (err && err.code) ? String(err.code) : '';
+        if (c === 'auth/requires-recent-login') {
+          accountDeleteNeedsReauth = true;
+          setAccountDeleteStatus('보안을 위해 다시 로그인해야 해요. 비밀번호를 입력해 다시 시도하거나, 로그아웃 후 다시 로그인해서 계정 삭제를 다시 시도해 주세요.', true);
+          try { if (pwEl && typeof pwEl.focus === 'function') pwEl.focus(); } catch (e) {}
+        } else if (c === 'auth/wrong-password' || c === 'auth/invalid-credential' || c === 'auth/invalid-login-credentials') {
+          setAccountDeleteStatus('비밀번호가 맞지 않아요. 다시 확인해 주세요.', true);
+        } else if (c === 'auth/missing-password') {
+          setAccountDeleteStatus('비밀번호를 입력해 주세요.', true);
+        } else {
+          let msg = '';
+          try { msg = authErrorMessage(err); } catch (e) {}
+          if (!msg) msg = friendlyError(err);
+          setAccountDeleteStatus('계정을 삭제하지 못했어요. ' + msg, true);
+        }
+        try { playTick(300, 0.06); } catch (e) {}
+        return false;
+      });
+  }
+  function initAccountDeleteFeature() {
+    const openBtn = document.getElementById('btn-account-delete');
+    if (openBtn) openBtn.addEventListener('click', () => { try { playTick(560, 0.05); } catch (e) {} openAccountDeleteModal(); });
+    const ov = document.getElementById('account-delete-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov && !accountDeleteBusy) closeAccountDeleteModal(); });
+    const closeBtn = document.getElementById('btn-account-delete-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { if (!accountDeleteBusy) closeAccountDeleteModal(); });
+    const cancelBtn = document.getElementById('btn-account-delete-cancel');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => { if (!accountDeleteBusy) closeAccountDeleteModal(); });
+    const nextBtn = document.getElementById('btn-account-delete-next');
+    if (nextBtn) nextBtn.addEventListener('click', () => { accountDeleteNext(); });
+    const backBtn = document.getElementById('btn-account-delete-back');
+    if (backBtn) backBtn.addEventListener('click', () => { accountDeleteBack(); });
+    const confirmBtn = document.getElementById('btn-account-delete-confirm');
+    if (confirmBtn) confirmBtn.addEventListener('click', () => { accountDeleteConfirm(); });
+    const cb = document.getElementById('account-delete-reset-device');
+    if (cb) cb.addEventListener('change', () => { accountDeleteSyncCheckbox(); });
+    updateSettingsAccountUI();
+    renderBlockedListUI();
+  }
+
   // 화면 크기가 바뀌면(회전 등) 가구가 다시 방 밖으로 잘리지 않게 재배치
   window.addEventListener('resize', () => {
     applyRoomDecor();
@@ -16949,6 +17913,8 @@ body {
       ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
       ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
       ['bug-report-overlay', () => { try { closeBugReportModal(); } catch (e) { const o = document.getElementById('bug-report-overlay'); if (o) o.classList.remove('show'); } }],
+      ['account-delete-overlay', () => { try { closeAccountDeleteModal(); } catch (e) { const o = document.getElementById('account-delete-overlay'); if (o) o.classList.remove('show'); } }],
+      ['report-overlay', () => { try { closeReportModal(); } catch (e) { const o = document.getElementById('report-overlay'); if (o) o.classList.remove('show'); } }],
       ['gold-frame-overlay', () => { try { closeGoldFrameModal(); } catch (e) { const o = document.getElementById('gold-frame-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
       ['settings-overlay', () => { try { closeSettingsPanel(); } catch (e) { const o = document.getElementById('settings-overlay'); if (o) o.classList.remove('show'); } }],
       ['premium-coming-overlay', () => { try { closePremiumComingModal(); } catch (e) { const o = document.getElementById('premium-coming-overlay'); if (o) o.classList.remove('show'); } }],
@@ -17080,6 +18046,8 @@ body {
   initBugReportFeature();
   initGoldFrameFeature();
   initAccountCloudFeature();
+  initAccountDeleteFeature();
+  initReportFeature();
   initOpenParkFeature();
   try { initAndroidBack(); } catch (e) {}
   setTimeout(stepHomeRoam, 1200);
