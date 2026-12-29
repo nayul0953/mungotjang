@@ -1573,7 +1573,9 @@ body {
 /* v30: 본뜨기 도구바 + 확대 컨트롤 한 줄 (초크·지우개 … − / 100% / + ) — 세로로 넘치지 않게 슬림 1줄 */
 .cut-tool-row { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
 .cut-tool-row .cut-tool-bar { flex: 1; margin: 0; gap: 6px; }
-.cut-tool-row .cut-tool-btn { min-height: 42px; font-size: 14.5px; }
+/* v31: 초크 / 지우개 / ✋ 이동 3버튼 한 줄 (360px에서도 한 줄에 깔끔하게) · 확대(− 100% +)는 점수 줄 오른쪽 */
+.cut-tool-row .cut-tool-btn { min-height: 42px; font-size: 13px; padding: 0 4px; letter-spacing: -0.02em; white-space: nowrap; }
+.cut-tool-row .cut-tool-btn small { display: block; font-size: 10px; line-height: 1.1; }
 .cut-zoom-row { display: flex; align-items: center; gap: 4px; flex: none; }
 .cut-zoom-btn {
   width: 32px;
@@ -4005,19 +4007,21 @@ body {
           <div class="progress-bar"><div class="progress-fill" id="cut-progress"></div></div>
           <span class="progress-text" id="cut-pct">0%</span>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-muted);margin:-4px 2px 8px;">
+        <!-- v31: 확대(− / 100% / +)는 점수 줄 오른쪽으로 올려, 도구바가 초크 / 지우개 / ✋ 이동 3버튼 한 줄로 깔끔하게 -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);margin:-4px 2px 8px;">
           <span id="cut-score-live">본뜨기 점수: --점</span>
-        </div>
-        <!-- v29: 본뜨기 도구바 — 초크 / 지우개(남은 횟수 3/3) 두 버튼만 · v30: 같은 줄 오른쪽에 − / 100% / + 확대 -->
-        <div class="cut-tool-row" id="cut-tool-row">
-          <div class="cut-tool-bar" id="cut-tool-bar" role="group" aria-label="본뜨기 도구">
-            <button type="button" class="cut-tool-btn active" id="btn-cut-tool-scissor" data-tool="scissor" aria-pressed="true">🖍 초크</button>
-            <button type="button" class="cut-tool-btn" id="btn-cut-tool-eraser" data-tool="eraser" aria-pressed="false">🧽 지우개 3/3</button>
-          </div>
           <div class="cut-zoom-row" role="group" aria-label="도안 확대">
             <button type="button" class="cut-zoom-btn" id="btn-cut-zoom-out" aria-label="도안 축소">−</button>
             <span class="cut-zoom-label" id="cut-zoom-label">100%</span>
             <button type="button" class="cut-zoom-btn" id="btn-cut-zoom-in" aria-label="도안 확대">+</button>
+          </div>
+        </div>
+        <!-- v29: 본뜨기 도구바 — 초크 / 지우개(남은 횟수 3/3) · v31: ✋ 이동(천 옮기기, 팬) 추가 -->
+        <div class="cut-tool-row" id="cut-tool-row">
+          <div class="cut-tool-bar" id="cut-tool-bar" role="group" aria-label="본뜨기 도구">
+            <button type="button" class="cut-tool-btn active" id="btn-cut-tool-scissor" data-tool="scissor" aria-pressed="true">🖍 초크</button>
+            <button type="button" class="cut-tool-btn" id="btn-cut-tool-eraser" data-tool="eraser" aria-pressed="false">🧽 지우개 3/3</button>
+            <button type="button" class="cut-tool-btn" id="btn-cut-tool-pan" data-tool="pan" aria-pressed="false">✋ 이동</button>
           </div>
         </div>
         <button class="btn-primary" id="btn-to-sew" disabled style="opacity:0.55">본뜨기 완료 후 박음질하기</button>
@@ -8144,20 +8148,48 @@ body {
   /* v30: 2 본뜨기 확대(줌) — 3 박음질과 같은 100/125/150/200% 단계 · 캔버스 중앙을 축으로 확대
      포인터 좌표는 cutLogicalPoint() 로 역변환해 초크 획·지우개 반경(34px) 모두 확대 배율에 맞게 정확히! */
   let cutZoom = 1;
+  /* v31: ✋ 이동(팬) — 화면 캔버스 px 오프셋. 화면 = 중심 + pan + (논리 - 중심) * zoom
+     cutZoom === 1 일 때는 항상 (0, 0) · 확대 시에는 천(논리 캔버스 440x330)이 화면 밖으로 사라지지 않게 ±중심*(zoom-1) 로 클램프 */
+  let cutPanX = 0, cutPanY = 0;
+  let cutPanDrag = null;     // ✋ 이동 모드 한 손가락 드래그 { pointerId, lastX, lastY }
+  let cutMultiPan = null;    // 두 손가락 팬 { ids: [a, b], lastX, lastY }
+  const cutPointers = new Map();   // 지금 캔버스에 닿아 있는 포인터(pointerId → 캔버스 px)
+  const CUT_GUIDE_DEFAULT = '초크로 점선을 따라 그리고, 삐끗하면 지우개로! (본뜨기 점수가 높을수록 좋아요!)';
+  const CUT_GUIDE_ERASER = '지우개로 잘못 그은 곳을 문지르고, 확대(+)하면 ✋ 이동으로 천을 옮길 수 있어요!';
+  const CUT_GUIDE_PAN = '✋ 손가락으로 천을 밀어 옮겨요 · 그리려면 초크를 다시 누르세요!';
   const CUT_ZOOM_STEPS = [1, 1.25, 1.5, 2];
+  function cutPanLimit() {
+    return { x: (440 / 2) * Math.max(0, cutZoom - 1), y: (330 / 2) * Math.max(0, cutZoom - 1) };
+  }
+  function clampCutPan() {
+    if (cutZoom <= 1.0001) { cutPanX = 0; cutPanY = 0; return { x: 0, y: 0 }; }
+    const lim = cutPanLimit();
+    cutPanX = Math.max(-lim.x, Math.min(lim.x, cutPanX));
+    cutPanY = Math.max(-lim.y, Math.min(lim.y, cutPanY));
+    return { x: cutPanX, y: cutPanY };
+  }
+  function setCutPan(px, py) {
+    if (cutZoom <= 1.0001) { cutPanX = 0; cutPanY = 0; }
+    else {
+      cutPanX = Number(px) || 0;
+      cutPanY = Number(py) || 0;
+      clampCutPan();
+    }
+    renderCutCanvas();
+    return { x: cutPanX, y: cutPanY };
+  }
   function setCutZoom(z) {
     cutZoom = Math.max(1, Math.min(2, Number(z) || 1));
+    // v31: 100% 로 되돌리면 이동 오프셋도 (0, 0) 리셋 · 확대 배율이 바뀌면 클램프 범위 안으로
+    if (cutZoom <= 1.0001) { cutPanX = 0; cutPanY = 0; }
+    else clampCutPan();
     const lbl = document.getElementById('cut-zoom-label');
     if (lbl) lbl.textContent = Math.round(cutZoom * 100) + '%';
     const out = document.getElementById('btn-cut-zoom-out');
     const inn = document.getElementById('btn-cut-zoom-in');
     if (out) { out.disabled = cutZoom <= 1.001; out.classList.toggle('disabled', cutZoom <= 1.001); }
     if (inn) { inn.disabled = cutZoom >= 1.999; inn.classList.toggle('disabled', cutZoom >= 1.999); }
-    try {
-      const canvas = document.getElementById('cut-canvas');
-      const ctx = canvas.getContext('2d');
-      drawCutCanvas(ctx, canvas.width, canvas.height, null);
-    } catch (e) {}
+    renderCutCanvas();
     return cutZoom;
   }
   function stepCutZoom(dir) {
@@ -8168,15 +8200,15 @@ body {
     try { playTick(dir > 0 ? 600 : 480, 0.05); } catch (e) {}
     return z;
   }
-  // 화면 캔버스 픽셀(440x330) → 도안 논리 좌표 (확대 배율만큼 역변환)
+  // 화면 캔버스 픽셀(440x330) → 도안 논리 좌표 (확대 배율 + 이동 오프셋을 함께 역변환)
   function cutLogicalPoint(px, py) {
     const cx = 440 / 2, cy = 330 / 2;
-    return { x: cx + (px - cx) / cutZoom, y: cy + (py - cy) / cutZoom };
+    return { x: cx + (px - cutPanX - cx) / cutZoom, y: cy + (py - cutPanY - cy) / cutZoom };
   }
   // 도안 논리 좌표 → 화면 캔버스 픽셀 (커서·테스트 확인용)
   function cutCanvasPoint(lx, ly) {
     const cx = 440 / 2, cy = 330 / 2;
-    return { x: cx + (lx - cx) * cutZoom, y: cy + (ly - cy) * cutZoom };
+    return { x: cx + cutPanX + (lx - cx) * cutZoom, y: cy + cutPanY + (ly - cy) * cutZoom };
   }
 
   // v29: 지우개 여분(상점 구매) — 실뜯개 여분(RIPPER_EXTRA_KEY)과 같은 패턴 · setLS → 클라우드 동기화
@@ -8207,21 +8239,25 @@ body {
   function updateCutToolUI() {
     const sc = document.getElementById('btn-cut-tool-scissor');
     const er = document.getElementById('btn-cut-tool-eraser');
+    const pn = document.getElementById('btn-cut-tool-pan');
     if (sc) { sc.classList.toggle('active', cutTool === 'scissor'); sc.setAttribute('aria-pressed', cutTool === 'scissor' ? 'true' : 'false'); }
     if (er) { er.classList.toggle('active', cutTool === 'eraser'); er.setAttribute('aria-pressed', cutTool === 'eraser' ? 'true' : 'false'); }
+    if (pn) { pn.classList.toggle('active', cutTool === 'pan'); pn.setAttribute('aria-pressed', cutTool === 'pan' ? 'true' : 'false'); }
     updateEraserUI();
   }
   function setCutTool(tool) {
-    cutTool = tool === 'eraser' ? 'eraser' : 'scissor';
+    // v31: scissor(초크) / eraser(지우개) / pan(✋ 이동)
+    cutTool = tool === 'eraser' ? 'eraser' : (tool === 'pan' ? 'pan' : 'scissor');
     updateCutToolUI();
     if (cutTool === 'eraser' && eraseUsesLeft <= 0 && getEraserExtra() <= 0) {
       try { alert_toast('지우개를 다 썼어요! 상점에서 여분 지우개를 살 수 있어요.'); } catch (e) {}
     }
-    try {
-      const canvas = document.getElementById('cut-canvas');
-      const ctx = canvas.getContext('2d');
-      drawCutCanvas(ctx, canvas.width, canvas.height, null);
-    } catch (e) {}
+    // v31: 도구에 맞게 캔버스 위 안내 문구도 바뀜
+    const guide = document.getElementById('cut-guide');
+    if (guide) {
+      guide.textContent = cutTool === 'pan' ? CUT_GUIDE_PAN : (cutTool === 'eraser' ? CUT_GUIDE_ERASER : CUT_GUIDE_DEFAULT);
+    }
+    renderCutCanvas();
     return cutTool;
   }
 
@@ -8390,23 +8426,86 @@ body {
     cutEraseLastPt = null;
     cutStrokeSeq = 0;
     cutTool = 'scissor';
+    cutPanX = 0;                       // v31: 새 옷은 이동 오프셋도 (0, 0)
+    cutPanY = 0;
+    cutPanDrag = null;
+    cutMultiPan = null;
+    cutPointers.clear();
     // v29: 새 옷 본뜨기 시작 → 무료 지우개 3회 리셋 (여분 mungotjang_eraser_extra 는 그대로)
     eraseUsesLeft = ERASE_FREE_LIMIT;
     try { updateCutToolUI(); } catch (e) {}
+    const guideEl = document.getElementById('cut-guide');
+    if (guideEl) guideEl.textContent = CUT_GUIDE_DEFAULT;
     cutZoom = 1;                       // v30: 새 옷은 100% 부터
     try { setCutZoom(1); } catch (e) {}
     updateCutProgress();
     drawCutCanvas(ctx, canvas.width, canvas.height, null);
 
+    const clientToCanvas = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    };
     const toCanvas = (e) => {
       const rect = canvas.getBoundingClientRect();
       const px = (e.clientX - rect.left) * (canvas.width / rect.width);
       const py = (e.clientY - rect.top) * (canvas.height / rect.height);
       // v30: 확대 배율을 역변환해 논리 좌표로 — 초크·지우개 모두 같은 좌표계
+      // v31: 이동(팬) 오프셋도 cutLogicalPoint 안에서 함께 역변환
       return cutLogicalPoint(px, py);
+    };
+    const pidOf = (e) => (e && e.pointerId != null) ? e.pointerId : 1;
+
+    // v31: 두 손가락 팬으로 넘어갈 때, 아직 손가락이 닿아 있던 단일 손가락 초크·지우개 동작은 되돌리고 팬으로 전환
+    const cancelCutGestureForPan = () => {
+      const act = cutStrokeAction || cutEraseAction;
+      if (act && cutHistory[cutHistory.length - 1] === act) {
+        try { undoCutAction(); } catch (err) {}
+      }
+      isCutting = false;
+      activeStroke = null;
+      cutEraseLastPt = null;
+      cutStrokeAction = null;
+      cutEraseAction = null;
+    };
+    const startCutMultiPan = () => {
+      const ids = Array.from(cutPointers.keys());
+      if (ids.length < 2) { cutMultiPan = null; return; }
+      const a = cutPointers.get(ids[0]), b = cutPointers.get(ids[1]);
+      cutPanDrag = null;
+      cutMultiPan = { ids: [ids[0], ids[1]], lastX: (a.x + b.x) / 2, lastY: (a.y + b.y) / 2 };
     };
 
     canvas.onpointerdown = (e) => {
+      const pid = pidOf(e);
+      const cpt = clientToCanvas(e);
+      cutPointers.set(pid, { x: cpt.x, y: cpt.y });
+
+      // v31: 두 손가락 터치 — 초크·지우개 모드에서도 두 손가락으로 천을 옮길 수 있어요 (단일 손가락 그리기는 그대로)
+      if (cutPointers.size >= 2) {
+        if (cutTool !== 'pan' && isCutting) cancelCutGestureForPan();
+        startCutMultiPan();
+        try { canvas.setPointerCapture(pid); } catch (err) {}
+        return;
+      }
+
+      // v31: ✋ 이동 모드 — 한 손가락 드래그로 천·도안·초크를 통째로 이동 (초크 점·지우개 차감 없음!)
+      if (cutTool === 'pan') {
+        isCutting = false;
+        activeStroke = null;
+        cutEraseLastPt = null;
+        cutStrokeAction = null;
+        cutEraseAction = null;
+        cutPanDrag = { pointerId: pid, lastX: cpt.x, lastY: cpt.y };
+        if (cutZoom <= 1.001) {
+          try { alert_toast('확대(+)한 뒤에 ✋ 이동으로 천을 옮길 수 있어요!'); } catch (err) {}
+        }
+        try { canvas.setPointerCapture(pid); } catch (err) {}
+        return;
+      }
+
       isCutting = true;
       const pt = toCanvas(e);
       if (cutTool === 'eraser') {
@@ -8437,6 +8536,32 @@ body {
       handleCutPoint(pt, ctx, canvas);
     };
     canvas.onpointermove = (e) => {
+      const pid = pidOf(e);
+      const cpt = clientToCanvas(e);
+      if (cutPointers.has(pid)) cutPointers.set(pid, { x: cpt.x, y: cpt.y });
+
+      // v31: 두 손가락 팬 — 두 손가락 중심의 이동량만큼 천을 옮김
+      if (cutMultiPan) {
+        const p1 = cutPointers.get(cutMultiPan.ids[0]);
+        const p2 = cutPointers.get(cutMultiPan.ids[1]);
+        if (p1 && p2) {
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          const dx = mx - cutMultiPan.lastX, dy = my - cutMultiPan.lastY;
+          cutMultiPan.lastX = mx; cutMultiPan.lastY = my;
+          if (dx || dy) setCutPan(cutPanX + dx, cutPanY + dy);
+        }
+        return;
+      }
+      // v31: ✋ 이동 모드 한 손가락 드래그
+      if (cutPanDrag) {
+        if (pid !== cutPanDrag.pointerId) return;
+        const dx = cpt.x - cutPanDrag.lastX, dy = cpt.y - cutPanDrag.lastY;
+        cutPanDrag.lastX = cpt.x; cutPanDrag.lastY = cpt.y;
+        if ((dx || dy) && cutZoom > 1.001) setCutPan(cutPanX + dx, cutPanY + dy);
+        return;
+      }
+      if (cutTool === 'pan') return;
+
       if (!isCutting) return;
       const pt = toCanvas(e);
       if (cutTool === 'eraser') {
@@ -8444,7 +8569,29 @@ body {
         cutEraseLastPt = pt;
       } else handleCutPoint(pt, ctx, canvas);
     };
-    const endCut = () => {
+    const endCut = (e) => {
+      const pid = (e && e.pointerId != null) ? e.pointerId : null;
+      if (pid == null) cutPointers.clear(); else cutPointers.delete(pid);
+      if (cutPanDrag && (pid == null || pid === cutPanDrag.pointerId)) cutPanDrag = null;
+      if (cutMultiPan && (pid == null || cutMultiPan.ids.indexOf(pid) >= 0 || !cutPointers.has(cutMultiPan.ids[0]) || !cutPointers.has(cutMultiPan.ids[1]))) {
+        // v31: 두 손가락 중 하나라도 떼면 팬 종료 — 남은 손가락으로는 그리지 않음
+        cutMultiPan = null;
+        isCutting = false;
+        activeStroke = null;
+        cutEraseLastPt = null;
+        cutStrokeAction = null;
+        cutEraseAction = null;
+        return;
+      }
+      if (cutMultiPan) return;
+      if (cutTool === 'pan') {
+        isCutting = false;
+        activeStroke = null;
+        cutEraseLastPt = null;
+        cutStrokeAction = null;
+        cutEraseAction = null;
+        return;
+      }
       isCutting = false;
       activeStroke = null;
       cutEraseLastPt = null;
@@ -8620,11 +8767,7 @@ body {
       });
     }
     updateCutProgress();
-    try {
-      const canvas = document.getElementById('cut-canvas');
-      const ctx = canvas.getContext('2d');
-      drawCutCanvas(ctx, canvas.width, canvas.height, null);
-    } catch (e) {}
+    renderCutCanvas();
     return true;
   }
 
@@ -8700,15 +8843,26 @@ body {
     return pieces;
   }
 
+  // v31: 현재 cutZoom · (cutPanX, cutPanY) 로 본뜨기 캔버스를 다시 그린다 (커서 없음)
+  function renderCutCanvas() {
+    try {
+      const canvas = document.getElementById('cut-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      drawCutCanvas(ctx, canvas.width, canvas.height, null);
+    } catch (e) {}
+  }
+
   function drawCutCanvas(ctx, w, h, cursor) {
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#c89b6e';
     ctx.fillRect(0, 0, w, h);
 
     // v30: 본뜨기 확대(줌) — 캔버스 중앙을 축으로 천·도안·초크선·지운 자국·커서 전체를 같은 배율로
+    // v31: ✋ 이동(팬) 오프셋(cutPanX, cutPanY)을 중심 이동에 합쳐 천·도안·초크·지우개 커서가 한 좌표계로 함께 움직임
     ctx.save();
     if (cutZoom !== 1) {
-      ctx.translate(w / 2, h / 2);
+      ctx.translate(w / 2 + cutPanX, h / 2 + cutPanY);
       ctx.scale(cutZoom, cutZoom);
       ctx.translate(-w / 2, -h / 2);
     }
@@ -9519,11 +9673,14 @@ body {
   document.getElementById('btn-to-cut').addEventListener('click', () => setStudioStep(2));
   document.getElementById('btn-to-sew').addEventListener('click', () => setStudioStep(3));
   // v29: 본뜨기 도구바 — 초크 / 지우개(3/3) 두 버튼만 (되돌리기·초기화 버튼 제거)
+  // v31: ✋ 이동(천 옮기기, 팬) 버튼 추가 — 3버튼 한 줄
   (function bindCutToolbar() {
     const scBtn = document.getElementById('btn-cut-tool-scissor');
     if (scBtn) scBtn.addEventListener('click', () => { setCutTool('scissor'); playTick(600, 0.04); });
     const erBtn = document.getElementById('btn-cut-tool-eraser');
     if (erBtn) erBtn.addEventListener('click', () => { setCutTool('eraser'); playTick(420, 0.04); });
+    const pnBtn = document.getElementById('btn-cut-tool-pan');
+    if (pnBtn) pnBtn.addEventListener('click', () => { setCutTool('pan'); playTick(520, 0.04); });
   })();
   document.getElementById('btn-res-retry-sew').addEventListener('click', () => {
     document.getElementById('result-overlay').classList.remove('show');
