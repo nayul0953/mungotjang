@@ -8,8 +8,8 @@
  *   'v1' → 'v2' → 'v3' 처럼 하나씩 올려 주세요. 그래야 폰에 저장된
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
-const CACHE_VERSION = 'v33';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v33: 스탠드 조명(.room-lamp) ::after 충돌 수정 — 접지 그림자 규칙에서 .room-lamp 제외 · 전용 .lamp-shadow span · decor-lamp.png 선명 표시 (홈 꾸미기·일반 홈·방문 방) · 채팅·방명록 욕설 '***' 필터(filterProfanity)
+const CACHE_VERSION = 'v34';
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v34: 두 번째 재화 '금색 보빈'(mungotjang_bobbins) · 상점 프리미엄 탭(충전 패키지 4종 + 전용 상품) · items/gold-bobbin.png 프리캐시 · 클라우드 병합에 보빈 포함 · ☰ → ⚙️ 설정(효과음·배경음악 ON/OFF + 0~100% 음량) · audio/bgm-cozy.mp3 배경음악 프리캐시
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [
@@ -125,6 +125,8 @@ const PRECACHE_URLS = [
   './items/toy-tennis.png',
   './items/toy-carrot.png',
   './items/toy-laser.png',
+  './items/gold-bobbin.png',
+  './audio/bgm-cozy.mp3',
 ];
 
 /* 설치: 모든 파일을 캐시에 저장하고 바로 새 버전으로 전환

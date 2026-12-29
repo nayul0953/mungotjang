@@ -2179,6 +2179,251 @@ body {
   color: #fff;
   box-shadow: 0 2px 0 var(--coral-dark);
 }
+/* v34: 프리미엄(금색 보빈) 탭 · 상점 재화 배지 · 충전 패키지 · 전용 상품 */
+.shop-cat-btn-premium {
+  border-color: #e6c67a;
+  background: #fff7e0;
+  color: #8a5a10;
+}
+.shop-cat-btn-premium.active {
+  background: linear-gradient(180deg, #f6cf5c, #e2a72c);
+  border-color: #c98b1e;
+  color: #4d3103;
+  box-shadow: 0 2px 0 #a86f12;
+}
+.shop-currency-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 4px;
+}
+.shop-currency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  line-height: 1.1;
+  border: 2px solid #e2cbb0;
+  background: #fffaf1;
+  color: #6b5140;
+  white-space: nowrap;
+}
+.shop-currency-pill strong { font-size: 14px; }
+.shop-currency-pill .currency-label { font-size: 12px; opacity: 0.9; }
+.shop-currency-pill.bobbin {
+  border-color: #e0b552;
+  background: linear-gradient(180deg, #fff8df, #ffedb8);
+  color: #7a4d07;
+  box-shadow: 0 2px 0 rgba(201, 139, 30, 0.35);
+}
+.shop-currency-pill.bobbin img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.premium-banner {
+  background: linear-gradient(135deg, #fff6dc, #ffe8ad);
+  border: 2px solid #e6c267;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 10px 0 4px;
+  text-align: center;
+  color: #6b4508;
+  box-shadow: 0 3px 0 rgba(201, 139, 30, 0.28);
+}
+.premium-banner-title {
+  display: block;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  margin-bottom: 2px;
+  color: #7a4d07;
+}
+.premium-banner-text {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.premium-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.premium-title-ico {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.premium-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 6px;
+}
+.premium-pack-card {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf6, #fff3d4);
+  border: 2px solid #e4be63;
+  border-radius: 18px;
+  padding: 12px 8px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 3px 0 rgba(201, 139, 30, 0.22);
+}
+.premium-pack-card.featured {
+  border-color: #d99a25;
+  background: linear-gradient(180deg, #fff8df, #ffe9a8);
+}
+.premium-pack-badge {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d9772b;
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(120, 60, 10, 0.3);
+}
+.premium-pack-card.featured .premium-pack-badge {
+  background: linear-gradient(180deg, #e8543f, #cf3b28);
+}
+.premium-pack-ico {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 2px rgba(150, 95, 15, 0.25));
+}
+.premium-pack-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: #5c3d0c;
+}
+.premium-pack-price {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: #a3620c;
+}
+.premium-pack-btn {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3c14b, #dfa01f);
+  color: #4d3103;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #a86f12;
+}
+.premium-pack-btn:active { transform: translateY(1px); box-shadow: none; }
+.premium-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.premium-item-card {
+  background: var(--paper);
+  border: 2px solid #e6cf9a;
+  border-radius: 16px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.premium-item-art {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff3cf, #ffe29a);
+  border: 2px solid #e4c165;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+}
+.premium-item-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fff3cd;
+  border: 1.5px solid #e2bb55;
+  color: #8a5a10;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-family: 'Jua', sans-serif;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.premium-item-tag img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.premium-item-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+}
+.premium-item-desc {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.premium-item-btn {
+  width: 100%;
+  min-height: 32px;
+  border: 1.5px dashed #d9b258;
+  border-radius: 999px;
+  background: #fff8e3;
+  color: #94641a;
+  font-family: 'Jua', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+.premium-modal-card {
+  max-width: 320px;
+  border-color: #e0b552;
+  background: #fffaf0;
+}
+.premium-modal-ico {
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 0 auto 4px;
+  display: block;
+}
+.premium-modal-body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b5140;
+  margin: 0 0 12px;
+  word-break: keep-all;
+}
+@media (max-width: 380px) {
+  .shop-cat-tabs { gap: 5px; }
+  .shop-cat-btn { padding: 8px 10px; font-size: 12.5px; }
+}
 .shop-cat-empty {
   font-size: 13px;
   color: var(--ink-muted);
@@ -2815,6 +3060,83 @@ body {
   white-space: nowrap;
 }
 .app-menu-badge.on { background: #e3f2e7; color: #2f5e54; border-color: #b9d4bf; }
+/* v34: ☰ → ⚙️ 설정 패널 (🎵 배경음악 · 🔊 효과음 ON/OFF + 0~100% 음량) */
+.settings-card {
+  max-width: 340px;
+  border-color: #d8b796;
+  background: #fffaf2;
+  text-align: left;
+}
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.settings-head .result-title { margin: 0; font-size: 22px; }
+.settings-row {
+  border: 2px solid #ecd9bd;
+  border-radius: 16px;
+  background: #fffdf9;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.settings-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.settings-row-label {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+}
+.settings-toggle {
+  flex: 0 0 auto;
+  min-width: 54px;
+  border: 2px solid #9ccfbf;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  padding: 5px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #4f9483;
+}
+.settings-toggle.off {
+  border-color: #d9c7b4;
+  background: #efe5d8;
+  color: #7a6655;
+  box-shadow: 0 2px 0 #cbb8a2;
+}
+.settings-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.settings-slider {
+  flex: 1;
+  min-width: 0;
+  accent-color: #e0a52b;
+  height: 22px;
+}
+.settings-pct {
+  flex: 0 0 40px;
+  text-align: right;
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  color: #7a4d07;
+}
+.settings-note {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin: 2px 2px 10px;
+  text-align: center;
+}
 .friends-top-bar { display: flex; justify-content: flex-start; margin-bottom: 2px; }
 .room-frame {
   position: absolute;
@@ -4201,7 +4523,12 @@ body {
     <!-- 상점 -->
     <section id="screen-shop" class="screen">
       <h1 class="title">단추 상점</h1>
-      <p class="subtitle" id="shop-balance">보유 단추: 0개 · 간식 0개</p>
+      <!-- v34: 재화 배지 — 단추 배지 옆에 금색 보빈 배지(gold-bobbin.png + 숫자) -->
+      <div class="shop-currency-row" id="shop-currency-row" aria-label="보유 재화">
+        <div class="shop-currency-pill" id="shop-coin-pill"><span class="currency-label">단추</span> <strong id="shop-coin-count">0</strong></div>
+        <div class="shop-currency-pill bobbin" id="shop-bobbin-pill"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/><span class="currency-label">금색 보빈</span> <strong id="shop-bobbin-count">0</strong></div>
+      </div>
+      <p class="subtitle" id="shop-balance">보유 단추: 0개 · 금색 보빈 0개 · 간식 0개</p>
       <div class="shop-cat-tabs" id="shop-cat-tabs">
         <button type="button" class="shop-cat-btn active" data-cat="all">전체</button>
         <button type="button" class="shop-cat-btn" data-cat="pattern">도안</button>
@@ -4211,6 +4538,7 @@ body {
         <button type="button" class="shop-cat-btn" data-cat="toy">장난감</button>
         <button type="button" class="shop-cat-btn" data-cat="decor">가구</button>
         <button type="button" class="shop-cat-btn" data-cat="ripper">실뜯개</button>
+        <button type="button" class="shop-cat-btn shop-cat-btn-premium" data-cat="premium">✨ 프리미엄</button>
       </div>
       <div class="shop-section" id="shop-sec-pattern">
         <div class="shop-section-title">부티크 도안 상점 (모자 · 목소품 · 옷 · 소품 100종)</div>
@@ -4229,6 +4557,18 @@ body {
       <div class="shop-section" id="shop-sec-pet">
         <div class="shop-section-title" id="shop-pet-title">장난감 · 간식</div>
         <div class="shop-grid" id="shop-pet"></div>
+      </div>
+      <!-- v34: 프리미엄 탭 — 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품(출시 준비 중 미리보기 UI) -->
+      <div class="shop-section premium-section" id="shop-sec-premium">
+        <div class="premium-banner" id="premium-banner">
+          <strong class="premium-banner-title">✨ 프리미엄 상점</strong>
+          <span class="premium-banner-text">구글 플레이 정식 출시 후 실제 결제로 충전할 수 있어요! (현재 미리보기 UI)</span>
+        </div>
+        <div class="shop-section-title premium-title"><img src="items/gold-bobbin.png" alt="" class="premium-title-ico" aria-hidden="true"/>금색 보빈 충전 패키지</div>
+        <div class="premium-pack-grid" id="shop-premium-packs"></div>
+        <div class="shop-section-title premium-title">👑 금색 보빈 전용 프리미엄 상품</div>
+        <p class="shop-hint">금색 보빈으로만 만날 수 있는 스페셜 코디 · 가구 · 소품이에요. 정식 출시와 함께 열려요!</p>
+        <div class="premium-item-grid" id="shop-premium-items"></div>
       </div>
     </section>
 
@@ -4515,6 +4855,16 @@ body {
   </div>
 </div>
 
+<!-- v34: 금색 보빈 충전 — 정식 출시 준비 중 안내 모달 (실제 결제·보빈 지급 없음, Google Play Billing 연결 지점) -->
+<div class="result-overlay premium-modal-overlay" id="premium-coming-overlay" style="z-index:1270;" aria-hidden="true">
+  <div class="result-card premium-modal-card" role="dialog" aria-modal="true" aria-labelledby="premium-coming-title">
+    <img src="items/gold-bobbin.png" alt="" class="premium-modal-ico" aria-hidden="true"/>
+    <h3 class="result-title" id="premium-coming-title">정식 출시 준비 중이에요!</h3>
+    <p class="premium-modal-body" id="premium-coming-body">정식 출시 준비 중이에요! 구글 플레이 출시 후 실제 결제로 충전할 수 있어요.</p>
+    <button type="button" class="mini-btn coral" id="btn-premium-coming-close">확인</button>
+  </div>
+</div>
+
 <!-- v28: 🎁 산책 보물상자 결과 카드 -->
 <div class="result-overlay treasure-overlay" id="treasure-overlay" style="z-index:1260;" aria-hidden="true">
   <div class="result-card treasure-card" role="dialog" aria-modal="true" aria-labelledby="treasure-title">
@@ -4594,7 +4944,46 @@ body {
     <span class="app-menu-ico">🧭</span>
     <span class="app-menu-txt"><strong>📖 튜토리얼 다시 보기</strong><small>5단계 말풍선 안내를 처음부터 다시</small></span>
   </button>
+  <button type="button" class="app-menu-item" id="btn-menu-settings" role="menuitem">
+    <span class="app-menu-ico">⚙️</span>
+    <span class="app-menu-txt"><strong>⚙️ 설정</strong><small>🎵 배경음악 · 🔊 효과음 ON/OFF 와 음량</small></span>
+  </button>
 </div>
+
+<!-- v34: ☰ → ⚙️ 설정 패널 — 🎵 배경음악 · 🔊 효과음 ON/OFF + 0~100% 음량 -->
+<div class="result-overlay settings-overlay" id="settings-overlay" style="z-index:1280;" aria-hidden="true">
+  <div class="result-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h3 class="result-title" id="settings-title">⚙️ 설정</h3>
+      <button type="button" class="back-btn" id="btn-settings-close" aria-label="설정 닫기">×</button>
+    </div>
+    <div class="settings-row" id="settings-row-bgm">
+      <div class="settings-row-head">
+        <span class="settings-row-label">🎵 배경음악</span>
+        <button type="button" class="settings-toggle" id="btn-bgm-toggle" role="switch" aria-checked="true">ON</button>
+      </div>
+      <div class="settings-slider-row">
+        <input type="range" class="settings-slider" id="bgm-volume-slider" min="0" max="100" step="1" value="40" aria-label="배경음악 음량"/>
+        <strong class="settings-pct" id="bgm-volume-pct">40%</strong>
+      </div>
+    </div>
+    <div class="settings-row" id="settings-row-sfx">
+      <div class="settings-row-head">
+        <span class="settings-row-label">🔊 효과음</span>
+        <button type="button" class="settings-toggle" id="btn-sfx-toggle" role="switch" aria-checked="true">ON</button>
+      </div>
+      <div class="settings-slider-row">
+        <input type="range" class="settings-slider" id="sfx-volume-slider" min="0" max="100" step="1" value="80" aria-label="효과음 음량"/>
+        <strong class="settings-pct" id="sfx-volume-pct">80%</strong>
+      </div>
+    </div>
+    <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
+    <button type="button" class="mini-btn coral" id="btn-settings-done">완료</button>
+  </div>
+</div>
+
+<!-- v34: 멍옷장 전용 배경음악 (90초 오르골 & 피아노 공방 힐링 BGM) — 첫 사용자 제스처 후 재생 · 루프 -->
+<audio id="bgm-audio" src="audio/bgm-cozy.mp3" loop preload="metadata" aria-hidden="true"></audio>
 
 <!-- 하단 탭바 -->
 <nav class="tab-bar" id="tab-bar">
@@ -4718,6 +5107,7 @@ body {
   const PET_LOCKED_KEY = 'mungotjang_pet_locked';
   const PET_NAME_KEY = 'mungotjang_pet_name';
   const COINS_KEY = 'mungotjang_coins';
+  const BOBBINS_KEY = 'mungotjang_bobbins';   // v34: 두 번째 재화 '금색 보빈'
   const CUSTOM_PATTERNS_KEY = 'mungotjang_custom_patterns';
   const DECOR_KEY = 'mungotjang_decor_state';
   const SNACK_KEY = 'mungotjang_snacks';
@@ -4735,9 +5125,32 @@ body {
   function addCoins(n) {
     const next = Math.max(0, getCoins() + n);
     setLS(COINS_KEY, String(next));
-    const el = document.getElementById('room-coins');
-    if (el) el.textContent = `단추 ${next}`;
+    updateCurrencyBadges();
     return next;
+  }
+  /* v34: 금색 보빈 — 기본 0 · 음수 방지 · setLS 자동 저장(setLS → users/{uid} 클라우드 동기화에 자동 포함) */
+  function getBobbins() {
+    const n = parseInt(localStorage.getItem(BOBBINS_KEY) || '0', 10);
+    return (isNaN(n) || n < 0) ? 0 : n;
+  }
+  function setBobbins(n) {
+    const v = Math.max(0, Math.floor(Number(n) || 0));
+    setLS(BOBBINS_KEY, String(v));
+    updateCurrencyBadges();
+    return v;
+  }
+  function addBobbins(n) {
+    return setBobbins(getBobbins() + (parseInt(n, 10) || 0));
+  }
+  /* v34: 재화 배지 갱신 — 홈 방 단추 배지 + 상점 헤더 단추 배지 옆 금색 보빈 배지 */
+  function updateCurrencyBadges() {
+    const roomCoins = document.getElementById('room-coins');
+    if (roomCoins) roomCoins.textContent = `단추 ${getCoins()}`;
+    const coinEl = document.getElementById('shop-coin-count');
+    if (coinEl) coinEl.textContent = String(getCoins());
+    const bobbinEl = document.getElementById('shop-bobbin-count');
+    if (bobbinEl) bobbinEl.textContent = String(getBobbins());
+    return { coins: getCoins(), bobbins: getBobbins() };
   }
   function getSnacks() {
     return parseInt(localStorage.getItem(SNACK_KEY) || '0', 10) || 0;
@@ -6751,10 +7164,224 @@ body {
     return '';
   }
 
+  /* ===== v34: ☰ → ⚙️ 설정 — 효과음 · 배경음악 ON/OFF + 0~100% 음량 =====
+     - mungotjang_sound_enabled / mungotjang_sound_volume (효과음, 기본 ON · 80%)
+     - mungotjang_bgm_enabled / mungotjang_bgm_volume (배경음악, 기본 ON · 40%)
+     - 모두 setLS() 저장 → users/{uid} 클라우드 동기화에 자동 포함 · 병합에도 보존 */
+  const SOUND_ENABLED_KEY = 'mungotjang_sound_enabled';
+  const SOUND_VOLUME_KEY = 'mungotjang_sound_volume';
+  const BGM_ENABLED_KEY = 'mungotjang_bgm_enabled';
+  const BGM_VOLUME_KEY = 'mungotjang_bgm_volume';
+  const SOUND_VOLUME_DEFAULT = 80;
+  const BGM_VOLUME_DEFAULT = 40;
+  const BGM_SRC = 'audio/bgm-cozy.mp3';
+  function clampPercent(n, fallback) {
+    const v = Number(n);
+    if (!isFinite(v)) return fallback;
+    return Math.min(100, Math.max(0, Math.round(v)));
+  }
+  function getSoundEnabled() {
+    const raw = localStorage.getItem(SOUND_ENABLED_KEY);
+    return raw === null ? true : !(raw === '0' || raw === 'false');
+  }
+  function setSoundEnabled(on) {
+    setLS(SOUND_ENABLED_KEY, on ? '1' : '0');
+    updateSettingsUI();
+    return !!on;
+  }
+  function getSoundVolume() {
+    const raw = localStorage.getItem(SOUND_VOLUME_KEY);
+    if (raw === null || raw === '') return SOUND_VOLUME_DEFAULT;
+    return clampPercent(raw, SOUND_VOLUME_DEFAULT);
+  }
+  function setSoundVolume(v) {
+    const n = clampPercent(v, SOUND_VOLUME_DEFAULT);
+    setLS(SOUND_VOLUME_KEY, String(n));
+    updateSettingsUI();
+    return n;
+  }
+  /* 효과음 출력 배율: OFF 또는 0% 면 0 (소리 없음) */
+  function soundGainScale() {
+    if (!getSoundEnabled()) return 0;
+    return getSoundVolume() / 100;
+  }
+  function getBgmEnabled() {
+    const raw = localStorage.getItem(BGM_ENABLED_KEY);
+    return raw === null ? true : !(raw === '0' || raw === 'false');
+  }
+  function getBgmVolume() {
+    const raw = localStorage.getItem(BGM_VOLUME_KEY);
+    if (raw === null || raw === '') return BGM_VOLUME_DEFAULT;
+    return clampPercent(raw, BGM_VOLUME_DEFAULT);
+  }
+  function setBgmVolume(v) {
+    const n = clampPercent(v, BGM_VOLUME_DEFAULT);
+    setLS(BGM_VOLUME_KEY, String(n));
+    applyBgmVolume();
+    updateSettingsUI();
+    return n;
+  }
+  function setBgmEnabled(on) {
+    setLS(BGM_ENABLED_KEY, on ? '1' : '0');
+    if (on) syncBgm(); else pauseBgm();
+    updateSettingsUI();
+    return !!on;
+  }
+
+  /* ---------- BGM <audio> 제어 (오르골 & 피아노 공방 힐링 BGM · 90초 루프) ----------
+     자동 재생 정책 준수: 첫 사용자 제스처(pointerdown/click 한 번) 후에만 재생 시작!
+     visibilitychange: 백그라운드로 가면 일시정지, 다시 화면에 보이면 (bgmEnabled===true) 이어서 재생 */
+  let bgmAudio = null;
+  let bgmUnlocked = false;
+  function ensureBgmAudio() {
+    if (bgmAudio) return bgmAudio;
+    try {
+      const el = document.getElementById('bgm-audio');
+      if (el) bgmAudio = el;
+    } catch (e) {}
+    return bgmAudio;
+  }
+  function applyBgmVolume() {
+    const a = ensureBgmAudio();
+    if (!a) return 0;
+    const vol = Math.min(1, Math.max(0, getBgmVolume() / 100));
+    try { a.volume = vol; } catch (e) {}
+    return vol;
+  }
+  function pauseBgm() {
+    const a = ensureBgmAudio();
+    if (!a) return false;
+    try {
+      if (typeof a.pause === 'function' && a.paused === false) a.pause();
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 현재 조건(설정 ON · 첫 제스처 완료 · 앱이 화면 앞)에 맞춰 BGM 재생/일시정지를 맞춰요 */
+  function syncBgm() {
+    const a = ensureBgmAudio();
+    if (!a) return 'no-audio';
+    applyBgmVolume();
+    const hidden = (typeof document !== 'undefined' && document.visibilityState === 'hidden');
+    const want = getBgmEnabled() && bgmUnlocked && !hidden;
+    try {
+      if (want) {
+        if (typeof a.play === 'function' && (a.paused === undefined || a.paused)) {
+          const p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        return 'play';
+      }
+      pauseBgm();
+      return 'pause';
+    } catch (e) { return 'error'; }
+  }
+  function unlockBgmOnFirstGesture() {
+    if (bgmUnlocked) return;
+    bgmUnlocked = true;
+    syncBgm();
+    try {
+      if (typeof document.removeEventListener === 'function') {
+        document.removeEventListener('pointerdown', unlockBgmOnFirstGesture);
+        document.removeEventListener('click', unlockBgmOnFirstGesture);
+      }
+    } catch (e) {}
+  }
+  function handleBgmVisibilityChange() {
+    try {
+      if (document.visibilityState === 'hidden') {
+        pauseBgm();
+      } else if (document.visibilityState === 'visible') {
+        syncBgm();
+      }
+    } catch (e) {}
+  }
+  function bgmState() {
+    const a = ensureBgmAudio();
+    return {
+      unlocked: !!bgmUnlocked, enabled: getBgmEnabled(), volume: getBgmVolume(),
+      paused: !!(a && a.paused), audioVolume: a ? a.volume : null,
+      visibility: (typeof document !== 'undefined') ? document.visibilityState : '', src: BGM_SRC
+    };
+  }
+
+  /* ---------- ⚙️ 설정 패널 UI ---------- */
+  function updateSettingsUI() {
+    const se = getSoundEnabled(), sv = getSoundVolume(), be = getBgmEnabled(), bv = getBgmVolume();
+    const sfxBtn = document.getElementById('btn-sfx-toggle');
+    if (sfxBtn) {
+      sfxBtn.textContent = se ? 'ON' : 'OFF';
+      sfxBtn.setAttribute('aria-checked', se ? 'true' : 'false');
+      sfxBtn.classList.toggle('off', !se);
+    }
+    const sfxSl = document.getElementById('sfx-volume-slider'); if (sfxSl) sfxSl.value = String(sv);
+    const sfxPct = document.getElementById('sfx-volume-pct'); if (sfxPct) sfxPct.textContent = sv + '%';
+    const bgmBtn = document.getElementById('btn-bgm-toggle');
+    if (bgmBtn) {
+      bgmBtn.textContent = be ? 'ON' : 'OFF';
+      bgmBtn.setAttribute('aria-checked', be ? 'true' : 'false');
+      bgmBtn.classList.toggle('off', !be);
+    }
+    const bgmSl = document.getElementById('bgm-volume-slider'); if (bgmSl) bgmSl.value = String(bv);
+    const bgmPct = document.getElementById('bgm-volume-pct'); if (bgmPct) bgmPct.textContent = bv + '%';
+    return { soundEnabled: se, soundVolume: sv, bgmEnabled: be, bgmVolume: bv };
+  }
+  function openSettingsPanel() {
+    try { setMenuOpen(false); } catch (e) {}
+    updateSettingsUI();
+    const ov = document.getElementById('settings-overlay');
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    return true;
+  }
+  function closeSettingsPanel() {
+    const ov = document.getElementById('settings-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+  }
+  function initSettingsFeature() {
+    const ov = document.getElementById('settings-overlay');
+    const closeBtn = document.getElementById('btn-settings-close');
+    const doneBtn = document.getElementById('btn-settings-done');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(480, 0.05); closeSettingsPanel(); });
+    if (doneBtn) doneBtn.addEventListener('click', () => { playTick(560, 0.05); closeSettingsPanel(); });
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closeSettingsPanel(); });
+    const sfxBtn = document.getElementById('btn-sfx-toggle');
+    if (sfxBtn) sfxBtn.addEventListener('click', () => {
+      const next = !getSoundEnabled();
+      setSoundEnabled(next);
+      if (next) playTick(880, 0.08);   // 다시 켤 때 미리듣기 톡
+    });
+    const bgmBtn = document.getElementById('btn-bgm-toggle');
+    if (bgmBtn) bgmBtn.addEventListener('click', () => {
+      const next = !getBgmEnabled();
+      setBgmEnabled(next);
+      playTick(620, 0.05);
+    });
+    const sfxSl = document.getElementById('sfx-volume-slider');
+    if (sfxSl) {
+      const onSfxSlider = () => { setSoundVolume(sfxSl.value); playTick(740, 0.05); };   // 조절 즉시 미리듣기 톡!
+      sfxSl.addEventListener('input', onSfxSlider);
+      sfxSl.addEventListener('change', onSfxSlider);
+    }
+    const bgmSl = document.getElementById('bgm-volume-slider');
+    if (bgmSl) {
+      const onBgmSlider = () => { setBgmVolume(bgmSl.value); };   // 조절 즉시 <audio>.volume 반영!
+      bgmSl.addEventListener('input', onBgmSlider);
+      bgmSl.addEventListener('change', onBgmSlider);
+    }
+    try {
+      document.addEventListener('pointerdown', unlockBgmOnFirstGesture, { passive: true });
+      document.addEventListener('click', unlockBgmOnFirstGesture, { passive: true });
+      document.addEventListener('visibilitychange', handleBgmVisibilityChange);
+    } catch (e) {}
+    updateSettingsUI();
+    applyBgmVolume();
+  }
+
   // Audio feedback (guarded for older WebViews)
   let audioCtx = null;
   function playTick(freq, dur) {
     try {
+      const scale = soundGainScale();   // v34: 효과음 OFF 또는 0% → gain 0 (소리 없음)
+      if (scale <= 0) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
@@ -6763,7 +7390,7 @@ body {
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.035 * scale, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -7123,7 +7750,7 @@ body {
 
     document.getElementById('home-count').textContent = `${totalClosetCount}벌`;
     document.getElementById('home-wearing').textContent = comboLabel;
-    document.getElementById('room-coins').textContent = `단추 ${getCoins()}`;
+    updateCurrencyBadges();   // v34: 홈 방 단추 배지 + 상점 헤더 단추·금색 보빈 배지 함께 갱신
     const homeSpriteSize = pet.kind === 'cat' ? 50 : 36;
     const homeMoverEl = document.getElementById('home-pet-mover');
     if (homeMoverEl) { homeMoverEl.style.width = homeSpriteSize + 'px'; homeMoverEl.style.height = homeSpriteSize + 'px'; }
@@ -7964,14 +8591,104 @@ body {
     { id: 'eraser_extra', type: 'eraser_extra', val: 3, name: '🧽 지우개 여분 (+3회)', desc: '본뜨기 중 다 쓴 지우개를 3회 더!', price: 7 }
   ]);
 
+  /* v34: 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품 (정식 출시 준비 중 — Google Play Billing 연결 지점) */
+  const BOBBIN_PACKS = [
+    { id: 'bobbin_10', bobbins: 10, price: 1100, priceText: '₩1,100', badge: '', label: '보빈 10개' },
+    { id: 'bobbin_30', bobbins: 30, price: 2900, priceText: '₩2,900', badge: '인기!', label: '보빈 30개' },
+    { id: 'bobbin_65', bobbins: 65, price: 5500, priceText: '₩5,500', badge: '보너스 +5', label: '보빈 65개', bonus: 5 },
+    { id: 'bobbin_150', bobbins: 150, price: 11000, priceText: '₩11,000', badge: '최고 혜택!', label: '보빈 150개' }
+  ];
+  /* 향후 금색 보빈 전용 상품 — 출시 준비 중, 결제·지급 연동 전 미리보기 자리 */
+  const PREMIUM_SHOP_ITEMS = [
+    { id: 'prem_crown_cape', kind: '코디', name: '왕관 망토 코디', desc: '금실로 수놓은 스페셜 코디', priceBobbins: 18, status: 'soon', icon: '👑' },
+    { id: 'prem_gold_sofa', kind: '가구', name: '로열 골드 소파', desc: '반짝이는 골드 벨벳 소파', priceBobbins: 12, status: 'soon', icon: '🛋️' },
+    { id: 'prem_star_chandelier', kind: '가구', name: '별빛 샹들리에', desc: '별이 반짝이는 천장 조명', priceBobbins: 15, status: 'soon', icon: '✨' },
+    { id: 'prem_gold_frame', kind: '소품', name: '골드 액자 소품', desc: '방을 더욱 고급스럽게 꾸며요', priceBobbins: 8, status: 'soon', icon: '🖼️' }
+  ];
+  const PREMIUM_COMING_MSG = '정식 출시 준비 중이에요! 구글 플레이 출시 후 실제 결제로 충전할 수 있어요.';
+
+  function showPremiumComingModal(opts) {
+    const o = opts || {};
+    const ov = document.getElementById('premium-coming-overlay');
+    const titleEl = document.getElementById('premium-coming-title');
+    const bodyEl = document.getElementById('premium-coming-body');
+    if (titleEl) titleEl.textContent = o.title || '정식 출시 준비 중이에요!';
+    if (bodyEl) bodyEl.textContent = o.body || PREMIUM_COMING_MSG;
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    return true;
+  }
+  function closePremiumComingModal() {
+    const ov = document.getElementById('premium-coming-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+  }
+  /* v34: 충전 패키지 구매 스텁 — 지금은 실제 결제·보빈 지급 없이 안내 모달만 표시!
+         나중에 Google Play Billing(purchase) 연결 시 이 함수 안에서 영수증 검증 후 addBobbins(pack.bobbins) 호출 */
+  function buyBobbinPack(packId) {
+    const pack = BOBBIN_PACKS.find(p => p && p.id === packId);
+    if (!pack) return false;
+    showPremiumComingModal({ title: `금색 보빈 ${pack.bobbins}개 충전`, body: PREMIUM_COMING_MSG, packId: pack.id });
+    try { playTick(620, 0.07); } catch (e) {}
+    return false;   // 실제 결제·지급 없음 (미리보기 UI)
+  }
+
+  function renderPremiumShop() {
+    const packsBox = document.getElementById('shop-premium-packs');
+    if (packsBox) {
+      packsBox.innerHTML = '';
+      BOBBIN_PACKS.forEach(pack => {
+        const card = document.createElement('div');
+        card.className = 'premium-pack-card' + (pack.badge ? ' featured' : '');
+        card.dataset.packId = pack.id;
+        card.innerHTML = `
+          ${pack.badge ? `<span class="premium-pack-badge">${pack.badge}</span>` : ''}
+          <img src="items/gold-bobbin.png" alt="금색 보빈" class="premium-pack-ico"/>
+          <div class="premium-pack-name">${pack.label || `보빈 ${pack.bobbins}개`}</div>
+          <div class="premium-pack-price">${pack.priceText}</div>
+          <button type="button" class="premium-pack-btn">충전하기</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => { buyBobbinPack(pack.id); });
+        packsBox.appendChild(card);
+      });
+    }
+    const itemsBox = document.getElementById('shop-premium-items');
+    if (itemsBox) {
+      itemsBox.innerHTML = '';
+      PREMIUM_SHOP_ITEMS.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'premium-item-card';
+        card.dataset.itemId = it.id;
+        card.innerHTML = `
+          <div class="premium-item-art" aria-hidden="true">${it.icon || '✨'}</div>
+          <span class="premium-item-tag"><img src="items/gold-bobbin.png" alt="" aria-hidden="true"/>보빈 ${it.priceBobbins}개</span>
+          <div class="premium-item-name">${it.name}</div>
+          <div class="premium-item-desc">${it.kind} · ${it.desc}</div>
+          <button type="button" class="premium-item-btn">출시 준비 중</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          showPremiumComingModal({ title: `${it.name} — 출시 준비 중`, body: PREMIUM_COMING_MSG, itemId: it.id });
+          try { playTick(420, 0.05); } catch (e) {}
+        });
+        itemsBox.appendChild(card);
+      });
+    }
+    return { packs: BOBBIN_PACKS.length, items: PREMIUM_SHOP_ITEMS.length };
+  }
+  (function bindPremiumShopFeature() {
+    const closeBtn = document.getElementById('btn-premium-coming-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { playTick(560, 0.05); closePremiumComingModal(); });
+    const ov = document.getElementById('premium-coming-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) closePremiumComingModal(); });
+  })();
+
   function shopBalanceText() {
-    return `보유 단추: ${getCoins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
+    return `보유 단추: ${getCoins()}개 · 금색 보빈 ${getBobbins()}개 · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
   }
 
   function renderShop() {
     const coins = getCoins();
     const snacks = getSnacks();
     document.getElementById('shop-balance').textContent = shopBalanceText();
+    updateCurrencyBadges();
     const st = getDecorState();
 
     // ===== 상점 카테고리 탭 (전체 · 도안 · 원단 · 사료 · 가구 · 실뜯개) =====
@@ -7985,14 +8702,25 @@ body {
           shopCat = btn.dataset.cat;
           playTick(560, 0.05);
           renderShop();
+          // v34: 가로 스크롤 탭 바에서 누른 탭이 가운데로 보이게 (프리미엄 탭 등)
+          if (typeof btn.scrollIntoView === 'function') { try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {} }
         };
       });
+      // v34: 프리미엄 탭이 활성일 때 가로 스크롤 탭 바를 그 탭이 보이게 살짝 이동
+      if (cat === 'premium' && typeof catTabs.querySelector === 'function') {
+        try {
+          const activeBtn = catTabs.querySelector('.shop-cat-btn.active');
+          if (activeBtn && typeof activeBtn.scrollIntoView === 'function') activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } catch (e) {}
+      }
     }
     const setSecShown = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
     setSecShown('shop-sec-pattern', cat === 'all' || cat === 'pattern');
     setSecShown('shop-sec-fabric', cat === 'all' || cat === 'fabric');
     setSecShown('shop-sec-decor', cat === 'all' || cat === 'decor');
     setSecShown('shop-sec-pet', cat === 'all' || cat === 'feed' || cat === 'snack' || cat === 'toy' || cat === 'ripper');
+    setSecShown('shop-sec-premium', cat === 'premium');
+    if (cat === 'premium') renderPremiumShop();
     const shopPetTitle = document.getElementById('shop-pet-title');
     if (shopPetTitle) shopPetTitle.textContent =
       cat === 'feed' ? '사료' :
@@ -8156,7 +8884,7 @@ body {
       if (cat === 'snack') return e.type === 'treat';
       if (cat === 'toy') return e.type === 'ball' || e.type === 'toy';
       if (cat === 'ripper') return e.type === 'ripper_extra' || e.type === 'eraser_extra';
-      if (cat === 'pattern' || cat === 'fabric' || cat === 'decor') return false;
+      if (cat === 'pattern' || cat === 'fabric' || cat === 'decor' || cat === 'premium') return false;
       return true;
     }).forEach(e => buildCard(e, 'shop-pet'));
 
@@ -12684,6 +13412,7 @@ body {
     const fBtn = document.getElementById('btn-menu-friends');
     const aBtn = document.getElementById('btn-menu-account');
     const tBtn = document.getElementById('btn-menu-tour');
+    const sBtn = document.getElementById('btn-menu-settings');
     const back = document.getElementById('btn-friends-back');
     if (fab) fab.addEventListener('click', () => { playTick(620, 0.05); updateMenuAccountBadge(); setMenuOpen(!isMenuOpen()); });
     if (bd) bd.addEventListener('click', () => setMenuOpen(false));
@@ -12695,6 +13424,11 @@ body {
       setMenuOpen(false);
       try { showScreen('home'); } catch (e) {}
       startBubbleTour(true);
+    });
+    // v34: ☰ → ⚙️ 설정 (효과음·배경음악 ON/OFF + 0~100% 음량)
+    if (sBtn) sBtn.addEventListener('click', () => {
+      playTick(560, 0.05);
+      openSettingsPanel();
     });
     if (back) back.addEventListener('click', () => {
       playTick(480, 0.05);
@@ -13922,6 +14656,8 @@ body {
   // 아주 가벼운 첨벙 효과음 (짧은 노이즈 버스트 → Web Audio 가 없으면 조용히 넘어가요)
   function playFountainSplashSfx(withBonus) {
     try {
+      const scale = soundGainScale();   // v34: 효과음 OFF 또는 0% → 소리 없음
+      if (scale <= 0) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
@@ -13941,7 +14677,7 @@ body {
       filter.frequency.value = 1500;
       filter.Q.value = 0.7;
       const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.085, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.085 * scale, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       src.connect(filter);
       filter.connect(gain);
@@ -14441,7 +15177,9 @@ body {
     Object.keys(d).forEach(k => { if (k.indexOf('mungotjang_item_') === 0) clothes++; });
     const coinsRaw = parseInt(d['mungotjang_coins'] || '0', 10);
     const coins = (isNaN(coinsRaw) || coinsRaw < 0) ? 0 : coinsRaw;
-    return { level: levelFromXp(xp), clothes: clothes, coins: coins };
+    const bobbinsRaw = parseInt(d['mungotjang_bobbins'] || '0', 10);
+    const bobbins = (isNaN(bobbinsRaw) || bobbinsRaw < 0) ? 0 : bobbinsRaw;
+    return { level: levelFromXp(xp), clothes: clothes, coins: coins, bobbins: bobbins };
   }
   function cloudSummaryText(data) {
     const s = summarizeCloudData(data);
@@ -14460,6 +15198,8 @@ body {
       if (xp > 0) return false;
       const coins = parseInt(localStorage.getItem('mungotjang_coins') || '0', 10) || 0;
       if (coins > 0) return false;
+      const bobbins = parseInt(localStorage.getItem('mungotjang_bobbins') || '0', 10) || 0;
+      if (bobbins > 0) return false;
       return true;
     } catch (e) { return false; }
   }
@@ -14473,8 +15213,22 @@ body {
       let count = 0;
       Object.keys(src).forEach(k => {
         if (!isCloudSyncKey(k)) return;
-        const v = src[k];
+        let v = src[k];
         if (typeof v !== 'string') return;
+        // v34: 구버전 서버 저장본에는 없을 수 있는 '금색 보빈'(mungotjang_bobbins) 병합 —
+        //      서버에 키가 없으면 이 기기 값을 그대로 두고(지워지지 않음), 있으면 숫자 검증 후 반영해요.
+        if (k === 'mungotjang_bobbins') {
+          const bn = parseInt(v, 10);
+          if (isNaN(bn) || bn < 0) return;
+          v = String(bn);
+        } else if (k === 'mungotjang_sound_volume' || k === 'mungotjang_bgm_volume') {
+          // v34: 음량은 0~100 정수만 허용 (이상한 서버 값은 무시하고 기존 값 유지)
+          const pn = parseInt(v, 10);
+          if (isNaN(pn)) return;
+          v = String(Math.min(100, Math.max(0, pn)));
+        } else if (k === 'mungotjang_sound_enabled' || k === 'mungotjang_bgm_enabled') {
+          v = (v === '0' || v === 'false') ? '0' : '1';
+        }
         try { localStorage.setItem(k, v); count++; } catch (e) {}
       });
       // 메모리에 캐시해 둔 값도 새 데이터로 다시 읽어요
@@ -14498,6 +15252,9 @@ body {
     try { renderShop(); } catch (e) {}
     try { applyRoomDecor(); } catch (e) {}
     try { updateRipperUI(); } catch (e) {}
+    try { updateSettingsUI(); } catch (e) {}
+    try { applyBgmVolume(); } catch (e) {}
+    try { syncBgm(); } catch (e) {}
     try { renderFriendList(); } catch (e) {}
     try { renderParkGreetingButtons(); } catch (e) {}
     try {
@@ -14997,6 +15754,8 @@ body {
       ['friend-visit-overlay', () => { try { closeFriendVisit(); } catch (e) { const o = document.getElementById('friend-visit-overlay'); if (o) o.classList.remove('show'); } }],
       ['snack-picker-overlay', () => { try { closeSnackPicker(); } catch (e) { const o = document.getElementById('snack-picker-overlay'); if (o) o.classList.remove('show'); } }],
       ['house-title-overlay', () => { try { closeHouseTitleEditor(); } catch (e) { const o = document.getElementById('house-title-overlay'); if (o) o.classList.remove('show'); } }],
+      ['settings-overlay', () => { try { closeSettingsPanel(); } catch (e) { const o = document.getElementById('settings-overlay'); if (o) o.classList.remove('show'); } }],
+      ['premium-coming-overlay', () => { try { closePremiumComingModal(); } catch (e) { const o = document.getElementById('premium-coming-overlay'); if (o) o.classList.remove('show'); } }],
       ['treasure-overlay', () => { try { closeWalkTreasureBox(); } catch (e) { const o = document.getElementById('treasure-overlay'); if (o) o.classList.remove('show'); } }],
       ['closet-preview-overlay', () => { try { closeClosetPreview(); } catch (e) { const o = document.getElementById('closet-preview-overlay'); if (o) o.classList.remove('show'); } }],
       ['park-visitor-overlay', () => { try { closeParkVisitorCard(); } catch (e) { const o = document.getElementById('park-visitor-overlay'); if (o) o.classList.remove('show'); } }],
@@ -15089,6 +15848,7 @@ body {
   initPetRenameModal();
   initFriendsFeature();
   initAppMenu();
+  initSettingsFeature();
   initAccountCloudFeature();
   initOpenParkFeature();
   try { initAndroidBack(); } catch (e) {}
