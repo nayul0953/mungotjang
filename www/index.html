@@ -2867,28 +2867,17 @@ body {
   filter: drop-shadow(0 6px 8px rgba(60, 40, 20, 0.28));
 }
 .cozy-room .room-toy.toy-draggable.is-dragging { animation: none; }
-/* v29: 홈 꾸미기 모드에서 장난감(공·장난감)도 손가락으로 끌어서 이동 */
+/* v38: 꾸미기 모드는 '가구만' 편집 대상! 장난감(공·장난감)은 이동·선택 불가 + 점선 테두리·크기 변화 없음
+   (v29~v37: 꾸미기 중 장난감에 점선·min-width/height 가 붙어 갑자기 커지고 끌려 다녔어요) */
 .cozy-room.decorating .toy-draggable {
-  pointer-events: auto !important;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  cursor: grab;
-  outline: 2.5px dashed #dc7780;
-  outline-offset: 3px;
-  border-radius: 50%;
-  z-index: 6 !important;
-  min-width: 36px;
-  min-height: 36px;
+  pointer-events: none !important;
+  outline: none !important;
+  cursor: default;
 }
-.cozy-room.decorating .room-toy.toy-draggable { min-width: 44px; min-height: 44px; animation: none; }
 .cozy-room.decorating .toy-draggable > * { pointer-events: none; }
 .cozy-room.decorating .toy-draggable.is-dragging {
   transition: none !important;
-  z-index: 9 !important;
-  cursor: grabbing;
-  filter: drop-shadow(0 6px 8px rgba(60, 40, 20, 0.28));
+  cursor: default;
 }
 .draggable-decor {
   position: absolute;
@@ -5433,7 +5422,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v37</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v38</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -5984,7 +5973,12 @@ body {
     vest_scarf: 'bori-wear-vest-scarf.png',
     vest_bandana: 'bori-wear-vest-bandana.png',
     raincoat_scarf: 'bori-wear-raincoat-scarf.png',
-    overalls_scarf: 'bori-wear-overalls-scarf.png'
+    overalls_scarf: 'bori-wear-overalls-scarf.png',
+    // v38: 빠져 있던 조합에 실제 픽셀 합성 도트 추가 (스티커 SVG 목도리/손수건 제거)
+    raincoat_bandana: 'bori-wear-raincoat-bandana.png',
+    overalls_bandana: 'bori-wear-overalls-bandana.png',
+    padding_scarf: 'bori-wear-padding-scarf.png',
+    padding_bandana: 'bori-wear-padding-bandana.png'
   };
   const BORI_SNIFF = {
     plain: 'bori-sniff.png',
@@ -5999,7 +5993,12 @@ body {
     raincoat: 'bori-sniff-raincoat.png',
     scarf: 'bori-sniff-scarf.png',
     bandana: 'bori-sniff-bandana.png',
-    vest_bandana: 'bori-sniff-vest-bandana.png'
+    vest_bandana: 'bori-sniff-vest-bandana.png',
+    // v38: 패딩·비옷·멜빵 + 손수건/목도리 sniff 조합 도트 (없어서 SVG 스티커가 얹히던 조합)
+    padding_scarf: 'bori-sniff-padding-scarf.png',
+    padding_bandana: 'bori-sniff-padding-bandana.png',
+    raincoat_bandana: 'bori-sniff-raincoat-bandana.png',
+    overalls_bandana: 'bori-sniff-overalls-bandana.png'
   };
   const BORI_SIT = {
     plain: 'bori-sit.png',
@@ -6693,8 +6692,55 @@ body {
   function isBroochItem(item) {
     return !!(item && typeof item.name === 'string' && item.name.indexOf('브로치') >= 0);
   }
+  /* v38: 부티크 모자·목·소품 '실제 도트 파츠 시트' (10×10 · 128px 칸)
+     예전에는 12×12 반짝이 스티커 SVG 템플릿을 목 위에 붙여서 '스티커처럼' 보였어요.
+     이제는 각 부티크 도트 칸에서 그 아이템 픽셀만 투명 배경 위에 뽑아 둔 파츠 시트를 펫 박스에 꽉 맞게 겹쳐요.
+     (sniff 포즈·파츠가 없는 칸·top 슬롯은 기존 템플릿 오버레이로 안전하게 폴백) */
+  const BOUTIQUE_PART_SHEETS = {
+    bori: 'boutique-part-sheet-bori.png',
+    kkami: 'boutique-part-sheet-kkami.png',
+    dubu: 'boutique-part-sheet-dubu.png',
+    cheese: 'boutique-part-sheet-cheese.png'
+  };
+  // 자세가 달라 아이템 픽셀만 뽑지 못한 칸 → 템플릿 오버레이로 폴백
+  const BOUTIQUE_PART_MISSING = { dubu: { h02: 1 }, cheese: { h02: 1 } };
+  function boutiquePartSheetStyle(petId, itemId) {
+    const m = BOUTIQUE_REAL_SPRITES[petId];
+    const n = (m && itemId) ? m[itemId] : 0;
+    if (!n || !BOUTIQUE_PART_SHEETS[petId]) return '';
+    if (BOUTIQUE_PART_MISSING[petId] && BOUTIQUE_PART_MISSING[petId][itemId]) return '';
+    const i = n - 1;
+    const col = i % BOUTIQUE_SHEET_COLS;
+    const row = Math.floor(i / BOUTIQUE_SHEET_COLS);
+    const px = BOUTIQUE_SHEET_COLS > 1 ? (col * 100 / (BOUTIQUE_SHEET_COLS - 1)) : 0;
+    const py = BOUTIQUE_SHEET_ROWS > 1 ? (row * 100 / (BOUTIQUE_SHEET_ROWS - 1)) : 0;
+    return `background-image:url('${BOUTIQUE_PART_SHEETS[petId]}');background-repeat:no-repeat;background-size:${BOUTIQUE_SHEET_COLS * 100}% ${BOUTIQUE_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
+  }
+  // v38: DIY 목도리·손수건 파츠(실제 착용 도트에서 목 부위 픽셀만 뽑은 256px 투명 PNG) — 부티크 옷 위에 얹을 때 사용
+  const DIY_NECK_PART_SRC = {
+    bori: { scarf: 'bori-part-scarf.png', bandana: 'bori-part-bandana.png' },
+    kkami: { scarf: 'kkami-part-scarf.png', bandana: 'kkami-part-bandana.png' },
+    dubu: { scarf: 'dubu-part-scarf.png', bandana: 'dubu-part-bandana.png' },
+    cheese: { scarf: 'cheese-part-scarf.png', bandana: 'cheese-part-bandana.png' }
+  };
+  function diyNeckPartOverlayHTML(petId, item, sz) {
+    if (!item) return '';
+    const pid = item.patternId || '';
+    if (pid !== 'scarf' && pid !== 'bandana') return '';
+    const src = (DIY_NECK_PART_SRC[petId] || DIY_NECK_PART_SRC.bori)[pid];
+    if (!src) return '';
+    return `<img src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
+  }
   function boutiquePartOverlayHTML(petId, item, sz, slot, mode) {
     if (!item) return '';
+    const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
+    // v38: 실제 도트 파츠 시트로 자연스럽게 겹쳐 입기 (스티커 SVG 대신!)
+    if (mode !== 'sniff' && slot !== 'top') {
+      const realStyle = boutiquePartSheetStyle(petId, item.id);
+      if (realStyle) {
+        return `<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));${realStyle}"></div>`;
+      }
+    }
     const tab = (mode === 'sniff' ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
     let key = slot;
     if (slot === 'acc') {
@@ -6709,8 +6755,8 @@ body {
     svg = svg.replace(/fill="#432818"/g, 'fill="#7a533c"').replace(/fill="#3c2618"/g, 'fill="#7a533c"');
     const align = slot === 'hat' ? 'xMidYMax meet' : 'xMidYMid meet';
     svg = svg.replace(/width="\d+"\s+height="\d+"/, `preserveAspectRatio="${align}"`).replace(/\sstyle="display:block;margin:0 auto;image-rendering:pixelated;"/, ' style="width:100%;height:100%;display:block;image-rendering:pixelated;"');
-    const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
-    return `<div style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
+    const zvOld = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
+    return `<div style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zvOld};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
   }
 
   // 부티크 실제 도트 전용 냄새 맡기 스프라이트 시트 (펫별 10열×10행, 96px 칸 — 다리 고정 + 얼굴만 숙인 실제 도트!)
@@ -6915,6 +6961,8 @@ body {
       bqParts.join(''),
       item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
+      // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
+      realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' && mode !== 'sniff' ? diyNeckPartOverlayHTML(p.id, accItem, sz) : '',
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : '',
       sleepZzz
     ].filter(Boolean).join('');
@@ -7536,7 +7584,9 @@ body {
     };
     const PET_SNIFF = { kkami: 'kkami-sniff.png', dubu: 'dubu-sniff.png', cheese: 'cheese-sniff.png' };
     const PET_COMBOS = {
-      kkami: { raincoat_scarf: 'kkami-wear-raincoat-scarf.png' }
+      kkami: { raincoat_scarf: 'kkami-wear-raincoat-scarf.png', vest_scarf: 'kkami-wear-vest-scarf.png', vest_bandana: 'kkami-wear-vest-bandana.png', raincoat_bandana: 'kkami-wear-raincoat-bandana.png', overalls_scarf: 'kkami-wear-overalls-scarf.png', overalls_bandana: 'kkami-wear-overalls-bandana.png', padding_scarf: 'kkami-wear-padding-scarf.png', padding_bandana: 'kkami-wear-padding-bandana.png' },
+      dubu: { vest_scarf: 'dubu-wear-vest-scarf.png', vest_bandana: 'dubu-wear-vest-bandana.png', raincoat_scarf: 'dubu-wear-raincoat-scarf.png', raincoat_bandana: 'dubu-wear-raincoat-bandana.png', overalls_scarf: 'dubu-wear-overalls-scarf.png', overalls_bandana: 'dubu-wear-overalls-bandana.png', padding_scarf: 'dubu-wear-padding-scarf.png', padding_bandana: 'dubu-wear-padding-bandana.png' },
+      cheese: { vest_scarf: 'cheese-wear-vest-scarf.png', vest_bandana: 'cheese-wear-vest-bandana.png', raincoat_scarf: 'cheese-wear-raincoat-scarf.png', raincoat_bandana: 'cheese-wear-raincoat-bandana.png', overalls_scarf: 'cheese-wear-overalls-scarf.png', overalls_bandana: 'cheese-wear-overalls-bandana.png', padding_scarf: 'cheese-wear-padding-scarf.png', padding_bandana: 'cheese-wear-padding-bandana.png' }
     };
     const PET_SNIFF_CLAD = {
       kkami: { raincoat_scarf: 'kkami-sniff-raincoat-scarf.png', raincoat: 'kkami-sniff-raincoat.png' },
@@ -7549,7 +7599,8 @@ body {
       const targetItem = mainBody || neckAcc;
       if (mode === 'sniff') {
         const sMap = PET_SNIFF_CLAD[p.id] || {};
-        const sniffSrc = (comboKey && sMap[comboKey]) || (targetItem && sMap[targetItem.patternId]);
+        // v38: 조합(상의+목소품)은 전용 sniff 조합 도트가 있을 때만 sniff 시트를 쓰고, 없으면 아래 조합 도트(웨어+고개 숙임)로 가요
+        const sniffSrc = comboKey ? sMap[comboKey] : (targetItem && sMap[targetItem.patternId]);
         if (sniffSrc) {
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${diySpriteSrc(sniffSrc, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
@@ -7943,7 +7994,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v37';
+  const APP_VERSION = 'v38';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -13135,6 +13186,7 @@ body {
     if (!el || !e) return false;
     const isToy = !!(el.classList && el.classList.contains('toy-draggable'));
     if (!decorMode && !isToy) return false;   // v30: 장난감은 꾸미기 모드를 켜지 않아도 평소 홈에서 직접 끌 수 있어요
+    if (decorMode && isToy) return false;   // v38: 꾸미기 모드에서는 장난감 이동·선택 불가 (가구만 꾸미기!)
     if (typeof e.stopPropagation === 'function') e.stopPropagation();
     const rect = roomBox.getBoundingClientRect();
     const rw = roomBox.clientWidth || rect.width || 1;
@@ -13159,6 +13211,7 @@ body {
     const st = el && el.__drag;
     if (!st || !st.dragging || !e) return false;
     if (!decorMode && !st.isToy) return false;
+    if (decorMode && st.isToy) return false;   // v38: 꾸미기 모드에서는 장난감 이동 금지
     if (typeof e.preventDefault === 'function') e.preventDefault();
     if (typeof e.stopPropagation === 'function') e.stopPropagation();
     if (Math.hypot(e.clientX - st.sx, e.clientY - st.sy) > DECOR_DRAG_THRESHOLD) st.moved = true;
@@ -13190,6 +13243,7 @@ body {
     st.dragging = false;
     if (el.classList) el.classList.remove('is-dragging');
     if (el.style) el.style.transform = st.baseTransform || '';
+    if (decorMode && st.isToy) return false;   // v38: 꾸미기 모드에서는 장난감 위치 저장·선택 없음 (가구만)
     const key = el.dataset.decor;
     const isToyDrag = (key === 'ball' || key === 'toy');
     if (!st.moved) {
@@ -15355,8 +15409,11 @@ body {
   const PARK_CHAT_MAX = 40;
   const PARK_CHAT_LIMIT = 30;
   const PARK_CHAT_COOLDOWN_MS = 1000;
-  const PARK_CHAT_STALE_MS = 30 * 60 * 1000;
+  const PARK_CHAT_TTL_MS = 120000;   // v38: 작성 후 2분 지나면 채팅이 저절로 사라져요!
+  const PARK_CHAT_TTL_SWEEP_MS = 10000;   // 10초마다 화면 로그를 다시 그려 2분 지난 메시지를 제거
+  const PARK_CHAT_STALE_MS = PARK_CHAT_TTL_MS;   // (예전 이름 호환)
   let parkChatUnsub = null;
+  let parkChatTtlTimer = null;
   let parkChatMessages = [];
   let parkChatLastSentAt = 0;
   let parkChatAvailable = true;
@@ -15395,7 +15452,7 @@ body {
     logEl.innerHTML = '';
     const myCode = getMyFriendCode();
     const now = Date.now();
-    const list = parkChatMessages.filter(m => m && m.text && (now - m.createdAt) <= PARK_CHAT_STALE_MS).slice(0, PARK_CHAT_LIMIT);
+    const list = parkChatMessages.filter(m => m && m.text && m.createdAt > 0 && (now - m.createdAt) <= PARK_CHAT_TTL_MS).slice(0, PARK_CHAT_LIMIT);
     if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
     list.forEach(m => {
       const row = document.createElement('div');
@@ -15418,6 +15475,7 @@ body {
 
   function parkChatUnsubscribe() {
     if (parkChatUnsub) { try { parkChatUnsub(); } catch (e) {} parkChatUnsub = null; }
+    if (parkChatTtlTimer) { try { clearInterval(parkChatTtlTimer); } catch (e) {} parkChatTtlTimer = null; }
   }
 
   function parkChatClear() {
@@ -15435,6 +15493,8 @@ body {
   function parkChatSubscribe() {
     if (!fbReady) return;
     parkChatUnsubscribe();
+    // v38: 10초마다 자동 갱신 → 2분 지난 채팅은 공원에 있어도 화면에서 사라져요
+    if (!parkChatTtlTimer) parkChatTtlTimer = setInterval(() => { if (parkJoined) renderParkChatLog(); }, PARK_CHAT_TTL_SWEEP_MS);
     try {
       parkChatUnsub = fbDb.collection(PARK_CHAT_COLLECTION).orderBy('createdAt', 'desc').limit(PARK_CHAT_LIMIT).onSnapshot(snap => {
         if (!parkJoined) return;
@@ -15443,7 +15503,7 @@ body {
         snap.forEach(doc => {
           const m = normalizeParkChatMessage(doc.id, doc.data() || {});
           if (!m) return;
-          if ((now - m.createdAt) > PARK_CHAT_STALE_MS) return;
+          if ((now - m.createdAt) > PARK_CHAT_TTL_MS) return;
           list.push(m);
         });
         list.sort((a, b) => b.createdAt - a.createdAt);
