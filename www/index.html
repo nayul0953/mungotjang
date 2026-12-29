@@ -5979,7 +5979,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v46</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v47</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -8530,18 +8530,31 @@ body {
   // v45: 무늬 자동 톤(무늬색 'original') — 지금 털색 F 의 HSL 을 같은 계열로 살짝만 옮긴 톤온톤 색
   //   · 어두운 털(l<0.38)은 같은 계열로 밝히고, 밝은 털은 같은 계열로 살짝 진하게(채도는 과하지 않게)
   //   · v45: 자동 톤이 너무 옅어 무늬가 안 보이던 문제로 줄무늬·포인트 명암폭을 살짝 올림(줄무늬 ×0.82 · 포인트 ×0.82)
-  function petLookAutoToneRgb(rgb, pattern) {
+  // v47: 무늬 자동 톤(무늬색 'original') — 펫 프로필(PET_PATTERN_PROFILES)의 톤 배수를 써요
+  //   · 밝은 털(보리·두부·치즈): 같은 계열로 진하게 ×toneL (두부는 채도도 올려 크림·살구빛이 보이게)
+  //   · 검은 털(까미): l<0.38 이면 같은 계열로 밝게 ×toneDarkL + toneDarkAdd (한계 toneDarkMax)
+  function petLookAutoToneRgb(rgb, pattern, petId) {
     const hsl = petLookRgbToHsl(rgb[0], rgb[1], rgb[2]);
     let h = hsl[0], s = hsl[1], l = hsl[2];
-    if (pattern === 'stripe') {
+    const prof = petId ? petLookProfile(petId) : null;
+    if (pattern === 'stripe' && prof) {
+      const p = prof.stripe;
+      l = l < 0.38 ? Math.min(p.toneDarkMax, l * p.toneDarkL + p.toneDarkAdd) : l * p.toneL;
+      s = clampPetLookNum(s * p.toneS, 0.10, 0.80, s);
+    } else if (pattern === 'spots' && prof) {
+      const p = prof.spots;
+      l = l < 0.38 ? Math.min(p.toneDarkMax, l * p.toneDarkL + p.toneDarkAdd) : l * p.toneL;
+      s = clampPetLookNum(s * p.toneS, 0.12, 0.84, s);
+    } else if (pattern === 'stripe') {
       l = l < 0.38 ? Math.min(0.58, l * 1.40 + 0.06) : l * 0.82;
       s = clampPetLookNum(s * 0.80, 0.10, 0.78, s);
     } else if (pattern === 'spots') {
       l = l < 0.38 ? Math.min(0.62, l * 1.25 + 0.06) : l * 0.76;
       s = clampPetLookNum(s * 0.92, 0.14, 0.82, s);
     } else if (pattern === 'point') {
-      l = l < 0.38 ? Math.min(0.60, l * 1.30 + 0.05) : l * 0.82;
-      s = clampPetLookNum(s * 0.85, 0.12, 0.76, s);
+      const pm = (prof && prof.point) || { toneL: 0.82, toneDarkL: 1.30, toneDarkAdd: 0.05, toneDarkMax: 0.60, toneS: 0.85 };
+      l = l < 0.38 ? Math.min(pm.toneDarkMax, l * pm.toneDarkL + pm.toneDarkAdd) : l * pm.toneL;
+      s = clampPetLookNum(s * pm.toneS, 0.12, 0.78, s);
     } else {
       l = l < 0.38 ? Math.min(0.75, l * 1.45 + 0.12) : Math.min(0.95, l * 1.08);
       s = clampPetLookNum(s * 0.65, 0.08, 0.72, s);
@@ -8569,86 +8582,171 @@ body {
     for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
     return (h >>> 0) || 1;
   }
-  // kind: 'spots'(작은 얼룩 1~3개) · 'calico'(큰 패치 3개) · 'calico2'(보조 패치 2개)
-  const PET_SPOT_SLOTS = [[0.30, 0.34], [0.46, 0.28], [0.22, 0.48], [0.58, 0.40], [0.38, 0.52], [0.62, 0.30]];
-  function petLookSpotList(petId, kind) {
-    const hsh = petLookHashSeed(petId);
-    const mix = kind === 'calico' ? 0x9e3779b9 : (kind === 'calico2' ? 0x7f4a7c15 : 0);
-    let st = ((petLookHashSeed(petId + '|' + kind) ^ mix) >>> 0) || 1;
-    const rnd = () => { st = (Math.imul(st, 1664525) + 1013904223) >>> 0; return st / 4294967296; };
-    const out = [];
-    if (kind === 'spots') {
-      const hs = petLookHashSeed(petId + '|spots');
-      const n = 1 + ((hs >>> 8) % 3);              // 1~3개 (펫마다 고정)
-      const order = (hs >>> 12) % PET_SPOT_SLOTS.length;
-      for (let k = 0; k < n; k++) {
-        const slot = PET_SPOT_SLOTS[(order + k * 2) % PET_SPOT_SLOTS.length];
-        out.push([slot[0], slot[1], 0.082 + ((hs >>> (k + 2)) % 3) * 0.012]);
-      }
-      return out;
+  // v47: 펫별 맞춤 무늬 프로필 — 같은 무늬 알고리즘을 모든 펫에 똑같이 쓰지 않아요
+  //   · bori  (포메라니안)  풍성한 털과 얼굴 주변의 색 변화 — 얼굴·가슴 풍성한 턱받이 중심, 줄무늬·얼룩은 털 결 따라 부드럽게 & 또렷한 대비
+  //   · kkami (검은 고양이)  검은 털 대비 — 턱받이·발끝을 가장 또렷하게(뚜렷한 흰), 얼룩은 밝은 회색 패치, 포인트도 밝게
+  //   · dubu  (흰 강아지)   밝은 털에서 보이는 은은한 크림 변화 — 대비 낮게(블렌드·톤 낮춤), 경계 더 부드럽게(페더 넓게)
+  //   · cheese(치즈태비)    기존 태비 무늬 보존 — 줄무늬는 태비 각도·주기·짙은 주황 톤으로 겹치지 않게, 얼룩·포인트는 그 위에 자연스럽게
+  //   stripe: freq(가로 밴드 수) · slant(몸 방향 사선) · wave(물결) · cut(밴드 두께 문턱) · head(머리 감쇄) · blend(세기) · toneL/toneDarkL/toneDarkAdd/toneDarkMax/toneS(자동 톤)
+  //   spots : slots·radii(개체별 얼룩 위치·크기 — 크기가 다른 불규칙 패치) · blend · edge(경계 폭) · tone*(자동 톤)
+  //   socks : bib(가슴 턱받이 세기) · paws(발끝 세기) · blend · rad(페더 반경 px) · tint('cream' 이면 크림 램프)
+  //   point : face(얼굴) · ears(귀 끝) · tail(꼬리 끝) — 부위별 세기 · rad · tone*
+  //   calico: light/dark(밝은·어두운 패치 위치·반경) · lightBlend · darkBlend · edge
+  const PET_PATTERN_PROFILES = {
+    bori: {
+      label: '포메라니안 — 풍성한 털·얼굴 주변 색 변화, 가슴 풍성한 턱받이',
+      stripe: { freq: 8.6, slant: 2.8, wave: 0.55, cut: 0.18, head: 0.55, blend: 0.62, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.58, toneS: 1.10 },
+      spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.74, edge: 0.070, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.84, rad: 2, tint: 'white' },
+      point:  { face: 0.50, ears: 0.92, tail: 0.95, rad: 1, toneL: 0.76, toneDarkL: 1.35, toneDarkAdd: 0.05, toneDarkMax: 0.60, toneS: 0.90 },
+      calico: { light: [[0.30, 0.36, 0.165], [0.56, 0.26, 0.100]], dark: [[0.46, 0.48, 0.115], [0.16, 0.42, 0.095]], lightBlend: 0.86, darkBlend: 0.76, edge: 0.050 }
+    },
+    kkami: {
+      label: '검은 고양이 — 또렷한 턱받이·발끝, 밝은 털 대비',
+      stripe: { freq: 9.2, slant: 3.0, wave: 0.50, cut: 0.26, head: 0.35, blend: 0.56, toneL: 0.72, toneDarkL: 1.75, toneDarkAdd: 0.05, toneDarkMax: 0.34, toneS: 0.85 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.80, edge: 0.060, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
+      socks:  { bib: 1.0, paws: 1.0, blend: 0.97, rad: 2, tint: 'white' },
+      point:  { face: 0.55, ears: 0.95, tail: 0.95, rad: 1, toneL: 0.72, toneDarkL: 1.60, toneDarkAdd: 0.05, toneDarkMax: 0.40, toneS: 0.85 },
+      calico: { light: [[0.34, 0.30, 0.160], [0.64, 0.40, 0.100]], dark: [[0.20, 0.46, 0.110], [0.52, 0.24, 0.085]], lightBlend: 0.94, darkBlend: 0.62, edge: 0.050, darkT: 0.74 }
+    },
+    dubu: {
+      label: '흰 강아지 — 밝은 털 위 은은한 크림 변화, 낮은 대비·부드러운 경계',
+      stripe: { freq: 7.4, slant: 2.2, wave: 0.45, cut: 0.20, head: 0.40, blend: 0.60, toneL: 0.78, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.58, toneS: 1.40 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.66, edge: 0.085, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
+      socks:  { bib: 0.90, paws: 0.85, blend: 0.58, rad: 3, tint: 'cream' },
+      point:  { face: 0.42, ears: 0.80, tail: 0.85, rad: 2, toneL: 0.78, toneDarkL: 1.35, toneDarkAdd: 0.05, toneDarkMax: 0.60, toneS: 1.25 },
+      calico: { light: [[0.32, 0.30, 0.165], [0.60, 0.42, 0.100]], dark: [[0.68, 0.22, 0.115], [0.20, 0.50, 0.090]], lightBlend: 0.70, darkBlend: 0.64, edge: 0.075 }
+    },
+    cheese: {
+      label: '치즈태비 — 기존 태비 무늬 보존, 태비 각도·주기·짙은 주황 줄무늬',
+      stripe: { freq: 2.0, slant: 8.6, wave: 0.35, cut: 0.32, head: 0.30, blend: 0.52, toneL: 0.78, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.16 },
+      spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.70, edge: 0.060, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 2, tint: 'white' },
+      point:  { face: 0.55, ears: 0.95, tail: 0.95, rad: 1, toneL: 0.70, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.12 },
+      calico: { light: [[0.30, 0.34, 0.160], [0.62, 0.26, 0.100]], dark: [[0.68, 0.22, 0.115], [0.22, 0.50, 0.090]], lightBlend: 0.86, darkBlend: 0.76, edge: 0.050 }
     }
-    const j = (a) => (rnd() - 0.5) * a;
-    if (kind === 'calico') {
-      out.push([0.72 + j(0.05), 0.16 + j(0.03), 0.17]);
-      out.push([0.11 + j(0.03), 0.34 + j(0.05), 0.14]);
-      out.push([0.44 + j(0.10), 0.30 + j(0.08), 0.11]);
-    } else {
-      out.push([0.36 + j(0.06), 0.38 + j(0.05), 0.135]);
-      out.push([0.58 + j(0.06), 0.46 + j(0.04), 0.105]);
-    }
-    return out;
-  }
-  // v45: 절차적 무늬 가중치 (0..1) — 무늬 종류별로 픽셀(u,v · 0..1 정규화)에 칠할 세기를 돌려줘요
-  //   · stripe: 세로 빗살(바코드) 대신 등선·옆구리 결을 따라 흐르는 부드러운 사선/물결 밴드 (머리 쪽은 옅게 0.25)
-  //   · spots : 펫 시드 얼룩 1~3개, 가장자리를 부드럽게 감쇄하고 어두운 음영(t<0.25)에서는 강도를 낮춰 실루엣 결 유지
-  //   · calico 패치는 petLookApplyPixels 안에서 직접 계산해요
-  function petLookPatternWeight(pat, u, v, t, petId) {
-    if (pat === 'stripe') {
-      // 세로 바코드 대신 등선·옆구리 결을 따라 흐르는 부드러운 사선/물결 밴드
-      const headMask = (u > 0.66 && v < 0.44) ? 0.25 : 1.0;
-      const phase = (v * 7.5 + u * 2.2 + Math.sin(u * 6.2 + petLookHashSeed(petId) % 7) * 0.45) * Math.PI * 2;
-      const raw = (Math.sin(phase) - 0.35) / 0.65;
-      return Math.max(0, Math.min(1, raw)) * headMask;
-    }
-    if (pat === 'spots') {
-      const blobs = petLookSpotList(petId, 'spots');
-      let best = 0;
-      for (let k = 0; k < blobs.length; k++) {
-        const du = (u - blobs[k][0]) * 1.15;
-        const dv = (v - blobs[k][1]) * 0.95;
-        const d = Math.sqrt(du * du + dv * dv);
-        const w = (blobs[k][2] * 1.15 - d) / 0.055;
-        if (w > best) best = Math.min(1, w);
-      }
-      // 어두운 음영(t < 0.25)에서는 얼룩 강도를 낮춰 실루엣 결 유지
-      return best * (0.45 + 0.55 * Math.min(1, t + 0.25));
-    }
+  };
+  function petLookProfile(petId) { return PET_PATTERN_PROFILES[petId] || PET_PATTERN_PROFILES.bori; }
+  // v47: 무늬 부위 G 채널 인코딩 — 부위를 독립 영역으로 나눠요
+  //   G=255 가슴 턱받이 · G=200 발끝 양말 · G=140 얼굴 포인트 · G=110 귀 끝 · G=80 꼬리 끝 · G=0 없음
+  //   (kind 200 = 가슴+양말 전체 / 140 = 얼굴 / 255·110·80 = 각 부위 그대로)
+  function petLookZoneKind(g) {
+    if (g >= 230) return 255;
+    if (g >= 190) return 200;
+    if (g >= 120) return 140;
+    if (g >= 95) return 110;
+    if (g >= 60) return 80;
     return 0;
   }
-  // v45: G 부위 마스크(가슴/양말 200 · 포인트 140)의 8이웃 부드러운 경계(0.35~0.85)
-  //   주변 8픽셀 중 같은 부위 비율이 높을수록 진하게 — 경계 1px 띠가 툭 끊기지 않고 털에 자연스럽게 번져요
-  //   (투명·코·눈·옷·외곽선·다른 부위는 '같은 부위'로 세지 않아 경계가 덜 튀어요)
-  function petLookZoneSoft8(maskPx, px, width, height, ix, iy, zoneKind) {
-    const isZone = (q) => {
-      const pp = q * 4;
-      if (px[pp + 3] < 16) return true;
-      if (maskPx[pp + 3] < 128 || maskPx[pp] < 128) return true;
-      const g = maskPx[pp + 1];
-      return zoneKind === 200 ? (g >= 200) : (g > 60 && g < 200);
-    };
+  function petLookZoneMatchG(g, kind) {
+    if (kind === 200) return g >= 190;
+    if (kind === 140) return g >= 120 && g < 190;
+    return petLookZoneKind(g) === kind;
+  }
+  // v47 성능: 마스크에서 부위 비트맵(zoneMap: 픽셀당 부위 kind · holeMap: 투명/마스크없음/털아님)을 1회 계산 — 픽셀마다 isZone 재계산 X
+  function petLookBuildZoneMaps(px, maskPx, width, height) {
+    const n = width * height;
+    const zoneMap = new Uint8Array(n), holeMap = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = i * 4;
+      if (px[p + 3] < 16 || maskPx[p + 3] < 128 || maskPx[p] < 128) holeMap[i] = 1;
+      else zoneMap[i] = petLookZoneKind(maskPx[p + 1]);
+    }
+    return { zoneMap: zoneMap, holeMap: holeMap };
+  }
+  function petLookZoneMatchK(k, kind) {
+    if (kind === 200) return k === 255 || k === 200;
+    if (kind === 140) return k === 140;
+    return k === kind;
+  }
+  // v47: 부위 경계 페더 — (2·rad+1)² 이웃 창에서 같은 부위 비율 → 내부 1.0 · 경계 ~0.5 · 고립 0.2
+  //   (rad 2~3 이면 2~3px 페더 — 투명·코·눈·옷·외곽선·다른 부위는 '같은 부위'로 세지 않아요)
+  function petLookZoneSoftMap(zoneMap, holeMap, width, height, ix, iy, kind, rad) {
+    const idx = iy * width + ix;
+    if (holeMap[idx]) return 0;
+    if (!petLookZoneMatchK(zoneMap[idx], kind)) return 0;
+    const R = Math.max(1, rad | 0);
     let match = 0, total = 0;
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
+    for (let dy = -R; dy <= R; dy++) {
+      const ny = iy + dy; if (ny < 0 || ny >= height) continue;
+      const row = ny * width;
+      for (let dx = -R; dx <= R; dx++) {
         if (dx === 0 && dy === 0) continue;
-        const nx = ix + dx, ny = iy + dy;
-        if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
+        const nx = ix + dx; if (nx < 0 || nx >= width) continue;
         total++;
-        if (isZone(ny * width + nx)) match++;
+        const q = row + nx;
+        if (holeMap[q] || petLookZoneMatchK(zoneMap[q], kind)) match++;
       }
     }
     if (!total) return 1;
     const ratio = match / total;
-    return 0.35 + 0.50 * ratio;
+    return 0.2 + 0.8 * Math.min(1, ratio / 0.8);
+  }
+  // 단일 픽셀용 래퍼 (검증·직접 호출용) — 내부는 같은 비트맵 경로
+  function petLookZoneSoft(maskPx, px, width, height, ix, iy, kind, rad) {
+    const maps = petLookBuildZoneMaps(px, maskPx, width, height);
+    return petLookZoneSoftMap(maps.zoneMap, maps.holeMap, width, height, ix, iy, kind, rad);
+  }
+  // v47: 불규칙 패치 가중치 — 타원 + 각도별 굴곡(wob)으로 크기·모양이 다른 얼룩/삼색 패치
+  function petLookBlobWeight(u, v, cu, cv, rad, edge, seed, su, sv) {
+    const du = (u - cu) * (su || 1), dv = (v - cv) * (sv || 1);
+    const d = Math.sqrt(du * du + dv * dv);
+    const th = Math.atan2(dv, du);
+    const wob = 1 + 0.16 * Math.sin(3 * th + seed) + 0.09 * Math.sin(5 * th + seed * 1.7);
+    return Math.max(0, Math.min(1, (rad * wob - d) / edge));
+  }
+  const PET_SPOT_SLOTS = [[0.30, 0.34], [0.46, 0.28], [0.22, 0.48], [0.58, 0.40], [0.38, 0.52], [0.62, 0.30]];
+  // kind: 'spots'(펫 프로필의 얼룩 2~4개 — 위치·크기 개체별) · 'calico'(밝은 패치) · 'calico2'(어두운 패치)
+  function petLookSpotList(petId, kind) {
+    const prof = petLookProfile(petId);
+    if (kind === 'spots') {
+      const hs = petLookHashSeed(petId + '|spots');
+      const out = [];
+      for (let k = 0; k < prof.spots.slots.length; k++) {
+        const sl = prof.spots.slots[k];
+        out.push([sl[0], sl[1], prof.spots.radii[k], hs + k * 37]);
+      }
+      return out;
+    }
+    if (kind === 'calico') return prof.calico.light.map((p, k) => [p[0], p[1], p[2], petLookHashSeed(petId + '|cal' + k)]);
+    if (kind === 'calico2') return prof.calico.dark.map((p, k) => [p[0], p[1], p[2], petLookHashSeed(petId + '|cald' + k)]);
+    return [];
+  }
+  // v47: 절차적 무늬 가중치 (0..1) — 무늬 종류·펫 프로필에 따라 달라요
+  //   · stripe: 등·옆구리 중심, 몸 방향 따라 휘는 사선/물결 밴드 (smoothstep 가장자리 · 펫별 freq·slant·wave·head·cut)
+  //   · spots : 프로필의 크기가 다른 불규칙 패치 2~4개 (각도 굴곡 wob · 부드러운 가장자리 · 어두운 음영 감쇠)
+  //   · calico / calico2 : 밝은 패치 / 어두운 패치 (삼색)
+  function petLookPatternWeight(pat, u, v, t, petId) {
+    const prof = petLookProfile(petId);
+    if (pat === 'stripe') {
+      const p = prof.stripe;
+      const headMask = (u > 0.66 && v < 0.44) ? p.head : 1.0;
+      const phase = (v * p.freq + u * p.slant + Math.sin(u * 6.2 + petLookHashSeed(petId) % 7) * p.wave) * Math.PI * 2;
+      const raw = (Math.sin(phase) - p.cut) / (1 - p.cut);
+      const c = Math.max(0, Math.min(1, raw));
+      return (c * c * (3 - 2 * c)) * headMask;
+    }
+    if (pat === 'spots') {
+      const p = prof.spots;
+      const blobs = petLookSpotList(petId, 'spots');
+      let best = 0;
+      for (let k = 0; k < blobs.length; k++) {
+        const w = petLookBlobWeight(u, v, blobs[k][0], blobs[k][1], blobs[k][2], p.edge, blobs[k][3], 1.15, 0.95);
+        if (w > best) best = w;
+      }
+      return best * (0.45 + 0.55 * Math.min(1, t + 0.25));
+    }
+    if (pat === 'calico' || pat === 'calico2') {
+      const p = prof.calico;
+      const blobs = petLookSpotList(petId, pat);
+      let best = 0;
+      for (let k = 0; k < blobs.length; k++) {
+        const w = petLookBlobWeight(u, v, blobs[k][0], blobs[k][1], blobs[k][2], p.edge, blobs[k][3], 1.0, 1.0);
+        if (w > best) best = w;
+      }
+      return best;
+    }
+    return 0;
   }
   // 순수 함수: 스프라이트 픽셀(px) + 마스크 픽셀(maskPx) → 리컬러 결과 Uint8ClampedArray (검증에서 직접 호출)
   //   마스크 인코딩: alpha>=128 인 픽셀만 유효 · R>127=털 · G>=200=가슴/양말 · 60<G<200=포인트 · B>127=코
@@ -8678,6 +8776,8 @@ body {
     const pointStops = petLookToneStops(pointDef, l.brightness, l.saturation, true);
     const whiteStops = petLookToneStops(whiteDef, l.brightness, l.saturation, true);
     const darkStops = petLookToneStops(darkDef, l.brightness, l.saturation, true);
+    const creamStops = petLookToneStops(petLookPaletteFind(PET_FUR_PALETTE, 'cream'), l.brightness, l.saturation, true);
+    const prof = petLookProfile(petId);   // v47: 펫별 맞춤 무늬 프로필
     let noseSum = 0, noseCnt = 0;
     if (doNose) {
       for (let i = 0; i < n; i++) {
@@ -8727,9 +8827,9 @@ body {
       }
       if (nc) { calicoNoseX = nsx / nc; calicoNoseY = nsy / nc; }
     }
-    const calList = pat === 'calico' ? petLookSpotList(petId, 'calico') : null;
-    const cal2List = pat === 'calico' ? petLookSpotList(petId, 'calico2') : null;
-    // v45: 부위 경계는 petLookZoneSoft8(8이웃 0.35~0.85) 로 부드럽게 처리해요 (v44 zoneSoft 0.55 1px 띠 대체)
+    // v47: 가슴/양말·포인트는 부위별 독립 영역(petLookZoneSoftMap) · 삼색 패치는 petLookPatternWeight 안에서 계산해요
+    // v47 성능: 부위 비트맵을 여기서 1회만 계산 (무늬 없으면 안 만듦)
+    const zoneMaps = hasPattern ? petLookBuildZoneMaps(px, maskPx, width, height) : null;
     for (let i = 0; i < n; i++) {
       const p = i * 4;
       if (px[p + 3] < 16) continue;
@@ -8757,11 +8857,18 @@ body {
           let wPoint = 0, wWhite = 0, wDark = 0;
 
           if (pat === 'socks') {
-            if (mg >= 200) wWhite = petLookZoneSoft8(maskPx, px, width, height, ix, iy, 200);
+            // v47: 가슴 턱받이(G 255)와 발끝 양말(G 200)을 독립 영역으로 — 펫 프로필의 세기·페더 반경
+            const pp = prof.socks;
+            const wBib = (mg >= 190) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 255, pp.rad) : 0;
+            const wPaws = (mg >= 190) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 200, pp.rad) : 0;
+            wWhite = Math.max(wBib * pp.bib, wPaws * pp.paws);
           } else if (pat === 'point') {
-            if (mg > 60 && mg < 200) wPoint = petLookZoneSoft8(maskPx, px, width, height, ix, iy, 140);
-          } else if (pat === 'calico') {
-            if (mg >= 200) wWhite = petLookZoneSoft8(maskPx, px, width, height, ix, iy, 200);
+            // v47: 얼굴(G 140) · 귀 끝(G 110) · 꼬리 끝(G 80)을 각각 다른 세기로
+            const pp = prof.point;
+            const wF = (mg >= 120 && mg < 190) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 140, pp.rad) : 0;
+            const wE = (mg >= 95 && mg < 120) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 110, pp.rad) : 0;
+            const wT = (mg >= 60 && mg < 95) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 80, pp.rad) : 0;
+            wPoint = Math.max(wF * pp.face, wE * pp.ears, wT * pp.tail);
           }
 
           if (proc) {
@@ -8772,60 +8879,53 @@ body {
               const u = (ix - c.x0 - c.minx) / c.bw;
               const v = (iy - c.y0 - c.miny) / c.bh;
               if (pat === 'stripe') {
-                // v45: 등선·옆구리 결을 따라 흐르는 부드러운 사선/물결 밴드 (세로 빗살 아님)
                 wPoint = Math.max(wPoint, petLookPatternWeight('stripe', u, v, t, petId));
               } else if (pat === 'spots') {
                 wPoint = Math.max(wPoint, petLookPatternWeight('spots', u, v, t, petId));
               } else if (pat === 'calico') {
-                const mn = Math.min(c.bw, c.bh);
-                const su = c.bw / mn, sv = c.bh / mn;
-                for (let k = 0; k < calList.length; k++) {
-                  const du = (u - calList[k][0]) * su, dv = (v - calList[k][1]) * sv;
-                  const d = Math.sqrt(du * du + dv * dv);
-                  const w = (calList[k][2] - d) / 0.045;
-                  if (w > 0) wPoint = Math.max(wPoint, Math.min(1, w));
-                }
-                if (wWhite === 0) {
-                  for (let k = 0; k < cal2List.length; k++) {
-                    const du = (u - cal2List[k][0]) * su, dv = (v - cal2List[k][1]) * sv;
-                    const d = Math.sqrt(du * du + dv * dv);
-                    const w = (cal2List[k][2] - d) / 0.045;
-                    if (w > 0) wDark = Math.max(wDark, Math.min(1, w));
-                  }
-                }
+                wWhite = Math.max(wWhite, petLookPatternWeight('calico', u, v, t, petId));
+                wDark = Math.max(wDark, petLookPatternWeight('calico2', u, v, t, petId));
               }
             }
           }
 
-          if (pat === 'calico' && calicoNoseX >= 0 && (wPoint > 0 || wDark > 0)) {
+          if (pat === 'calico' && calicoNoseX >= 0 && (wWhite > 0 || wDark > 0)) {
             const rGuard = Math.max(4, Math.min(width, height) * 0.045) * 2.4;
             const dN = Math.sqrt((ix - calicoNoseX) * (ix - calicoNoseX) + (iy - calicoNoseY) * (iy - calicoNoseY));
             if (dN < rGuard) {
               const fade = clampPetLookNum((dN - rGuard * 0.45) / (rGuard * 0.55), 0, 1, 0);
-              wPoint *= fade;
+              wWhite *= fade;
               wDark *= fade;
             }
           }
 
           if (wWhite > 0) {
-            // v45: 가슴/양말·삼색 흰 부위 — 양말에서 무늬색을 고르면 그 색, 기본(original)이면 화이트 · v44 0.90 → 0.76 로 차분하게
-            const Pc = (pat === 'socks' && !autoPoint) ? petLookRampFromStops(pointStops, t) : petLookRampFromStops(whiteStops, t);
-            fc = petLookMixRgb(fc, Pc, 0.76 * wWhite);
+            // v47: 가슴/양말 — 흰 램프(두부 socks 는 크림 램프) · 원본 픽셀 밝기 t 로 램프를 타서 털 명암·결이 남아요
+            let Pc;
+            if (pat === 'socks' && !autoPoint) Pc = petLookRampFromStops(pointStops, t);
+            else if (pat === 'socks' && prof.socks.tint === 'cream') Pc = petLookRampFromStops(creamStops, t);
+            else Pc = petLookRampFromStops(whiteStops, t);
+            const wb = (pat === 'socks') ? prof.socks.blend : prof.calico.lightBlend;
+            fc = petLookMixRgb(fc, Pc, wb * wWhite);
           }
           if (wPoint > 0) {
             let Pc, amt;
-            if (autoPoint) {
-              Pc = petLookAutoToneRgb(fc, pat);
-              amt = pat === 'stripe' ? 0.42 : (pat === 'spots' ? 0.62 : 0.58);
+            if (pat === 'stripe' || pat === 'spots') {
+              Pc = autoPoint ? petLookAutoToneRgb(fc, pat, petId) : petLookRampFromStops(pointStops, t);
+              amt = prof[pat].blend;
             } else {
-              Pc = petLookRampFromStops(pointStops, t);
-              amt = pat === 'stripe' ? 0.42 : (pat === 'spots' ? 0.62 : (pat === 'point' ? 0.58 : 0.72));
+              // point — 부위별 세기(얼굴·귀·꼬리)는 wPoint 에 이미 반영
+              Pc = autoPoint ? petLookAutoToneRgb(fc, 'point', petId) : petLookRampFromStops(pointStops, t);
+              amt = 1;
             }
             fc = petLookMixRgb(fc, Pc, amt * wPoint);
           }
           if (wDark > 0) {
-            const Pc = petLookRampFromStops(darkStops, t);
-            fc = petLookMixRgb(fc, Pc, 0.42 * wDark);
+            // v47: 삼색 어두운 패치 — 자동이면 charcoal 램프, 무늬색을 고르면 그 색 램프 (프로필 darkT 가 있으면 그 밝기로 — 검은 고양이도 보이게)
+            const dt = (pat === 'calico' && prof.calico.darkT !== undefined) ? prof.calico.darkT : t;
+            const Pc = (!autoPoint) ? petLookRampFromStops(pointStops, dt) : petLookRampFromStops(darkStops, dt);
+            const db = (pat === 'calico') ? prof.calico.darkBlend : 0.42;
+            fc = petLookMixRgb(fc, Pc, db * wDark);
           }
         }
         out[p] = Math.round(fc[0]); out[p + 1] = Math.round(fc[1]); out[p + 2] = Math.round(fc[2]);
@@ -8842,11 +8942,30 @@ body {
   // --- Canvas 로딩·캐시 ---
   const petLookImgCache = new Map();      // src -> Promise<Image|null>
   const petLookMaskCache = new Map();     // maskUrl -> Promise<{width,height,data}|null>
-  const petLookRecolorCache = new Map();  // key -> dataURL
-  const petLookPending = new Map();       // key -> true
-  const petLookDebug = { sched: [], done: [], err: [] };
+  // v47 성능: 리컬러 캐시를 두 개로 나눠 LRU 상한을 크게 — 옷이 24벌을 넘어도 같은 스프라이트를 다시 계산하지 않아요
+  const PET_LOOK_CACHE_MAX = 300;        // 스프라이트 리컬러 캐시 상한 (v46 24)
+  const PET_LOOK_SHEET_CACHE_MAX = 24;   // 부티크·냄새맡기 시트(960·1280) dataURL 캐시 상한
+  const petLookRecolorCache = new Map(); // key -> url (스프라이트 · LRU: 최근 사용을 뒤로)
+  const petLookSheetCache = new Map();   // key -> url (시트 · LRU)
+  const petLookPending = new Map();      // key -> true
+  const petLookDoneQ = [];               // 방금 끝난 리컬러 { orig, url } — <img> 자리 교체용
+  const petLookQueue = [];               // 아직 안 만든 리컬러 작업 (한 장씩 순차 처리)
+  let petLookRunning = false;
+  const petLookDebug = { sched: [], done: [], err: [], swap: 0 };
   try { if (typeof window !== 'undefined') window.__mungoPetLookDebug = petLookDebug; } catch (e) {}
   function petLookErr(where, e) { try { petLookDebug.err.push(where + ': ' + String((e && (e.stack || e.message)) || e)); if (petLookDebug.err.length > 20) petLookDebug.err.shift(); } catch (x) {} }
+  function petLookRevoke(url) { try { if (url && String(url).indexOf('blob:') === 0 && typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (e) {} }
+  function petLookCacheGet(map, key) {   // LRU: hit 이면 최근 사용으로 올림
+    if (!map.has(key)) return null;
+    const v = map.get(key);
+    map.delete(key); map.set(key, v);
+    return v;
+  }
+  function petLookCacheSet(map, key, val, max) {
+    if (map.has(key)) { petLookRevoke(map.get(key)); map.delete(key); }
+    map.set(key, val);
+    while (map.size > max) { const first = map.keys().next().value; const old = map.get(first); map.delete(first); petLookRevoke(old); }
+  }
   function petLookLoadImage(src) {
     if (petLookImgCache.has(src)) return petLookImgCache.get(src);
     const pr = new Promise((resolve) => {
@@ -8877,48 +8996,94 @@ body {
     return pr;
   }
   let petLookNotifyTimer = null;
-  function notifyPetLookReady() {
+  // v47 성능: 전체 innerHTML 재구성 대신 — 리컬러가 끝난 원본 src 를 쓰는 <img> 만 그 자리에서 교체
+  function petLookSwapDoneImages() {
+    let swapped = 0;
+    try {
+      const done = petLookDoneQ.splice(0, petLookDoneQ.length);
+      if (!done.length) return 0;
+      const map = {};
+      for (let i = 0; i < done.length; i++) map[done[i].orig] = done[i].url;
+      const imgs = document.images || [];
+      for (let i = 0; i < imgs.length; i++) {
+        const im = imgs[i];
+        const cur = im.getAttribute ? im.getAttribute('src') : im.src;
+        if (cur && map[cur]) { im.setAttribute('src', map[cur]); swapped++; }
+      }
+      petLookDebug.swap += swapped;
+    } catch (e) {}
+    return swapped;
+  }
+  function notifyPetLookReady(orig, url) {
+    if (orig && url) { petLookDoneQ.push({ orig: orig, url: url }); if (petLookDoneQ.length > 80) petLookDoneQ.shift(); }
     if (petLookNotifyTimer) return;
     const fire = () => {
       petLookNotifyTimer = null;
-      // v43 성능: 리컬러는 여러 장이 차례로 끝나요 → 120ms 디바운스로 합치고, 안 보이는 화면의 그리드(상점 100칸 등)는 다시 그리지 않아요
-      try { refreshSummaryViews(); } catch (e) {}
+      // v47 성능: 대기 중인 리컬러가 있으면 끝날 때까지 미루고, 다 끝났을 때 1회만 —
+      //   옷장·홈 그리드를 통째로 다시 그리지(refreshSummaryViews 금지) 않고 끝난 <img> 만 자리 교체
+      if (petLookPending.size > 0) { try { petLookNotifyTimer = setTimeout(fire, 160); } catch (e) {} return; }
+      petLookSwapDoneImages();
       try { if (currentScreenName === 'patterns') renderPatternGrid(); } catch (e) {}
       try { if (currentScreenName === 'shop') renderShop(); } catch (e) {}
       try { refreshResultOverlaySprite(); } catch (e) {}
       try { if (parkJoined) parkRefreshAllVisitors(); } catch (e) {}
       try { refreshOpenPetStudios(); } catch (e) {}
     };
-    try { petLookNotifyTimer = setTimeout(fire, 120); } catch (e) { fire(); }
+    try { petLookNotifyTimer = setTimeout(fire, 200); } catch (e) { fire(); }
   }
-  function schedulePetLookRecolor(src, origSrc, petId, look, key) {
-    if (petLookRecolorCache.has(key) || petLookPending.has(key)) return;
+  // v47 성능: 가능하면 toBlob + URL.createObjectURL (PNG base64 문자열 인코딩 회피 · 메모리 가벼움), 안 되면 toDataURL 폴백
+  function petLookMakeUrl(canvasObj) {
+    try {
+      if (canvasObj && typeof canvasObj.toBlob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        return new Promise((resolve) => {
+          try {
+            canvasObj.toBlob((blob) => { try { resolve(blob ? URL.createObjectURL(blob) : null); } catch (e) { resolve(null); } }, 'image/png');
+          } catch (e) { resolve(null); }
+        });
+      }
+    } catch (e) {}
+    try { const d = canvasObj.toDataURL('image/png'); return Promise.resolve((typeof d === 'string' && d.indexOf('data:image') === 0) ? d : null); } catch (e) { return Promise.resolve(null); }
+  }
+  function schedulePetLookRecolor(src, origSrc, petId, look, key, kind) {
+    kind = kind || 'sprite';
+    const cache = kind === 'sheet' ? petLookSheetCache : petLookRecolorCache;
+    if (cache.has(key) || petLookPending.has(key)) return;
     petLookPending.set(key, true);
-    try { petLookDebug.sched.push(key); if (petLookDebug.sched.length > 12) petLookDebug.sched.shift(); } catch (e) {}
-    Promise.all([petLookLoadImage(src), petLookLoadMask(origSrc)]).then(res => {
+    petLookQueue.push({ src: src, orig: origSrc, petId: petId, look: look, key: key, kind: kind });
+    try { petLookDebug.sched.push(key); if (petLookDebug.sched.length > 40) petLookDebug.sched.shift(); } catch (e) {}
+    if (!petLookRunning) petLookRunNext();
+  }
+  // v47 성능: 리컬러는 한 장씩 순차 처리 + 장 사이에 양보(setTimeout 0) — 동시 canvas→PNG 인코딩 폭주 방지
+  function petLookRunNext() {
+    const next = () => { try { setTimeout(petLookRunNext, 0); } catch (e) { petLookRunNext(); } };
+    if (!petLookQueue.length) { petLookRunning = false; return; }
+    petLookRunning = true;
+    const job = petLookQueue.shift();
+    const finish = (url) => {
+      petLookPending.delete(job.key);
+      if (url) {
+        if (job.kind === 'sheet') petLookCacheSet(petLookSheetCache, job.key, url, PET_LOOK_SHEET_CACHE_MAX);
+        else petLookCacheSet(petLookRecolorCache, job.key, url, PET_LOOK_CACHE_MAX);
+        try { petLookDebug.done.push(job.key); if (petLookDebug.done.length > 40) petLookDebug.done.shift(); } catch (e) {}
+        notifyPetLookReady(job.kind === 'sprite' ? job.src : null, job.kind === 'sprite' ? url : null);
+      }
+      next();
+    };
+    Promise.all([petLookLoadImage(job.src), petLookLoadMask(job.orig)]).then(res => {
       const img = res[0], mask = res[1];
-      if (!img || !mask) { petLookErr('no img/mask', key); return null; }
+      if (!img || !mask) { petLookErr('no img/mask', job.key); return null; }
       const w = mask.width, h = mask.height;
       const px = fabricDrawToPixels(img, w, h);
-      if (!px) { petLookErr('pixels', key); return null; }
-      const out = petLookApplyPixels(px, mask.data, w, h, petId, look);
+      if (!px) { petLookErr('pixels', job.key); return null; }
+      const out = petLookApplyPixels(px, mask.data, w, h, job.petId, job.look);
       const c = fabricMakeCanvas(w, h);
-      const ctx = c.getContext('2d');
+      const ctx = c && c.getContext ? c.getContext('2d') : null;
       if (!ctx || typeof ctx.createImageData !== 'function') return null;
       const id = ctx.createImageData(w, h);
       id.data.set(out);
       ctx.putImageData(id, 0, 0);
-      const dataUrl = c.toDataURL('image/png');
-      return (typeof dataUrl === 'string' && dataUrl.indexOf('data:image') === 0) ? dataUrl : null;
-    }).then(dataUrl => {
-      petLookPending.delete(key);
-      if (dataUrl) {
-        petLookRecolorCache.set(key, dataUrl);
-        while (petLookRecolorCache.size > 24) { const first = petLookRecolorCache.keys().next().value; petLookRecolorCache.delete(first); }
-        try { petLookDebug.done.push(key); if (petLookDebug.done.length > 12) petLookDebug.done.shift(); } catch (e) {}
-        notifyPetLookReady();
-      }
-    }).catch(e => { petLookPending.delete(key); petLookErr('schedule ' + key, e); });
+      return petLookMakeUrl(c);
+    }).then(url => { finish(url || null); }).catch(e => { petLookPending.delete(job.key); petLookErr('schedule ' + job.key, e); next(); });
   }
   // 표시용 이미지 URL: 기본이면 원본, 커스텀이면 리컬러된 dataURL (계산 전이면 원본 + 백그라운드 예약)
   function petLookApply(src, origSrc, lookOverride) {
@@ -8930,8 +9095,9 @@ body {
     const petId = petLookPetOfSrc(orig);
     if (!petId || !PET_LOOK_SRC_STOPS[petId]) return src;
     const key = src + '|' + petId + '|' + petLookKey(look);
-    if (petLookRecolorCache.has(key)) return petLookRecolorCache.get(key);
-    schedulePetLookRecolor(src, orig, petId, look, key);
+    const hit = petLookCacheGet(petLookRecolorCache, key);
+    if (hit) return hit;
+    schedulePetLookRecolor(src, orig, petId, look, key, 'sprite');
     return src;
   }
   // 부티크·냄새맡기 스프라이트 시트 배경 URL (1280×1280·960×960 한 장을 통째로 리컬러해 캐시)
@@ -8939,8 +9105,9 @@ body {
     const look = lookOverride ? normalizePetLook(lookOverride) : getMyPetLook();
     if (petLookIsDefault(look)) return sheetSrc;
     const key = sheetSrc + '|' + petId + '|' + petLookKey(look);
-    if (petLookRecolorCache.has(key)) return petLookRecolorCache.get(key);
-    schedulePetLookRecolor(sheetSrc, sheetSrc, petId, look, key);
+    const hit = petLookCacheGet(petLookSheetCache, key);
+    if (hit) return hit;
+    schedulePetLookRecolor(sheetSrc, sheetSrc, petId, look, key, 'sheet');
     return sheetSrc;
   }
 
@@ -9912,7 +10079,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v46';
+  const APP_VERSION = 'v47';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
