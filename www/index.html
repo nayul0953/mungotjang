@@ -5860,6 +5860,12 @@ body {
   const fabricRecolorPending = new Map();   // key -> true (계산 중)
   const fabricRecolorImgCache = new Map();  // src -> Promise<Image|null>
   const fabricMaskCache = new Map();        // src -> { width, height, labels } (1=상의, 2=목소품)
+  // 진단용(작은 메모리) — 원단 염색이 왜 안 됐는지 확인할 때 사용: window.__mungoFabricDebug
+  const fabricDebugLog = { sched: [], done: [], err: [] };
+  try { if (typeof window !== 'undefined') window.__mungoFabricDebug = fabricDebugLog; } catch (e) {}
+  function fabricDebugErr(where, e) {
+    try { fabricDebugLog.err.push(where + ': ' + String((e && (e.stack || e.message)) || e)); } catch (x) {}
+  }
 
   function fabricHexToRgb(hex) {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
@@ -6132,22 +6138,23 @@ body {
         fabricMaskCache.set(src, maskObj);
         return maskObj;
       });
-    }).catch(() => null);
+    }).catch((e) => { fabricDebugErr('mask ' + src, e); return null; });
   }
   function scheduleFabricRecolor(src, key, cfg) {
     if (fabricRecolorCache.has(key) || fabricRecolorPending.has(key)) return;
     fabricRecolorPending.set(key, true);
+    try { fabricDebugLog.sched.push(key); if (fabricDebugLog.sched.length > 20) fabricDebugLog.sched.shift(); } catch (e) {}
     fabricGetOutfitMask(src, cfg.info).then(maskObj => {
-      if (!maskObj) return null;
+      if (!maskObj) { fabricDebugErr('mask null', src); return null; }
       const w = maskObj.width, h = maskObj.height;
       return fabricLoadImage(src).then(img => {
-        if (!img) return null;
+        if (!img) { fabricDebugErr('img null', src); return null; }
         const px = fabricDrawToPixels(img, w, h);
-        if (!px) return null;
+        if (!px) { fabricDebugErr('pixels null', src); return null; }
         const out = fabricRecolorPixels(px, maskObj.labels, w, h, cfg.specs);
         const c = fabricMakeCanvas(w, h);
         const ctx = c.getContext('2d');
-        if (!ctx || typeof ctx.createImageData !== 'function') return null;
+        if (!ctx || typeof ctx.createImageData !== 'function') { fabricDebugErr('ctx', src); return null; }
         const id = ctx.createImageData(w, h);
         id.data.set(out);
         ctx.putImageData(id, 0, 0);
@@ -6158,9 +6165,12 @@ body {
       fabricRecolorPending.delete(key);
       if (dataUrl) {
         fabricRecolorCache.set(key, dataUrl);
+        try { fabricDebugLog.done.push(key); if (fabricDebugLog.done.length > 20) fabricDebugLog.done.shift(); } catch (e) {}
         notifyFabricRecolorReady();
+      } else {
+        fabricDebugErr('no dataUrl', key);
       }
-    }).catch(() => { fabricRecolorPending.delete(key); });
+    }).catch((e) => { fabricRecolorPending.delete(key); fabricDebugErr('schedule ' + key, e); });
   }
   let fabricRecolorNotifyTimer = null;
   // v30: 완성 결과 카드(#result-overlay)가 떠 있으면 염색이 끝난 순간 그 카드의 펫 도트도 다시 그려요
