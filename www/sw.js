@@ -9,7 +9,7 @@
  *   옛 버전 대신 새 버전을 다시 받아 갑니다.
  */
 const CACHE_VERSION = 'v33';
-const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v33: 스탠드 조명(.room-lamp) ::after 충돌 수정 — 접지 그림자 규칙에서 .room-lamp 제외 · 전용 .lamp-shadow span · decor-lamp.png 선명 표시 (홈 꾸미기·일반 홈·방문 방)
+const CACHE_NAME = 'mungotjang-' + CACHE_VERSION; // v33: 스탠드 조명(.room-lamp) ::after 충돌 수정 — 접지 그림자 규칙에서 .room-lamp 제외 · 전용 .lamp-shadow span · decor-lamp.png 선명 표시 (홈 꾸미기·일반 홈·방문 방) · 채팅·방명록 욕설 '***' 필터(filterProfanity)
 
 /* 처음 설치할 때 미리 저장할 파일 목록 (www 폴더 전체) */
 const PRECACHE_URLS = [

@@ -11746,10 +11746,10 @@ body {
   function houseTitle(house) {
     const d = house || {};
     const hn = (typeof d.houseName === 'string') ? d.houseName.trim().slice(0, 14) : '';
-    if (hn) return hn;
+    if (hn) return filterProfanity(hn);
     const petDef = PETS.find(p => p.id === d.petId) || PETS[0];
     const pn = (typeof d.petName === 'string' && d.petName.trim()) ? d.petName.trim() : petDef.name;
-    return pn + '네 집';
+    return filterProfanity(pn + '네 집');
   }
   const FRIEND_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0·O·1·I 제외
   const FRIEND_CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
@@ -12187,7 +12187,7 @@ body {
 
       const author = document.createElement('span');
       author.className = 'guestbook-author';
-      author.textContent = (typeof e.authorName === 'string' && e.authorName.trim()) ? e.authorName.trim() : '익명';
+      author.textContent = filterProfanity((typeof e.authorName === 'string' && e.authorName.trim()) ? e.authorName.trim() : '익명');
       top.appendChild(author);
 
       if (typeof e.authorCode === 'string' && e.authorCode) {
@@ -12216,7 +12216,7 @@ body {
 
       const msg = document.createElement('div');
       msg.className = 'guestbook-msg';
-      msg.textContent = typeof e.message === 'string' ? e.message : '';
+      msg.textContent = filterProfanity(typeof e.message === 'string' ? e.message : '');
 
       item.appendChild(top);
       item.appendChild(msg);
@@ -12506,14 +12506,14 @@ body {
     if (btn && btn.disabled) return;
     if (btn) btn.disabled = true;
     setVisitNote('방명록을 남기는 중...', false);
-    const message = raw.slice(0, 100);
+    const message = filterProfanity(raw).slice(0, 100);   // v33: 저장 전 욕설 '***' 마스킹
     const code = visitFriendCode;
     const pet = getPet();
     let p;
     try {
       p = fbDb.collection('houses').doc(code).collection('guestbook').add({
         authorCode: getMyFriendCode(),
-        authorName: pet.name,
+        authorName: filterProfanity(pet.name),
         message: message,
         createdAt: Date.now()
       });
@@ -12745,6 +12745,36 @@ body {
       .slice(0, max || 20);
   }
   function parkCleanMsg(v) { return parkCleanText(v, 24); }
+
+  /* ===== v33: 욕설·비속어 필터 — 열린 공원 채팅 · 친구 집 방명록 저장 전 + 화면 렌더 전 이중 적용 =====
+     - 대표 욕설·초성 욕설·영문 욕설을 길이와 상관없이 '***' 로 바꿔요.
+     - '시발점'(始發點)·'개성'·'새끼손가락'·'씹다/씹어'(씹는 동작)·'불이 꺼져' 같은 정상 단어는 가리지 않아요. */
+  const PROFANITY_MASK = '***';
+  const PROFANITY_RE = /개\s*(?:새끼|색끼|쉐끼|세끼)|개\s*(?:년|놈)|미\s*친\s*(?:놈|년|새끼)|(?:씨|시)\s*발(?:놈|년|새끼|색끼|쉐끼|창)?|씨\s*팔|씹\s*(?:새끼|색끼|쉐끼|년|놈|창|할년|할놈)|씹|병\s*신(?:년|놈|새끼)?|지\s*랄(?:년|놈|새끼)?|존\s*나|좆(?:같(?:은|다|아|네)?|나|밥|만(?:한)?|놈|년|새끼|창|까)?|느\s*금(?:마|패|년|놈)?|엠\s*창(?:년|놈)?|썅(?:년|놈)?|꺼\s*져(?:라|요|라도)?|닥\s*쳐(?:라|요)?|새\s*끼(?:야|년|놈|들)?|[ㅅㅆ]\s*ㅂ|ㅂ\s*ㅅ|ㅈ\s*ㄴ|ㅈ\s*ㄹ|\b(?:f+u+c+k+(?:ing|ed|er|ers|s)?|s+h+i+t+(?:ty|ting|s)?|b+i+t+c+h+(?:es|ing|y)?)\b/gi;
+  function filterProfanity(text) {
+    const s = String(text == null ? '' : text);
+    if (!s) return s;
+    return s.replace(PROFANITY_RE, function (m, offset, whole) {
+      const key = m.replace(/\s+/g, '');
+      const before = whole.slice(0, offset);
+      const after = whole.slice(offset + m.length);
+      // 始發 한자어: 시발점 · 시발역 · 시발차 · 시발지 · 시발부 · 시발하다
+      if (key === '시발' && /^(?:점|역|차|지|부|하|했)/.test(after)) return m;
+      // 씹는 동작(씹다·씹어·씹는·씹고·씹히 …)은 욕설이 아니에요
+      if (key === '씹' && /^(?:다|어|으|아|는|히|힘|기|었|을|습|고|며|던|자|든)/.test(after)) return m;
+      // 새끼손가락 · 새끼발가락 · 새끼줄 같은 정상 낱말
+      if (key === '새끼' && /^(?:손|발|줄)/.test(after)) return m;
+      // '불이 꺼져' · '화면 꺼져' 처럼 꺼진 상태를 말할 때는 가리지 않아요
+      if (/^꺼져/.test(key)) {
+        const trimmed = before.replace(/\s+$/, '');
+        const prev = trimmed.slice(-1);
+        const prevWord = trimmed.replace(/^.*[\s,.!?~]/g, '');
+        if (/[이가은는도을를]/.test(prev)) return m;
+        if (/(?:불|화면|전등|조명|티비|tv|라디오|에어컨|난로|히터|스위치|전원|폰|컴퓨터|노트북)$/i.test(prevWord)) return m;
+      }
+      return PROFANITY_MASK;
+    });
+  }
 
   // 기본 옷(도안)만 안전하게 실어요 — 화면에 그릴 때 쓰는 최소 필드
   function parkSafeOutfit(it) {
@@ -13518,7 +13548,7 @@ body {
 
   function normalizeParkChatMessage(id, data) {
     const d = (data && typeof data === 'object') ? data : {};
-    const text = parkCleanChatText(d.text);
+    const text = filterProfanity(parkCleanChatText(d.text));
     if (!text) return null;
     const created = (typeof d.createdAt === 'number' && isFinite(d.createdAt)) ? d.createdAt : 0;
     if (!created) return null;
@@ -13528,7 +13558,7 @@ body {
       id: String(id == null ? '' : id),
       code: FRIEND_CODE_RE.test(rawCode) ? rawCode : '',
       petId: petDef.id,
-      petName: parkCleanText(d.petName, 10) || petDef.name,
+      petName: filterProfanity(parkCleanText(d.petName, 10)) || petDef.name,
       text: text,
       createdAt: created
     };
@@ -13555,10 +13585,10 @@ body {
       row.className = 'park-chat-row' + (myCode && m.code === myCode ? ' mine' : '');
       const who = document.createElement('span');
       who.className = 'park-chat-who';
-      who.textContent = '[' + m.petName + ']';
+      who.textContent = '[' + filterProfanity(m.petName) + ']';
       const text = document.createElement('span');
       text.className = 'park-chat-text';
-      text.textContent = m.text;
+      text.textContent = filterProfanity(m.text);
       const time = document.createElement('span');
       time.className = 'park-chat-time';
       time.textContent = '· ' + parkChatTimeLabel(m.createdAt);
@@ -13622,13 +13652,13 @@ body {
   // 말풍선(24자) + 채팅 로그(40자)를 한 번에 보내요. 1초 쿨다운 · 빈 문자열 무시.
   function parkChatSend(text, opts) {
     if (!parkJoined) return false;
-    const clean = parkCleanChatText(text);
+    const clean = filterProfanity(parkCleanText(text, 4000)).slice(0, PARK_CHAT_MAX);   // v33: 저장 전 욕설 '***' 마스킹
     if (!clean) return false;
     const now = Date.now();
     const o = opts || {};
     if (!o.force && parkChatLastSentAt && (now - parkChatLastSentAt) < PARK_CHAT_COOLDOWN_MS) return false;
     parkChatLastSentAt = now;
-    const bubbleText = parkCleanMsg(clean);   // park/{code}.msg <= 24자 규칙 호환
+    const bubbleText = parkCleanMsg(filterProfanity(clean));   // park/{code}.msg <= 24자 규칙 호환
     parkMsg = bubbleText;
     parkMsgAt = now;
     showMyParkBubble(bubbleText);
@@ -13641,7 +13671,7 @@ body {
       const payload = {
         code: myCode,
         petId: pet.id,
-        petName: parkCleanText(pet.name, 10) || pet.name,
+        petName: filterProfanity(parkCleanText(pet.name, 10)) || pet.name,
         text: clean,
         createdAt: now
       };
