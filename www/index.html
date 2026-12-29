@@ -8524,14 +8524,15 @@ body {
     if (petLookNotifyTimer) return;
     const fire = () => {
       petLookNotifyTimer = null;
+      // v43 성능: 리컬러는 여러 장이 차례로 끝나요 → 120ms 디바운스로 합치고, 안 보이는 화면의 그리드(상점 100칸 등)는 다시 그리지 않아요
       try { refreshSummaryViews(); } catch (e) {}
-      try { renderPatternGrid(); } catch (e) {}
-      try { renderShop(); } catch (e) {}
+      try { if (currentScreenName === 'patterns') renderPatternGrid(); } catch (e) {}
+      try { if (currentScreenName === 'shop') renderShop(); } catch (e) {}
       try { refreshResultOverlaySprite(); } catch (e) {}
       try { if (parkJoined) parkRefreshAllVisitors(); } catch (e) {}
-      try { if (typeof renderPetLookPreview === 'function') renderPetLookPreview(); } catch (e) {}
+      try { const ov = document.getElementById('pet-look-overlay'); if (ov && ov.classList && ov.classList.contains('show')) renderPetLookPreview(); } catch (e) {}
     };
-    try { petLookNotifyTimer = setTimeout(fire, 40); } catch (e) { fire(); }
+    try { petLookNotifyTimer = setTimeout(fire, 120); } catch (e) { fire(); }
   }
   function schedulePetLookRecolor(src, origSrc, petId, look, key) {
     if (petLookRecolorCache.has(key) || petLookPending.has(key)) return;
