@@ -5348,10 +5348,19 @@ body {
 @keyframes huntSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2); } }
 .hunt-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transition: opacity .2s; text-align: center; pointer-events: none; z-index: 8; }
 .hunt-toast.show { opacity: 1; }
-.hunt-dock { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 6px; margin-top: 8px; }
+.hunt-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }   /* v55: 🏠 귀환 제거 — 채집 가방 · 곤충 도감 2버튼 균등 */
 .hunt-dock-btn { min-height: 40px; border-radius: 12px; border: 1.5px solid #e2d1b9; background: #fffaf0; color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; padding: 4px 4px; }
 .hunt-dock-btn:active { transform: scale(.97); }
-.hunt-dock-home { background: #fff3d6; border-color: #e0b04a; color: #7a4a17; }
+/* v55: 사냥터에서 나갈 때 확인 모달 — 베이지/코랄 둥근 카드 (계속 사냥하기 · 나가기) */
+.hunt-exit-overlay .result-card { max-width: 320px; width: 86%; text-align: center; background: #fffaf2; border-color: #e8cfb4; }
+.hunt-exit-emoji { font-size: 30px; line-height: 1; margin: 2px 0 6px; }
+.hunt-exit-title { margin: 0 0 6px; font-family: 'Jua', sans-serif; font-size: 19px; color: #4b3524; }
+.hunt-exit-desc { margin: 0 0 14px; font-size: 13px; color: #8a7260; word-break: keep-all; }
+.hunt-exit-actions { display: flex; gap: 8px; }
+.hunt-exit-stay { flex: 1.25; min-height: 44px; padding: 8px 10px; border-radius: 999px; border: 1.5px solid #d97a82; background: #d97a82; color: #fff; font-family: 'Jua', sans-serif; font-size: 15px; cursor: pointer; }
+.hunt-exit-stay:active { transform: scale(.97); }
+.hunt-exit-go { flex: 1; min-height: 44px; padding: 8px 10px; border-radius: 999px; border: 1.5px solid #d9c4b5; background: #faf5ee; color: #6b5343; font-family: 'Jua', sans-serif; font-size: 15px; cursor: pointer; }
+.hunt-exit-go:active { transform: scale(.97); }
 .hunt-tip { margin: 8px 0 0; font-size: 12px; color: #8a6b52; text-align: center; }
 .hunt-sheet-overlay .result-card { max-width: 340px; width: 92%; max-height: 82vh; overflow-y: auto; }
 .hunt-sheet-title { font-family: 'Jua', sans-serif; font-size: 18px; color: #4b3524; text-align: center; margin: 0 0 8px; }
@@ -5804,7 +5813,6 @@ body {
           <div class="hunt-dock">
             <button type="button" class="hunt-dock-btn" id="hunt-btn-bag">🎒 채집 가방 <span id="hunt-bag-count">0/20</span></button>
             <button type="button" class="hunt-dock-btn" id="hunt-btn-dex">📖 곤충 도감 <span id="hunt-dex-count">0/12</span></button>
-            <button type="button" class="hunt-dock-btn hunt-dock-home" id="hunt-btn-home">🏠 귀환</button>
           </div>
           <p class="hunt-tip" id="hunt-tip">곤충을 톡 치면 펫이 뛰어가서 잡아요 · 선공 몹은 피해요</p>
         </div>
@@ -5981,6 +5989,19 @@ body {
     <p class="hunt-dexnew-desc" id="hunt-dexnew-desc"></p>
     <div class="hunt-dexnew-row"><span id="hunt-dexnew-progress">도감 진행 0/12</span><span class="hunt-dexnew-xp" id="hunt-dexnew-xp">✨ 사냥 XP +5 (첫 발견 보너스)</span></div>
     <button type="button" class="hunt-dexnew-ok" id="hunt-dexnew-ok">확인</button>
+  </div>
+</div>
+
+<!-- v55: 🦋 사냥터에서 나갈 때 확인 모달 — 하단 탭·뒤로가기로 실수로 나가지 않게 -->
+<div class="result-overlay hunt-exit-overlay" id="hunt-exit-overlay" style="z-index:1327;" aria-hidden="true">
+  <div class="result-card hunt-exit-card" role="dialog" aria-modal="true" aria-labelledby="hunt-exit-title">
+    <div class="hunt-exit-emoji" aria-hidden="true">🦋</div>
+    <h3 class="hunt-exit-title" id="hunt-exit-title">사냥터에서 나갈까요?</h3>
+    <p class="hunt-exit-desc" id="hunt-exit-desc">잡은 곤충은 가방에 그대로 있어요.</p>
+    <div class="hunt-exit-actions">
+      <button type="button" class="hunt-exit-stay" id="btn-hunt-exit-stay">계속 사냥하기</button>
+      <button type="button" class="hunt-exit-go" id="btn-hunt-exit-go">나가기</button>
+    </div>
   </div>
 </div>
 
@@ -6265,7 +6286,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v54</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v55</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -6431,6 +6452,9 @@ body {
     { id: 'padding', name: '패딩 점퍼', diff: '어려움', cls: 'diff-hard', curve: 78, bg: '#dfe9e2', defaultFabric: 'mint_check', desc: '지그재그', sewGuide: 'zigzag' }
   ];
 
+  // v55: 상점 은보빈 품목 전체 1.5배 인상 — v54 가격 기준 Math.round(v54*1.5) (최소 1) · 무료(0)·금보빈(PREMIUM) 품목은 제외
+  const SHOP_PRICE_SCALE_V55 = 1.5;
+  function shopSilverPrice(v54Price) { return Math.max(1, Math.round(Number(v54Price) * SHOP_PRICE_SCALE_V55)); }
   const FABRICS = [
     { id: 'yellow_check', name: '노랑 체크', base: '#f7e59d', stripe: '#ebd06b', type: 'check' },
     { id: 'pink_stripe', name: '분홍 스트라이프', base: '#f8d5d9', stripe: '#eba8b1', type: 'stripe' },
@@ -6450,6 +6474,8 @@ body {
     { id: 'plain_fleece', name: '무지 기모', base: '#f2ded0', stripe: '#dfc2ac', type: 'plain', price: 30 },
     { id: 'plain_velvet', name: '무지 벨벳', base: '#8a4a66', stripe: '#693650', type: 'plain', price: 32 }
   ];
+  // v55: 상점 원단(은보빈 품목) 가격 1.5배 — 기본 지급 원단 5종(price 없음)은 무료 그대로
+  FABRICS.forEach(f => { if (f.price) f.price = shopSilverPrice(f.price); });
   // 모든 원단에 입힐 수 있는 색상 팔레트 (stripe = base보다 살짝 진한 톤 — 체크·스트라이프·도트 무늬에 사용)
   const FABRIC_COLORS = [
     { id: 'cream', name: '크림', base: '#fff6e6', stripe: '#ead7b8' },
@@ -6508,7 +6534,7 @@ body {
     if (f.type === 'check') return `repeating-conic-gradient(${f.base} 0% 25%, ${f.stripe} 0% 50%) 50% / 14px 14px`;
     if (f.type === 'stripe') return `repeating-linear-gradient(90deg, ${f.base} 0 7px, ${f.stripe} 7px 14px)`;
     if (f.type === 'dots') return `radial-gradient(${f.stripe} 2.2px, transparent 2.3px) 0 0 / 12px 12px, ${f.base}`;
-    if (f.type === 'plain') return `repeating-linear-gradient(45deg, ${f.base} 0 4px, ${f.stripe} 4px 4.6px)`;
+    if (f.type === 'plain') return f.base;   // v55: 무지(무늬 없음) — 빗금·직조 무늬 없이 깔끔한 단색
     return `repeating-linear-gradient(180deg, ${f.base} 0 4px, ${f.stripe} 4px 5px)`;
   }
 
@@ -7170,7 +7196,7 @@ body {
   const SHOP_BOUTIQUE = BOUTIQUE_RAW.map(([id, slot, shape, name, c1, c2, price]) => {
     const equipSlot = (slot === 'acc' && shape === 'socks') ? 'shoes' : slot;
     return {
-      id, slot: equipSlot, shape, name, c1, c2, price,
+      id, slot: equipSlot, shape, name, c1, c2, price: shopSilverPrice(price),   // v55: 은보빈 도안 100종 1.5배
       slotLabel: equipSlot === 'hat' ? '모자' : equipSlot === 'neck' ? '목소품' : equipSlot === 'top' ? '옷' : equipSlot === 'shoes' ? '신발' : '소품'
     };
   });
@@ -7195,19 +7221,49 @@ body {
     dino: 5, lion: 5, scarf: 2, cape: 4, vest: 3, tee: 2, sweater: 4, hoodie: 5, coat: 5, dress: 5, hanbok: 6,
     bag: 3, wings: 5
   };
-  // Lv.1 10개 + Lv.2~27 3개씩(78) + Lv.28~30 4개씩(12) = 100개
-  (function assignBoutiqueUnlockLevels() {
-    const order = SHOP_BOUTIQUE.map((it, idx) => ({
-      it, idx,
-      score: it.price * 10 + (SHAPE_COMPLEXITY[it.shape] === undefined ? 3 : SHAPE_COMPLEXITY[it.shape]) + (it.slot === 'top' ? 2 : (it.slot === 'hat' ? 0 : 1))
-    })).sort((a, b) => (a.score - b.score) || (a.it.price - b.it.price) || (a.idx - b.idx));
-    const quota = [];
-    for (let lv = 1; lv <= LEVEL_MAX; lv++) quota.push(lv === 1 ? 10 : (lv >= LEVEL_MAX - 2 ? 4 : 3));
-    let rank = 0;
-    for (let lv = 1; lv <= LEVEL_MAX; lv++) {
-      for (let k = 0; k < quota[lv - 1] && rank < order.length; k++) order[rank++].it.unlockLevel = lv;
+  // v55: 레벨별로 종류가 골고루 열리게 재분배 — Lv.1 에 악세사리 10개가 몰리던 것을 악세사리·옷·신발로 분산
+  //   · 신발 4종  = Lv.1 · Lv.10 · Lv.20 · Lv.30
+  //   · 옷   25종 = Lv.1~30 거의 매 레벨(약 1.2레벨당 1벌 · Lv.1 에 1벌 포함)
+  //   · 악세사리 71종 = 레벨당 2~3개 (Lv.1 은 2개 · Lv.2~12 는 3개 · Lv.13~30 은 2개) · 모자/목/소품 섞이게(순환 배치)
+  //   · 카테고리 안에서는 복잡도·가격 낮은 순(초반에 쉬운 도안) · Lv.1 합계 = 악세사리 2 + 옷 1 + 신발 1 = 4개
+  //   · 이미 보유한 도안(mungotjang_boutique_owned)·만든 옷은 건드리지 않아요 (unlockLevel 은 상점 표시·해금 기준만)
+  (function assignBoutiqueUnlockLevelsV55() {
+    const comp = (it) => (SHAPE_COMPLEXITY[it.shape] === undefined ? 3 : SHAPE_COMPLEXITY[it.shape]);
+    const all = SHOP_BOUTIQUE.map((it, idx) => ({ it, idx }));
+    const sortByComp = (arr) => arr.slice().sort((a, b) => (comp(a.it) - comp(b.it)) || (a.it.price - b.it.price) || (a.idx - b.idx));
+    const shoes = sortByComp(all.filter(x => x.it.slot === 'shoes'));
+    const tops = sortByComp(all.filter(x => x.it.slot === 'top'));
+    const accsAll = all.filter(x => x.it.slot !== 'shoes' && x.it.slot !== 'top');
+    // 악세사리 — 목(neck)·모자(hat)·소품(acc)을 돌아가며 섞어(한 하위 종류가 몰리지 않게) 복잡도 순
+    const groups = { neck: sortByComp(accsAll.filter(x => x.it.slot === 'neck')), hat: sortByComp(accsAll.filter(x => x.it.slot === 'hat')), acc: sortByComp(accsAll.filter(x => x.it.slot === 'acc')) };
+    const accs = [];
+    const keys = ['neck', 'hat', 'acc'];
+    let k = 0;
+    while (accs.length < accsAll.length) {
+      let added = false;
+      for (let gi = 0; gi < keys.length; gi++) {
+        const g = groups[keys[(gi + k) % keys.length]];
+        if (g && g.length) { accs.push(g.shift()); added = true; }
+      }
+      k = (k + 1) % keys.length;
+      if (!added) break;
     }
-    while (rank < order.length) order[rank++].it.unlockLevel = LEVEL_MAX;
+    // 신발 — Lv.1 · 10 · 20 · 30
+    const shoeLv = [1, 10, 20, 30];
+    shoes.forEach((x, i) => { x.it.unlockLevel = shoeLv[Math.min(i, shoeLv.length - 1)]; });
+    // 옷 — Lv.1~30 균등 (Lv.1 포함)
+    tops.forEach((x, i) => {
+      const lv = tops.length <= 1 ? 1 : Math.round(1 + i * (LEVEL_MAX - 1) / (tops.length - 1));
+      x.it.unlockLevel = Math.max(1, Math.min(LEVEL_MAX, lv));
+    });
+    // 악세사리 — Lv.1 2개 · Lv.2~12 3개 · Lv.13~30 2개 (총 71)
+    const accQuota = [];
+    for (let lv = 1; lv <= LEVEL_MAX; lv++) accQuota.push(lv === 1 ? 2 : (lv <= 12 ? 3 : 2));
+    let ai = 0;
+    for (let lv = 1; lv <= LEVEL_MAX && ai < accs.length; lv++) {
+      for (let c = 0; c < accQuota[lv - 1] && ai < accs.length; c++) accs[ai++].it.unlockLevel = lv;
+    }
+    while (ai < accs.length) accs[ai++].it.unlockLevel = LEVEL_MAX;
   })();
   function getXp() {
     const n = parseInt(localStorage.getItem(XP_KEY) || '0', 10);
@@ -8925,19 +8981,174 @@ body {
   // v54: 단색(고른 털색)은 하이라이트까지 차분하게 눌러 매끈·균일한 같은 계열 톤으로 — t 를 base(0.55) 중심으로 압축
   //   (입체감·털결 명암은 은은하게 남기고, 뜬 베이지 얼룩처럼 튀는 hi 하이라이트를 없애요)
   const PET_LOOK_SOLID_T_CENTER = 0.55, PET_LOOK_SOLID_T_CONTRAST = 0.18;
-  // v54: 얼룩무늬(spots) = 인위적 동그라미 blob 대신 원본 펫 도트의 자연스러운 털 하이라이트(앵커 t가 높은 픽셀 — 가슴·다리·꼬리·엉덩이·귀 주변 밝은 털결)를
-  //   무늬색으로 칠해요 — 부드러운 smoothstep 경계(자글자글·칼선 없음) · 펫마다 앵커 정규화된 t 라 까미 같은 어두운 펫도 자기 기준 상위 하이라이트가 잡혀요
-  const PET_LOOK_SPOT_T_LO = 0.68, PET_LOOK_SPOT_T_HI = 0.95;
+  // v55: 얼룩무늬(spots) 근본 수정 — 픽셀별 고주파 L 을 임계값으로 자르던 v54 방식(계단식·자글자글 깨짐)을 폐기하고,
+  //   털 마스크 안에서만 2패스 정규화 블러로 평활한 '저주파 명암 맵'을 만든 뒤 넓은 smoothstep 으로 부드러운 그라데이션 얼룩을 칠해요.
+  //   · 스프라이트(색과 무관)마다 1회만 계산해 캐시(petLookStaticGet) — 스와치 클릭·조합마다 다시 계산하지 않아요
+  //   · 얼굴(G=120~189) 부위는 완화(petLookSpotFaceGuard)해 눈 밑·입 주변에 얼룩이 과하게 몰리지 않게 해요
+  const PET_LOOK_SPOT_T_LO = 0.52, PET_LOOK_SPOT_T_HI = 0.86;
+  const PET_LOOK_SPOT_BLUR = 10;         // v55b C안: 256px 스프라이트 기준 저주파 블러 반경(px) — 시트 칸은 비례 축소
+  const PET_LOOK_SPOT_FACE_K = 0.86;     // v55b C안: 얼굴 부위 얼룩 완화 세기 (볼까지 더 넓게)
+  const PET_LOOK_SPOT_FACE_RAD = 8;      // v55b C안: 얼굴 완화 페더 반경
+  const PET_LOOK_SPOT_POWER = 1.35;      // v55b C안: 테두리 감쇠 — smoothstep 결과를 거듭제곱해 끝선이 천천히 사라짐(핵심부는 1)
+  const PET_LOOK_SPOT_BLEND_K = 0.45;    // v55b C안: 블렌드 강도 45%배 — 색을 더 연하게 (프로필 blend × 0.45)
+  const PET_LOOK_SPOT_LO_K = 0.22, PET_LOOK_SPOT_HI_K = 0.08; // v55b C안: 넓은 블러로 낮아진 대비 보완 — 임계 구간(lo~hi)을 아래로 넓혀 같은 얼룩 지형 유지
   function petLookSolidT(t) {
     const v = PET_LOOK_SOLID_T_CENTER + (t - PET_LOOK_SOLID_T_CENTER) * PET_LOOK_SOLID_T_CONTRAST;
     return v < 0 ? 0 : (v > 1 ? 1 : v);
   }
+  // 저주파(평활) 명암 값 t → 얼룩 가중치 0..1 (넓은 smoothstep 그라데이션)
+  //   v55b C안: 넓은 블러(10px)로 낮아진 대비를 보완하려 임계 구간을 lo/hi 쪽으로 넓히고(LO_K·HI_K),
+  //   smoothstep 결과를 POWER(1.35)로 거듭제곱해 테두리가 판처럼 끊기지 않고 아주 천천히 사라져요.
   function petLookSpotWeight(t, prof) {
     const pp = (prof && prof.spots) ? prof.spots : null;
-    const lo = (pp && typeof pp.tLo === 'number') ? pp.tLo : PET_LOOK_SPOT_T_LO;
-    const hi = (pp && typeof pp.tHi === 'number') ? pp.tHi : PET_LOOK_SPOT_T_HI;
+    const lo0 = (pp && typeof pp.tLo === 'number') ? pp.tLo : PET_LOOK_SPOT_T_LO;
+    const hi0 = (pp && typeof pp.tHi === 'number') ? pp.tHi : PET_LOOK_SPOT_T_HI;
+    const span = hi0 - lo0;
+    const lo = lo0 - span * PET_LOOK_SPOT_LO_K, hi = hi0 - span * PET_LOOK_SPOT_HI_K;
     const u = Math.max(0, Math.min(1, (t - lo) / Math.max(1e-6, hi - lo)));
-    return u * u * (3 - 2 * u);
+    return Math.pow(u * u * (3 - 2 * u), PET_LOOK_SPOT_POWER);
+  }
+  // v55: 얼룩 얼굴 완화 — 얼굴 부위 비율(펴진 마스크)에 따라 가중치를 줄여요
+  function petLookSpotFaceGuard(wv, faceSoft) {
+    if (!(wv > 0) || !faceSoft) return wv;
+    const fs = faceSoft * 1.6; const k = fs < 1 ? fs : 1;
+    return wv * (1 - PET_LOOK_SPOT_FACE_K * k);
+  }
+  // v55: 얼룩 저주파 블러 반경 — 256px 스프라이트 기준, 시트(1280·960)는 칸 크기에 비례해 축소 (socks 페더와 같은 규칙)
+  function petLookSpotBlurRad(width, height) {
+    const grid = (width === height && width >= 960 && width % 10 === 0) ? 10 : 1;
+    const cell = width / grid;
+    const sc = Math.max(0.4, Math.min(1, cell / 256));
+    return Math.max(1, Math.round(PET_LOOK_SPOT_BLUR * sc));
+  }
+  // v55: 박스 합 보조 — stride 방향으로 창 [i-rad, i+rad] 의 (가중 필드 합, 가중치 합) 을 굴려요 (창 밖은 제외)
+  function petLookBoxSums(srcF, srcW, dstF, dstW, n, stride, offset, rad) {
+    let s = 0, sw = 0;
+    const hi0 = Math.min(n - 1, rad);
+    for (let k = 0; k <= hi0; k++) { const idx = offset + k * stride; s += srcF[idx]; sw += srcW[idx]; }
+    for (let i = 0; i < n; i++) {
+      const idx = offset + i * stride;
+      dstF[idx] = s; dstW[idx] = sw;
+      const add = i + rad + 1, rem = i - rad;
+      if (add < n) { const a = offset + add * stride; s += srcF[a]; sw += srcW[a]; }
+      if (rem >= 0) { const r0 = offset + rem * stride; s -= srcF[r0]; sw -= srcW[r0]; }
+    }
+  }
+  // v55: 털 마스크(weight 1/0) 안에서만 평활하는 정규화 박스 블러 — 외곽선·옷·눈 픽셀은 분자·분모에서 빠져 번지지 않아요
+  function petLookNormBlurOnce(field, weight, width, height, rad) {
+    const n = width * height;
+    const a = new Float32Array(n), wa = new Float32Array(n), b = new Float32Array(n), wb = new Float32Array(n);
+    // 가로: Σ field*weight / Σ weight
+    const fw = new Float32Array(n);
+    for (let i = 0; i < n; i++) fw[i] = field[i] * weight[i];
+    for (let y = 0; y < height; y++) petLookBoxSums(fw, weight, a, wa, width, 1, y * width, rad);
+    for (let i = 0; i < n; i++) a[i] = wa[i] > 1e-6 ? a[i] / wa[i] : 0;
+    // 세로: 가로 평균을 줄 가중치(wa)로 가중 평균 — Σ a*wa / Σ wa
+    const aw = new Float32Array(n);
+    for (let i = 0; i < n; i++) aw[i] = a[i] * wa[i];
+    for (let x = 0; x < width; x++) petLookBoxSums(aw, wa, b, wb, height, width, x, rad);
+    const out = new Float32Array(n);
+    for (let i = 0; i < n; i++) out[i] = wb[i] > 1e-6 ? b[i] / wb[i] : 0;
+    return out;
+  }
+  // v55: 색과 무관한(스프라이트 고정) 맵 — 털 t 맵(디테일) · 얼룩 저주파 맵 · 부위 비트맵 · 가슴/양말 적분 이미지
+  //   app 은 cacheKey(스프라이트 src) 로 LRU 캐시, 직접 호출(검증 등)은 px 배열 WeakMap 으로 캐시해요
+  const PET_LOOK_STATIC_MAX = 10;
+  const petLookStaticCache = new Map();     // key(src|pet|WxH) -> static data (LRU)
+  const petLookStaticWeak = new WeakMap();  // px -> WeakMap(maskPx -> Map(pet|WxH -> static data))
+  const petLookStaticDebug = { builds: 0, hits: 0, lastBuildMs: 0, buildMs: 0 };
+  function petLookBuildStatic(px, maskPx, width, height, petId) {
+    const n = width * height;
+    const prof = petLookProfile(petId);
+    const stops = PET_LOOK_SRC_STOPS[petId] || PET_LOOK_SRC_STOPS.bori;
+    const L0 = stops[0], L1 = stops[1];
+    const furFlag = new Float32Array(n), tRaw = new Float32Array(n), tMap = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = i * 4;
+      if (px[p + 3] < 16 || maskPx[p + 3] < 128 || maskPx[p] <= 127) continue;
+      const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+      let t = (L - L0) / Math.max(1e-6, L1 - L0);
+      t = t < 0 ? 0 : (t > 1 ? 1 : t);
+      tRaw[i] = Math.pow(t, 0.9);
+      furFlag[i] = 1;
+    }
+    // ① 털결 디테일 t 맵 (v50 그대로) — 3×3 가우시안 평활(털 안에서만) + 디테일 블렌드 + 펫 앵커
+    for (let y = 0; y < height; y++) {
+      const row = y * width;
+      for (let x = 0; x < width; x++) {
+        const i = row + x;
+        if (!furFlag[i]) continue;
+        let num = 0, den = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = y + dy; if (ny < 0 || ny >= height) continue;
+          const wy = (dy === 0 ? 2 : 1);
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx; if (nx < 0 || nx >= width) continue;
+            const q = ny * width + nx;
+            if (!furFlag[q]) continue;
+            const wgt = wy * (dx === 0 ? 2 : 1);
+            num += wgt * tRaw[q]; den += wgt;
+          }
+        }
+        const sm = den > 0 ? num / den : tRaw[i];
+        let tv = sm + (tRaw[i] - sm) * PET_LOOK_DETAIL_KEEP;
+        if (tv < 0) tv = 0; else if (tv > 1) tv = 1;
+        tMap[i] = petLookTAnchor(petId, tv);
+      }
+    }
+    // ② v55 얼룩무늬 저주파 맵 — 털 안에서만 2패스 정규화 블러 → 펫 앵커 → 넓은 smoothstep → 얼굴 완화
+    const srad = petLookSpotBlurRad(width, height);
+    const b1 = petLookNormBlurOnce(tRaw, furFlag, width, height, srad);
+    const b2 = srad > 1 ? petLookNormBlurOnce(b1, furFlag, width, height, Math.max(1, srad >> 1)) : b1;
+    const faceFlag = new Float32Array(n);
+    let faceCnt = 0;
+    for (let i = 0; i < n; i++) {
+      if (!furFlag[i]) continue;
+      const g = maskPx[i * 4 + 1];
+      if (g >= 120 && g < 190) { faceFlag[i] = 1; faceCnt++; }
+    }
+    const frad = Math.max(1, Math.round(PET_LOOK_SPOT_FACE_RAD * srad / PET_LOOK_SPOT_BLUR));
+    const faceSoft = faceCnt > 0 ? petLookNormBlurOnce(faceFlag, furFlag, width, height, frad) : null;
+    const spotW = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!furFlag[i]) continue;
+      const bv = b2[i] < 0 ? 0 : (b2[i] > 1 ? 1 : b2[i]);
+      let wv = petLookSpotWeight(petLookTAnchor(petId, bv), prof);
+      if (faceSoft) wv = petLookSpotFaceGuard(wv, faceSoft[i]);
+      spotW[i] = wv;
+    }
+    // ③ 부위 비트맵 + 가슴/양말 적분 이미지 (v50 그대로 — 색과 무관하므로 스프라이트당 1회)
+    const zoneMaps = petLookBuildZoneMaps(px, maskPx, width, height);
+    const sockSatBib = petLookZoneSat(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, 255);
+    const sockSatPaws = petLookZoneSat(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, 200);
+    return { tMap: tMap, spotW: spotW, zoneMaps: zoneMaps, sockSatBib: sockSatBib, sockSatPaws: sockSatPaws,
+      sockRad: petLookSocksRad(prof.socks.rad, width, height), sockSeed: petLookHashSeed(petId + ':socks'),
+      spotRad: srad, width: width, height: height, petId: petId };
+  }
+  function petLookStaticGet(px, maskPx, width, height, petId, cacheKey) {
+    const sub = petId + '|' + width + 'x' + height;
+    const t0 = Date.now();
+    if (cacheKey) {
+      const key = cacheKey + '|' + sub;
+      const hit = petLookStaticCache.get(key);
+      if (hit) { petLookStaticDebug.hits++; petLookStaticCache.delete(key); petLookStaticCache.set(key, hit); return hit; }
+      const data = petLookBuildStatic(px, maskPx, width, height, petId);
+      data.key = key;
+      petLookStaticCache.set(key, data);
+      while (petLookStaticCache.size > PET_LOOK_STATIC_MAX) { const first = petLookStaticCache.keys().next().value; petLookStaticCache.delete(first); }
+      petLookStaticDebug.builds++; const ms = Date.now() - t0; petLookStaticDebug.lastBuildMs = ms; petLookStaticDebug.buildMs += ms;
+      return data;
+    }
+    let byMask = petLookStaticWeak.get(px);
+    if (!byMask) { byMask = new WeakMap(); petLookStaticWeak.set(px, byMask); }
+    let m = byMask.get(maskPx);
+    if (!m) { m = new Map(); byMask.set(maskPx, m); }
+    const hit = m.get(sub);
+    if (hit) { petLookStaticDebug.hits++; return hit; }
+    const data = petLookBuildStatic(px, maskPx, width, height, petId);
+    m.set(sub, data);
+    petLookStaticDebug.builds++; const ms = Date.now() - t0; petLookStaticDebug.lastBuildMs = ms; petLookStaticDebug.buildMs += ms;
+    return data;
   }
   // v50: 외곽선·눈 테두리 라인 틴트 — 고른 털색의 deep~shade 계열로 hue/sat 이동 (원본 L 은 살리고 원본 라인보다 밝아지지 않게)
   const PET_LOOK_LINE_T_BASE = 0.02, PET_LOOK_LINE_T_SPAN = 0.30, PET_LOOK_LINE_L_REF = 0.55;
@@ -8996,8 +9207,13 @@ body {
     const prof = petId ? petLookProfile(petId) : null;
     if (pattern === 'spots' && prof) {
       const p = prof.spots;
-      l = l < 0.38 ? Math.min(p.toneDarkMax, l * p.toneDarkL + p.toneDarkAdd) : l * p.toneL;
-      s = clampPetLookNum(s * p.toneS, 0.12, 0.84, s);
+      // v55b C안: 따뜻한 밀크/크림 톤 — 진한 노란빛 대신 깊이감 완화 + 채도 낮춤 + 따뜻한 색상 쪽으로 약하게
+      //   · 밝은 털: 밝기 ×0.66 · 채도 ×0.80 (상한 0.58) · 색상 0.085 쪽으로 22% 이동 → 밀크/크림브라운
+      //   · 어두운 털(l<0.38, 까미·블랙 등): 밝기 상승폭 75%만 유지 · 상한 0.44
+      if (l < 0.38) l = Math.min(0.44, l * (1 + (p.toneDarkL - 1) * 0.75) + p.toneDarkAdd);
+      else l = l * 0.66;
+      s = clampPetLookNum(s * 0.80, 0.10, 0.58, s);
+      h = ((h + (0.085 - h) * 0.22) % 1 + 1) % 1;
     } else if (pattern === 'spots') {
       l = l < 0.38 ? Math.min(0.62, l * 1.25 + 0.06) : l * 0.76;
       s = clampPetLookNum(s * 0.92, 0.14, 0.82, s);
@@ -9035,22 +9251,22 @@ body {
   const PET_PATTERN_PROFILES = {
     bori: {
       label: '포메라니안 — 풍성한 털·얼굴 주변 색 변화, 가슴 풍성한 턱받이',
-      spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.92, edge: 0.070, tLo: 0.68, tHi: 0.95, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
+      spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.92, edge: 0.070, tLo: 0.52, tHi: 0.86, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
       socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 14, tint: 'white' }
     },
     kkami: {
       label: '검은 고양이 — 또렷한 턱받이·발끝, 밝은 털 대비',
-      spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.92, edge: 0.060, tLo: 0.62, tHi: 0.93, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.92, edge: 0.060, tLo: 0.50, tHi: 0.86, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
       socks:  { bib: 1.0, paws: 1.0, blend: 0.90, rad: 14, tint: 'white' }
     },
     dubu: {
       label: '흰 강아지 — 밝은 털 위 은은한 크림 변화, 낮은 대비·부드러운 경계',
-      spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.88, edge: 0.085, tLo: 0.80, tHi: 1.00, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.88, edge: 0.085, tLo: 0.62, tHi: 0.92, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
       socks:  { bib: 0.92, paws: 0.88, blend: 0.60, rad: 14, tint: 'cream' }
     },
     cheese: {
       label: '치즈태비 — 기존 태비 무늬 보존, 태비 털결 위에 얼룩',
-      spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.90, edge: 0.060, tLo: 0.58, tHi: 0.90, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
+      spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.90, edge: 0.060, tLo: 0.42, tHi: 0.74, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
       socks:  { bib: 1.0, paws: 0.95, blend: 0.80, rad: 13, tint: 'white' }
     }
   };
@@ -9210,8 +9426,9 @@ body {
   }
   // 순수 함수: 스프라이트 픽셀(px) + 마스크 픽셀(maskPx) → 리컬러 결과 Uint8ClampedArray (검증에서 직접 호출)
   //   마스크 인코딩: alpha>=128 인 픽셀만 유효 · R>127=털 · G>=200=가슴/양말(255 턱받이·200 발끝) · 60<=G<200 은 옛 포인트 부위(v48 미사용) · B=255 코 · B=96 눈 테두리 · B=64 외곽선(v50)
-  //   순서: 털 R 채널(램프+톤) → 무늬(G/절차적, 톤온톤 블렌드 · 8이웃 부드러운 경계) → 코 B 채널
-  function petLookApplyPixels(px, maskPx, width, height, petId, look) {
+  //   순서: 털 R 채널(램프+톤) → 무늬(G/저주파 얼룩 맵, 톤온톤 블렌드) → 코 B 채널
+  //   v55: 색과 무관한 스프라이트 고정 맵(t 맵·얼룩 저주파 맵·부위 비트맵·적분 이미지)은 petLookStaticGet 이 1회만 계산해 캐시(cacheKey=스프라이트 src)
+  function petLookApplyPixels(px, maskPx, width, height, petId, look, cacheKey) {
     const out = new Uint8ClampedArray(px);
     const l = normalizePetLook(look);
     if (petLookIsDefault(l)) return out;
@@ -9220,8 +9437,6 @@ body {
     const pointDef = petLookPaletteFind(PET_FUR_PALETTE, petLookPointId(l));
     const whiteDef = petLookPaletteFind(PET_FUR_PALETTE, 'white');
     const creamDef = petLookPaletteFind(PET_FUR_PALETTE, 'cream');
-    const stops = PET_LOOK_SRC_STOPS[petId] || PET_LOOK_SRC_STOPS.bori;
-    const L0 = stops[0], L1 = stops[1];
     const doFur = l.fur !== 'original';
     const doNose = l.nose !== 'original';
     const doTone = l.brightness !== 0 || l.saturation !== 0;
@@ -9236,6 +9451,9 @@ body {
     const furHsl = doFur ? petLookStopsHsl(furDef, true) : null;
     const sockHsl = hasPattern && pat === 'socks' ? petLookStopsHsl(!autoPoint ? pointDef : (prof.socks.tint === 'cream' ? creamDef : whiteDef), !autoPoint) : null;
     const spotHsl = proc && !autoPoint ? petLookStopsHsl(pointDef, true) : null;
+    // v55: 스프라이트 고정 맵 — 캐시 히트면 재계산 0 (color-independent)
+    const st = petLookStaticGet(px, maskPx, width, height, petId, cacheKey || null);
+    const tMap = st.tMap, spotW = st.spotW, zoneMaps = st.zoneMaps;
     let noseSum = 0, noseCnt = 0;
     if (doNose) {
       for (let i = 0; i < n; i++) {
@@ -9246,59 +9464,13 @@ body {
     }
     const noseRef = noseCnt ? noseSum / noseCnt : 60;
     const noseC = doNose ? petLookHexRgb(noseDef.color) : null;
-    // v54: 얼룩무늬는 칸 bbox·절차적 blob 대신 털 하이라이트 t 로 계산해요 (시트 1280·960 도 칸마다 따로 필요 없음)
-    // v47/v48: 가슴/양말은 부위별 독립 영역
-    // v50: 부위 비트맵 1회 + 적분 이미지(합산 표)로 페더 창 비율을 O(1) 계산 (rad 8~9 넓은 창도 빠름)
-    const zoneMaps = hasPattern ? petLookBuildZoneMaps(px, maskPx, width, height) : null;
-    const sockSeed = petLookHashSeed(petId + ':socks');   // v49: socks 페더 털결 노이즈 시드 (펫마다 결이 달라요)
-    const sockRad = pat === 'socks' ? petLookSocksRad(prof.socks.rad, width, height) : 0;
-    const sockSatBib = pat === 'socks' ? petLookZoneSat(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, 255) : null;
-    const sockSatPaws = pat === 'socks' ? petLookZoneSat(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, 200) : null;
-    // v50: 털 픽셀 t 맵 — ① 3×3 가우시안 평활(털 마스크 안에서만 · 경계 넘지 않음) ② 디테일 블렌드 ③ 펫 앵커 재배치
-    let tMap = null;
-    if (doFur || hasPattern || doTone) {
-      const tRaw = new Float32Array(n), furFlag = new Uint8Array(n);
-      tMap = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const p = i * 4;
-        if (px[p + 3] < 16 || maskPx[p + 3] < 128 || maskPx[p] <= 127) continue;
-        const L = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
-        let t = (L - L0) / Math.max(1e-6, L1 - L0);
-        t = t < 0 ? 0 : (t > 1 ? 1 : t);
-        tRaw[i] = Math.pow(t, 0.9);
-        furFlag[i] = 1;
-      }
-      for (let y = 0; y < height; y++) {
-        const row = y * width;
-        for (let x = 0; x < width; x++) {
-          const i = row + x;
-          if (!furFlag[i]) continue;
-          let num = 0, den = 0;
-          for (let dy = -1; dy <= 1; dy++) {
-            const ny = y + dy; if (ny < 0 || ny >= height) continue;
-            const wy = (dy === 0 ? 2 : 1);
-            for (let dx = -1; dx <= 1; dx++) {
-              const nx = x + dx; if (nx < 0 || nx >= width) continue;
-              const q = ny * width + nx;
-              if (!furFlag[q]) continue;
-              const wgt = wy * (dx === 0 ? 2 : 1);
-              num += wgt * tRaw[q]; den += wgt;
-            }
-          }
-          const sm = den > 0 ? num / den : tRaw[i];
-          let tv = sm + (tRaw[i] - sm) * PET_LOOK_DETAIL_KEEP;
-          if (tv < 0) tv = 0; else if (tv > 1) tv = 1;
-          tMap[i] = petLookTAnchor(petId, tv);
-        }
-      }
-    }
     for (let i = 0; i < n; i++) {
       const p = i * 4;
       if (px[p + 3] < 16) continue;
       if (maskPx[p + 3] < 128) continue;
-      const mr = maskPx[p], mg = maskPx[p + 1], mb = maskPx[p + 2];
+      const mr = maskPx[p], mb = maskPx[p + 2];
       if (mr > 127) {
-        const t = tMap ? tMap[i] : 0;
+        const t = tMap[i];
         let fc;
         if (doFur) {
           // v54: 단색(무늬 없음)은 하이라이트를 차분하게 눌러 매끈한 같은 계열 톤 — 무늬(socks·spots)가 있으면 털 대비를 살려 t 그대로
@@ -9311,24 +9483,20 @@ body {
           fc = [px[p], px[p + 1], px[p + 2]];
         }
         if (hasPattern) {
-          const iy = pat === 'socks' ? Math.floor(i / width) : 0;
-          const ix = pat === 'socks' ? i - iy * width : 0;
           let wPoint = 0, wWhite = 0;
-
           if (pat === 'socks') {
             // v47: 가슴 턱받이(G 255)와 발끝 양말(G 200)을 독립 영역으로 — 펫 프로필의 세기·페더 반경
             // v49: 페더 rad 6~7 · 넓은 smoothstep+power · 털결 hash 노이즈 · 경계 바로 바깥 평범한 털에도 옅게 스밈
             const pp = prof.socks;
-            const wBib = petLookZoneSoftSat(zoneMaps.zoneMap, zoneMaps.holeMap, sockSatBib, width, height, ix, iy, 255, sockRad, sockSeed);
-            const wPaws = petLookZoneSoftSat(zoneMaps.zoneMap, zoneMaps.holeMap, sockSatPaws, width, height, ix, iy, 200, sockRad, sockSeed + 17);
+            const iy = Math.floor(i / width), ix = i - iy * width;
+            const wBib = petLookZoneSoftSat(zoneMaps.zoneMap, zoneMaps.holeMap, st.sockSatBib, width, height, ix, iy, 255, st.sockRad, st.sockSeed);
+            const wPaws = petLookZoneSoftSat(zoneMaps.zoneMap, zoneMaps.holeMap, st.sockSatPaws, width, height, ix, iy, 200, st.sockRad, st.sockSeed + 17);
             wWhite = Math.max(wBib * pp.bib, wPaws * pp.paws);
           }
-
           if (proc) {
-            // v54: 얼룩무늬 — 원본 털의 자연스러운 하이라이트(t가 높은 픽셀)에 부드러운 smoothstep 가중치
-            wPoint = petLookSpotWeight(t, prof);
+            // v55: 얼룩무늬 — 정적 저주파 맵(2패스 블러 + 넓은 smoothstep + 얼굴 완화)을 그대로 읽어요 (픽셀별 임계값 컷 없음)
+            wPoint = spotW[i];
           }
-
           if (wWhite > 0) {
             // v47/v48: 가슴/양말 — 흰 램프(두부 socks 는 크림 램프) · 원본 픽셀 밝기 t 로 램프를 타서 털 명암·결이 남아요
             // v49: 흰 털은 원본 명암(t)을 더 살려 그늘진 털은 살짝 어둡게 — '붙여 놓은 흰 스티커' 느낌 완화
@@ -9341,9 +9509,11 @@ body {
             fc = petLookMixRgb(fc, Pc, prof.socks.blend * wWhite);
           }
           if (wPoint > 0) {
-            // v54: 얼룩(spots) = 털 하이라이트 부위를 무늬색으로 — 기본(original)이면 털색과 대비되는 자연스러운 톤(프로필 자동 톤), 고른 색이면 HSL 램프
-            const Pc = autoPoint ? petLookAutoToneRgb(fc, 'spots', petId) : petLookRampHsl(spotHsl, t);
-            fc = petLookMixRgb(fc, Pc, prof.spots.blend * wPoint);
+            // v55b C안: 얼룩(spots) = 따뜻한 밀크 톤 그라데이션 — 기본(original)은 자동 톤, 고른 무늬색은 털색 쪽으로 58% 섞고 채도 ×0.78 로 톤온톤 완화
+            let Pc = autoPoint ? petLookAutoToneRgb(fc, 'spots', petId) : petLookRampHsl(spotHsl, t);
+            if (!autoPoint) { const mm = petLookMixRgb(fc, Pc, 0.58); const mh = petLookRgbToHsl(mm[0], mm[1], mm[2]); Pc = petLookHslToRgb(mh[0], mh[1] * 0.78, mh[2]); }
+            // v55b C안: 블렌드 강도 45%배 — 색을 더 연하게
+            fc = petLookMixRgb(fc, Pc, prof.spots.blend * wPoint * PET_LOOK_SPOT_BLEND_K);
           }
         }
         out[p] = Math.round(fc[0]); out[p + 1] = Math.round(fc[1]); out[p + 2] = Math.round(fc[2]);
@@ -9477,28 +9647,49 @@ body {
     } catch (e) {}
     try { const d = canvasObj.toDataURL('image/png'); return Promise.resolve((typeof d === 'string' && d.indexOf('data:image') === 0) ? d : null); } catch (e) { return Promise.resolve(null); }
   }
-  function schedulePetLookRecolor(src, origSrc, petId, look, key, kind) {
+  function schedulePetLookRecolor(src, origSrc, petId, look, key, kind, token) {
     kind = kind || 'sprite';
     const cache = kind === 'sheet' ? petLookSheetCache : petLookRecolorCache;
     if (cache.has(key) || petLookPending.has(key)) return;
     petLookPending.set(key, true);
-    petLookQueue.push({ src: src, orig: origSrc, petId: petId, look: look, key: key, kind: kind });
+    const job = { src: src, orig: origSrc, petId: petId, look: look, key: key, kind: kind, token: token || null, gen: token ? token.gen : 0 };
+    // v55: 스튜디오 미리보기 작업은 큐 맨 앞으로 — 최신 선택(generation)만 그려요
+    if (token) petLookQueue.unshift(job); else petLookQueue.push(job);
     try { petLookDebug.sched.push(key); if (petLookDebug.sched.length > 40) petLookDebug.sched.shift(); } catch (e) {}
     if (!petLookRunning) petLookRunNext();
+  }
+  // v55: 스튜디오 미리보기 작업이 이미 지나간 선택(stale generation)인지 — 최신 선택만 그려요
+  function petLookJobStale(job) {
+    return !!(job && job.token && job.gen !== ((petStudioInst[job.token.studio] && petStudioInst[job.token.studio].gen) || 0));
   }
   // v47 성능: 리컬러는 한 장씩 순차 처리 + 장 사이에 양보(setTimeout 0) — 동시 canvas→PNG 인코딩 폭주 방지
   function petLookRunNext() {
     const next = () => { try { setTimeout(petLookRunNext, 0); } catch (e) { petLookRunNext(); } };
-    if (!petLookQueue.length) { petLookRunning = false; return; }
+    let job = null;
+    while (petLookQueue.length) {
+      const cand = petLookQueue.shift();
+      // v55: 스튜디오에서 이미 다른 선택으로 넘어간(stale generation) 미리보기 작업은 건너뛰어요
+      if (petLookJobStale(cand)) {
+        petLookPending.delete(cand.key);
+        try { petLookDebug.staleSkip = (petLookDebug.staleSkip || 0) + 1; } catch (e) {}
+        continue;
+      }
+      job = cand; break;
+    }
+    if (!job) { petLookRunning = false; return; }
     petLookRunning = true;
-    const job = petLookQueue.shift();
     const finish = (url) => {
       petLookPending.delete(job.key);
       if (url) {
         if (job.kind === 'sheet') petLookCacheSet(petLookSheetCache, job.key, url, PET_LOOK_SHEET_CACHE_MAX);
         else petLookCacheSet(petLookRecolorCache, job.key, url, PET_LOOK_CACHE_MAX);
         try { petLookDebug.done.push(job.key); if (petLookDebug.done.length > 40) petLookDebug.done.shift(); } catch (e) {}
-        notifyPetLookReady(job.kind === 'sprite' ? job.src : null, job.kind === 'sprite' ? url : null);
+        const tok = job.token;
+        if (tok && tok.studio && tok.gen === ((petStudioInst[tok.studio] && petStudioInst[tok.studio].gen) || 0)) {
+          // v55: 스튜디오 미리보기는 200ms 디바운스 없이 바로 최신 무대만 갱신
+          try { petLookDebug.studioImmediate = (petLookDebug.studioImmediate || 0) + 1; } catch (e) {}
+          try { petStudioSync(tok.studio, { previewOnly: true }); } catch (e) {}
+        } else if (job.kind === 'sprite') notifyPetLookReady(job.src, url);
       }
       next();
     };
@@ -9508,7 +9699,8 @@ body {
       const w = mask.width, h = mask.height;
       const px = fabricDrawToPixels(img, w, h);
       if (!px) { petLookErr('pixels', job.key); return null; }
-      const out = petLookApplyPixels(px, mask.data, w, h, job.petId, job.look);
+      // v55: 스프라이트 색 고정 맵 캐시 키 — 같은 스프라이트(orig)면 스와치를 여러 번 눌러도 1회만 계산 (시트는 캐시 제외)
+      const out = petLookApplyPixels(px, mask.data, w, h, job.petId, job.look, job.kind === 'sprite' ? job.orig : null);
       const c = fabricMakeCanvas(w, h);
       const ctx = c && c.getContext ? c.getContext('2d') : null;
       if (!ctx || typeof ctx.createImageData !== 'function') return null;
@@ -9518,6 +9710,8 @@ body {
       return petLookMakeUrl(c);
     }).then(url => { finish(url || null); }).catch(e => { petLookPending.delete(job.key); petLookErr('schedule ' + job.key, e); next(); });
   }
+  // v55: 스튜디오 무대 렌더 중에만 설정되는 토큰 — 최신 선택(generation)만 그리기 위한 표식
+  let petLookRenderToken = null;
   // 표시용 이미지 URL: 기본이면 원본, 커스텀이면 리컬러된 dataURL (계산 전이면 원본 + 백그라운드 예약)
   function petLookApply(src, origSrc, lookOverride) {
     if (!src) return src;
@@ -9530,7 +9724,7 @@ body {
     const key = src + '|' + petId + '|' + petLookKey(look);
     const hit = petLookCacheGet(petLookRecolorCache, key);
     if (hit) return hit;
-    schedulePetLookRecolor(src, orig, petId, look, key, 'sprite');
+    schedulePetLookRecolor(src, orig, petId, look, key, 'sprite', petLookRenderToken);
     return src;
   }
   // 부티크·냄새맡기 스프라이트 시트 배경 URL (1280×1280·960×960 한 장을 통째로 리컬러해 캐시)
@@ -9794,8 +9988,8 @@ body {
     cheese: { s: 116, x: 78, y: 4 }
   };
   const petStudioInst = {
-    start: { mode: 'start', prefix: 'pet-start', rootId: 'pet-start-studio', petId: 'bori', look: null, name: '', onSave: null, onName: null, refs: null, open: false },
-    modal: { mode: 'modal', prefix: 'pet-look', rootId: 'pet-look-studio', petId: 'bori', look: null, name: '', onSave: null, onName: null, refs: null, open: false }
+    start: { mode: 'start', prefix: 'pet-start', rootId: 'pet-start-studio', petId: 'bori', look: null, name: '', onSave: null, onName: null, refs: null, open: false, gen: 0 },
+    modal: { mode: 'modal', prefix: 'pet-look', rootId: 'pet-look-studio', petId: 'bori', look: null, name: '', onSave: null, onName: null, refs: null, open: false, gen: 0 }
   };
   function petStudioEl(tag, cls, text) {
     const el = document.createElement(tag);
@@ -9838,10 +10032,18 @@ body {
     } catch (e) { return { wearing: null, wearingAcc: null, wearingHat: null }; }
   }
   const PET_STAGE_PET_SIZE = 116; // v46: 무대 미리보기 펫 크기 (164 → 116px · 무대 190px 안에 위아래 여유 · 좌우 화살표와 안 겹침 · 4펫 공통)
-  function petStudioStagePetHTML(pet, look) {
+  function petStudioStagePetHTML(pet, look, mode) {
     const w = petStudioOutfit();
     // v46: 실제 renderPixelPetSVG 결과 그대로 — 입고 있는 DIY 옷·모자·부티크 코디까지 무대에 함께 그려요 (116px · 서 있는 자세 · 무대 안에 여유 있게)
-    return renderPixelPetSVG(pet, w.wearing, PET_STAGE_PET_SIZE, 'stand', w.wearingAcc, w.wearingHat, false, undefined, undefined, normalizePetLook(look));
+    // v55: 무대 렌더 동안에만 generation 토큰을 붙여 — 연속 탭 시 최신 선택만 그려요
+    const inst = mode ? petStudioInst[mode] : null;
+    const prevTok = petLookRenderToken;
+    if (inst) petLookRenderToken = { studio: mode, gen: inst.gen || 0 };
+    try {
+      return renderPixelPetSVG(pet, w.wearing, PET_STAGE_PET_SIZE, 'stand', w.wearingAcc, w.wearingHat, false, undefined, undefined, normalizePetLook(look));
+    } finally {
+      petLookRenderToken = prevTok;
+    }
   }
   function petStudioSwatchRow(mode, kind, list, curId, boxId, refs, extraCls) {
     const row = petStudioEl('div', 'pet-look-swatches' + (extraCls ? ' ' + extraCls : ''));
@@ -9915,7 +10117,7 @@ body {
     next.addEventListener('click', () => petStudioCyclePet(mode, 1));
     const petBox = petStudioEl('div', 'pet-stage-pet');
     petBox.id = prefix + '-stage-pet';
-    petBox.innerHTML = petStudioStagePetHTML(pet, look);
+    petBox.innerHTML = petStudioStagePetHTML(pet, look, mode);
     stage.appendChild(prev); stage.appendChild(petBox); stage.appendChild(next);
     refs.stage = stage; refs.stagePet = petBox; refs.stagePrev = prev; refs.stageNext = next;
     return stage;
@@ -9925,9 +10127,11 @@ body {
     const inst = petStudioInst[mode];
     const r = inst.refs;
     if (!r) return;
+    // v55: 사용자가 선택을 바꿀 때마다 generation +1 — 이전 선택의 미리보기 작업은 건너뛰어요
+    if (!opts.previewOnly) inst.gen = (inst.gen || 0) + 1;
     const look = petStudioLook(mode);
     const pet = petStudioPet(mode);
-    if (r.stagePet) r.stagePet.innerHTML = petStudioStagePetHTML(pet, look);
+    if (r.stagePet) r.stagePet.innerHTML = petStudioStagePetHTML(pet, look, mode);
     if (r.stage) r.stage.setAttribute('aria-label', pet.name + ' 미리보기');
     if (opts.previewOnly) return;
     (r.tabBtns || []).forEach(b => {
@@ -10469,7 +10673,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v54';
+  const APP_VERSION = 'v55';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -10720,13 +10924,8 @@ body {
       };
     }
     if (f.type === 'plain') {
-      return {
-        defs: `<defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse">
-          <rect width="10" height="10" fill="${f.base}"/>
-          <path d="M0 5 H10 M0 10 H10" stroke="${f.stripe}" stroke-width="0.8" stroke-opacity="0.26"/>
-        </pattern></defs>`,
-        fill: `url(#${id})`
-      };
+      // v55: 무지(무늬 없음) — 패턴 오버레이 없이 순수 단색 채우기만 (연한 직조 줄무늬 제거)
+      return { defs: '', fill: f.base };
     }
     if (f.type === 'denim') {
       return {
@@ -12209,6 +12408,12 @@ body {
     { id: 'ripper_extra', type: 'ripper_extra', val: 3, name: '실뜯개 여분 (+3회)', desc: '박음질 중 다 쓴 실뜯개를 3회 더!', price: 12 },
     { id: 'eraser_extra', type: 'eraser_extra', val: 3, name: '🧽 지우개 여분 (+3회)', desc: '본뜨기 중 다 쓴 지우개를 3회 더!', price: 12 }
   ]);
+  // v55: 은보빈 품목(가구·장난감·간식·집꾸미기·펫용품·여분) 가격 1.5배 — 각 배열의 객체는 서로 별개라 1회씩만 적용 (금보빈 프리미엄·0원 무료 제외)
+  FURNI_DEFS.forEach(f => { if (f.price) f.price = shopSilverPrice(f.price); });
+  TOY_DEFS.forEach(t => { if (t.price) t.price = shopSilverPrice(t.price); });
+  SNACK_DEFS.forEach(s2 => { if (s2.price) s2.price = shopSilverPrice(s2.price); });
+  SHOP_DECOR.forEach(it => { if (it.price) it.price = shopSilverPrice(it.price); });
+  SHOP_PET.forEach(it => { if (it.price) it.price = shopSilverPrice(it.price); });
 
   /* v34: 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품 (정식 출시 준비 중 — Google Play Billing 연결 지점) */
   const BOBBIN_PACKS = [
@@ -12924,9 +13129,7 @@ body {
         }
       }
     } else if (f.type === 'plain') {
-      // 무지(단색): 바탕 그대로 + 아주 옅은 직조 결만
-      ctx.globalAlpha = 0.2;
-      for (let gy = y; gy < y + h; gy += 7) ctx.fillRect(x, gy, w, 1.2);
+      // v55: 무지(무늬 없음) — 직조 결·줄무늬 없이 바탕 단색만 (무늬 오버레이 0)
     } else {
       ctx.globalAlpha = 0.25;
       for (let gy = y; gy < y + h; gy += 6) ctx.fillRect(x, gy, w, 1.5);
@@ -13906,8 +14109,11 @@ body {
   const SEW_STITCH_MAX_PER_FRAME = 24; // 한 프레임에 이어 박는 최대 땀 수(터치가 크게 튀어도 안전)
   const SEW_MAGNET_RADIUS = 24; // 자석 가이드가 살짝 당기는 반경(px)
   const SEW_MAGNET_PULL = 0.30; // 최대 당김 비율(0~1) — 가까울수록 조금 더, 아주 약하게
-  const SEW_ERR_PENALTY = 5.0;  // 박음질 채점 벌점 배수 (깐깐 모드 · v9에서 5.0→6.5로 30% 강화, 재단과 동일)
-  const SEW_PERFECT_GRACE_PX = 1.5;  // v30: 손가락 1~1.5px 흔들림은 100점으로 봐 주는 완벽 허용 구간
+  // v55: 박음질 점수가 후하다는 피드백 — "미세하게 조금 낮춰줘" (재단 점수는 그대로!)
+  //   · 벌점 배수 5.0 → 8.0 (기울기 강화) · 완벽 허용 구간 1.5 → 1.2px (아주 잘 박으면 여전히 95~100)
+  //   · 예: 1.5px→98 · 2.5px→90 · 3.3px→83 (v54: 91) · 5px→70 (v54: 83) · 10px→30 (v54: 58)
+  const SEW_ERR_PENALTY = 8.0;  // 박음질 채점 벌점 배수 (v54 5.0 → v55 8.0)
+  const SEW_PERFECT_GRACE_PX = 1.2;  // 완벽 허용 구간 (v54 1.5 → v55 1.2px)
 
   function insetPolygon(verts, inset) {
     // 닫힌 도안(first == last)을 중심 쪽으로 inset 만큼 줄여 안쪽 시접 라인을 만들어요
@@ -14210,7 +14416,7 @@ body {
   }
 
   // 박음질 채점: 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
-  // v22: 패널티 5.0 · v30: 완벽 허용 구간 1.5px — 0~1.5px→100 · 2.5px→95 · 3px→93 · 5px→83 · 10px→58
+  // v22: 패널티 5.0 · v30: 완벽 허용 구간 1.5px · v55: 패널티 8.0 · 허용 구간 1.2px — 0~1.2px→100 · 1.5px→98 · 2.5px→90 · 3.3px→83 · 5px→70 · 10px→30
   function computeSewScore() {
     if (stitches.length === 0) return 0;
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
@@ -14563,6 +14769,8 @@ body {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       pedalHeld = false;
+      // v55: 사냥터 필드 진행 중에 하단 탭(홈·도안·옷장·산책·상점)을 누르면 확인 모달 — 실수로 바로 나가지 않게
+      if (typeof huntInField === 'function' && huntInField()) { huntOpenExitConfirm({ tab: btn.dataset.tab }); return; }
       showScreen(btn.dataset.tab);
     });
   });
@@ -19486,9 +19694,51 @@ body {
     } else {
       e.dir = Math.random() < 0.5 ? 1 : -1;
       if (sp.move === 'dart') { e.vx = 13 * e.dir; e.vy = 4 * (Math.random() * 2 - 1); e.cd = 0.8 + Math.random(); }
-      else if (sp.move === 'crawl') { e.vx = 1.6 * e.dir; e.vy = 0.5 * (Math.random() * 2 - 1); }
+      else if (sp.move === 'crawl') {
+        // v55: 보행형(무당벌레·꽃무지) — 한곳에 머물지 않고 긴 거리를 랜덤 웨이포인트로 자유롭게 기어다녀요
+        e.vx = 0; e.vy = 0; e.pause = 0.2 + Math.random() * 1.0; e.wpTime = 0; e.wpX = e.x; e.wpY = e.y;
+        huntCrawlNewWaypoint(e);
+      }
       else if (sp.move === 'drift') { e.vx = 2.6 * e.dir; e.vy = 0.8 * (Math.random() * 2 - 1); }
       else { e.vx = 4.6 * e.dir; e.vy = 1.2 * (Math.random() * 2 - 1); }
+    }
+  }
+  // v55: 사냥터 곤충 스폰·이동 — 최소 거리 분산 · 필드 전체(아래쪽 풀밭까지) · 자유로운 웨이포인트 기어다니기 · 분리(separation)
+  const HUNT_SPAWN_MIN_DIST = 15;        // 새 곤충과 기존 곤충 사이 최소 거리(% 좌표)
+  const HUNT_SPAWN_TRIES = 30;           // 최소 거리 자리 재시도 횟수
+  const HUNT_SPAWN_X0 = 8, HUNT_SPAWN_X1 = 92, HUNT_SPAWN_Y0 = 12, HUNT_SPAWN_Y1 = 88;
+  const HUNT_MOVE_X0 = 5, HUNT_MOVE_X1 = 95, HUNT_MOVE_Y0 = 8, HUNT_MOVE_Y1 = 88;
+  const HUNT_SEP_DIST = 12;              // 이 거리(%)보다 가까우면 서로 반대 방향으로 밀어내요
+  const HUNT_SEP_FORCE = 5.5;            // separation 세기 (초당 — dt 를 곱해 부드럽게)
+  const HUNT_CRAWL_SPEED_X = 5.4, HUNT_CRAWL_SPEED_Y = 3.8;   // 보행형 기어다니기 속도(%/초)
+  function huntEntMinDistTo(x, y) {
+    const st = huntState; if (!st || !st.ents) return 999;
+    let best = 999;
+    for (let i = 0; i < st.ents.length; i++) {
+      const e = st.ents[i];
+      const d = Math.sqrt((e.x - x) * (e.x - x) + (e.y - y) * (e.y - y));
+      if (d < best) best = d;
+    }
+    return best;
+  }
+  // v55: 기존 곤충들과 minDist 이상 떨어진 자리를 최대 30번 시도 — 다 안 되면 그중 가장 먼 자리로
+  function huntPickSpreadPos(x0, x1, y0, y1, minDist) {
+    let bestX = x0 + Math.random() * (x1 - x0), bestY = y0 + Math.random() * (y1 - y0), bestD = -1;
+    for (let k = 0; k < HUNT_SPAWN_TRIES; k++) {
+      const x = x0 + Math.random() * (x1 - x0);
+      const y = y0 + Math.random() * (y1 - y0);
+      const d = huntEntMinDistTo(x, y);
+      if (d >= minDist) return [x, y];
+      if (d > bestD) { bestD = d; bestX = x; bestY = y; }
+    }
+    return [bestX, bestY];
+  }
+  // v55: 보행형 곤충의 새 랜덤 웨이포인트 — 필드 전체(아래쪽 풀밭 포함)에서 현재 위치와 18% 이상 떨어진 곳 위주로
+  function huntCrawlNewWaypoint(e) {
+    for (let k = 0; k < 8; k++) {
+      const tx = HUNT_MOVE_X0 + 3 + Math.random() * (HUNT_MOVE_X1 - HUNT_MOVE_X0 - 6);
+      const ty = HUNT_MOVE_Y0 + 2 + Math.random() * (HUNT_MOVE_Y1 - HUNT_MOVE_Y0 - 4);
+      if (Math.sqrt((tx - e.x) * (tx - e.x) + (ty - e.y) * (ty - e.y)) >= 18 || k === 7) { e.wpX = tx; e.wpY = ty; e.wpTime = 0; break; }
     }
   }
   function huntAddEnt(sid, x, y) {
@@ -19504,7 +19754,7 @@ body {
     el.style.width = size + 'px'; el.style.height = size + 'px';
     el.style.left = Math.round(x) + '%'; el.style.top = Math.round(y) + '%';
     el.innerHTML = `<span class="he-sprite" style="background-image:url('hunt-bug-${sid}.png')"></span>` + (sp.kind === 'foe' ? `<span class="he-mark">!</span><span class="he-label">${sp.name}</span>` : '');
-    const e = { uid: ++huntEntSeq, sid: sid, kind: sp.kind, el: el, x: x, y: y, vx: 0, vy: 0, phase: Math.random() * 6.28, state: 'idle', t: 0, cd: 0, dir: 1, speed: 0, atkTime: 0 };
+    const e = { uid: ++huntEntSeq, sid: sid, kind: sp.kind, el: el, x: x, y: y, vx: 0, vy: 0, phase: Math.random() * 6.28, state: 'idle', t: 0, cd: 0, dir: 1, speed: 0, atkTime: 0, pause: 0, wpX: x, wpY: y, wpTime: 0 };
     huntInitMotion(e, sp);
     el.addEventListener('pointerdown', (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); huntOnEntTap(e); });
     box.appendChild(el);
@@ -19531,14 +19781,20 @@ body {
   }
   function huntSpawnGentle(map, initial) {
     const sid = huntRandomBugId(map);
-    const x = initial ? (6 + Math.random() * 88) : (Math.random() < 0.5 ? 4 : 96);
-    const y = 10 + Math.random() * 62;
+    let x, y;
+    if (initial) {
+      // v55: 필드 전체(아래쪽 풀밭까지) 고르게 + 서로 최소 15% 이상 떨어뜨려 따닥따닥 붙지 않게
+      const pos = huntPickSpreadPos(HUNT_SPAWN_X0, HUNT_SPAWN_X1, HUNT_SPAWN_Y0, HUNT_SPAWN_Y1, HUNT_SPAWN_MIN_DIST);
+      x = pos[0]; y = pos[1];
+    } else {
+      x = Math.random() < 0.5 ? 4 : 96;
+      y = HUNT_SPAWN_Y0 + Math.random() * (HUNT_SPAWN_Y1 - HUNT_SPAWN_Y0);
+    }
     return huntAddEnt(sid, x, y);
   }
   function huntSpawnFoe(sid) {
-    const x = Math.random() < 0.5 ? 5 : 95;
-    const y = 12 + Math.random() * 70;
-    return huntAddEnt(sid, x, y);
+    const pos = huntPickSpreadPos(5, 95, HUNT_SPAWN_Y0, HUNT_SPAWN_Y1 - 4, HUNT_SPAWN_MIN_DIST - 3);
+    return huntAddEnt(sid, pos[0], pos[1]);
   }
   function huntSpawnInitial(map) {
     if (!huntState) return;
@@ -19590,16 +19846,34 @@ body {
             e.cd -= dt;
             if (e.cd <= 0) { e.cd = 0.9 + Math.random() * 1.4; const ang = Math.random() * 6.28; e.vx = Math.cos(ang) * 15; e.vy = Math.sin(ang) * 8; }
             e.x += e.vx * dt; e.y += e.vy * dt;
-            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
-            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+            if (e.x < HUNT_MOVE_X0 || e.x > HUNT_MOVE_X1) { e.vx = -e.vx; e.x = Math.max(HUNT_MOVE_X0, Math.min(HUNT_MOVE_X1, e.x)); }
+            if (e.y < HUNT_MOVE_Y0 || e.y > HUNT_MOVE_Y1 - 2) { e.vy = -e.vy; e.y = Math.max(HUNT_MOVE_Y0, Math.min(HUNT_MOVE_Y1 - 2, e.y)); }
           } else if (sp.move === 'crawl') {
-            e.x += e.vx * dt * 0.6; e.y += e.vy * dt * 0.6;
-            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
-            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+            // v55: 랜덤 웨이포인트로 자유롭게 기어다니기 — 도착하면 잠깐 쉬었다가 새 목적지로, 방향 전환은 부드럽게
+            if (!(e.pause > 0) && !(e.wpX >= 0)) { e.wpX = e.x; e.wpY = e.y; huntCrawlNewWaypoint(e); }
+            if (e.pause > 0) {
+              e.pause -= dt;
+              const damp = Math.max(0, 1 - dt * 6); e.vx *= damp; e.vy *= damp;
+            } else {
+              const dxw = e.wpX - e.x, dyw = e.wpY - e.y;
+              const dw = Math.sqrt(dxw * dxw + dyw * dyw);
+              if (dw < 2.2 || e.wpTime > 14) {
+                if (Math.random() < 0.35) e.pause = 0.4 + Math.random() * 1.1;
+                huntCrawlNewWaypoint(e);
+              } else {
+                e.wpTime = (e.wpTime || 0) + dt;
+                const wantVx = (dxw / dw) * HUNT_CRAWL_SPEED_X, wantVy = (dyw / dw) * HUNT_CRAWL_SPEED_Y;
+                const k = Math.min(1, dt * 3.2);
+                e.vx += (wantVx - e.vx) * k; e.vy += (wantVy - e.vy) * k;
+              }
+            }
+            e.x += e.vx * dt; e.y += e.vy * dt;
+            if (e.x < HUNT_MOVE_X0 || e.x > HUNT_MOVE_X1) { e.vx = -e.vx * 0.5; e.x = Math.max(HUNT_MOVE_X0, Math.min(HUNT_MOVE_X1, e.x)); huntCrawlNewWaypoint(e); }
+            if (e.y < HUNT_MOVE_Y0 || e.y > HUNT_MOVE_Y1) { e.vy = -e.vy * 0.5; e.y = Math.max(HUNT_MOVE_Y0, Math.min(HUNT_MOVE_Y1, e.y)); huntCrawlNewWaypoint(e); }
           } else {
             e.x += e.vx * dt; e.y += e.vy * dt * 0.6;
-            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
-            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+            if (e.x < HUNT_MOVE_X0 || e.x > HUNT_MOVE_X1) { e.vx = -e.vx; e.x = Math.max(HUNT_MOVE_X0, Math.min(HUNT_MOVE_X1, e.x)); }
+            if (e.y < HUNT_MOVE_Y0 || e.y > HUNT_MOVE_Y1 - 2) { e.vy = -e.vy; e.y = Math.max(HUNT_MOVE_Y0, Math.min(HUNT_MOVE_Y1 - 2, e.y)); }
             e.y += Math.sin(e.t * 3.2 + e.phase) * 6 * dt;
           }
           huntPlaceEnt(e);
@@ -19641,6 +19915,29 @@ body {
       }
     }
     if (huntState !== st) return;
+    // v55: separation — 다른 곤충과 12% 미만으로 가까워지면 서로 반대 방향으로 살짝 밀어내요 (따닥따닥 뭉침 방지)
+    huntSeparateEnts(dt);
+  }
+  function huntSeparateEnts(dt) {
+    const st = huntState; if (!st || !st.ents) return;
+    const ents = st.ents;
+    for (let i = 0; i < ents.length; i++) {
+      const a = ents[i]; if (!a || a.kind !== 'gentle' || a.state === 'flee') continue;
+      for (let j = i + 1; j < ents.length; j++) {
+        const b = ents[j]; if (!b || b.kind !== 'gentle' || b.state === 'flee') continue;
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d = Math.sqrt(dx * dx + dy * dy);
+        if (d >= HUNT_SEP_DIST) continue;
+        if (d < 0.001) { dx = (i % 2 ? 1 : -1) * 0.5; dy = 0.5; d = Math.sqrt(dx * dx + dy * dy); }
+        const push = (HUNT_SEP_DIST - d) * Math.min(1, dt * HUNT_SEP_FORCE);
+        const nx = dx / d, ny = dy / d;
+        a.x -= nx * push; a.y -= ny * push;
+        b.x += nx * push; b.y += ny * push;
+        a.x = Math.max(HUNT_MOVE_X0, Math.min(HUNT_MOVE_X1, a.x)); a.y = Math.max(HUNT_MOVE_Y0, Math.min(HUNT_MOVE_Y1, a.y));
+        b.x = Math.max(HUNT_MOVE_X0, Math.min(HUNT_MOVE_X1, b.x)); b.y = Math.max(HUNT_MOVE_Y0, Math.min(HUNT_MOVE_Y1, b.y));
+        huntPlaceEnt(a); huntPlaceEnt(b);
+      }
+    }
   }
   function huntFoeHit(e) {
     const st = huntState; if (!st || st.ko) return;
@@ -19672,6 +19969,56 @@ body {
     huntSetToast((pet && pet.name ? pet.name : '보리') + '가 지쳤어요! 잠깐 쉬고 홈으로 돌아왔어요');
     huntRenderHud();
     st.koToken = setTimeout(() => { if (huntState === st && st.ko) huntReturnHome(true); }, 2000);
+  }
+  // ===== v55: 사냥터 나가기 확인 모달 · 선택 탭 이동 =====
+  //   · 하단 탭 / 안드로이드 뒤로가기 → "사냥터에서 나갈까요?" 모달 (계속 사냥하기 = 상태 유지 · 나가기 = 사냥터 종료 후 선택한 탭)
+  //   · 모달이 열린 동안 루프만 잠시 멈추고, 계속 사냥하기 → huntStartLoop 로 그대로 재개 (체력·몹·가방 유지)
+  let huntExitPendingTab = null;
+  function huntInField() {
+    const f = document.getElementById('hunt-field');
+    return !!(huntPanelOpen && huntState && !huntState.ko && f && !f.hidden);
+  }
+  function huntExitModalOpen() {
+    const ov = document.getElementById('hunt-exit-overlay');
+    return !!(ov && ov.classList && ov.classList.contains('show'));
+  }
+  function huntOpenExitConfirm(opts) {
+    opts = opts || {};
+    huntExitPendingTab = opts.tab || 'home';
+    const ov = document.getElementById('hunt-exit-overlay');
+    const desc = document.getElementById('hunt-exit-desc');
+    if (desc) desc.textContent = '잡은 곤충은 가방에 그대로 있어요.';
+    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    if (huntState && huntState.running) huntStopLoop();   // 모달 동안 잠깐 멈춤 (상태는 그대로)
+    return true;
+  }
+  function huntCloseExitConfirm(resume) {
+    const ov = document.getElementById('hunt-exit-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    huntExitPendingTab = null;
+    if (resume !== false && huntInField()) huntStartLoop();   // 계속 사냥하기 — 체력·몹·가방 그대로 재개
+    return true;
+  }
+  // v55: 사냥터 종료(잡은 곤충 가방 유지) 후 선택한 탭으로 이동
+  function huntLeaveFieldToTab(tab) {
+    const to = tab || 'home';
+    const st = huntState;
+    if (st) { huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }
+    huntClearEnts();
+    huntState = null;
+    huntPanelOpen = false;
+    huntSetModeUI();
+    huntSetView('maps');
+    try { renderHuntMaps(); } catch (e) {}
+    showScreen(to);
+    return to;
+  }
+  function huntConfirmExitNow() {
+    const tab = huntExitPendingTab || 'home';
+    const ov = document.getElementById('hunt-exit-overlay');
+    if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    huntExitPendingTab = null;
+    return huntLeaveFieldToTab(tab);
   }
   function huntReturnHome() {
     const st = huntState;
@@ -20041,8 +20388,13 @@ body {
     if (huntBtn) huntBtn.addEventListener('click', () => { if (huntPanelOpen) return; try { playTick(660, 0.06); } catch (e) {} huntOpenPanel(); });
     const menuBtn = document.getElementById('hunt-btn-menu');
     if (menuBtn) menuBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} huntLeaveFieldToMaps(); });
-    const homeBtn = document.getElementById('hunt-btn-home');
-    if (homeBtn) homeBtn.addEventListener('click', () => { try { playTick(520, 0.06); } catch (e) {} huntReturnHome(); });
+    // v55: 🏠 귀환 버튼 제거 — 나가기 확인 모달 버튼 (계속 사냥하기 · 나가기)
+    const exitStay = document.getElementById('btn-hunt-exit-stay');
+    if (exitStay) exitStay.addEventListener('click', () => { try { playTick(620, 0.06); } catch (e) {} huntCloseExitConfirm(true); });
+    const exitGo = document.getElementById('btn-hunt-exit-go');
+    if (exitGo) exitGo.addEventListener('click', () => { try { playTick(480, 0.06); } catch (e) {} huntConfirmExitNow(); });
+    const exitOv = document.getElementById('hunt-exit-overlay');
+    if (exitOv) exitOv.addEventListener('click', (e) => { if (e.target === exitOv) huntCloseExitConfirm(true); });
     const bagBtn = document.getElementById('hunt-btn-bag');
     if (bagBtn) bagBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('bag'); });
     const dexBtn = document.getElementById('hunt-btn-dex');
@@ -21389,6 +21741,8 @@ body {
       ['result-overlay', () => { const o = document.getElementById('result-overlay'); if (o) o.classList.remove('show'); }],
       ['pet-look-overlay', () => { try { closePetLookModal(); } catch (e) { const o = document.getElementById('pet-look-overlay'); if (o) o.classList.remove('show'); } }],
       ['pet-rename-overlay', () => { const o = document.getElementById('pet-rename-overlay'); if (o) o.classList.remove('show'); }],
+      // v55: 사냥터 나가기 확인 모달 — 뒤로가기로 닫으면 '계속 사냥하기' (체력·몹·가방 유지 · 루프 재개)
+      ['hunt-exit-overlay', () => { try { huntCloseExitConfirm(true); } catch (e) { const o = document.getElementById('hunt-exit-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
       // v53: 사냥터·옷장에서 연 채집 가방/도감 시트·도감 등록 창은 뒤로가기로 먼저 닫아요 (화면은 그대로 — 옷장이면 옷장 유지)
       ['hunt-sheet-overlay', () => { try { huntCloseSheet(); } catch (e) { const o = document.getElementById('hunt-sheet-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
       ['hunt-dexnew-overlay', () => { try { huntDexNewClose(true); } catch (e) { const o = document.getElementById('hunt-dexnew-overlay'); if (o) o.classList.remove('show'); } }]
@@ -21431,9 +21785,13 @@ body {
       return { action: 'studio-arm', step: step };
     }
     backStudioArmedAt = 0;
-    // ④ 홈이 아닌 탭 → 홈
+    // ④ 홈이 아닌 탭 → 홈 (v55: 사냥터 필드 진행 중이면 바로 나가지 않고 확인 모달 먼저)
     if (currentScreenName !== 'home') {
       backExitArmedAt = 0;
+      if (typeof huntInField === 'function' && huntInField()) {
+        huntOpenExitConfirm({ tab: 'home' });
+        return { action: 'hunt-confirm', target: 'hunt-exit-overlay' };
+      }
       showScreen('home');
       return { action: 'home' };
     }
