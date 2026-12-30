@@ -5229,25 +5229,22 @@ body {
 .hunt-xp-fill { height: 100%; background: linear-gradient(90deg, #f5b942, #f08a3c); border-radius: 999px; transition: width .25s; }
 .hunt-maps-hint { margin: 2px 0 8px; font-size: 12px; color: #8a6b52; text-align: center; }
 .hunt-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.hunt-map-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1.5px solid #e2d1b9; border-radius: 14px; background: #fffaf0; padding: 8px 8px 8px; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
+/* v52: 사냥터 목록 카드 — 출현 몹 이름 칩 제거 · 3줄 컴팩트(이모지+이름 / 판매·XP / Lv 배지+입장 ›) · 360px 2열에서도 넘침 없음 */
+.hunt-map-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1.5px solid #e2d1b9; border-radius: 14px; background: #fffaf0; padding: 9px 9px 8px; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
 .hunt-map-card:active { transform: scale(0.985); }
 .hunt-map-card.locked { background: #f5eee3; border-color: #e3d8c6; box-shadow: none; cursor: not-allowed; }
-.hunt-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; min-width: 0; }
-.hunt-map-title { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1 1 auto; font-family: 'Jua', sans-serif; font-size: 12.5px; line-height: 1.15; color: #4b3524; }
-.hunt-map-emoji { flex: 0 0 auto; font-size: 15px; line-height: 1.1; }
+.hunt-map-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.hunt-map-title { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 auto; font-family: 'Jua', sans-serif; font-size: 13px; line-height: 1.15; color: #4b3524; }
+.hunt-map-emoji { flex: 0 0 auto; font-size: 16px; line-height: 1.1; }
 .hunt-map-name { word-break: keep-all; }
 .hunt-map-card.locked .hunt-map-title { color: #a89a84; }
-.hunt-map-lv { flex: 0 0 auto; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 10px; border-radius: 999px; padding: 1.5px 6px; border: 1.5px solid #e6b58d; white-space: nowrap; }
+.hunt-map-reward { font-size: 10px; font-weight: 700; line-height: 1.2; color: #8a5a1c; white-space: nowrap; }
+.hunt-map-card.locked .hunt-map-reward { color: #9d8b72; }
+.hunt-map-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 2px; padding-top: 6px; border-top: 1px dashed #ecdcc5; }
+.hunt-map-card.locked .hunt-map-foot { border-top-color: #e0d4c0; }
+.hunt-map-lv { flex: 0 0 auto; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 10px; line-height: 1.1; border-radius: 999px; padding: 2px 7px; border: 1.5px solid #e6b58d; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-lv { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
-.hunt-map-chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 0; }
-.hunt-chip { font-size: 9.5px; border-radius: 999px; padding: 1px 5px; background: #eef5e4; color: #4c6b34; border: 1px solid #cfe0bc; white-space: nowrap; }
-.hunt-chip.rare { background: #e8f1fd; color: #2b5a9e; border-color: #b9d2f2; }
-.hunt-chip.foe { background: #fdeae6; color: #a83a2c; border-color: #f2c0b6; }
-.hunt-chip.reward { background: #fff4de; color: #8a5a1c; border-color: #ecd3a5; }
-.hunt-map-card.locked .hunt-chip { opacity: .72; }
-.hunt-map-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 1px; }
-.hunt-map-reward { font-size: 9.5px; font-weight: 700; color: #8a5a1c; white-space: nowrap; }
-.hunt-map-go { flex: 0 0 auto; font-family: 'Jua', sans-serif; font-size: 10.5px; color: #a8444f; background: #ffeff1; border: 1.5px solid #e8a3aa; border-radius: 999px; padding: 1.5px 7px; white-space: nowrap; }
+.hunt-map-go { flex: 0 0 auto; font-family: 'Jua', sans-serif; font-size: 10.5px; line-height: 1.1; color: #a8444f; background: #ffeff1; border: 1.5px solid #e8a3aa; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-go { color: #9a8a72; background: #ece3d3; border-color: #d8ccb8; }
 .hunt-dex-mini { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 14px; padding: 8px 10px; font-size: 12px; color: #6b5140; }
 .hunt-dex-mini button { border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; border-radius: 999px; padding: 4px 10px; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; }
@@ -6259,7 +6256,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v51</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v52</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -10401,7 +10398,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v51';
+  const APP_VERSION = 'v52';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -18914,6 +18911,7 @@ body {
 
   /* ===== v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨 (Lv.50, 옷 레벨 LEVEL_MAX=30 과 별도) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 =====
      · 맵 4개 해금: Lv.1 햇살 풀밭(1~9) · Lv.10 개울가 수풀(10~24) · Lv.25 노을 꽃언덕(25~39 · 선공 성난 왕벌 3~5) · Lv.40 깊은 밤나무 숲(40~50 · 선공 장수풍뎅이 2~3 · 가시 밤송이 3~4)
+     · v52: 맵 선택 카드에서 출현 곤충·희귀종·선공 몹 이름을 미리 보여 주지 않음 (목록 카드 = 이모지+이름 / 판매 X~Y · XP A~B / Lv 배지(잠금 🔒 Lv.N) + 입장 ›(잠금 🔒)). 미발견 도감 ??? 규칙은 그대로
      · 저장 키: mungotjang_hunt_xp(총 사냥 XP) · mungotjang_hunt_dex(도감) · mungotjang_hunt_bag(채집 가방 20칸, 귀환 시 비움) · mungotjang_hunt_map(마지막 맵)
      · v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만(종류별 sell 가격) · 가방은 귀환해도 비우지 않음
      · 피격/체력 0: 옷·은보빈·도감·XP·가방 그대로 두고 2초 뒤 홈으로 안전 귀환 (잃는 것 없음)
@@ -18974,25 +18972,25 @@ body {
     { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, lvRange: 'Lv.1~5', bg: 'hunt-bg-1.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
       xpMin: 2, xpMax: 4, rareRate: 0,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: [], foes: [] },
-    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 노란 나비',
+    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 산들바람',
       xpMin: 3, xpMax: 5, rareRate: 0.10,
       bugs: [{ id: 'ladybug', n: 5 }, { id: 'yellow_butterfly', n: 6 }], rares: ['flower_beetle'], foes: [] },
     { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, lvRange: 'Lv.12~17', bg: 'hunt-bg-2.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
       xpMin: 4, xpMax: 8, rareRate: 0.12,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [] },
-    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 반딧불이 총총',
+    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 잔물결 반짝',
       xpMin: 5, xpMax: 9, rareRate: 0.12,
       bugs: [{ id: 'firefly', n: 7 }, { id: 'ladybug', n: 4 }], rares: ['blue_dragonfly'], foes: [] },
-    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 벌집 나무',
+    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 언덕길',
       xpMin: 6, xpMax: 12, rareRate: 0.12,
       bugs: [{ id: 'yellow_butterfly', n: 7 }, { id: 'flower_beetle', n: 5 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 5 }] },
-    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 꽃무지와 왕벌',
+    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
       xpMin: 7, xpMax: 13, rareRate: 0.12,
       bugs: [{ id: 'yellow_butterfly', n: 5 }, { id: 'flower_beetle', n: 6 }, { id: 'ladybug', n: 3 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 4 }, { id: 'chestnut_burr', min: 2, max: 3 }] },
     { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
       xpMin: 8, xpMax: 16, rareRate: 0.12,
       bugs: [{ id: 'firefly', n: 8 }], rares: ['moon_moth'], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 3, max: 4 }] },
-    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 달빛 나방과 장수풍뎅이',
+    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
       xpMin: 10, xpMax: 18, rareRate: 0.16,
       bugs: [{ id: 'firefly', n: 6 }, { id: 'white_butterfly', n: 3 }], rares: ['moon_moth', 'blue_dragonfly'], foes: [{ id: 'rhino_beetle', min: 3, max: 4 }, { id: 'chestnut_burr', min: 3, max: 5 }] }
   ];
@@ -19214,7 +19212,8 @@ body {
         btn.setAttribute('data-hunt-map', m.id);
         btn.setAttribute('aria-label', m.name + ' ' + (unlocked ? '입장' : ('사냥 Lv.' + m.unlock + '에 열려요')));
         const textParts = [m.name, '해금 Lv.' + m.unlock];
-        // v51: 이미지 없는 컴팩트 목록 카드 (2열 그리드) — 머리줄: 이모지 + 이름 + Lv 배지
+        // v52: 출현 곤충·희귀종·선공 몹 이름은 카드에 미리 보여 주지 않아요 (칩 제거) — 3줄 컴팩트 카드
+        // 1줄: 이모지 + 맵 이름
         const head = document.createElement('div');
         head.className = 'hunt-map-head';
         const title = document.createElement('span');
@@ -19222,36 +19221,23 @@ body {
         const emo = document.createElement('span'); emo.className = 'hunt-map-emoji'; emo.textContent = m.emoji; title.appendChild(emo);
         const nmTxt = document.createElement('span'); nmTxt.className = 'hunt-map-name'; nmTxt.textContent = m.name; title.appendChild(nmTxt);
         head.appendChild(title);
-        const lv = document.createElement('span');
-        lv.className = 'hunt-map-lv';
-        lv.textContent = (unlocked ? '' : '🔒 ') + 'Lv.' + m.unlock;
-        head.appendChild(lv);
         btn.appendChild(head);
-        // 칩: 출현 곤충 · 희귀 · 선공
-        const chips = document.createElement('div');
-        chips.className = 'hunt-map-chips';
-        if (!unlocked) textParts.push(`🔒 사냥 Lv.${m.unlock}에 열려요`);
-        const addChip = (cls, text) => {
-          const c = document.createElement('span');
-          c.className = 'hunt-chip' + (cls ? ' ' + cls : '');
-          c.textContent = text;
-          chips.appendChild(c);
-          textParts.push(text);
-        };
-        m.bugs.forEach(b => addChip('', HUNT_SPECIES[b.id].name));
-        (m.rares || []).forEach(id => addChip('rare', '희귀 ' + HUNT_SPECIES[id].name));
-        if (m.foes.length) m.foes.forEach(f => addChip('foe', `선공 ${HUNT_SPECIES[f.id].name} ${f.min}~${f.max}`));
-        else addChip('', '선공 없음');
-        btn.appendChild(chips);
-        // 아래줄: 판매·XP 범위 + 입장 › / 🔒
-        const foot = document.createElement('div');
-        foot.className = 'hunt-map-foot';
+        // 2줄: 판매 X~Y · XP A~B
         const sellRange = huntMapSellRange(m);
         const reward = document.createElement('span');
         reward.className = 'hunt-map-reward';
         reward.textContent = `판매 ${sellRange[0]}~${sellRange[1]} · XP ${m.xpMin}~${m.xpMax}`;
         textParts.push(reward.textContent);
-        foot.appendChild(reward);
+        btn.appendChild(reward);
+        // 3줄: Lv 배지(잠금 🔒 Lv.N) + 입장 › / 🔒
+        const foot = document.createElement('div');
+        foot.className = 'hunt-map-foot';
+        if (!unlocked) textParts.push(`🔒 사냥 Lv.${m.unlock}에 열려요`);
+        const lv = document.createElement('span');
+        lv.className = 'hunt-map-lv';
+        lv.textContent = (unlocked ? '' : '🔒 ') + 'Lv.' + m.unlock;
+        textParts.push(lv.textContent);
+        foot.appendChild(lv);
         const go = document.createElement('span');
         go.className = 'hunt-map-go';
         go.textContent = unlocked ? '입장 ›' : '🔒';
