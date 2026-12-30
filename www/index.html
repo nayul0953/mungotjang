@@ -4504,7 +4504,7 @@ body {
 .level-badge {
   flex: 0 0 auto;
   font-family: 'Jua', sans-serif;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1;
   color: #fff;
   background: linear-gradient(135deg, #f0b85c, #dc7780);
@@ -5252,6 +5252,8 @@ body {
 .hunt-map-card.locked .hunt-map-foot { border-top-color: #e0d4c0; }
 .hunt-map-lv { flex: 0 0 auto; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 10px; line-height: 1.1; border-radius: 999px; padding: 2px 7px; border: 1.5px solid #e6b58d; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-lv { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
+.hunt-map-protect { flex: 0 0 auto; background: #eef5e6; color: #3f6a2e; font-family: 'Jua', sans-serif; font-size: 9.5px; line-height: 1.1; border-radius: 999px; padding: 2px 5px; border: 1.5px solid #bcd3a7; white-space: nowrap; }
+.hunt-map-card.locked .hunt-map-protect { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
 .hunt-map-go { flex: 0 0 auto; font-family: 'Jua', sans-serif; font-size: 10.5px; line-height: 1.1; color: #a8444f; background: #ffeff1; border: 1.5px solid #e8a3aa; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-go { color: #9a8a72; background: #ece3d3; border-color: #d8ccb8; }
 .hunt-dex-mini { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 14px; padding: 8px 10px; font-size: 12px; color: #6b5140; }
@@ -5450,7 +5452,7 @@ body {
         <div class="room-outfit-badge" id="home-pet-badge" role="button" tabindex="0" title="눌러서 이름 바꾸기" style="cursor:pointer;">보리 · 옷 만들기 대기 중</div>
       </div>
       <div class="level-card" id="home-level-card">
-        <span class="level-badge" id="home-level-badge">Lv.1</span>
+        <span class="level-badge" id="home-level-badge">🧵 재봉 Lv.1</span>
         <div class="level-info">
           <div class="level-text"><span id="home-level-text">0 / 50 XP</span><small id="home-level-sub">옷을 만들면 경험치가 쌓여요</small></div>
           <div class="level-bar"><i id="home-level-fill"></i></div>
@@ -5493,7 +5495,7 @@ body {
       <p class="subtitle">만들고 싶은 옷을 골라 보세요 · 도안 상점에서 산 부티크 도안도 여기서 만들어요!</p>
       <div class="level-summary" id="patterns-level-summary">
         <div class="level-summary-row">
-          <span class="lv-chip" id="patterns-level-badge">Lv.1</span>
+          <span class="lv-chip" id="patterns-level-badge">🧵 재봉 Lv.1</span>
           <span class="xp-num" id="patterns-level-text">0 / 50 XP</span>
         </div>
         <div class="level-bar"><i id="patterns-level-fill"></i></div>
@@ -5977,7 +5979,7 @@ body {
     <div class="hunt-dexnew-sprite" id="hunt-dexnew-sprite" aria-hidden="true"></div>
     <div class="hunt-dexnew-name" id="hunt-dexnew-name"></div>
     <p class="hunt-dexnew-desc" id="hunt-dexnew-desc"></p>
-    <div class="hunt-dexnew-row"><span id="hunt-dexnew-progress">도감 진행 0/12</span><span class="hunt-dexnew-xp" id="hunt-dexnew-xp">✨ 사냥 XP +10 (첫 발견 보너스)</span></div>
+    <div class="hunt-dexnew-row"><span id="hunt-dexnew-progress">도감 진행 0/12</span><span class="hunt-dexnew-xp" id="hunt-dexnew-xp">✨ 사냥 XP +5 (첫 발견 보너스)</span></div>
     <button type="button" class="hunt-dexnew-ok" id="hunt-dexnew-ok">확인</button>
   </div>
 </div>
@@ -6243,14 +6245,7 @@ body {
         <strong class="settings-pct" id="sfx-volume-pct">80%</strong>
       </div>
     </div>
-    <!-- v43: 🎨 내 펫 꾸미기 — 털색·코색 커스텀 모달 열기 -->
-    <div class="settings-row" id="settings-row-petlook">
-      <div class="settings-row-head">
-        <span class="settings-row-label">🎨 내 펫 꾸미기</span>
-        <button type="button" class="mini-btn" id="btn-open-pet-look">무늬·색 꾸미기</button>
-      </div>
-      <p class="settings-account-note" style="margin:2px 0 0;">털색·무늬·무늬색을 바꿔도 입던 옷·도안 100종은 그대로예요.</p>
-    </div>
+    <!-- v54: 🎨 내 펫 꾸미기 진입점 제거 — 나율님 "펫 꾸미는 건 처음 만들 때 뿐으로" (모달 #pet-look-overlay · modalLookCtrl 코드는 나중에 외모 변경권 같은 아이템으로 다시 열 수 있게 그대로 보존) -->
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
     <!-- v40: 계정 삭제 (로그인한 상태에서만 활성화) — 계정 연동 영역 아래, 위험 버튼 스타일 -->
     <div class="settings-account" id="settings-account">
@@ -6270,7 +6265,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v53</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v54</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7363,7 +7358,7 @@ body {
   })();
   function refreshLevelUI() {
     const info = getLevelInfo();
-    const badgeText = `Lv.${info.level}`;
+    const badgeText = `🧵 재봉 Lv.${info.level}`;
     const xpLabel = info.isMax ? `MAX · ${info.total} XP` : `${info.total} / ${info.next} XP`;
     const card = document.getElementById('home-level-card');
     if (card) {
@@ -7373,7 +7368,7 @@ body {
       const text = document.getElementById('home-level-text');
       if (text) text.textContent = xpLabel;
       const sub = document.getElementById('home-level-sub');
-      if (sub) sub.textContent = info.isMax ? '최고 레벨! 모든 도안이 상점에 열려 있어요' : `다음 레벨까지 ${info.next - info.total} XP`;
+      if (sub) sub.textContent = info.isMax ? '재봉 최고 레벨! 모든 도안이 상점에 열려 있어요' : `다음 재봉 레벨까지 ${info.next - info.total} XP`;
       const fill = document.getElementById('home-level-fill');
       if (fill) fill.style.width = info.pct.toFixed(1) + '%';
     }
@@ -8143,6 +8138,13 @@ body {
   const FABRIC_RECOLOR_MIN_COMPONENT = 16;  // 점 노이즈 제거용 최소 덩어리 픽셀
   const FABRIC_PADDING_WEAK_DIFF = 20;      // 패딩(맨몸 털과 거의 같은 베이지) 보강용 약한 차이
   const FABRIC_PADDING_GROW_RADIUS = 8;
+  // v54: 옷 마스크 고립 조각 정리 — 맨몸 도트와 착용 도트의 미세한 실루엣 차이(머리 위·꼬리 끝 1~2px)로 생긴 작은 옷-아닌 조각이
+  //   어두운 원단 염색 때 털·외곽선 위에 색이 새는 것을 막아요.
+  //   · 가장 큰 옷 덩어리의 25% 이상 면적이면 그 자체로 옷 조각(멜빵바지+손수건 두 덩어리 등)
+  //   · 150px 이상이고 큰 덩어리에서 4px 이내로 붙은 조각도 유지(손수건 꼬리 등)
+  const FABRIC_STRAY_JOIN_GAP = 4;
+  const FABRIC_STRAY_MIN_KEEP = 150;
+  const FABRIC_STRAY_BIG_FRAC = 0.25;
   const FABRIC_DIY_PART_NAMES = { vest: 1, scarf: 1, raincoat: 1, bandana: 1, overalls: 1, padding: 1 };
   const FABRIC_PATTERN_STYLE = { stripe: { period: 14, on: 7 }, check: { period: 20, on: 10 }, dot: { grid: 16, radius: 3.4 } };
   const fabricRecolorCache = new Map();     // key -> dataURL (완성)
@@ -8407,6 +8409,76 @@ body {
     }
     return out;
   }
+  // v54: 옷 마스크에서 큰 옷 덩어리와 떨어진 작은 고립 조각(실루엣 차이로 생긴 누수)을 버려요 — 순수 함수(검증에서 그대로 호출)
+  function fabricDropStrayComponents(mask, width, height) {
+    const n = width * height;
+    const seen = new Uint8Array(n);
+    const stack = new Int32Array(n);
+    const compOf = new Int32Array(n).fill(-1);
+    const comps = [];
+    for (let i = 0; i < n; i++) {
+      if (!mask[i] || seen[i]) continue;
+      let sp = 0;
+      const members = [];
+      stack[sp++] = i; seen[i] = 1;
+      while (sp > 0) {
+        const cur = stack[--sp];
+        members.push(cur);
+        const x = cur % width, y = (cur - x) / width;
+        if (x > 0) { const j = cur - 1; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (x < width - 1) { const j = cur + 1; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (y > 0) { const j = cur - width; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+        if (y < height - 1) { const j = cur + width; if (mask[j] && !seen[j]) { seen[j] = 1; stack[sp++] = j; } }
+      }
+      const cid = comps.length;
+      for (let k = 0; k < members.length; k++) compOf[members[k]] = cid;
+      comps.push(members);
+    }
+    if (comps.length <= 1) return mask;
+    let largest = 0;
+    for (let c = 0; c < comps.length; c++) if (comps[c].length > largest) largest = comps[c].length;
+    const kept = new Uint8Array(comps.length);
+    const near = new Uint8Array(n);
+    for (let c = 0; c < comps.length; c++) {
+      if (comps[c].length >= largest * FABRIC_STRAY_BIG_FRAC) {
+        kept[c] = 1;
+        for (let k = 0; k < comps[c].length; k++) near[comps[c][k]] = 1;
+      }
+    }
+    let changed = true;
+    while (changed) {
+      changed = false;
+      // 지금까지 유지한 조각을 JOIN_GAP 번 부풀려 '가까움' 영역을 만들어요
+      let reach = new Uint8Array(near);
+      for (let g = 0; g < FABRIC_STRAY_JOIN_GAP; g++) {
+        const next = new Uint8Array(reach);
+        for (let i = 0; i < n; i++) {
+          if (!reach[i]) continue;
+          const x = i % width, y = (i - x) / width;
+          if (x > 0) next[i - 1] = 1;
+          if (x < width - 1) next[i + 1] = 1;
+          if (y > 0) next[i - width] = 1;
+          if (y < height - 1) next[i + width] = 1;
+        }
+        reach = next;
+      }
+      for (let c = 0; c < comps.length; c++) {
+        if (kept[c] || comps[c].length < FABRIC_STRAY_MIN_KEEP) continue;
+        let touch = false;
+        for (let k = 0; k < comps[c].length; k++) if (reach[comps[c][k]]) { touch = true; break; }
+        if (touch) {
+          kept[c] = 1; changed = true;
+          for (let k = 0; k < comps[c].length; k++) near[comps[c][k]] = 1;
+        }
+      }
+    }
+    const out = new Uint8Array(n);
+    for (let c = 0; c < comps.length; c++) {
+      if (!kept[c]) continue;
+      for (let k = 0; k < comps[c].length; k++) out[comps[c][k]] = 1;
+    }
+    return out;
+  }
   // 맨몸(base) vs 착용(target) RGBA 픽셀 비교로 의상 마스크(0/1) 만들기
   function fabricDiffMask(target, base, width, height, opts) {
     const o = opts || {};
@@ -8423,7 +8495,8 @@ body {
       mask = fabricGrowWeak(mask, target, base, width, height, FABRIC_PADDING_GROW_RADIUS, FABRIC_PADDING_WEAK_DIFF);
       mask = fabricFillHoles(mask, width, height);   // v42: 반복 grow 뒤 남은 약한-차이 안쪽 구멍도 메워요
     }
-    return fabricFilterComponents(mask, width, height, FABRIC_RECOLOR_MIN_COMPONENT);
+    mask = fabricFilterComponents(mask, width, height, FABRIC_RECOLOR_MIN_COMPONENT);
+    return fabricDropStrayComponents(mask, width, height);   // v54: 실루엣 미세 차이로 생긴 작은 고립 조각(누수) 제거
   }
   // 라벨 마스크(0=보호, 1=상의, 2=목소품) 위에 염색 + 무늬 합성 — 명암(luminance)을 살려 색을 입혀요
   function fabricRecolorPixels(px, labels, width, height, specs) {
@@ -8849,6 +8922,23 @@ body {
   const PET_LOOK_DETAIL_KEEP = 0.34;
   const PET_LOOK_HI_MAX = 1.9, PET_LOOK_HI_MIN_ADD = 0.05, PET_LOOK_UP_ROOM = 0.55, PET_LOOK_SAT_FLOOR = 0.85;
   const PET_LOOK_SOCK_T_CENTER = 0.64, PET_LOOK_SOCK_T_COMPRESS = 0.45;
+  // v54: 단색(고른 털색)은 하이라이트까지 차분하게 눌러 매끈·균일한 같은 계열 톤으로 — t 를 base(0.55) 중심으로 압축
+  //   (입체감·털결 명암은 은은하게 남기고, 뜬 베이지 얼룩처럼 튀는 hi 하이라이트를 없애요)
+  const PET_LOOK_SOLID_T_CENTER = 0.55, PET_LOOK_SOLID_T_CONTRAST = 0.18;
+  // v54: 얼룩무늬(spots) = 인위적 동그라미 blob 대신 원본 펫 도트의 자연스러운 털 하이라이트(앵커 t가 높은 픽셀 — 가슴·다리·꼬리·엉덩이·귀 주변 밝은 털결)를
+  //   무늬색으로 칠해요 — 부드러운 smoothstep 경계(자글자글·칼선 없음) · 펫마다 앵커 정규화된 t 라 까미 같은 어두운 펫도 자기 기준 상위 하이라이트가 잡혀요
+  const PET_LOOK_SPOT_T_LO = 0.68, PET_LOOK_SPOT_T_HI = 0.95;
+  function petLookSolidT(t) {
+    const v = PET_LOOK_SOLID_T_CENTER + (t - PET_LOOK_SOLID_T_CENTER) * PET_LOOK_SOLID_T_CONTRAST;
+    return v < 0 ? 0 : (v > 1 ? 1 : v);
+  }
+  function petLookSpotWeight(t, prof) {
+    const pp = (prof && prof.spots) ? prof.spots : null;
+    const lo = (pp && typeof pp.tLo === 'number') ? pp.tLo : PET_LOOK_SPOT_T_LO;
+    const hi = (pp && typeof pp.tHi === 'number') ? pp.tHi : PET_LOOK_SPOT_T_HI;
+    const u = Math.max(0, Math.min(1, (t - lo) / Math.max(1e-6, hi - lo)));
+    return u * u * (3 - 2 * u);
+  }
   // v50: 외곽선·눈 테두리 라인 틴트 — 고른 털색의 deep~shade 계열로 hue/sat 이동 (원본 L 은 살리고 원본 라인보다 밝아지지 않게)
   const PET_LOOK_LINE_T_BASE = 0.02, PET_LOOK_LINE_T_SPAN = 0.30, PET_LOOK_LINE_L_REF = 0.55;
   function petLookTAnchor(petId, t) {
@@ -8945,22 +9035,22 @@ body {
   const PET_PATTERN_PROFILES = {
     bori: {
       label: '포메라니안 — 풍성한 털·얼굴 주변 색 변화, 가슴 풍성한 턱받이',
-      spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.74, edge: 0.070, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
+      spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.92, edge: 0.070, tLo: 0.68, tHi: 0.95, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
       socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 14, tint: 'white' }
     },
     kkami: {
       label: '검은 고양이 — 또렷한 턱받이·발끝, 밝은 털 대비',
-      spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.80, edge: 0.060, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.92, edge: 0.060, tLo: 0.62, tHi: 0.93, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
       socks:  { bib: 1.0, paws: 1.0, blend: 0.90, rad: 14, tint: 'white' }
     },
     dubu: {
       label: '흰 강아지 — 밝은 털 위 은은한 크림 변화, 낮은 대비·부드러운 경계',
-      spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.66, edge: 0.085, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
+      spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.88, edge: 0.085, tLo: 0.80, tHi: 1.00, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
       socks:  { bib: 0.92, paws: 0.88, blend: 0.60, rad: 14, tint: 'cream' }
     },
     cheese: {
       label: '치즈태비 — 기존 태비 무늬 보존, 태비 털결 위에 얼룩',
-      spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.70, edge: 0.060, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
+      spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.90, edge: 0.060, tLo: 0.58, tHi: 0.90, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
       socks:  { bib: 1.0, paws: 0.95, blend: 0.80, rad: 13, tint: 'white' }
     }
   };
@@ -9156,35 +9246,8 @@ body {
     }
     const noseRef = noseCnt ? noseSum / noseCnt : 60;
     const noseC = doNose ? petLookHexRgb(noseDef.color) : null;
-    // 시트(1280·960 = 10×10 칸)는 칸마다 실루엣 bbox 로 절차적 무늬를 계산해요.
-    const grid = (width === height && width >= 960 && width % 10 === 0) ? 10 : 1;
-    const cw = Math.floor(width / grid), ch = Math.floor(height / grid);
-    const cells = [];
-    if (proc) {
-      for (let cy = 0; cy < grid; cy++) {
-        for (let cx = 0; cx < grid; cx++) {
-          const c = { x0: cx * cw, y0: cy * ch, has: false, minx: 0, maxx: 0, miny: 0, maxy: 0, bw: 1, bh: 1 };
-          let minx = cw, maxx = -1, miny = ch, maxy = -1;
-          for (let y = 0; y < ch; y++) {
-            const rowBase = (cy * ch + y) * width + cx * cw;
-            for (let x = 0; x < cw; x++) {
-              const p = (rowBase + x) * 4;
-              if (px[p + 3] < 16) continue;
-              if (maskPx[p + 3] < 128) continue;
-              if (maskPx[p] < 128) continue;
-              if (x < minx) minx = x; if (x > maxx) maxx = x;
-              if (y < miny) miny = y; if (y > maxy) maxy = y;
-            }
-          }
-          if (maxx >= minx) {
-            c.has = true; c.minx = minx; c.maxx = maxx; c.miny = miny; c.maxy = maxy;
-            c.bw = Math.max(1, maxx - minx + 1); c.bh = Math.max(1, maxy - miny + 1);
-          }
-          cells.push(c);
-        }
-      }
-    }
-    // v47/v48: 가슴/양말은 부위별 독립 영역 · 얼룩 패치는 petLookPatternWeight 안에서 계산해요
+    // v54: 얼룩무늬는 칸 bbox·절차적 blob 대신 털 하이라이트 t 로 계산해요 (시트 1280·960 도 칸마다 따로 필요 없음)
+    // v47/v48: 가슴/양말은 부위별 독립 영역
     // v50: 부위 비트맵 1회 + 적분 이미지(합산 표)로 페더 창 비율을 O(1) 계산 (rad 8~9 넓은 창도 빠름)
     const zoneMaps = hasPattern ? petLookBuildZoneMaps(px, maskPx, width, height) : null;
     const sockSeed = petLookHashSeed(petId + ':socks');   // v49: socks 페더 털결 노이즈 시드 (펫마다 결이 달라요)
@@ -9238,7 +9301,8 @@ body {
         const t = tMap ? tMap[i] : 0;
         let fc;
         if (doFur) {
-          fc = petLookRampHsl(furHsl, t);
+          // v54: 단색(무늬 없음)은 하이라이트를 차분하게 눌러 매끈한 같은 계열 톤 — 무늬(socks·spots)가 있으면 털 대비를 살려 t 그대로
+          fc = petLookRampHsl(furHsl, hasPattern ? t : petLookSolidT(t));
         } else if (doTone) {
           // 원본 털 픽셀에 HSL 보정 — 어두운 음영(t<0.4)은 0.6배만
           const dFac = 0.6 + 0.4 * Math.min(1, Math.max(0, (t - 0.2) / 0.2));
@@ -9247,9 +9311,8 @@ body {
           fc = [px[p], px[p + 1], px[p + 2]];
         }
         if (hasPattern) {
-          const needCoord = proc || pat === 'socks';
-          const iy = needCoord ? Math.floor(i / width) : 0;
-          const ix = needCoord ? i - iy * width : 0;
+          const iy = pat === 'socks' ? Math.floor(i / width) : 0;
+          const ix = pat === 'socks' ? i - iy * width : 0;
           let wPoint = 0, wWhite = 0;
 
           if (pat === 'socks') {
@@ -9262,14 +9325,8 @@ body {
           }
 
           if (proc) {
-            const cy = grid > 1 ? Math.floor(iy / ch) : 0;
-            const cx = grid > 1 ? Math.floor(ix / cw) : 0;
-            const c = cells[cy * grid + cx];
-            if (c && c.has) {
-              const u = (ix - c.x0 - c.minx) / c.bw;
-              const v = (iy - c.y0 - c.miny) / c.bh;
-              wPoint = Math.max(wPoint, petLookPatternWeight('spots', u, v, t, petId));
-            }
+            // v54: 얼룩무늬 — 원본 털의 자연스러운 하이라이트(t가 높은 픽셀)에 부드러운 smoothstep 가중치
+            wPoint = petLookSpotWeight(t, prof);
           }
 
           if (wWhite > 0) {
@@ -9284,7 +9341,7 @@ body {
             fc = petLookMixRgb(fc, Pc, prof.socks.blend * wWhite);
           }
           if (wPoint > 0) {
-            // v48: wPoint 는 얼룩(spots)만 — 프로필 자동 톤 또는 고른 무늬색 램프 · 프로필 blend
+            // v54: 얼룩(spots) = 털 하이라이트 부위를 무늬색으로 — 기본(original)이면 털색과 대비되는 자연스러운 톤(프로필 자동 톤), 고른 색이면 HSL 램프
             const Pc = autoPoint ? petLookAutoToneRgb(fc, 'spots', petId) : petLookRampHsl(spotHsl, t);
             fc = petLookMixRgb(fc, Pc, prof.spots.blend * wPoint);
           }
@@ -10412,7 +10469,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v53';
+  const APP_VERSION = 'v54';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -12618,7 +12675,8 @@ body {
       const curPetForShop = getPet();
       const curPetReal = BOUTIQUE_REAL_SPRITES[curPetForShop.id] || {};
       const curLevel = getLevel();
-      const list = SHOP_BOUTIQUE.filter(it => boutiqueShopMatch(it, boutiqueFilter)).slice().sort((a, b) => (curPetReal[b.id] ? 1 : 0) - (curPetReal[a.id] ? 1 : 0));
+      // v54: 도안 목록 — 잠금 레벨(unlockLevel) 낮은 것부터! 지금 살 수 있는 Lv.1~ 도안이 맨 위에 먼저 보이고 높은 레벨 도안은 아래로 내려가요 (같은 레벨이면 기존 순서 유지)
+      const list = SHOP_BOUTIQUE.filter(it => boutiqueShopMatch(it, boutiqueFilter)).slice().sort((a, b) => a.unlockLevel - b.unlockLevel);
       list.forEach(it => {
         const owned = bOwned.includes(it.id);
         const equipped = bEq[it.slot] === it.id;
@@ -18970,48 +19028,65 @@ body {
   }
   // 등장 곤충 10종 (온순 7 + 선공 3) · 도감 12칸(10종 + ??? 2칸)
   const HUNT_SPECIES = {
-    // v51: sell = 판매가(은보빈) — 흔한 4~7 · 희귀 12~18
-    white_butterfly: { name: '흰나비', rate: 70, kind: 'gentle', sell: 4, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', rate: 80, kind: 'gentle', sell: 5, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', rate: 55, kind: 'gentle', rare: true, sell: 12, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
-    firefly: { name: '반딧불이', rate: 60, kind: 'gentle', sell: 7, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
-    yellow_butterfly: { name: '노랑나비', rate: 70, kind: 'gentle', sell: 5, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', rate: 75, kind: 'gentle', sell: 6, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', rate: 50, kind: 'gentle', rare: true, sell: 18, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
+    // v54: sell = 판매가(은보빈) — v51 의 약 절반(흔한 2~4 · 희귀 7~10)
+    white_butterfly: { name: '흰나비', rate: 70, kind: 'gentle', sell: 2, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', rate: 80, kind: 'gentle', sell: 2, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', rate: 55, kind: 'gentle', rare: true, sell: 7, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', rate: 60, kind: 'gentle', sell: 4, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', rate: 70, kind: 'gentle', sell: 3, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', rate: 75, kind: 'gentle', sell: 3, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', rate: 50, kind: 'gentle', rare: true, sell: 10, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
     angry_bee: { name: '성난 왕벌', rate: 0, kind: 'foe', move: 'chase', size: 28, desc: '천천히 쫓아와요! 잡히지 않아요' },
     rhino_beetle: { name: '장수풍뎅이', rate: 0, kind: 'foe', move: 'charge', size: 32, desc: '직선으로 다가와요' },
     chestnut_burr: { name: '가시 밤송이', rate: 0, kind: 'foe', move: 'roll', size: 28, desc: '제자리에서 잠깐 굴러와요' }
   };
   const HUNT_DEX_ORDER = ['white_butterfly', 'ladybug', 'blue_dragonfly', 'firefly', 'yellow_butterfly', 'flower_beetle', 'moon_moth', 'angry_bee', 'rhino_beetle', 'chestnut_burr', null, null];
   // v51: 사냥터 4 → 8개 (Lv.1 / 6 / 12 / 18 / 25 / 32 / 40 / 46) — 배경 4장 재활용 + 맵별 filter 로 분위기 · 곤충은 기존 10종 그대로
+  // v54: 맵마다 방어력(보호력) 입장 조건 minProtect 추가 — huntLevel >= unlock && huntStatsFromOutfits().protect >= minProtect (최고 보호 60%)
+  //      선공 몹 단계별 — 햇살 0 → 클로버·개울·연못 왕벌 → 꽃언덕·호박 장수풍뎅이 합류 → 밤·별 (왕벌 빠지고) 장수풍뎅이·밤송이
+  //      v54: 노을 꽃언덕(25)·호박빛 숲길(32)·깊은 밤나무 숲(40)·달빛 별자리 숲(46)부터는 온순 몹 0 · 선공 몹만! (희귀 온순 곤충은 앞 4맵 — 개울·연못 — 에서만)
+  //      사냥 XP 범위도 v51 의 약 절반으로 하향 (최소 1)
   const HUNT_MAPS = [
-    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, lvRange: 'Lv.1~5', bg: 'hunt-bg-1.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
-      xpMin: 2, xpMax: 4, rareRate: 0,
+    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, minProtect: 0, lvRange: 'Lv.1~5', bg: 'hunt-bg-1.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
+      xpMin: 1, xpMax: 2, rareRate: 0,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: [], foes: [] },
-    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 산들바람',
-      xpMin: 3, xpMax: 5, rareRate: 0.10,
-      bugs: [{ id: 'ladybug', n: 5 }, { id: 'yellow_butterfly', n: 6 }], rares: ['flower_beetle'], foes: [] },
-    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, lvRange: 'Lv.12~17', bg: 'hunt-bg-2.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
-      xpMin: 4, xpMax: 8, rareRate: 0.12,
-      bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [] },
-    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 잔물결 반짝',
-      xpMin: 5, xpMax: 9, rareRate: 0.12,
-      bugs: [{ id: 'firefly', n: 7 }, { id: 'ladybug', n: 4 }], rares: ['blue_dragonfly'], foes: [] },
-    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 언덕길',
-      xpMin: 6, xpMax: 12, rareRate: 0.12,
-      bugs: [{ id: 'yellow_butterfly', n: 7 }, { id: 'flower_beetle', n: 5 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 5 }] },
-    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
-      xpMin: 7, xpMax: 13, rareRate: 0.12,
-      bugs: [{ id: 'yellow_butterfly', n: 5 }, { id: 'flower_beetle', n: 6 }, { id: 'ladybug', n: 3 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 4 }, { id: 'chestnut_burr', min: 2, max: 3 }] },
-    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
-      xpMin: 8, xpMax: 16, rareRate: 0.12,
-      bugs: [{ id: 'firefly', n: 8 }], rares: ['moon_moth'], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 3, max: 4 }] },
-    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
-      xpMin: 10, xpMax: 18, rareRate: 0.16,
-      bugs: [{ id: 'firefly', n: 6 }, { id: 'white_butterfly', n: 3 }], rares: ['moon_moth', 'blue_dragonfly'], foes: [{ id: 'rhino_beetle', min: 3, max: 4 }, { id: 'chestnut_burr', min: 3, max: 5 }] }
+    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, minProtect: 15, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 산들바람',
+      xpMin: 2, xpMax: 3, rareRate: 0.10,
+      bugs: [{ id: 'ladybug', n: 5 }, { id: 'yellow_butterfly', n: 6 }], rares: ['flower_beetle'], foes: [{ id: 'angry_bee', min: 1, max: 2 }] },
+    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, minProtect: 25, lvRange: 'Lv.12~17', bg: 'hunt-bg-2.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
+      xpMin: 2, xpMax: 4, rareRate: 0.12,
+      bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [{ id: 'angry_bee', min: 2, max: 3 }] },
+    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, minProtect: 32, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 잔물결 반짝',
+      xpMin: 3, xpMax: 5, rareRate: 0.12,
+      bugs: [{ id: 'firefly', n: 7 }, { id: 'ladybug', n: 4 }], rares: ['blue_dragonfly', 'moon_moth'], foes: [{ id: 'angry_bee', min: 3, max: 4 }] },
+    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, minProtect: 38, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 언덕길',
+      xpMin: 3, xpMax: 6, rareRate: 0,
+      bugs: [], rares: [], foes: [{ id: 'angry_bee', min: 3, max: 4 }, { id: 'rhino_beetle', min: 1, max: 2 }] },
+    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, minProtect: 44, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
+      xpMin: 4, xpMax: 7, rareRate: 0,
+      bugs: [], rares: [], foes: [{ id: 'angry_bee', min: 3, max: 5 }, { id: 'rhino_beetle', min: 2, max: 3 }] },
+    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
+      xpMin: 4, xpMax: 8, rareRate: 0,
+      bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }] },
+    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
+      xpMin: 5, xpMax: 9, rareRate: 0,
+      bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 3, max: 4 }, { id: 'chestnut_burr', min: 3, max: 4 }] }
   ];
   function huntMapById(id) { for (let i = 0; i < HUNT_MAPS.length; i++) if (HUNT_MAPS[i].id === id) return HUNT_MAPS[i]; return null; }
-  function huntMapUnlocked(map, level) { return (level === undefined ? huntLevelInfo().level : level) >= map.unlock; }
+  // v54: 입장 조건 = 사냥 레벨(map.unlock) AND 보호력(map.minProtect, huntStatsFromOutfits().protect 와 같은 값) 둘 다!
+  function huntMapProtectOk(map, protect) { const pr = (protect === undefined ? huntStatsFromOutfits().protect : protect); return pr >= (map.minProtect || 0); }
+  function huntMapUnlocked(map, level, protect) { return ((level === undefined ? huntLevelInfo().level : level) >= map.unlock) && huntMapProtectOk(map, protect); }
+  function huntMapLockMessage(map, info, protect) {
+    const pc = (protect === undefined ? huntStatsFromOutfits().protect : protect);
+    const need = [];
+    if (info.level < map.unlock) need.push('사냥 Lv.' + map.unlock);
+    if (pc < (map.minProtect || 0)) need.push('보호 ' + (map.minProtect || 0) + '%');
+    return `🔒 ${map.name}은 ${need.join(' · ')} 이상이어야 열려요! (지금 Lv.${info.level} · 보호 ${pc}%)`;
+  }
+  // v54: 사냥 레벨이 해금 레벨보다 8 이상 높으면(저레벨 사냥터) 그 맵에서 받는 사냥 XP 절반 (최소 1)
+  const HUNT_LOWLV_GAP = 8;
+  function huntMapLowLvHalf(map, level) { const lv = (level === undefined ? huntLevelInfo().level : level); return lv >= (map.unlock + HUNT_LOWLV_GAP); }
+  function huntMapLowLvXp(map, baseXp) { return Math.max(1, Math.floor(baseXp * 0.5)); }
   function getHuntLastMap() { try { const id = localStorage.getItem(HUNT_MAP_KEY) || ''; return huntMapById(id) || HUNT_MAPS[0]; } catch (e) { return HUNT_MAPS[0]; } }
   function saveHuntLastMap(id) { if (huntMapById(id)) setLS(HUNT_MAP_KEY, id); }
   function huntReadJson(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key) || ''); return (v && typeof v === 'object') ? v : fallback; } catch (e) { return fallback; } }
@@ -19237,13 +19312,17 @@ body {
       grid.innerHTML = '';
       if (grid.children && grid.children.length) grid.children.length = 0;
       huntMapCardList = [];
+      const stCards = huntStatsFromOutfits();
+      const myProtect = stCards.protect;
       HUNT_MAPS.forEach(m => {
-        const unlocked = info.level >= m.unlock;
+        const lvOk = info.level >= m.unlock;
+        const pfOk = myProtect >= (m.minProtect || 0);
+        const unlocked = lvOk && pfOk;
         const btn = document.createElement('button');
         btn.className = 'hunt-map-card' + (unlocked ? '' : ' locked');
         btn.setAttribute('type', 'button');
         btn.setAttribute('data-hunt-map', m.id);
-        btn.setAttribute('aria-label', m.name + ' ' + (unlocked ? '입장' : ('사냥 Lv.' + m.unlock + '에 열려요')));
+        btn.setAttribute('aria-label', m.name + ' ' + (unlocked ? '입장' : '잠김 · 사냥 Lv.' + m.unlock + ' · 보호 ' + (m.minProtect || 0) + '% 필요'));
         const textParts = [m.name, '해금 Lv.' + m.unlock];
         // v52: 출현 곤충·희귀종·선공 몹 이름은 카드에 미리 보여 주지 않아요 (칩 제거) — 3줄 컴팩트 카드
         // 1줄: 이모지 + 맵 이름
@@ -19259,18 +19338,27 @@ body {
         const sellRange = huntMapSellRange(m);
         const reward = document.createElement('span');
         reward.className = 'hunt-map-reward';
-        reward.textContent = `판매 ${sellRange[0]}~${sellRange[1]} · XP ${m.xpMin}~${m.xpMax}`;
+        // v54: 온순 몹이 없는 사냥터(노을 꽃언덕~)는 '판매 없음' — 팔 수 있는 곤충이 없어요 (출현 몹 이름은 여전히 비공개)
+        const noSell = sellRange[1] <= 0;
+        const lowHalfCard = !noSell && huntMapLowLvHalf(m, info.level);
+        reward.textContent = (noSell ? '판매 없음' : `판매 ${sellRange[0]}~${sellRange[1]}`) + ` · XP ${m.xpMin}~${m.xpMax}` + (lowHalfCard ? ' · 50%' : '');
         textParts.push(reward.textContent);
         btn.appendChild(reward);
         // 3줄: Lv 배지(잠금 🔒 Lv.N) + 입장 › / 🔒
         const foot = document.createElement('div');
         foot.className = 'hunt-map-foot';
-        if (!unlocked) textParts.push(`🔒 사냥 Lv.${m.unlock}에 열려요`);
+        if (!unlocked) textParts.push(huntMapLockMessage(m, info, myProtect));
         const lv = document.createElement('span');
         lv.className = 'hunt-map-lv';
-        lv.textContent = (unlocked ? '' : '🔒 ') + 'Lv.' + m.unlock;
+        lv.textContent = (lvOk ? '' : '🔒 ') + 'Lv.' + m.unlock;
         textParts.push(lv.textContent);
         foot.appendChild(lv);
+        // v54: 보호력 조건 배지 — 🛡️ 15% (조건 미달이면 잠금 톤)
+        const pf = document.createElement('span');
+        pf.className = 'hunt-map-protect';
+        pf.textContent = '🛡️ ' + (m.minProtect || 0) + '%';
+        textParts.push(pf.textContent);
+        foot.appendChild(pf);
         const go = document.createElement('span');
         go.className = 'hunt-map-go';
         go.textContent = unlocked ? '입장 ›' : '🔒';
@@ -19279,7 +19367,7 @@ body {
         btn.appendChild(foot);
         btn.addEventListener('click', () => huntOnMapCard(m.id));
         grid.appendChild(btn);
-        huntMapCardList.push({ id: m.id, name: m.name, unlocked: unlocked, el: btn, text: textParts.join(' ') });
+        huntMapCardList.push({ id: m.id, name: m.name, unlocked: unlocked, lvOk: lvOk, pfOk: pfOk, minProtect: (m.minProtect || 0), el: btn, text: textParts.join(' ') });
       });
     }
     const st = huntStatsFromOutfits();
@@ -19293,11 +19381,12 @@ body {
   function huntOnMapCard(id) {
     const map = huntMapById(id); if (!map) return;
     const info = huntLevelInfo();
-    if (info.level < map.unlock) {
+    const myProtect = huntStatsFromOutfits().protect;
+    if (info.level < map.unlock || myProtect < (map.minProtect || 0)) {
       const hint = document.getElementById('hunt-maps-hint');
       if (hint) {
         if (hint._huntLockTimer) clearTimeout(hint._huntLockTimer);
-        hint.textContent = `🔒 ${map.name}은 사냥 Lv.${map.unlock}에 열려요! (지금 Lv.${info.level})`;
+        hint.textContent = huntMapLockMessage(map, info, myProtect);
         hint._huntLockTimer = setTimeout(() => { try { renderHuntMaps(); } catch (e) {} }, 1800);
       }
       return;
@@ -19307,7 +19396,7 @@ body {
   }
   function huntEnterMap(id) {
     const map = huntMapById(id); if (!map) return;
-    if (huntLevelInfo().level < map.unlock) return;
+    if (!huntMapUnlocked(map)) return;   // v54: 사냥 레벨 + 보호력 둘 다 만족해야 입장
     saveHuntLastMap(map.id);
     huntStartField(map);
   }
@@ -19355,7 +19444,7 @@ body {
     huntSetView('field');
     huntRenderHud();
     huntSpawnInitial(map);
-    huntSetToast('곤충을 톡 치면 펫이 뛰어가서 잡아요 · 선공 몹은 피해요');
+    huntSetToast(huntMapLowLvHalf(map, info.level) ? '저레벨 사냥터 — 여기서는 사냥 XP 를 50%만 받아요' : '곤충을 톡 치면 펫이 뛰어가서 잡아요 · 선공 몹은 피해요');
     huntStartLoop();
   }
   function huntRenderHud() {
@@ -19744,11 +19833,13 @@ body {
     const map = st.map;
     const rare = !!sp.rare;
     // v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만 받아요
-    const xp = rare ? map.xpMax : huntRand(map.xpMin, map.xpMax);
+    const baseXp = rare ? map.xpMax : huntRand(map.xpMin, map.xpMax);
+    const lowLvHalf = huntMapLowLvHalf(map);
+    const xp = lowLvHalf ? huntMapLowLvXp(map, baseXp) : baseXp;
     const before = huntLevelInfo();
     const dexBefore = getHuntDex();
     const first = !(dexBefore[e.sid] && dexBefore[e.sid].n > 0);
-    const firstBonus = first ? 10 : 0;
+    const firstBonus = first ? 5 : 0;   // v54: 첫 발견 도감 보너스 XP +10 → +5
     setLS(HUNT_XP_KEY, String(huntSanitizeXp(getHuntXp() + xp + firstBonus)));
     huntMarkDex(e.sid, true);
     st.bag = saveHuntBag((st.bag || []).concat([{ id: e.sid, at: Date.now() }]));
@@ -19757,8 +19848,8 @@ body {
     huntRespawnTimers.push(timer);
     huntSpark(e.x, e.y);
     huntPopAt(e.x, e.y - 4, (rare ? '✨ ' : '') + sp.name + '!', '');
-    huntPopAt(e.x, e.y + 5, `XP +${xp + firstBonus}`, 'xp');
-    huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 사냥 XP +' + (xp + firstBonus));
+    huntPopAt(e.x, e.y + 5, `XP +${xp + firstBonus}` + (lowLvHalf ? ' (저레벨 50%)' : ''), 'xp');
+    huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 사냥 XP +' + (xp + firstBonus) + (lowLvHalf ? ' (저레벨 50%)' : ''));
     huntPetAnim('is-happy');
     huntRenderHud();
     const after = huntLevelInfo();
@@ -19781,7 +19872,7 @@ body {
     if (nm) nm.innerHTML = sp.name + (sp.rare ? ' <span class="rare-tag">✨ 희귀</span>' : '');
     const ds = document.getElementById('hunt-dexnew-desc'); if (ds) ds.textContent = sp.desc || '';
     const pg = document.getElementById('hunt-dexnew-progress'); if (pg) pg.textContent = `도감 진행 ${huntDexCount()}/${HUNT_DEX_MAX}`;
-    const xpEl = document.getElementById('hunt-dexnew-xp'); if (xpEl) xpEl.textContent = '✨ 사냥 XP +10 (첫 발견 보너스)';
+    const xpEl = document.getElementById('hunt-dexnew-xp'); if (xpEl) xpEl.textContent = '✨ 사냥 XP +5 (첫 발견 보너스)';
     ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
     return true;
   }
@@ -19908,7 +19999,7 @@ body {
     } else {
       const dex = getHuntDex();
       if (title) title.textContent = '📖 곤충 도감 ' + huntDexCount(dex) + '/' + HUNT_DEX_MAX;
-      h += '<p class="hunt-sheet-hint">처음 잡으면 사냥 XP +10! 선공 몹은 \'만난 친구\'로 기록돼요.</p>';
+      h += '<p class="hunt-sheet-hint">처음 잡으면 사냥 XP +5! 선공 몹은 \'만난 친구\'로 기록돼요.</p>';
       h += '<div class="hunt-dex-grid">' + HUNT_DEX_ORDER.map(id => {
         if (!id) return '<div class="hunt-dex-cell unknown"><div class="hdc-ico">?</div><strong>???</strong><small>다음 업데이트</small></div>';
         const sp = HUNT_SPECIES[id]; const e = dex[id];
