@@ -5191,6 +5191,109 @@ body {
   background: #dc7780; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer;
 }
 .bt-prev:active, .bt-next:active { transform: scale(0.97); }
+/* ===================== v49: 🦋 사냥터 (사냥 맵 4개 · 채집/사냥 레벨 Lv.50 · 곤충 잡기 · 선공 몹 · 옷 능력치) ===================== */
+#screen-walk.is-hunt .walk-stage,
+#screen-walk.is-hunt .walk-gauge-row,
+#screen-walk.is-hunt .park-greetings,
+#screen-walk.is-hunt .park-chat,
+#screen-walk.is-hunt #walk-msg,
+#screen-walk.is-hunt #btn-walk-make { display: none !important; }
+#btn-walk-hunt.active { background: #fff3d6; color: #6b4a12; box-shadow: inset 0 0 0 1.5px #e0b04a; }
+.hunt-root[hidden] { display: none !important; }
+.hunt-lv-card { display: flex; align-items: center; gap: 10px; background: #fffaf0; border: 2px solid #e6d5bb; border-radius: 16px; padding: 8px 12px; margin-bottom: 8px; }
+.hunt-lv-badge { font-family: 'Jua', sans-serif; font-size: 14px; color: #7a4a17; background: #ffe9b8; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.hunt-lv-info { flex: 1; min-width: 0; }
+.hunt-xp-row { display: flex; justify-content: space-between; font-size: 11px; color: #7a5c42; margin-bottom: 3px; }
+.hunt-xp-track { height: 10px; border-radius: 999px; background: #efe2cd; overflow: hidden; border: 1px solid #e2d1b9; }
+.hunt-xp-fill { height: 100%; background: linear-gradient(90deg, #f5b942, #f08a3c); border-radius: 999px; transition: width .25s; }
+.hunt-maps-hint { margin: 2px 0 8px; font-size: 12px; color: #8a6b52; text-align: center; }
+.hunt-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hunt-map-card { position: relative; border: 2px solid #e2d1b9; border-radius: 16px; overflow: hidden; background: #fffaf0; padding: 0; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
+.hunt-map-card:active { transform: scale(0.985); }
+.hunt-map-thumb { position: relative; height: 124px; background-size: cover; background-position: center; }
+.hunt-map-lv { position: absolute; left: 6px; top: 6px; background: #fffaf0; color: #a45224; font-family: 'Jua', sans-serif; font-size: 11px; border-radius: 999px; padding: 2px 7px; border: 1.5px solid #e6b58d; }
+.hunt-map-name { font-family: 'Jua', sans-serif; font-size: 14px; color: #4b3524; padding: 6px 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.hunt-map-unlock { font-size: 10px; color: #9a7a62; font-weight: 400; white-space: nowrap; }
+.hunt-map-chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px 8px 6px; }
+.hunt-chip { font-size: 10px; border-radius: 999px; padding: 1px 6px; background: #eef5e4; color: #4c6b34; border: 1px solid #cfe0bc; white-space: nowrap; }
+.hunt-chip.rare { background: #e8f1fd; color: #2b5a9e; border-color: #b9d2f2; }
+.hunt-chip.foe { background: #fdeae6; color: #a83a2c; border-color: #f2c0b6; }
+.hunt-chip.reward { background: #fff4de; color: #8a5a1c; border-color: #ecd3a5; }
+.hunt-map-card.locked .hunt-map-thumb { filter: grayscale(0.75) brightness(0.82); }
+.hunt-map-lockmsg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Jua', sans-serif; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65); padding: 6px; }
+.hunt-map-card.locked { cursor: not-allowed; }
+.hunt-dex-mini { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 14px; padding: 8px 10px; font-size: 12px; color: #6b5140; }
+.hunt-dex-mini button { border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; border-radius: 999px; padding: 4px 10px; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; }
+.hunt-field[hidden] { display: none !important; }
+.hunt-hud { background: #fffaf0; border: 2px solid #e2d1b9; border-radius: 16px; padding: 8px 10px; margin-bottom: 8px; }
+.hunt-hud-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
+.hunt-hud-title { font-family: 'Jua', sans-serif; font-size: 15px; color: #4b3524; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hunt-hud-lv { font-size: 11px; background: #ffe9b8; color: #7a4a17; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
+.hunt-hud-menu { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #e2d1b9; background: #fff; font-size: 16px; cursor: pointer; color: #6b5140; }
+.hunt-hud-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.hunt-hp { display: flex; gap: 3px; }
+.hunt-heart { position: relative; width: 22px; height: 22px; display: inline-block; }
+.hunt-heart .hh-bg, .hunt-heart .hh-fill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; }
+.hunt-heart .hh-bg { color: #e7d6c3; }
+.hunt-heart .hh-fill { color: #e85666; overflow: hidden; white-space: nowrap; }
+.hunt-shield { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5b6b3a; background: #eef5e4; border: 1px solid #cfe0bc; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.hunt-shield strong { font-family: 'Jua', sans-serif; color: #3f5a22; }
+.hunt-hud-xp { display: flex; align-items: center; gap: 6px; }
+.hunt-hud-xp .hunt-xp-track { flex: 1; height: 8px; }
+.hunt-hud-xp span { font-size: 10px; color: #8a6b52; white-space: nowrap; min-width: 52px; text-align: right; }
+.hunt-scene { position: relative; width: 100%; height: 400px; border-radius: 18px; overflow: hidden; border: 2px solid #d9c4a6; background: #dcebc6; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.hunt-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hunt-ents { position: absolute; inset: 0; }
+.hunt-ent { position: absolute; transform: translate(-50%, -50%); will-change: left, top; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hunt-ent .he-sprite { width: 100%; height: 100%; background-repeat: no-repeat; background-size: 200% 100%; background-position: 0 0; image-rendering: pixelated; animation: huntFlap 0.42s steps(1) infinite; filter: drop-shadow(0 1px 1px rgba(40,25,10,.3)); }
+.hunt-ent.is-foe .he-sprite { animation-duration: 0.3s; }
+.hunt-ent .he-mark { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-family: 'Jua', sans-serif; font-size: 13px; color: #d13b2e; text-shadow: 0 1px 0 #fff; pointer-events: none; display: none; }
+.hunt-ent.is-alert .he-mark { display: block; }
+.hunt-ent.is-flee .he-sprite { opacity: 0.75; }
+.hunt-ent .he-label { position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%); white-space: nowrap; font-size: 9px; color: #fff; background: rgba(60,35,10,.62); border-radius: 999px; padding: 0 5px; pointer-events: none; display: none; }
+.hunt-ent.is-foe .he-label { display: block; }
+@keyframes huntFlap { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+.hunt-pet { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); transition: left .28s ease-out, bottom .28s ease-out; pointer-events: none; z-index: 3; }
+.hunt-pet-sprite { width: 88px; height: 88px; display: flex; align-items: flex-end; justify-content: center; }
+.hunt-pet-sprite img, .hunt-pet-sprite svg { width: 100%; height: 100%; object-fit: contain; }
+.hunt-pet-badge { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); background: #eef5e4; border: 1.5px solid #cfe0bc; color: #3f5a22; font-family: 'Jua', sans-serif; font-size: 10px; border-radius: 999px; padding: 1px 6px; white-space: nowrap; z-index: 2; }
+.hunt-pet-bubble { position: absolute; left: 50%; top: -36px; transform: translateX(-50%); background: #fff; border: 1.5px solid #d9c4a6; border-radius: 999px; padding: 2px 8px; font-family: 'Jua', sans-serif; font-size: 12px; color: #5b3f2c; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.hunt-pet-bubble.show { opacity: 1; }
+.hunt-pet.is-hit { animation: huntShake .32s linear; }
+.hunt-pet.is-happy { animation: huntHop .32s ease-out; }
+@keyframes huntShake { 0%,100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) translateX(-4px) rotate(-4deg); } 75% { transform: translateX(-50%) translateX(4px) rotate(4deg); } }
+@keyframes huntHop { 0%,100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-10px); } }
+.hunt-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hunt-pop { position: absolute; transform: translate(-50%, -50%); font-family: 'Jua', sans-serif; font-size: 13px; color: #fff; text-shadow: 0 1px 2px rgba(60,30,0,.7); animation: huntPop .95s ease-out forwards; white-space: nowrap; }
+.hunt-pop.xp { color: #ffe89a; }
+.hunt-pop.miss { color: #ffd4cc; }
+@keyframes huntPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
+.hunt-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff6c2; box-shadow: 0 0 6px #ffd34d; animation: huntSpark .55s ease-out forwards; }
+@keyframes huntSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2); } }
+.hunt-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transition: opacity .2s; text-align: center; pointer-events: none; z-index: 8; }
+.hunt-toast.show { opacity: 1; }
+.hunt-dock { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 6px; margin-top: 8px; }
+.hunt-dock-btn { min-height: 40px; border-radius: 12px; border: 1.5px solid #e2d1b9; background: #fffaf0; color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; padding: 4px 4px; }
+.hunt-dock-btn:active { transform: scale(.97); }
+.hunt-dock-home { background: #fff3d6; border-color: #e0b04a; color: #7a4a17; }
+.hunt-tip { margin: 8px 0 0; font-size: 12px; color: #8a6b52; text-align: center; }
+.hunt-sheet-overlay .result-card { max-width: 340px; width: 92%; max-height: 82vh; overflow-y: auto; }
+.hunt-sheet-title { font-family: 'Jua', sans-serif; font-size: 18px; color: #4b3524; text-align: center; margin: 0 0 8px; }
+.hunt-bag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.hunt-bag-item { display: flex; align-items: center; gap: 4px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 10px; padding: 3px 6px; font-size: 11px; color: #5b3f2c; }
+.hunt-bag-item .hbi-ico { width: 22px; height: 22px; background-size: 200% 100%; image-rendering: pixelated; }
+.hunt-dex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.hunt-dex-cell { background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 6px 4px; text-align: center; font-size: 11px; color: #5b3f2c; }
+.hunt-dex-cell .hdc-ico { width: 44px; height: 44px; margin: 0 auto 2px; background-size: 200% 100%; image-rendering: pixelated; border-radius: 10px; background-color: #f4ecd9; background-repeat: no-repeat; }
+.hunt-dex-cell.seen .hdc-ico { background-position: 0 0; animation: huntFlap .6s steps(1) infinite; }
+.hunt-dex-cell.unknown .hdc-ico { background: none; display: flex; align-items: center; justify-content: center; font-family: 'Jua', sans-serif; font-size: 20px; color: #b39a80; }
+.hunt-dex-cell.unknown { color: #a08a74; }
+.hunt-dex-cell strong { display: block; font-family: 'Jua', sans-serif; font-size: 11px; color: #4b3524; }
+.hunt-dex-cell small { display: block; font-size: 9px; color: #9a7a62; }
+.hunt-stats-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 6px 0 4px; font-size: 11px; color: #5b3f2c; }
+.hunt-stats-row span { background: #faf0df; border: 1px solid #e6d5bb; border-radius: 999px; padding: 2px 8px; }
+.hunt-sheet-close { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #d97a82; background: #d97a82; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin-top: 4px; }
+.hunt-sheet-hint { font-size: 11px; color: #9a7a62; text-align: center; margin: 4px 0 8px; }
 </style>
 </head>
 <body>
@@ -5531,6 +5634,58 @@ body {
       <div class="walk-mode-bar" id="walk-mode-bar" role="tablist" aria-label="산책 모드">
         <button type="button" class="walk-mode-btn active" id="btn-walk-solo" data-mode="solo" role="tab" aria-selected="true">혼자 산책</button>
         <button type="button" class="walk-mode-btn" id="btn-walk-park" data-mode="park" role="tab" aria-selected="false">🌳 열린 공원 <span class="walk-mode-count" id="park-count-badge">접속 0마리</span></button>
+        <button type="button" class="walk-mode-btn" id="btn-walk-hunt" data-mode="hunt" role="tab" aria-selected="false">🦋 사냥터</button>
+      </div>
+      <!-- v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨(Lv.50) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 -->
+      <div class="hunt-root" id="hunt-root" hidden>
+        <div class="hunt-maps" id="hunt-maps">
+          <div class="hunt-lv-card">
+            <div class="hunt-lv-badge" id="hunt-lv-badge">사냥 Lv.1</div>
+            <div class="hunt-lv-info">
+              <div class="hunt-xp-row"><span id="hunt-xp-text">0 / 10 XP</span><span id="hunt-xp-pct">0%</span></div>
+              <div class="hunt-xp-track"><div class="hunt-xp-fill" id="hunt-xp-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+          <p class="hunt-maps-hint" id="hunt-maps-hint">사냥 레벨을 올리면 더 깊은 사냥터가 열려요!</p>
+          <div class="hunt-map-grid" id="hunt-map-grid"></div>
+          <div class="hunt-dex-mini">
+            <span id="hunt-dex-mini-text">📖 곤충 도감 0/12</span>
+            <button type="button" id="hunt-btn-dex2">도감 보기</button>
+          </div>
+        </div>
+        <div class="hunt-field" id="hunt-field" hidden>
+          <div class="hunt-hud">
+            <div class="hunt-hud-top">
+              <div class="hunt-hud-title"><strong id="hunt-map-name">햇살 풀밭</strong> <span class="hunt-hud-lv" id="hunt-hud-lv">사냥 Lv.1</span></div>
+              <button type="button" class="hunt-hud-menu" id="hunt-btn-menu" aria-label="사냥 메뉴">☰</button>
+            </div>
+            <div class="hunt-hud-row">
+              <div class="hunt-hp" id="hunt-hp" aria-label="체력"></div>
+              <div class="hunt-shield"><span>🛡️ 보호</span><strong id="hunt-shield-pct">0%</strong></div>
+            </div>
+            <div class="hunt-hud-xp">
+              <div class="hunt-xp-track"><div class="hunt-xp-fill" id="hunt-hud-xp-fill" style="width:0%"></div></div>
+              <span id="hunt-hud-xp-text">0/10</span>
+            </div>
+          </div>
+          <div class="hunt-scene" id="hunt-scene">
+            <img class="hunt-bg" id="hunt-bg" alt="" src=""/>
+            <div class="hunt-ents" id="hunt-ents"></div>
+            <div class="hunt-pet" id="hunt-pet">
+              <div class="hunt-pet-badge" id="hunt-pet-badge">🛡️ 0</div>
+              <div class="hunt-pet-sprite" id="hunt-pet-sprite"></div>
+              <div class="hunt-pet-bubble" id="hunt-pet-bubble"></div>
+            </div>
+            <div class="hunt-fx-layer" id="hunt-fx-layer"></div>
+            <div class="hunt-toast" id="hunt-toast" role="status" aria-live="polite"></div>
+          </div>
+          <div class="hunt-dock">
+            <button type="button" class="hunt-dock-btn" id="hunt-btn-bag">🎒 채집 가방 <span id="hunt-bag-count">0/20</span></button>
+            <button type="button" class="hunt-dock-btn" id="hunt-btn-dex">📖 곤충 도감 <span id="hunt-dex-count">0/12</span></button>
+            <button type="button" class="hunt-dock-btn hunt-dock-home" id="hunt-btn-home">🏠 귀환</button>
+          </div>
+          <p class="hunt-tip" id="hunt-tip">화면을 톡톡! 곤충을 잡아요 · 왕벌은 피하고요</p>
+        </div>
       </div>
       <div class="walk-stage" id="walk-stage">
         <div class="walk-sun"></div>
@@ -5684,6 +5839,15 @@ body {
 <div class="result-overlay pet-studio-overlay" id="pet-look-overlay" style="z-index:1295;" aria-hidden="true">
   <div class="result-card pet-studio-card" role="dialog" aria-modal="true" aria-labelledby="pet-look-title">
     <div class="pet-studio" id="pet-look-studio" data-studio="modal"></div>
+  </div>
+</div>
+
+<!-- v49: 🦋 사냥터 — 채집 가방 · 곤충 도감 · 사냥 안내 시트 -->
+<div class="result-overlay hunt-sheet-overlay" id="hunt-sheet-overlay" style="z-index:1325;" aria-hidden="true">
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="hunt-sheet-title">
+    <h3 class="hunt-sheet-title" id="hunt-sheet-title">🎒 채집 가방</h3>
+    <div id="hunt-sheet-body"></div>
+    <button type="button" class="hunt-sheet-close" id="hunt-sheet-close">닫기</button>
   </div>
 </div>
 
@@ -5975,7 +6139,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v48</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v49</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -8460,6 +8624,11 @@ body {
     const stops = [[0, petLookHexRgb(furDef.deep)], [0.3, petLookHexRgb(furDef.shade)], [0.55, petLookHexRgb(furDef.base)], [0.8, petLookHexRgb(furDef.light)], [1, petLookHexRgb(furDef.hi)]];
     return petLookRampFromStops(stops, t);
   }
+  // v49: 흰 털 램프에 원본 명암(t)을 살짝 살려요 — 그늘진 털은 0.94배, 밝은 털은 1.02배 (자연스러운 흰 털)
+  function petLookWhiteShade(rgb, t) {
+    const k = 0.94 + 0.08 * Math.max(0, Math.min(1, t));
+    return [Math.max(0, Math.min(255, rgb[0] * k)), Math.max(0, Math.min(255, rgb[1] * k)), Math.max(0, Math.min(255, rgb[2] * k))];
+  }
   // v45: RGB ↔ HSL + 밝기·채도 보정 — RGB 를 직접 더하거나 곱하지 않고 HSL 에서만 보수적으로 이동해요.
   //   · 밝기 L: brightness -100..100 → 최대 ±0.11 · 어두운 음영(deep·shade)은 0.6배만(darkFactor) · 1/0 쪽 소프트 커브(pow 1.25/1.15) · l 0.09~0.94 클램프(극단에서도 램프 결 유지)
   //   · 채도 S: saturation -100..100 → ×0.64 ~ ×1.22 · s 바닥선(l<0.22 ? 0.08 : 0.14)~0.86 클램프(회색·형광색 판 방지)
@@ -8573,22 +8742,22 @@ body {
     bori: {
       label: '포메라니안 — 풍성한 털·얼굴 주변 색 변화, 가슴 풍성한 턱받이',
       spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.74, edge: 0.070, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
-      socks:  { bib: 1.0, paws: 0.95, blend: 0.84, rad: 4, tint: 'white' }
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.80, rad: 6, tint: 'white' }
     },
     kkami: {
       label: '검은 고양이 — 또렷한 턱받이·발끝, 밝은 털 대비',
       spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.80, edge: 0.060, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
-      socks:  { bib: 1.0, paws: 1.0, blend: 0.97, rad: 5, tint: 'white' }
+      socks:  { bib: 1.0, paws: 1.0, blend: 0.88, rad: 7, tint: 'white' }
     },
     dubu: {
       label: '흰 강아지 — 밝은 털 위 은은한 크림 변화, 낮은 대비·부드러운 경계',
       spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.66, edge: 0.085, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
-      socks:  { bib: 0.90, paws: 0.85, blend: 0.58, rad: 5, tint: 'cream' }
+      socks:  { bib: 0.90, paws: 0.85, blend: 0.56, rad: 7, tint: 'cream' }
     },
     cheese: {
       label: '치즈태비 — 기존 태비 무늬 보존, 태비 털결 위에 얼룩',
       spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.70, edge: 0.060, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
-      socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 4, tint: 'white' }
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.78, rad: 6, tint: 'white' }
     }
   };
   function petLookProfile(petId) { return PET_PATTERN_PROFILES[petId] || PET_PATTERN_PROFILES.bori; }
@@ -8625,13 +8794,15 @@ body {
     if (kind === 140) return k === 140;
     return k === kind;
   }
-  // v47/v48: 부위 경계 페더 — (2·rad+1)² 이웃 창에서 같은 부위 비율 → smoothstep 감쇠 (내부 1.0 · 경계 ~0.5 · 고립 0.10)
-  //   v48: rad 4~5px 로 넓히고 선형 비율 → smoothstep((ratio-0.15)/0.85) 곡선으로 바꿔 경계가 '붙인 판'이 아니라 털에 자연스럽게 스며들어요.
-  //   (rad 이웃 창 안에서만 · 투명·코·눈·옷·다른 부위는 '같은 부위'로 세지 않아요)
-  function petLookZoneSoftMap(zoneMap, holeMap, width, height, ix, iy, kind, rad) {
+  // v49: 부위 경계 페더 — v48 smoothstep 을 더 넓고 완만하게(0 에서 시작하는 power 곡선) + 털결 hash 노이즈(jitter)
+  //   · 같은 부위 픽셀은 비율(ratio 0.16~0.82)에 따라 0→1 로 천천히 스며들고(경계 ratio .55 → 약 0.40 · 안쪽은 1.0), 바로 옆 '평범한 털'(zoneMap 0)에도 아주 옅게 번져요 (보송한 털끝)
+  //   · 털결 노이즈는 경계 근처(4·sm·(1−sm))에서만 작용해 자로 그은 듯한 선을 깨요 · 안쪽(sm=1)은 1.0 그대로
+  //   · 얼굴·귀·꼬리(다른 부위)·코·눈·옷(holeMap)은 바깥 스밈에서도 절대 건드리지 않아요
+  function petLookZoneSoftMap(zoneMap, holeMap, width, height, ix, iy, kind, rad, seed) {
     const idx = iy * width + ix;
     if (holeMap[idx]) return 0;
-    if (!petLookZoneMatchK(zoneMap[idx], kind)) return 0;
+    const inZone = petLookZoneMatchK(zoneMap[idx], kind);
+    if (!inZone && zoneMap[idx] !== 0) return 0;   // v49: 다른 부위(얼굴·귀·꼬리) 보호 — 바깥 스밈은 평범한 털(0)에만
     const R = Math.max(1, rad | 0);
     let match = 0, total = 0;
     for (let dy = -R; dy <= R; dy++) {
@@ -8647,15 +8818,26 @@ body {
     }
     if (!total) return 1;
     const ratio = match / total;
-    // v48: smoothstep 감쇠 — 가장자리 비율(0.15 이하)은 최저 0.10 으로 부드럽게, 안쪽은 금방 1.0
-    const tt = Math.max(0, Math.min(1, (ratio - 0.15) / 0.85));
+    if (!inZone && ratio < 0.30) return 0;   // v49: 바깥 스밈은 경계에 아주 가까운 털만 (2~3px)
+    // v49: 0.0 에서 시작하는 넓은 smoothstep + power(sm²) — 경계 자락이 아주 완만해요
+    const tt = Math.max(0, Math.min(1, (ratio - 0.16) / 0.66));
     const sm = tt * tt * (3 - 2 * tt);
-    return 0.10 + 0.90 * sm;
+    let w = sm * sm;
+    // v49: 털결 노이즈 — 좌표·시드 해시로 픽셀마다 미세하게 다른 진하기 (경계에서만)
+    const sd = (seed | 0) >>> 0;
+    const h1 = petLookHashSeed(ix + ',' + iy + ',' + sd) & 0xffff;
+    const h2 = petLookHashSeed((iy * 1024 + ix) + ':' + sd) & 0xffff;
+    const jit = (h1 / 65535 - 0.5);
+    const grain = (h2 / 65535 - 0.5);
+    const edgeZone = 4 * sm * (1 - sm);
+    w = w + jit * 0.30 * edgeZone + grain * 0.08 * edgeZone;
+    if (w < 0) w = 0; else if (w > 1) w = 1;
+    return w;
   }
   // 단일 픽셀용 래퍼 (검증·직접 호출용) — 내부는 같은 비트맵 경로
-  function petLookZoneSoft(maskPx, px, width, height, ix, iy, kind, rad) {
+  function petLookZoneSoft(maskPx, px, width, height, ix, iy, kind, rad, seed) {
     const maps = petLookBuildZoneMaps(px, maskPx, width, height);
-    return petLookZoneSoftMap(maps.zoneMap, maps.holeMap, width, height, ix, iy, kind, rad);
+    return petLookZoneSoftMap(maps.zoneMap, maps.holeMap, width, height, ix, iy, kind, rad, seed);
   }
   // v47: 불규칙 패치 가중치 — 타원 + 각도별 굴곡(wob)으로 크기·모양이 다른 얼룩 패치
   function petLookBlobWeight(u, v, cu, cv, rad, edge, seed, su, sv) {
@@ -8765,6 +8947,7 @@ body {
     // v47/v48: 가슴/양말은 부위별 독립 영역(petLookZoneSoftMap · v48 smoothstep 페더 rad 4~5) · 얼룩 패치는 petLookPatternWeight 안에서 계산해요
     // v47 성능: 부위 비트맵을 여기서 1회만 계산 (무늬 없으면 안 만듦)
     const zoneMaps = hasPattern ? petLookBuildZoneMaps(px, maskPx, width, height) : null;
+    const sockSeed = petLookHashSeed(petId + ':socks');   // v49: socks 페더 털결 노이즈 시드 (펫마다 결이 달라요)
     for (let i = 0; i < n; i++) {
       const p = i * 4;
       if (px[p + 3] < 16) continue;
@@ -8793,9 +8976,10 @@ body {
 
           if (pat === 'socks') {
             // v47: 가슴 턱받이(G 255)와 발끝 양말(G 200)을 독립 영역으로 — 펫 프로필의 세기·페더 반경
+            // v49: 페더 rad 6~7 · 넓은 smoothstep+power · 털결 hash 노이즈 · 경계 바로 바깥 평범한 털에도 옅게 스밈
             const pp = prof.socks;
-            const wBib = (mg >= 190) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 255, pp.rad) : 0;
-            const wPaws = (mg >= 190) ? petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 200, pp.rad) : 0;
+            const wBib = petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 255, pp.rad, sockSeed);
+            const wPaws = petLookZoneSoftMap(zoneMaps.zoneMap, zoneMaps.holeMap, width, height, ix, iy, 200, pp.rad, sockSeed + 17);
             wWhite = Math.max(wBib * pp.bib, wPaws * pp.paws);
           }
 
@@ -8812,10 +8996,11 @@ body {
 
           if (wWhite > 0) {
             // v47/v48: 가슴/양말 — 흰 램프(두부 socks 는 크림 램프) · 원본 픽셀 밝기 t 로 램프를 타서 털 명암·결이 남아요
+            // v49: 흰 털은 원본 명암(t)을 더 살려 그늘진 털은 살짝 어둡게 — '붙여 놓은 흰 스티커' 느낌 완화
             let Pc;
             if (!autoPoint) Pc = petLookRampFromStops(pointStops, t);
             else if (prof.socks.tint === 'cream') Pc = petLookRampFromStops(creamStops, t);
-            else Pc = petLookRampFromStops(whiteStops, t);
+            else Pc = petLookWhiteShade(petLookRampFromStops(whiteStops, t), t);
             fc = petLookMixRgb(fc, Pc, prof.socks.blend * wWhite);
           }
           if (wPoint > 0) {
@@ -9932,7 +10117,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v48';
+  const APP_VERSION = 'v49';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -17422,12 +17607,14 @@ body {
   function onEnterWalkScreen() {
     renderParkGreetingButtons();
     try { renderWalkGauge(); } catch (e) {}
+    if (huntPanelOpen) { huntSetModeUI(); try { renderHuntMaps(); } catch (e) {} if (huntState && !huntState.ko) huntStartLoop(); return; }
     if (parkPref === 'park' && navigator.onLine !== false) joinOpenPark({ silent: true });
     else parkSetModeUI('solo');
   }
   function onLeaveWalkScreen() {
+    if (huntPanelOpen) { huntStopLoop(); }
     if (parkJoined) leaveOpenPark({ keepPref: true });
-    else parkSetModeUI('solo');
+    else if (!huntPanelOpen) parkSetModeUI('solo');
   }
 
   /* ===== v28: 산책 게이지 → 🎁 보물상자 뽑기 (v29: 훨씬 느긋하게!) =====
@@ -18427,6 +18614,711 @@ body {
     });
   }
 
+  /* ===== v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨 (Lv.50, 옷 레벨 LEVEL_MAX=30 과 별도) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 =====
+     · 맵 4개 해금: Lv.1 햇살 풀밭(1~9) · Lv.10 개울가 수풀(10~24) · Lv.25 노을 꽃언덕(25~39 · 선공 성난 왕벌 3~5) · Lv.40 깊은 밤나무 숲(40~50 · 선공 장수풍뎅이 2~3 · 가시 밤송이 3~4)
+     · 저장 키: mungotjang_hunt_xp(총 사냥 XP) · mungotjang_hunt_dex(도감) · mungotjang_hunt_bag(채집 가방 20칸, 귀환 시 비움) · mungotjang_hunt_map(마지막 맵)
+     · 피격/체력 0: 옷·은보빈·도감·XP·가방 그대로 두고 2초 뒤 홈으로 안전 귀환 (잃는 것 없음)
+     · 옷 능력치(채점 점수 0~100 → 부위별 가장 높은 점수 1개): 옷(top)=보호력 점수×0.6(최대 60%) · 신발(shoes)=이동·회피 점수×0.2%(최대 20%) · 악세사리(hat·neck·acc)=포획 +점수×0.15%p(최대 +15%p) · 희귀 +점수×0.10%p(최대 +10%p) */
+  const HUNT_XP_KEY = 'mungotjang_hunt_xp';
+  const HUNT_DEX_KEY = 'mungotjang_hunt_dex';
+  const HUNT_BAG_KEY = 'mungotjang_hunt_bag';
+  const HUNT_MAP_KEY = 'mungotjang_hunt_map';
+  const HUNT_LEVEL_MAX = 50;
+  const HUNT_BAG_MAX = 20;
+  const HUNT_DEX_MAX = 12;
+  const HUNT_HP_MAX = 5;
+  function huntXpNeedForLevel(level) { return 10 + (Math.max(1, Math.min(HUNT_LEVEL_MAX, level)) - 1) * 6; }
+  const HUNT_LEVEL_CUTS = (function () {
+    const cuts = [0];
+    for (let l = 1; l < HUNT_LEVEL_MAX; l++) cuts.push(cuts[cuts.length - 1] + huntXpNeedForLevel(l));
+    return cuts;
+  })();
+  const HUNT_XP_TOTAL = HUNT_LEVEL_CUTS[HUNT_LEVEL_CUTS.length - 1];   // Lv.50 도달 누적 XP
+  function huntSanitizeXp(v) {
+    const n = Math.floor(Number(v) || 0);
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.min(HUNT_XP_TOTAL, n);
+  }
+  function getHuntXp() { try { return huntSanitizeXp(localStorage.getItem(HUNT_XP_KEY) || 0); } catch (e) { return 0; } }
+  function huntLevelFromXp(xp) {
+    const x = huntSanitizeXp(xp);
+    let lv = 1;
+    for (let i = 0; i < HUNT_LEVEL_CUTS.length; i++) { if (x >= HUNT_LEVEL_CUTS[i]) lv = i + 1; }
+    return Math.min(lv, HUNT_LEVEL_MAX);
+  }
+  function huntLevelInfo(xp) {
+    const x = huntSanitizeXp(typeof xp === 'number' ? xp : getHuntXp());
+    const level = huntLevelFromXp(x);
+    const start = HUNT_LEVEL_CUTS[level - 1];
+    const maxed = level >= HUNT_LEVEL_MAX;
+    const need = maxed ? 0 : huntXpNeedForLevel(level);
+    const into = maxed ? 0 : (x - start);
+    return { level: level, into: into, need: need, pct: maxed ? 100 : Math.max(0, Math.min(100, Math.round(into / Math.max(1, need) * 100))), total: x, maxed: maxed };
+  }
+  // 등장 곤충 10종 (온순 7 + 선공 3) · 도감 12칸(10종 + ??? 2칸)
+  const HUNT_SPECIES = {
+    white_butterfly: { name: '흰나비', rate: 70, kind: 'gentle', move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', rate: 80, kind: 'gentle', move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', rate: 55, kind: 'gentle', rare: true, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', rate: 60, kind: 'gentle', move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', rate: 70, kind: 'gentle', move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', rate: 75, kind: 'gentle', move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', rate: 50, kind: 'gentle', rare: true, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
+    angry_bee: { name: '성난 왕벌', rate: 0, kind: 'foe', move: 'chase', size: 28, desc: '천천히 쫓아와요! 잡히지 않아요' },
+    rhino_beetle: { name: '장수풍뎅이', rate: 0, kind: 'foe', move: 'charge', size: 32, desc: '직선으로 다가와요' },
+    chestnut_burr: { name: '가시 밤송이', rate: 0, kind: 'foe', move: 'roll', size: 28, desc: '제자리에서 잠깐 굴러와요' }
+  };
+  const HUNT_DEX_ORDER = ['white_butterfly', 'ladybug', 'blue_dragonfly', 'firefly', 'yellow_butterfly', 'flower_beetle', 'moon_moth', 'angry_bee', 'rhino_beetle', 'chestnut_burr', null, null];
+  const HUNT_MAPS = [
+    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, lvRange: 'Lv.1~9', bg: 'hunt-bg-1.jpg', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
+      bagMin: 1, bagMax: 3, xpMin: 2, xpMax: 4, rareRate: 0,
+      bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: [], foes: [] },
+    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 10, lvRange: 'Lv.10~24', bg: 'hunt-bg-2.jpg', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
+      bagMin: 2, bagMax: 6, xpMin: 4, xpMax: 8, rareRate: 0.12,
+      bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [] },
+    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~39', bg: 'hunt-bg-3.jpg', blurb: '노을 하늘 · 꽃 언덕 · 벌집 나무',
+      bagMin: 4, bagMax: 10, xpMin: 6, xpMax: 12, rareRate: 0.12,
+      bugs: [{ id: 'yellow_butterfly', n: 7 }, { id: 'flower_beetle', n: 5 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 5 }] },
+    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, lvRange: 'Lv.40~50', bg: 'hunt-bg-4.jpg', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
+      bagMin: 6, bagMax: 15, xpMin: 8, xpMax: 16, rareRate: 0.12,
+      bugs: [{ id: 'firefly', n: 8 }], rares: ['moon_moth'], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 3, max: 4 }] }
+  ];
+  function huntMapById(id) { for (let i = 0; i < HUNT_MAPS.length; i++) if (HUNT_MAPS[i].id === id) return HUNT_MAPS[i]; return null; }
+  function huntMapUnlocked(map, level) { return (level === undefined ? huntLevelInfo().level : level) >= map.unlock; }
+  function getHuntLastMap() { try { const id = localStorage.getItem(HUNT_MAP_KEY) || ''; return huntMapById(id) || HUNT_MAPS[0]; } catch (e) { return HUNT_MAPS[0]; } }
+  function saveHuntLastMap(id) { if (huntMapById(id)) setLS(HUNT_MAP_KEY, id); }
+  function huntReadJson(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key) || ''); return (v && typeof v === 'object') ? v : fallback; } catch (e) { return fallback; } }
+  function huntSanitizeDex(src) {
+    const out = {};
+    const s = (src && typeof src === 'object') ? src : {};
+    Object.keys(s).forEach(k => {
+      if (!HUNT_SPECIES[k]) return;
+      const e = s[k]; if (!e || typeof e !== 'object') return;
+      const n = Math.max(0, Math.floor(Number(e.n) || 0));
+      const m = e.m ? 1 : 0;
+      if (n > 0 || m > 0) out[k] = { n: Math.min(9999, n), m: m, at: Number(e.at) || 0 };
+    });
+    return out;
+  }
+  function huntMergeDex(a, b) {
+    const out = huntSanitizeDex(a), sb = huntSanitizeDex(b);
+    Object.keys(sb).forEach(k => {
+      const x = out[k], y = sb[k];
+      if (!x) { out[k] = y; return; }
+      const ats = [x.at, y.at].filter(v => v > 0);
+      out[k] = { n: Math.max(x.n, y.n), m: (x.m || y.m) ? 1 : 0, at: ats.length ? Math.min.apply(null, ats) : 0 };
+    });
+    return out;
+  }
+  function getHuntDex() { return huntSanitizeDex(huntReadJson(HUNT_DEX_KEY, {})); }
+  function saveHuntDex(dex) { setLS(HUNT_DEX_KEY, JSON.stringify(huntSanitizeDex(dex))); }
+  function huntDexCount(dex) { const d = dex || getHuntDex(); let n = 0; for (let i = 0; i < HUNT_DEX_ORDER.length; i++) { const id = HUNT_DEX_ORDER[i]; if (id && d[id] && (d[id].n > 0 || d[id].m)) n++; } return n; }
+  function huntSanitizeBag(arr) {
+    if (!Array.isArray(arr)) return [];
+    const out = [];
+    for (let i = 0; i < arr.length && out.length < HUNT_BAG_MAX; i++) {
+      const e = arr[i];
+      if (!e || !HUNT_SPECIES[e.id] || HUNT_SPECIES[e.id].kind !== 'gentle') continue;
+      out.push({ id: e.id, at: Number(e.at) || 0 });
+    }
+    return out;
+  }
+  function getHuntBag() { return huntSanitizeBag(huntReadJson(HUNT_BAG_KEY, [])); }
+  function saveHuntBag(bag) { const b = huntSanitizeBag(bag); setLS(HUNT_BAG_KEY, JSON.stringify(b)); return b; }
+  // v49: 입고 있는 옷의 제작 점수(0~100) → 사냥 능력치 (부위별 가장 높은 점수 1개만)
+  function huntClampScore(x) { const n = Number(x); if (!isFinite(n)) return 0; return Math.max(0, Math.min(100, n)); }
+  function huntWornScores() {
+    const list = [];
+    let items = [];
+    try { items = loadCloset(); } catch (e) { items = []; }
+    const wearId = getWearingId(), accId = getWearingAccId(), hatId = getWearingHatId();
+    const wearRaw = items.find(x => x.id === wearId) || null;
+    const accRaw = items.find(x => x.id === accId) || null;
+    const hatRaw = items.find(x => x.id === hatId) || null;
+    const wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+    const wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+    const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+    if (wearing) list.push({ slot: 'top', name: wearing.patternName || '', score: huntClampScore(wearing.accuracy) });
+    if (wearingAcc) list.push({ slot: getItemSlot(wearingAcc), name: wearingAcc.patternName || '', score: huntClampScore(wearingAcc.accuracy) });
+    if (wearingHat) list.push({ slot: 'hat', name: wearingHat.patternName || '', score: huntClampScore(wearingHat.accuracy) });
+    let bEq = {};
+    try { bEq = getBoutiqueEq() || {}; } catch (e) { bEq = {}; }
+    ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
+      const bid = bEq[sl];
+      if (!bid) return;
+      const bi = SHOP_BOUTIQUE.find(x => x.id === bid) || null;
+      const mine = items.find(x => x.boutiqueId === bid);
+      const sc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid);
+      list.push({ slot: sl, name: bi ? bi.name : '', score: huntClampScore(sc) });
+    });
+    return list;
+  }
+  function huntStatsFromOutfits(list) {
+    const sc = Array.isArray(list) ? list : huntWornScores();
+    const maxOf = (slots) => {
+      let m = 0;
+      for (let i = 0; i < sc.length; i++) {
+        const e = sc[i];
+        if (!e || slots.indexOf(e.slot) < 0) continue;
+        const v = huntClampScore(e.score);
+        if (v > m) m = v;
+      }
+      return m;
+    };
+    const top = maxOf(['top']);
+    const shoes = maxOf(['shoes']);
+    const acc = maxOf(['hat', 'neck', 'acc']);
+    const r1 = (x) => Math.round(x * 10) / 10;
+    return {
+      top: top, shoes: shoes, acc: acc,
+      protect: r1(top * 0.6),
+      move: r1(shoes * 0.2),
+      dodge: r1(shoes * 0.2),
+      capture: r1(acc * 0.15),
+      rareBoost: r1(acc * 0.10)
+    };
+  }
+
+  let huntPanelOpen = false;
+  let huntState = null;
+  let huntMapCardList = [];   // v49: 맵 선택 카드 DOM 목록 (검증·갱신용)
+  let huntToastTimer = null;
+  let huntPetBubbleTimer = null;
+  let huntEntSeq = 0;
+  let huntRespawnTimers = [];
+  function huntRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function huntSetModeUI() {
+    const scr = document.getElementById('screen-walk');
+    if (scr && scr.classList) scr.classList.toggle('is-hunt', huntPanelOpen);
+    const soloBtn = document.getElementById('btn-walk-solo');
+    const parkBtn = document.getElementById('btn-walk-park');
+    const huntBtn = document.getElementById('btn-walk-hunt');
+    if (huntBtn) { huntBtn.classList.toggle('active', huntPanelOpen); huntBtn.setAttribute('aria-selected', huntPanelOpen ? 'true' : 'false'); }
+    if (huntPanelOpen) {
+      if (soloBtn) { soloBtn.classList.remove('active'); soloBtn.setAttribute('aria-selected', 'false'); }
+      if (parkBtn) { parkBtn.classList.remove('active'); parkBtn.setAttribute('aria-selected', 'false'); }
+    }
+    const root = document.getElementById('hunt-root');
+    if (root) root.hidden = !huntPanelOpen;
+  }
+  function huntSetView(view) {
+    const mapsEl = document.getElementById('hunt-maps');
+    const fieldEl = document.getElementById('hunt-field');
+    if (mapsEl) mapsEl.hidden = view !== 'maps';
+    if (fieldEl) fieldEl.hidden = view !== 'field';
+  }
+  function renderHuntMaps() {
+    const info = huntLevelInfo();
+    const lvBadge = document.getElementById('hunt-lv-badge');
+    if (lvBadge) lvBadge.textContent = '사냥 Lv.' + info.level;
+    const xpText = document.getElementById('hunt-xp-text');
+    if (xpText) xpText.textContent = info.maxed ? 'MAX' : (info.into + ' / ' + info.need + ' XP');
+    const xpPct = document.getElementById('hunt-xp-pct');
+    if (xpPct) xpPct.textContent = info.pct + '%';
+    const xpFill = document.getElementById('hunt-xp-fill');
+    if (xpFill) xpFill.style.width = info.pct + '%';
+    const grid = document.getElementById('hunt-map-grid');
+    if (grid) {
+      grid.innerHTML = '';
+      if (grid.children && grid.children.length) grid.children.length = 0;
+      huntMapCardList = [];
+      HUNT_MAPS.forEach(m => {
+        const unlocked = info.level >= m.unlock;
+        const btn = document.createElement('button');
+        btn.className = 'hunt-map-card' + (unlocked ? '' : ' locked');
+        btn.setAttribute('type', 'button');
+        btn.setAttribute('data-hunt-map', m.id);
+        btn.setAttribute('aria-label', m.name + ' ' + (unlocked ? '입장' : ('사냥 Lv.' + m.unlock + '에 열려요')));
+        const thumb = document.createElement('div');
+        thumb.className = 'hunt-map-thumb';
+        thumb.style.backgroundImage = `url('${m.bg}')`;
+        const lv = document.createElement('span');
+        lv.className = 'hunt-map-lv';
+        lv.textContent = `${m.emoji} ${m.lvRange}`;
+        thumb.appendChild(lv);
+        if (!unlocked) {
+          const lock = document.createElement('div');
+          lock.className = 'hunt-map-lockmsg';
+          lock.textContent = `🔒 사냥 Lv.${m.unlock}에 열려요`;
+          thumb.appendChild(lock);
+        }
+        btn.appendChild(thumb);
+        const nm = document.createElement('div');
+        nm.className = 'hunt-map-name';
+        const nmTxt = document.createElement('span'); nmTxt.textContent = m.name; nm.appendChild(nmTxt);
+        const nmUnlock = document.createElement('span'); nmUnlock.className = 'hunt-map-unlock'; nmUnlock.textContent = '해금 Lv.' + m.unlock; nm.appendChild(nmUnlock);
+        btn.appendChild(nm);
+        const chips = document.createElement('div');
+        chips.className = 'hunt-map-chips';
+        const textParts = [m.name, '해금 Lv.' + m.unlock];
+        if (!unlocked) textParts.push(`🔒 사냥 Lv.${m.unlock}에 열려요`);
+        const addChip = (cls, text) => {
+          const c = document.createElement('span');
+          c.className = 'hunt-chip' + (cls ? ' ' + cls : '');
+          c.textContent = text;
+          chips.appendChild(c);
+          textParts.push(text);
+        };
+        m.bugs.forEach(b => addChip('', HUNT_SPECIES[b.id].name));
+        (m.rares || []).forEach(id => addChip('rare', '희귀 ' + HUNT_SPECIES[id].name));
+        if (m.foes.length) m.foes.forEach(f => addChip('foe', `선공 ${HUNT_SPECIES[f.id].name} ${f.min}~${f.max}`));
+        else addChip('', '선공 없음');
+        addChip('reward', `은보빈 ${m.bagMin}~${m.bagMax} · XP ${m.xpMin}~${m.xpMax}`);
+        btn.appendChild(chips);
+        btn.addEventListener('click', () => huntOnMapCard(m.id));
+        grid.appendChild(btn);
+        huntMapCardList.push({ id: m.id, name: m.name, unlocked: unlocked, el: btn, text: textParts.join(' ') });
+      });
+    }
+    const st = huntStatsFromOutfits();
+    const hint = document.getElementById('hunt-maps-hint');
+    if (hint) hint.textContent = `지금 차림 — 🛡️ 보호 ${st.protect}% · 👟 이동/회피 ${st.move}% · ✨ 포획 +${st.capture}%p · 🍀 희귀 +${st.rareBoost}%p`;
+    const dmini = document.getElementById('hunt-dex-mini-text');
+    if (dmini) dmini.textContent = `📖 곤충 도감 ${huntDexCount()}/${HUNT_DEX_MAX}`;
+  }
+  function huntOnMapCard(id) {
+    const map = huntMapById(id); if (!map) return;
+    const info = huntLevelInfo();
+    if (info.level < map.unlock) {
+      const hint = document.getElementById('hunt-maps-hint');
+      if (hint) {
+        if (hint._huntLockTimer) clearTimeout(hint._huntLockTimer);
+        hint.textContent = `🔒 ${map.name}은 사냥 Lv.${map.unlock}에 열려요! (지금 Lv.${info.level})`;
+        hint._huntLockTimer = setTimeout(() => { try { renderHuntMaps(); } catch (e) {} }, 1800);
+      }
+      return;
+    }
+    try { playTick(660, 0.07); } catch (e) {}
+    huntEnterMap(map.id);
+  }
+  function huntEnterMap(id) {
+    const map = huntMapById(id); if (!map) return;
+    if (huntLevelInfo().level < map.unlock) return;
+    saveHuntLastMap(map.id);
+    huntStartField(map);
+  }
+  function huntStartField(map) {
+    huntStopLoop();
+    huntClearEnts();
+    const info = huntLevelInfo();
+    const pet = getPet();
+    const look = getMyParkLook();
+    const stats = huntStatsFromOutfits();
+    huntState = { map: map, hp: HUNT_HP_MAX, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: 50, petY: 80, bag: getHuntBag(), hitCount: 0 };
+    const nameEl = document.getElementById('hunt-map-name'); if (nameEl) nameEl.textContent = map.name;
+    const lvEl = document.getElementById('hunt-hud-lv'); if (lvEl) lvEl.textContent = '사냥 Lv.' + info.level;
+    const bg = document.getElementById('hunt-bg'); if (bg) bg.src = map.bg;
+    const petEl = document.getElementById('hunt-pet-sprite');
+    if (petEl) { try { petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 88, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc); } catch (e) { petEl.innerHTML = ''; } }
+    huntSetView('field');
+    huntRenderHud();
+    huntSpawnInitial(map);
+    huntSetToast('화면을 톡톡! 곤충을 잡아요 · 선공 몹은 피해요');
+    huntStartLoop();
+  }
+  function huntRenderHud() {
+    const st = huntState; if (!st) return;
+    const info = huntLevelInfo();
+    const lvBadge = document.getElementById('hunt-lv-badge'); if (lvBadge) lvBadge.textContent = '사냥 Lv.' + info.level;
+    const xpText = document.getElementById('hunt-xp-text'); if (xpText) xpText.textContent = info.maxed ? 'MAX' : (info.into + ' / ' + info.need + ' XP');
+    const xpPct = document.getElementById('hunt-xp-pct'); if (xpPct) xpPct.textContent = info.pct + '%';
+    const xpFill = document.getElementById('hunt-xp-fill'); if (xpFill) xpFill.style.width = info.pct + '%';
+    const hudFill = document.getElementById('hunt-hud-xp-fill'); if (hudFill) hudFill.style.width = info.pct + '%';
+    const hudXp = document.getElementById('hunt-hud-xp-text'); if (hudXp) hudXp.textContent = info.maxed ? 'MAX' : (info.into + '/' + info.need);
+    const hudLv = document.getElementById('hunt-hud-lv'); if (hudLv) hudLv.textContent = '사냥 Lv.' + info.level;
+    const hpEl = document.getElementById('hunt-hp');
+    if (hpEl) {
+      let h = '';
+      for (let i = 0; i < HUNT_HP_MAX; i++) {
+        const fill = Math.max(0, Math.min(1, st.hp - i));
+        h += `<span class="hunt-heart" data-fill="${Math.round(fill * 100)}"><span class="hh-bg">♥</span><span class="hh-fill" style="width:${Math.round(fill * 100)}%">♥</span></span>`;
+      }
+      hpEl.innerHTML = h;
+    }
+    const bag = st.bag || [];
+    const bagCount = document.getElementById('hunt-bag-count'); if (bagCount) bagCount.textContent = bag.length + '/' + HUNT_BAG_MAX;
+    const dexCount = document.getElementById('hunt-dex-count'); if (dexCount) dexCount.textContent = huntDexCount() + '/' + HUNT_DEX_MAX;
+    const shield = document.getElementById('hunt-shield-pct'); if (shield) shield.textContent = st.stats.protect + '%';
+    const badge = document.getElementById('hunt-pet-badge'); if (badge) badge.textContent = '🛡️ ' + st.stats.protect;
+  }
+  function huntRandomBugId(map) {
+    const rr = (map.rareRate || 0) + ((huntState && huntState.stats ? huntState.stats.rareBoost : 0) / 100);
+    if ((map.rares || []).length && Math.random() < rr) return map.rares[Math.floor(Math.random() * map.rares.length)];
+    const pool = [];
+    map.bugs.forEach(b => { for (let i = 0; i < Math.max(1, b.n); i++) pool.push(b.id); });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function huntInitMotion(e, sp) {
+    if (sp.kind === 'foe') {
+      e.state = 'idle'; e.cd = 0.9 + Math.random() * 1.4; e.atkTime = 0;
+      e.speed = sp.move === 'charge' ? 8.5 : (sp.move === 'chase' ? 4.0 : 6.5);
+    } else {
+      e.dir = Math.random() < 0.5 ? 1 : -1;
+      if (sp.move === 'dart') { e.vx = 13 * e.dir; e.vy = 4 * (Math.random() * 2 - 1); e.cd = 0.8 + Math.random(); }
+      else if (sp.move === 'crawl') { e.vx = 1.6 * e.dir; e.vy = 0.5 * (Math.random() * 2 - 1); }
+      else if (sp.move === 'drift') { e.vx = 2.6 * e.dir; e.vy = 0.8 * (Math.random() * 2 - 1); }
+      else { e.vx = 4.6 * e.dir; e.vy = 1.2 * (Math.random() * 2 - 1); }
+    }
+  }
+  function huntAddEnt(sid, x, y) {
+    const sp = HUNT_SPECIES[sid];
+    const box = document.getElementById('hunt-ents');
+    if (!sp || !box || !huntState) return null;
+    const el = document.createElement('div');
+    const size = sp.size || 26;
+    el.className = 'hunt-ent' + (sp.kind === 'foe' ? ' is-foe' : '');
+    el.setAttribute('data-hunt-ent', sid);
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', sp.name);
+    el.style.width = size + 'px'; el.style.height = size + 'px';
+    el.style.left = Math.round(x) + '%'; el.style.top = Math.round(y) + '%';
+    el.innerHTML = `<span class="he-sprite" style="background-image:url('hunt-bug-${sid}.png')"></span>` + (sp.kind === 'foe' ? `<span class="he-mark">!</span><span class="he-label">${sp.name}</span>` : '');
+    const e = { uid: ++huntEntSeq, sid: sid, kind: sp.kind, el: el, x: x, y: y, vx: 0, vy: 0, phase: Math.random() * 6.28, state: 'idle', t: 0, cd: 0, dir: 1, speed: 0, atkTime: 0 };
+    huntInitMotion(e, sp);
+    el.addEventListener('pointerdown', (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); huntOnEntTap(e); });
+    box.appendChild(el);
+    huntState.ents.push(e);
+    return e;
+  }
+  function huntPlaceEnt(e) { if (e && e.el && e.el.style) { e.el.style.left = e.x.toFixed(1) + '%'; e.el.style.top = e.y.toFixed(1) + '%'; } }
+  function huntRemoveEnt(e) {
+    const st = huntState; if (!st || !e) return;
+    const i = st.ents.indexOf(e); if (i >= 0) st.ents.splice(i, 1);
+    if (e.el && e.el.parentNode) e.el.parentNode.removeChild(e.el);
+  }
+  function huntClearEnts() {
+    if (huntState) {
+      for (let i = 0; i < huntState.ents.length; i++) { const el = huntState.ents[i].el; if (el && el.parentNode) el.parentNode.removeChild(el); }
+      huntState.ents = [];
+    }
+    for (let i = 0; i < huntRespawnTimers.length; i++) { clearTimeout(huntRespawnTimers[i]); }
+    huntRespawnTimers = [];
+    const box = document.getElementById('hunt-ents'); if (box) box.innerHTML = '';
+    const fx = document.getElementById('hunt-fx-layer'); if (fx) fx.innerHTML = '';
+  }
+  function huntSpawnGentle(map, initial) {
+    const sid = huntRandomBugId(map);
+    const x = initial ? (6 + Math.random() * 88) : (Math.random() < 0.5 ? 4 : 96);
+    const y = 10 + Math.random() * 62;
+    return huntAddEnt(sid, x, y);
+  }
+  function huntSpawnFoe(sid) {
+    const x = Math.random() < 0.5 ? 5 : 95;
+    const y = 12 + Math.random() * 70;
+    return huntAddEnt(sid, x, y);
+  }
+  function huntSpawnInitial(map) {
+    if (!huntState) return;
+    const nGentle = map.bugs.reduce((s, b) => s + b.n, 0);
+    for (let i = 0; i < nGentle; i++) huntSpawnGentle(map, true);
+    map.foes.forEach(f => { const n = huntRand(f.min, f.max); for (let i = 0; i < n; i++) huntSpawnFoe(f.id); });
+  }
+  function huntStartLoop() {
+    const st = huntState; if (!st) return;
+    st.running = true; st.lastTs = 0;
+    const step = (ts) => {
+      const cur = huntState;
+      if (!cur || !cur.running) return;
+      const t = (typeof ts === 'number') ? ts : Date.now();
+      if (!cur.lastTs) cur.lastTs = t;
+      let dt = (t - cur.lastTs) / 1000; cur.lastTs = t;
+      if (dt < 0) dt = 0; if (dt > 0.08) dt = 0.08;
+      huntStep(dt, Date.now());
+      if (!huntState || !huntState.running) return;
+      if (typeof requestAnimationFrame === 'function') huntState.raf = requestAnimationFrame(step);
+      else huntState.raf = setTimeout(() => step(Date.now()), 40);
+    };
+    if (typeof requestAnimationFrame === 'function') st.raf = requestAnimationFrame(step);
+    else st.raf = setTimeout(() => step(Date.now()), 40);
+  }
+  function huntStopLoop() {
+    if (!huntState) return;
+    huntState.running = false;
+    if (huntState.raf) { try { if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(huntState.raf); clearTimeout(huntState.raf); } catch (e) {} huntState.raf = 0; }
+  }
+  function huntStep(dt, now) {
+    const st = huntState; if (!st || !st.running || st.ko) return;
+    const tnow = (typeof now === 'number') ? now : Date.now();
+    for (let i = st.ents.length - 1; i >= 0; i--) {
+      const e = st.ents[i]; const sp = HUNT_SPECIES[e.sid]; if (!sp) continue;
+      e.t += dt;
+      if (e.kind === 'gentle') {
+        if (e.state === 'flee') {
+          e.x += e.fx * dt; e.y += e.fy * dt;
+          if (e.x < -6 || e.x > 106 || e.y < -6 || e.y > 106) {
+            huntRemoveEnt(e);
+            if (st.running && !st.ko) {
+              const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(st.map, false); }, 300);
+              huntRespawnTimers.push(timer);
+            }
+          } else huntPlaceEnt(e);
+        } else {
+          if (sp.move === 'dart') {
+            e.cd -= dt;
+            if (e.cd <= 0) { e.cd = 0.9 + Math.random() * 1.4; const ang = Math.random() * 6.28; e.vx = Math.cos(ang) * 15; e.vy = Math.sin(ang) * 8; }
+            e.x += e.vx * dt; e.y += e.vy * dt;
+            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
+            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+          } else if (sp.move === 'crawl') {
+            e.x += e.vx * dt * 0.6; e.y += e.vy * dt * 0.6;
+            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
+            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+          } else {
+            e.x += e.vx * dt; e.y += e.vy * dt * 0.6;
+            if (e.x < 5 || e.x > 95) { e.vx = -e.vx; e.x = Math.max(5, Math.min(95, e.x)); }
+            if (e.y < 8 || e.y > 72) { e.vy = -e.vy; e.y = Math.max(8, Math.min(72, e.y)); }
+            e.y += Math.sin(e.t * 3.2 + e.phase) * 6 * dt;
+          }
+          huntPlaceEnt(e);
+        }
+      } else {
+        // 선공 몹: alert → attack(쫓아옴/직선/굴러옴) → retreat → idle
+        const dx = st.petX - e.x, dy = st.petY - e.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        if (e.state === 'retreat') {
+          e.x -= (dx / dist) * 16 * dt; e.y -= (dy / dist) * 16 * dt;
+          e.cd -= dt;
+          if (e.cd <= 0) { e.state = 'idle'; e.cd = 1.4 + Math.random() * 1.6; e.atkTime = 0; }
+          huntPlaceEnt(e);
+          continue;
+        }
+        if (e.state === 'idle') {
+          e.cd -= dt;
+          if (e.cd <= 0) {
+            e.state = 'attack'; e.atkTime = 0;
+            e.ax = dx / dist; e.ay = dy / dist;
+            if (e.el && e.el.classList) e.el.classList.add('is-alert');
+          }
+        } else if (e.state === 'attack') {
+          e.atkTime += dt;
+          e.x += e.ax * e.speed * dt; e.y += e.ay * e.speed * dt;
+          const ddx = st.petX - e.x, ddy = st.petY - e.y;
+          const d2 = Math.sqrt(ddx * ddx + ddy * ddy);
+          const maxT = sp.move === 'roll' ? 2.4 : (sp.move === 'charge' ? 5.0 : 6.5);
+          if (d2 < 8) {
+            e.state = 'retreat'; e.cd = 1.3 + Math.random() * 1.4; e.atkTime = 0;
+            if (e.el && e.el.classList) e.el.classList.remove('is-alert');
+            huntFoeHit(e);
+          } else if (e.atkTime > maxT || e.x < 2 || e.x > 98 || e.y < 2 || e.y > 96) {
+            e.state = 'retreat'; e.cd = 0.7; e.atkTime = 0;
+            if (e.el && e.el.classList) e.el.classList.remove('is-alert');
+          }
+        }
+        huntPlaceEnt(e);
+      }
+    }
+    if (huntState !== st) return;
+  }
+  function huntFoeHit(e) {
+    const st = huntState; if (!st || st.ko) return;
+    const now = Date.now();
+    if (now < st.invUntil) return;
+    const sp = HUNT_SPECIES[e.sid]; if (!sp) return;
+    huntMarkDex(e.sid, false);
+    if (Math.random() * 100 < st.stats.dodge) {
+      st.invUntil = now + 600;
+      huntShowPetBubble('살짝 피했어요!');
+      huntSetToast('👟 ' + sp.name + '을 살짝 피했어요!');
+      return;
+    }
+    const dmg = Math.round((1 - st.stats.protect / 100) * 100) / 100;
+    st.hp = Math.max(0, Math.round((st.hp - dmg) * 100) / 100);
+    st.invUntil = now + 1200;
+    st.hitCount++;
+    huntShowPetBubble('앗!');
+    huntPetAnim('is-hit');
+    huntPopAt(st.petX, st.petY - 8, '앗! ♥ -' + dmg, 'miss');
+    huntRenderHud();
+    if (st.hp <= 0) huntKnockout();
+  }
+  function huntKnockout() {
+    const st = huntState; if (!st || st.ko) return;
+    st.ko = true; st.running = false;
+    const pet = getPet();
+    huntSetToast((pet && pet.name ? pet.name : '보리') + '가 지쳤어요! 잠깐 쉬고 홈으로 돌아왔어요');
+    huntRenderHud();
+    st.koToken = setTimeout(() => { if (huntState === st && st.ko) huntReturnHome(true); }, 2000);
+  }
+  function huntReturnHome() {
+    const st = huntState;
+    if (st) { huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }
+    saveHuntBag([]);   // 가방은 귀환하면 비워짐 (보상은 이미 받음 — 옷·은보빈·도감·XP 그대로)
+    huntClearEnts();
+    huntState = null;
+    huntPanelOpen = false;
+    huntSetModeUI();
+    huntSetView('maps');
+    try { renderHuntMaps(); } catch (e) {}
+    try { showScreen('home'); } catch (e) {}
+  }
+  function huntLeaveFieldToMaps() {
+    const st = huntState; if (!st) return;
+    huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; }
+    huntClearEnts();
+    huntState = null;
+    huntSetView('maps');
+    renderHuntMaps();
+  }
+  function huntOnEntTap(e) {
+    const st = huntState; if (!st || st.ko || !e) return;
+    const sp = HUNT_SPECIES[e.sid]; if (!sp) return;
+    if (sp.kind === 'foe') {
+      huntMarkDex(e.sid, false);
+      huntSetToast(sp.name + '은 잡히지 않아요! 살짝 피해 주세요');
+      huntPopAt(e.x, e.y, '잡을 수 없어요', 'miss');
+      return;
+    }
+    if (e.state === 'flee') return;
+    if ((st.bag || []).length >= HUNT_BAG_MAX) { huntSetToast('🎒 채집 가방이 가득 찼어요! 🏠 귀환하면 비워져요'); return; }
+    const rate = Math.max(0, Math.min(100, sp.rate + st.stats.capture));
+    if (Math.random() * 100 < rate) huntCatch(e, sp);
+    else {
+      e.state = 'flee'; if (e.el && e.el.classList) e.el.classList.add('is-flee');
+      const ang = Math.atan2(e.y - st.petY, e.x - st.petX);
+      e.fx = Math.cos(ang) * 60; e.fy = Math.sin(ang) * 42;
+      huntPopAt(e.x, e.y, '앗, 놓쳤어요!', 'miss');
+      huntSetToast('앗, 놓쳤어요! 잠시 뒤 다시 나타나요');
+    }
+  }
+  function huntCatch(e, sp) {
+    const st = huntState; if (!st) return;
+    const map = st.map;
+    const rare = !!sp.rare;
+    const coin = rare ? map.bagMax : huntRand(map.bagMin, map.bagMax);
+    const xp = rare ? map.xpMax : huntRand(map.xpMin, map.xpMax);
+    const before = huntLevelInfo();
+    const dexBefore = getHuntDex();
+    const first = !(dexBefore[e.sid] && dexBefore[e.sid].n > 0);
+    const firstBonus = first ? 10 : 0;
+    addCoins(coin);
+    setLS(HUNT_XP_KEY, String(huntSanitizeXp(getHuntXp() + xp + firstBonus)));
+    huntMarkDex(e.sid, true);
+    st.bag = saveHuntBag((st.bag || []).concat([{ id: e.sid, at: Date.now() }]));
+    huntRemoveEnt(e);
+    const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(map, false); }, 900 + Math.random() * 900);
+    huntRespawnTimers.push(timer);
+    huntSpark(e.x, e.y);
+    huntPopAt(e.x, e.y - 4, (rare ? '✨ ' : '') + sp.name + '!', '');
+    huntPopAt(e.x, e.y + 5, `은보빈 +${coin} · XP +${xp + firstBonus}`, 'xp');
+    huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 은보빈 +' + coin + ' · 사냥 XP +' + (xp + firstBonus));
+    huntPetAnim('is-happy');
+    huntRenderHud();
+    const after = huntLevelInfo();
+    if (after.level > before.level) {
+      const unlocked = after.level === 10 || after.level === 25 || after.level === 40;
+      huntSetToast('🎉 사냥 Lv.' + after.level + ' 달성!' + (unlocked ? ' 새 사냥터가 열렸어요!' : ''));
+      huntShowPetBubble('레벨 업!');
+    }
+  }
+  function huntMarkDex(sid, caught) {
+    const sp = HUNT_SPECIES[sid]; if (!sp) return;
+    const dex = getHuntDex();
+    const cur = dex[sid] || { n: 0, m: 0, at: 0 };
+    if (caught) { cur.n = Math.min(9999, cur.n + 1); cur.m = 1; if (!cur.at) cur.at = Date.now(); }
+    else cur.m = 1;
+    dex[sid] = cur;
+    saveHuntDex(dex);
+  }
+  function huntPopAt(x, y, text, cls) {
+    const fx = document.getElementById('hunt-fx-layer'); if (!fx) return;
+    const el = document.createElement('div');
+    el.className = 'hunt-pop' + (cls ? ' ' + cls : '');
+    el.style.left = x + '%'; el.style.top = y + '%'; el.textContent = text;
+    fx.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1000);
+  }
+  function huntSpark(x, y) {
+    const fx = document.getElementById('hunt-fx-layer'); if (!fx) return;
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('div'); s.className = 'hunt-spark';
+      const a = i * Math.PI / 3;
+      s.style.left = x + '%'; s.style.top = y + '%';
+      if (s.style.setProperty) { s.style.setProperty('--dx', Math.round(Math.cos(a) * 26) + 'px'); s.style.setProperty('--dy', Math.round(Math.sin(a) * 26) + 'px'); }
+      fx.appendChild(s);
+      setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 600);
+    }
+  }
+  function huntSetToast(text) {
+    const el = document.getElementById('hunt-toast'); if (!el) return;
+    el.textContent = text; if (el.classList) el.classList.add('show');
+    if (huntToastTimer) clearTimeout(huntToastTimer);
+    huntToastTimer = setTimeout(() => { if (el.classList) el.classList.remove('show'); }, 2100);
+  }
+  function huntShowPetBubble(text) {
+    const el = document.getElementById('hunt-pet-bubble'); if (!el) return;
+    el.textContent = text; if (el.classList) el.classList.add('show');
+    if (huntPetBubbleTimer) clearTimeout(huntPetBubbleTimer);
+    huntPetBubbleTimer = setTimeout(() => { if (el.classList) el.classList.remove('show'); }, 1100);
+  }
+  function huntPetAnim(cls) {
+    const el = document.getElementById('hunt-pet'); if (!el || !el.classList) return;
+    el.classList.remove('is-hit', 'is-happy');
+    el.classList.add(cls);
+    setTimeout(() => { el.classList.remove(cls); }, 340);
+  }
+  function huntOpenSheet(kind) {
+    const ov = document.getElementById('hunt-sheet-overlay'); if (!ov) return;
+    const title = document.getElementById('hunt-sheet-title');
+    const body = document.getElementById('hunt-sheet-body');
+    let h = '';
+    if (kind === 'bag') {
+      const bag = getHuntBag();
+      if (title) title.textContent = '🎒 채집 가방 ' + bag.length + '/' + HUNT_BAG_MAX;
+      h += '<p class="hunt-sheet-hint">잡은 곤충은 여기에 쌓여요 (보상은 바로 받았어요). 🏠 귀환하면 비워져요.</p>';
+      if (!bag.length) h += '<p class="hunt-sheet-hint">아직 잡은 곤충이 없어요!</p>';
+      else h += '<div class="hunt-bag-list">' + bag.map(b => `<span class="hunt-bag-item"><span class="hbi-ico" style="background-image:url('hunt-bug-${b.id}.png')"></span>${HUNT_SPECIES[b.id] ? HUNT_SPECIES[b.id].name : b.id}</span>`).join('') + '</div>';
+    } else {
+      const dex = getHuntDex();
+      if (title) title.textContent = '📖 곤충 도감 ' + huntDexCount(dex) + '/' + HUNT_DEX_MAX;
+      h += '<p class="hunt-sheet-hint">처음 잡으면 사냥 XP +10! 선공 몹은 \'만난 친구\'로 기록돼요.</p>';
+      h += '<div class="hunt-dex-grid">' + HUNT_DEX_ORDER.map(id => {
+        if (!id) return '<div class="hunt-dex-cell unknown"><div class="hdc-ico">?</div><strong>???</strong><small>다음 업데이트</small></div>';
+        const sp = HUNT_SPECIES[id]; const e = dex[id];
+        const seen = !!(e && (e.n > 0 || e.m));
+        if (!seen) return `<div class="hunt-dex-cell unknown"><div class="hdc-ico">?</div><strong>???</strong><small>미발견</small></div>`;
+        const sub = sp.kind === 'foe' ? '만난 친구' : ('잡은 수 ' + (e.n || 0) + (sp.rare ? ' · 희귀' : ''));
+        return `<div class="hunt-dex-cell seen" data-dex-id="${id}"><div class="hdc-ico" style="background-image:url('hunt-bug-${id}.png')"></div><strong>${sp.name}</strong><small>${sub}</small></div>`;
+      }).join('') + '</div>';
+    }
+    if (body) body.innerHTML = h;
+    ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
+  }
+  function huntCloseSheet() {
+    const ov = document.getElementById('hunt-sheet-overlay'); if (!ov) return;
+    ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
+  }
+  function huntOpenPanel() {
+    if (parkJoined) leaveOpenPark({});
+    huntPanelOpen = true;
+    huntSetModeUI();
+    huntSetView('maps');
+    renderHuntMaps();
+  }
+  function huntClosePanel() {
+    if (huntState) { huntStopLoop(); if (huntState.koToken) { clearTimeout(huntState.koToken); huntState.koToken = null; } huntClearEnts(); huntState = null; }
+    huntPanelOpen = false;
+    huntSetModeUI();
+  }
+  function initHuntFeature() {
+    const huntBtn = document.getElementById('btn-walk-hunt');
+    if (huntBtn) huntBtn.addEventListener('click', () => { if (huntPanelOpen) return; try { playTick(660, 0.06); } catch (e) {} huntOpenPanel(); });
+    const menuBtn = document.getElementById('hunt-btn-menu');
+    if (menuBtn) menuBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} huntLeaveFieldToMaps(); });
+    const homeBtn = document.getElementById('hunt-btn-home');
+    if (homeBtn) homeBtn.addEventListener('click', () => { try { playTick(520, 0.06); } catch (e) {} huntReturnHome(); });
+    const bagBtn = document.getElementById('hunt-btn-bag');
+    if (bagBtn) bagBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('bag'); });
+    const dexBtn = document.getElementById('hunt-btn-dex');
+    if (dexBtn) dexBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
+    const dexBtn2 = document.getElementById('hunt-btn-dex2');
+    if (dexBtn2) dexBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
+    const closeBtn = document.getElementById('hunt-sheet-close');
+    if (closeBtn) closeBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} huntCloseSheet(); });
+    const ov = document.getElementById('hunt-sheet-overlay');
+    if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) huntCloseSheet(); });
+    renderHuntMaps();
+  }
+
   function initOpenParkFeature() {
     parkSetModeUI('solo');
     applyParkTimeOfDay();   // v15: 배지/시간대 텍스트를 시작할 때 현재 시각으로 맞춰 둬요 (혼자 산책에서는 CSS로 숨김)
@@ -18435,12 +19327,14 @@ body {
     const soloBtn = document.getElementById('btn-walk-solo');
     const parkBtn = document.getElementById('btn-walk-park');
     if (soloBtn) soloBtn.addEventListener('click', () => {
+      if (huntPanelOpen) { huntClosePanel(); try { showFriendToast('혼자 조용히 산책해요'); return; } catch (e) {} }
       if (parkMode === 'solo' && !parkJoined) return;
       playTick(480, 0.05);
       leaveOpenPark({});
       showFriendToast('혼자 조용히 산책해요');
     });
     if (parkBtn) parkBtn.addEventListener('click', () => {
+      if (huntPanelOpen) huntClosePanel();
       if (parkJoined) return;
       playTick(660, 0.07);
       joinOpenPark({});
@@ -18646,6 +19540,26 @@ body {
         } else if (k === 'mungotjang_gold_frame_photo') {
           // v37: 내 사진은 나만 보기 — 빈 값·SVG·비이미지·60KB 초과 값은 무시해 기존 사진을 지우지 않아요
           if (!isValidGoldFramePhoto(v)) return;
+        } else if (k === 'mungotjang_hunt_xp') {
+          // v49: 사냥 XP — 이 기기·서버 중 큰 값 유지 (진행 손실 없음) · 0~Lv.50 최대치로 정규화
+          const hv = huntSanitizeXp(v);
+          const localHv = getHuntXp();
+          if (hv === 0 && String(v).trim() !== '0') return;   // 이상한 서버 값은 무시
+          v = String(Math.max(localHv, hv));
+        } else if (k === 'mungotjang_hunt_dex') {
+          // v49: 곤충 도감 — 이 기기·서버 기록을 합집합 병합 (종별 큰 잡은 수 · 만난 기록 · 더 이른 첫 발견 시각)
+          let sdex = null; try { sdex = JSON.parse(v); } catch (e) { sdex = null; }
+          if (!sdex || typeof sdex !== 'object') return;
+          v = JSON.stringify(huntMergeDex(getHuntDex(), sdex));
+        } else if (k === 'mungotjang_hunt_bag') {
+          // v49: 채집 가방 — 아는 온순 곤충만 · 최대 20칸
+          let sbag = null; try { sbag = JSON.parse(v); } catch (e) { sbag = null; }
+          if (!Array.isArray(sbag)) return;
+          const lbag = getHuntBag();
+          v = JSON.stringify(lbag.length >= huntSanitizeBag(sbag).length ? lbag : huntSanitizeBag(sbag));
+        } else if (k === 'mungotjang_hunt_map') {
+          // v49: 마지막 사냥 맵 — 아는 맵 id 만
+          if (!huntMapById(v)) return;
         }
         try { localStorage.setItem(k, v); count++; } catch (e) {}
       });
@@ -19844,6 +20758,7 @@ body {
   initAccountDeleteFeature();
   initReportFeature();
   initOpenParkFeature();
+  try { initHuntFeature(); } catch (e) {}
   try { initAndroidBack(); } catch (e) {}
   setTimeout(stepHomeRoam, 1200);
   setInterval(stepHomeRoam, 4200);
