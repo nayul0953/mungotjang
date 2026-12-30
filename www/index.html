@@ -622,7 +622,7 @@ body {
   left: 50%;
   top: 62%;
   transform: translate(-50%, -50%);
-  transition: left 1.8s ease-in-out, top 1.8s ease-in-out;
+  transition: left 1.28s ease-in-out, top 1.28s ease-in-out;   /* v51: 홈 펫 이동 1.8s → 1.28s (좀 더 빠르게) */
   cursor: pointer;
 }
 .room-pet-inner {
@@ -635,7 +635,7 @@ body {
   transform: scaleX(-1);
 }
 .room-pet-inner.walking svg {
-  animation: waddle 0.36s ease-in-out infinite;
+  animation: waddle 0.3s ease-in-out infinite;   /* v51: 걸음 흔들림 0.36s → 0.3s */
 }
 /* v28: v22 pawTrot 걷기 바운스/기울기 + 먼지 퍼프 제거 — 이동은 원래처럼 담백하게 미끄러지듯 */
 .room-pet-inner.sleeping svg,
@@ -1759,6 +1759,13 @@ body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
+/* v51: 옷장 — 현재 코디 사냥 능력치 한 줄 + 카드별 사냥 능력치 칩 */
+.closet-hero-stat { margin: 6px 0 0; padding: 4px 9px; border-radius: 10px; border: 1.5px solid #cfe0bc; background: #f3f8ec; color: #3f5a22; font-size: 12px; font-weight: 700; line-height: 1.3; word-break: keep-all; }
+.closet-hero-stat[hidden] { display: none; }
+.closet-stat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 5px; max-width: 100%; padding: 3px 7px; border-radius: 10px; border: 1.5px solid #cfe0bc; background: #f3f8ec; color: #3f5a22; font-size: 11px; line-height: 1.25; }
+.closet-stat .cstat-label { font-size: 9.5px; font-weight: 700; color: #5f7a47; background: #e3efd3; border-radius: 999px; padding: 1px 5px; white-space: nowrap; }
+.closet-stat .cstat-main { font-weight: 700; white-space: nowrap; }
+.closet-stat .cstat-sub { font-size: 10px; color: #5b7340; white-space: nowrap; }
 /* v25: 옷장 인라인 라이브 피팅 바 (미리보기 중에만 표시) */
 .closet-fit-bar {
   display: flex;
@@ -4554,6 +4561,15 @@ body {
   transition: width 0.45s cubic-bezier(.22,.8,.36,1);
 }
 .level-card.max .level-bar > i { background: linear-gradient(90deg, #f4d87c, #e8a94a); }
+/* v51: 홈 사냥 레벨 카드 — 옷 제작 레벨 바로 아래·같은 폭/톤 · 사냥터 초록 계열로 구분 */
+.hunt-level-card { background: #f5f9ee; border-color: #cfe0bc; margin-top: -4px; }
+.hunt-level-card .level-badge { font-size: 13px; background: linear-gradient(135deg, #9cc47a, #6fa462); border-color: #4f7a44; box-shadow: 0 2px 0 #4f7a44; }
+.hunt-level-card.max .level-badge { background: linear-gradient(135deg, #f4d87c, #e8a94a); border-color: #b9862e; box-shadow: 0 2px 0 #b9862e; }
+.hunt-level-card .level-bar { background: #e3ecd6; }
+.hunt-level-card .level-bar > i { background: linear-gradient(90deg, #b7d98f, #6fa462); }
+.hunt-level-card.max .level-bar > i { background: linear-gradient(90deg, #f4d87c, #e8a94a); }
+.hunt-level-card .level-text { color: #3f5a22; }
+.hunt-level-card .level-text small { color: #6c8751; }
 .level-summary {
   display: flex;
   flex-direction: column;
@@ -5213,20 +5229,26 @@ body {
 .hunt-xp-fill { height: 100%; background: linear-gradient(90deg, #f5b942, #f08a3c); border-radius: 999px; transition: width .25s; }
 .hunt-maps-hint { margin: 2px 0 8px; font-size: 12px; color: #8a6b52; text-align: center; }
 .hunt-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.hunt-map-card { position: relative; border: 2px solid #e2d1b9; border-radius: 16px; overflow: hidden; background: #fffaf0; padding: 0; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
+.hunt-map-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1.5px solid #e2d1b9; border-radius: 14px; background: #fffaf0; padding: 8px 8px 8px; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
 .hunt-map-card:active { transform: scale(0.985); }
-.hunt-map-thumb { position: relative; height: 124px; background-size: cover; background-position: center; }
-.hunt-map-lv { position: absolute; left: 6px; top: 6px; background: #fffaf0; color: #a45224; font-family: 'Jua', sans-serif; font-size: 11px; border-radius: 999px; padding: 2px 7px; border: 1.5px solid #e6b58d; }
-.hunt-map-name { font-family: 'Jua', sans-serif; font-size: 14px; color: #4b3524; padding: 6px 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.hunt-map-unlock { font-size: 10px; color: #9a7a62; font-weight: 400; white-space: nowrap; }
-.hunt-map-chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px 8px 6px; }
-.hunt-chip { font-size: 10px; border-radius: 999px; padding: 1px 6px; background: #eef5e4; color: #4c6b34; border: 1px solid #cfe0bc; white-space: nowrap; }
+.hunt-map-card.locked { background: #f5eee3; border-color: #e3d8c6; box-shadow: none; cursor: not-allowed; }
+.hunt-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; min-width: 0; }
+.hunt-map-title { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1 1 auto; font-family: 'Jua', sans-serif; font-size: 12.5px; line-height: 1.15; color: #4b3524; }
+.hunt-map-emoji { flex: 0 0 auto; font-size: 15px; line-height: 1.1; }
+.hunt-map-name { word-break: keep-all; }
+.hunt-map-card.locked .hunt-map-title { color: #a89a84; }
+.hunt-map-lv { flex: 0 0 auto; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 10px; border-radius: 999px; padding: 1.5px 6px; border: 1.5px solid #e6b58d; white-space: nowrap; }
+.hunt-map-card.locked .hunt-map-lv { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
+.hunt-map-chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 0; }
+.hunt-chip { font-size: 9.5px; border-radius: 999px; padding: 1px 5px; background: #eef5e4; color: #4c6b34; border: 1px solid #cfe0bc; white-space: nowrap; }
 .hunt-chip.rare { background: #e8f1fd; color: #2b5a9e; border-color: #b9d2f2; }
 .hunt-chip.foe { background: #fdeae6; color: #a83a2c; border-color: #f2c0b6; }
 .hunt-chip.reward { background: #fff4de; color: #8a5a1c; border-color: #ecd3a5; }
-.hunt-map-card.locked .hunt-map-thumb { filter: grayscale(0.75) brightness(0.82); }
-.hunt-map-lockmsg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Jua', sans-serif; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65); padding: 6px; }
-.hunt-map-card.locked { cursor: not-allowed; }
+.hunt-map-card.locked .hunt-chip { opacity: .72; }
+.hunt-map-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 1px; }
+.hunt-map-reward { font-size: 9.5px; font-weight: 700; color: #8a5a1c; white-space: nowrap; }
+.hunt-map-go { flex: 0 0 auto; font-family: 'Jua', sans-serif; font-size: 10.5px; color: #a8444f; background: #ffeff1; border: 1.5px solid #e8a3aa; border-radius: 999px; padding: 1.5px 7px; white-space: nowrap; }
+.hunt-map-card.locked .hunt-map-go { color: #9a8a72; background: #ece3d3; border-color: #d8ccb8; }
 .hunt-dex-mini { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 14px; padding: 8px 10px; font-size: 12px; color: #6b5140; }
 .hunt-dex-mini button { border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; border-radius: 999px; padding: 4px 10px; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; }
 .hunt-field[hidden] { display: none !important; }
@@ -5255,23 +5277,63 @@ body {
 .hunt-ent .he-mark { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); font-family: 'Jua', sans-serif; font-size: 13px; color: #d13b2e; text-shadow: 0 1px 0 #fff; pointer-events: none; display: none; }
 .hunt-ent.is-alert .he-mark { display: block; }
 .hunt-ent.is-flee .he-sprite { opacity: 0.75; }
+.hunt-ent.is-hit { animation: huntKnock .18s ease-out; z-index: 4; }   /* v51 v2: 맞는 순간 반대쪽으로 확 밀렸다 부르르 */
+.hunt-ent.is-hit .he-sprite { animation: huntFlash .18s linear; }
+@keyframes huntKnock {
+  0% { transform: translate(-50%, -50%); }
+  22% { transform: translate(calc(-50% + var(--kx, 14px)), calc(-50% - 4px)) rotate(10deg) scale(1.08); }
+  50% { transform: translate(calc(-50% + var(--kx, 14px) * .8), calc(-50% + 2px)) rotate(-8deg) scale(1.04); }
+  72% { transform: translate(calc(-50% + var(--kx, 14px) * .9), calc(-50% - 1px)) rotate(6deg); }
+  100% { transform: translate(-50%, -50%) rotate(0); }
+}
+@keyframes huntFlash { 0%, 40% { filter: brightness(1.7) saturate(.55) drop-shadow(0 0 6px #fff2b0); } 100% { filter: brightness(1) drop-shadow(0 1px 1px rgba(40,25,10,.3)); } }
 .hunt-ent .he-label { position: absolute; left: 50%; bottom: -13px; transform: translateX(-50%); white-space: nowrap; font-size: 9px; color: #fff; background: rgba(60,35,10,.62); border-radius: 999px; padding: 0 5px; pointer-events: none; display: none; }
 .hunt-ent.is-foe .he-label { display: block; }
 @keyframes huntFlap { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 .hunt-pet { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); transition: left .28s ease-out, bottom .28s ease-out; pointer-events: none; z-index: 3; }
-.hunt-pet-sprite { width: 64px; height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.hunt-pet-sprite { width: 48px; height: 48px; display: flex; align-items: flex-end; justify-content: center; }   /* v51: 사냥터 펫 64 → 48px (4분에 3) */
 .hunt-pet-sprite img, .hunt-pet-sprite svg { width: 100%; height: 100%; object-fit: contain; }
 .hunt-pet-badge { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); background: #eef5e4; border: 1.5px solid #cfe0bc; color: #3f5a22; font-family: 'Jua', sans-serif; font-size: 10px; border-radius: 999px; padding: 1px 6px; white-space: nowrap; z-index: 2; }
 .hunt-pet-bubble { position: absolute; left: 50%; top: -36px; transform: translateX(-50%); background: #fff; border: 1.5px solid #d9c4a6; border-radius: 999px; padding: 2px 8px; font-family: 'Jua', sans-serif; font-size: 12px; color: #5b3f2c; opacity: 0; transition: opacity .15s; white-space: nowrap; }
 .hunt-pet-bubble.show { opacity: 1; }
 .hunt-pet.is-hit { animation: huntShake .32s linear; }
-.hunt-pet.is-happy { animation: huntHop .32s ease-out; }
+.hunt-pet.is-happy { animation: huntHop .28s ease-out; }
+/* v51 v2: 공격 모션 — 웅크림(160ms) → 곤충 쪽으로 기울며 돌진+발바닥 팡!(120ms) → 반동 복귀(180ms). --dir: 곤충이 오른쪽이면 1 · 왼쪽이면 -1 */
+.hunt-pet.is-face-left .hunt-pet-sprite { transform: scaleX(-1); }
+.hunt-pet.is-windup { animation: huntWindup .16s ease-in forwards; }
+.hunt-pet.is-attack { animation: huntLunge .12s cubic-bezier(.2,.9,.3,1) forwards; }
+.hunt-pet.is-recoil { animation: huntRecoil .18s ease-out forwards; }
 @keyframes huntShake { 0%,100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) translateX(-4px) rotate(-4deg); } 75% { transform: translateX(-50%) translateX(4px) rotate(4deg); } }
 @keyframes huntHop { 0%,100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-10px); } }
+@keyframes huntWindup {
+  0% { transform: translateX(-50%) translateY(0) rotate(0) scale(1, 1); }
+  100% { transform: translateX(calc(-50% - var(--dir, 1) * 4px)) translateY(1px) rotate(calc(var(--dir, 1) * -8deg)) scale(1.12, .90); }
+}
+@keyframes huntLunge {
+  0% { transform: translateX(calc(-50% - var(--dir, 1) * 4px)) translateY(1px) rotate(calc(var(--dir, 1) * -8deg)) scale(1.12, .90); }
+  55% { transform: translateX(calc(-50% + var(--dir, 1) * 17px)) translateY(-3px) rotate(calc(var(--dir, 1) * 15deg)) scale(1.18, .94); }
+  100% { transform: translateX(calc(-50% + var(--dir, 1) * 17px)) translateY(-3px) rotate(calc(var(--dir, 1) * 15deg)) scale(1.18, .94); }
+}
+@keyframes huntRecoil {
+  0% { transform: translateX(calc(-50% + var(--dir, 1) * 17px)) translateY(-3px) rotate(calc(var(--dir, 1) * 15deg)) scale(1.18, .94); }
+  45% { transform: translateX(calc(-50% - var(--dir, 1) * 6px)) translateY(0) rotate(calc(var(--dir, 1) * -5deg)) scale(.95, 1.05); }
+  100% { transform: translateX(-50%) translateY(0) rotate(0) scale(1, 1); }
+}
 .hunt-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hunt-pop { position: absolute; transform: translate(-50%, -50%); font-family: 'Jua', sans-serif; font-size: 13px; color: #fff; text-shadow: 0 1px 2px rgba(60,30,0,.7); animation: huntPop .95s ease-out forwards; white-space: nowrap; }
 .hunt-pop.xp { color: #ffe89a; }
 .hunt-pop.miss { color: #ffd4cc; }
+.hunt-pop.hit { color: #ffe0a8; font-size: 15px; }
+.hunt-pop.bang { color: #fff8dc; font-size: 24px; font-weight: 900; text-shadow: 0 2px 0 #b8565f, 2px 0 0 #b8565f, -2px 0 0 #b8565f, 0 -2px 0 #b8565f, 2px 2px 0 #b8565f, -2px 2px 0 #b8565f, 2px -2px 0 #b8565f, -2px -2px 0 #b8565f, 0 0 10px rgba(255, 210, 120, .9); animation: huntBangPop .72s ease-out forwards; }
+@keyframes huntBangPop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-8deg); } 25% { opacity: 1; transform: translate(-50%, -50%) scale(1.35) rotate(3deg); } 45% { transform: translate(-50%, -50%) scale(1.05) rotate(-2deg); } 100% { opacity: 0; transform: translate(-50%, -95%) scale(1.1); } }
+/* v51 v2: 발바닥 팡! — 분홍/크림 젤리 발바닥 스탬프 + 임팩트 링 + 별 스파크 */
+.hunt-paw-stamp { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%); animation: huntPawStamp .62s cubic-bezier(.2,.9,.3,1) forwards; }
+.hunt-paw-stamp svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 0 rgba(120,60,50,.32)); }
+@keyframes huntPawStamp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-25deg); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.28) rotate(6deg); } 55% { opacity: 1; transform: translate(-50%, -50%) scale(.94) rotate(-3deg); } 78% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } 100% { opacity: 0; transform: translate(-50%, -56%) scale(1.12); } }
+.hunt-hit-ring { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #ffd98a; box-sizing: border-box; transform: translate(-50%, -50%); animation: huntHitRing .34s ease-out forwards; }
+@keyframes huntHitRing { 0% { opacity: .95; transform: translate(-50%, -50%) scale(.5); border-color: #fff3c0; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); border-color: #ffb3bd; } }
+.hunt-hit-star { position: absolute; width: 11px; height: 11px; background: #fff3b0; clip-path: polygon(50% 0, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0 50%, 39% 35%); transform: translate(-50%, -50%); animation: huntStarFly .4s ease-out forwards; }
+@keyframes huntStarFly { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(0); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(.3) rotate(120deg); } }
 .hunt-pop.paw { color: #fff; font-size: 15px; text-shadow: 0 1px 2px rgba(60,40,10,.55); animation: huntPawPop .55s ease-out forwards; }
 @keyframes huntPawPop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.7); } 30% { opacity: .95; transform: translate(-50%, -60%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -85%) scale(.9); } }
 @keyframes huntPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
@@ -5289,6 +5351,22 @@ body {
 .hunt-bag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .hunt-bag-item { display: flex; align-items: center; gap: 4px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 10px; padding: 3px 6px; font-size: 11px; color: #5b3f2c; }
 .hunt-bag-item .hbi-ico { display: inline-block; flex: 0 0 auto; width: 22px; height: 22px; background-size: 200% 100%; image-rendering: pixelated; }
+/* v51: 채집 가방 판매 — 종류별 묶음(종류 × 마리수 × 판매가) · 항목별 팔기 · 전부 팔기 */
+.hunt-bag-mini { margin-top: 6px; }
+.hunt-bag-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0 10px; padding: 16px 10px; border: 1.5px dashed #d9c4a6; border-radius: 14px; background: #fffaf0; font-family: 'Jua', sans-serif; font-size: 14px; color: #8a6b52; text-align: center; }
+.hunt-bag-empty small { font-family: inherit; font-size: 11px; color: #a08a74; }
+.hunt-sell-note { margin: 4px 0 8px; padding: 6px 10px; border-radius: 999px; background: #e8f3df; border: 1.5px solid #b9d6a0; color: #3f6a2e; font-size: 12px; font-weight: 700; text-align: center; }
+.hunt-sell-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+.hunt-sell-row { display: flex; align-items: center; gap: 6px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 6px 8px; }
+.hunt-sell-row .hbi-ico { display: inline-block; flex: 0 0 auto; width: 24px; height: 24px; background-size: 200% 100%; background-repeat: no-repeat; image-rendering: pixelated; }
+.hunt-sell-row .hsr-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+.hunt-sell-row .hsr-info strong { font-family: 'Jua', sans-serif; font-size: 13px; color: #4b3524; font-weight: 400; white-space: nowrap; }
+.hunt-sell-row .hsr-info em { font-style: normal; color: #c0636b; }
+.hunt-sell-row .hsr-info small { font-size: 10px; color: #9a7a62; white-space: nowrap; }
+.hunt-sell-btn { flex: 0 0 auto; min-height: 32px; border-radius: 999px; border: 1.5px solid #d97a82; background: #fff0f1; color: #a8444d; font-family: 'Jua', sans-serif; font-size: 12px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.hunt-sell-btn:active { transform: scale(.96); }
+.hunt-sell-all-btn { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin: 2px 0 4px; }
+.hunt-sell-all-btn:active { transform: scale(.97); }
 .hunt-dex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
 .hunt-dex-cell { background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 6px 4px; text-align: center; font-size: 11px; color: #5b3f2c; }
 .hunt-dex-cell .hdc-ico { width: 44px; height: 44px; margin: 0 auto 2px; background-size: 200% 100%; image-rendering: pixelated; border-radius: 10px; background-color: #f4ecd9; background-repeat: no-repeat; }
@@ -5301,6 +5379,17 @@ body {
 .hunt-stats-row span { background: #faf0df; border: 1px solid #e6d5bb; border-radius: 999px; padding: 2px 8px; }
 .hunt-sheet-close { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #d97a82; background: #d97a82; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin-top: 4px; }
 .hunt-sheet-hint { font-size: 11px; color: #9a7a62; text-align: center; margin: 4px 0 8px; }
+/* v51: 새 곤충 도감 등록 창 */
+.hunt-dexnew-overlay .result-card { max-width: 320px; width: 88%; text-align: center; }
+.hunt-dexnew-title { font-family: 'Jua', sans-serif; font-size: 18px; color: #4b3524; margin: 0 0 6px; }
+.hunt-dexnew-sprite { width: 96px; height: 96px; margin: 2px auto 4px; background-size: 200% 100%; background-repeat: no-repeat; background-position: 0 0; image-rendering: pixelated; animation: huntFlap .5s steps(1) infinite; filter: drop-shadow(0 2px 0 rgba(90,60,30,.18)); }
+.hunt-dexnew-name { font-family: 'Jua', sans-serif; font-size: 20px; color: #4b3524; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.hunt-dexnew-name .rare-tag { font-family: 'Jua', sans-serif; font-size: 11px; background: #f7e2b4; border: 1px solid #e0b04a; color: #8a5a14; border-radius: 999px; padding: 1px 8px; }
+.hunt-dexnew-desc { font-size: 12px; color: #8a6b52; margin: 4px 0 8px; }
+.hunt-dexnew-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: #5b3f2c; margin-bottom: 10px; }
+.hunt-dexnew-row span { background: #faf0df; border: 1px solid #e6d5bb; border-radius: 999px; padding: 3px 9px; }
+.hunt-dexnew-row .hunt-dexnew-xp { background: #fff3d6; border-color: #e0b04a; color: #7a4a17; }
+.hunt-dexnew-ok { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #d97a82; background: #d97a82; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -5360,6 +5449,14 @@ body {
         <div class="level-info">
           <div class="level-text"><span id="home-level-text">0 / 50 XP</span><small id="home-level-sub">옷을 만들면 경험치가 쌓여요</small></div>
           <div class="level-bar"><i id="home-level-fill"></i></div>
+        </div>
+      </div>
+      <!-- v51: 홈 옷 제작 레벨 바로 아래 — 사냥 레벨 · 사냥 XP 미니 진행바 -->
+      <div class="level-card hunt-level-card" id="home-hunt-level-card">
+        <span class="level-badge" id="home-hunt-level-badge">🦋 사냥 Lv.1</span>
+        <div class="level-info">
+          <div class="level-text"><span id="home-hunt-level-text">0 / 10 XP</span><small id="home-hunt-level-sub">사냥터에서 곤충을 잡으면 경험치가 쌓여요</small></div>
+          <div class="level-bar"><i id="home-hunt-level-fill"></i></div>
         </div>
       </div>
       <!-- v29: 홈 액션 버튼은 공 굴리기 · 간식 주기 2열만 (수면은 방 안 소파 가구 직접 탭) -->
@@ -5561,6 +5658,7 @@ body {
         <div class="closet-hero-info">
           <p class="closet-hero-title" id="closet-hero-title">아직 만든 옷이 없어요</p>
           <p class="closet-hero-sub" id="closet-hero-sub">도안에서 첫 옷을 만들어 입혀 주세요!</p>
+          <p class="closet-hero-stat" id="closet-hero-stat" hidden></p>
           <!-- v25: 옷장 카드 톡 → 위 큰 펫에 바로 임시 착장(인라인 라이브 피팅) + 확정/되돌리기 -->
           <div class="closet-fit-bar" id="closet-fit-bar" style="display:none;">
             <span class="closet-fit-status" id="closet-fit-status"></span>
@@ -5639,9 +5737,9 @@ body {
       <h1 class="title">산책</h1>
       <p class="subtitle" id="walk-sub">톡톡 쓰다듬어 보세요</p>
       <div class="walk-mode-bar" id="walk-mode-bar" role="tablist" aria-label="산책 모드">
-        <button type="button" class="walk-mode-btn active" id="btn-walk-solo" data-mode="solo" role="tab" aria-selected="true">혼자 산책</button>
-        <button type="button" class="walk-mode-btn" id="btn-walk-park" data-mode="park" role="tab" aria-selected="false">🌳 열린 공원 <span class="walk-mode-count" id="park-count-badge">접속 0마리</span></button>
+        <button type="button" class="walk-mode-btn active" id="btn-walk-solo" data-mode="solo" role="tab" aria-selected="true">산책</button>
         <button type="button" class="walk-mode-btn" id="btn-walk-hunt" data-mode="hunt" role="tab" aria-selected="false">🦋 사냥터</button>
+        <button type="button" class="walk-mode-btn" id="btn-walk-park" data-mode="park" role="tab" aria-selected="false">🌳 열린 공원 <span class="walk-mode-count" id="park-count-badge">접속 0마리</span></button>
       </div>
       <!-- v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨(Lv.50) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 -->
       <div class="hunt-root" id="hunt-root" hidden>
@@ -5658,6 +5756,10 @@ body {
           <div class="hunt-dex-mini">
             <span id="hunt-dex-mini-text">📖 곤충 도감 0/12</span>
             <button type="button" id="hunt-btn-dex2">도감 보기</button>
+          </div>
+          <div class="hunt-dex-mini hunt-bag-mini">
+            <span id="hunt-bag-mini-text">🎒 채집 가방 0/20</span>
+            <button type="button" id="hunt-btn-bag2">가방 보기 · 팔기</button>
           </div>
         </div>
         <div class="hunt-field" id="hunt-field" hidden>
@@ -5691,7 +5793,7 @@ body {
             <button type="button" class="hunt-dock-btn" id="hunt-btn-dex">📖 곤충 도감 <span id="hunt-dex-count">0/12</span></button>
             <button type="button" class="hunt-dock-btn hunt-dock-home" id="hunt-btn-home">🏠 귀환</button>
           </div>
-          <p class="hunt-tip" id="hunt-tip">화면을 톡톡! 곤충을 잡아요 · 왕벌은 피하고요</p>
+          <p class="hunt-tip" id="hunt-tip">곤충을 톡 치면 펫이 뛰어가서 잡아요 · 선공 몹은 피해요</p>
         </div>
       </div>
       <div class="walk-stage" id="walk-stage">
@@ -5855,6 +5957,17 @@ body {
     <h3 class="hunt-sheet-title" id="hunt-sheet-title">🎒 채집 가방</h3>
     <div id="hunt-sheet-body"></div>
     <button type="button" class="hunt-sheet-close" id="hunt-sheet-close">닫기</button>
+  </div>
+</div>
+<!-- v51: 🦋 사냥터 — 처음 잡은 곤충 도감 등록 창 -->
+<div class="result-overlay hunt-dexnew-overlay" id="hunt-dexnew-overlay" style="z-index:1326;" aria-hidden="true">
+  <div class="result-card hunt-dexnew-card" role="dialog" aria-modal="true" aria-labelledby="hunt-dexnew-title">
+    <h3 class="hunt-dexnew-title" id="hunt-dexnew-title">📖 새 곤충 도감 등록!</h3>
+    <div class="hunt-dexnew-sprite" id="hunt-dexnew-sprite" aria-hidden="true"></div>
+    <div class="hunt-dexnew-name" id="hunt-dexnew-name"></div>
+    <p class="hunt-dexnew-desc" id="hunt-dexnew-desc"></p>
+    <div class="hunt-dexnew-row"><span id="hunt-dexnew-progress">도감 진행 0/12</span><span class="hunt-dexnew-xp" id="hunt-dexnew-xp">✨ 사냥 XP +10 (첫 발견 보너스)</span></div>
+    <button type="button" class="hunt-dexnew-ok" id="hunt-dexnew-ok">확인</button>
   </div>
 </div>
 
@@ -6146,7 +6259,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v50</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v51</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -6319,17 +6432,17 @@ body {
     { id: 'denim', name: '데님 블루', base: '#6f8fb0', stripe: '#567594', type: 'denim' },
     { id: 'ivory_sherpa', name: '아이보리 뽀글이', base: '#f4eee2', stripe: '#e2d7c3', type: 'dots' },
     // Shop-unlockable fabrics
-    { id: 'cherry_check', name: '체리 깅엄', base: '#f8c6cd', stripe: '#d95367', type: 'check', price: 12 },
-    { id: 'lavender_dot', name: '라벤더 도트', base: '#e3d6f5', stripe: '#8f73c2', type: 'dots', price: 14 },
-    { id: 'sage_stripe', name: '세이지 스트라이프', base: '#dce8da', stripe: '#678f69', type: 'stripe', price: 14 },
-    { id: 'camel_cord', name: '카멜 코듀로이', base: '#d9b382', stripe: '#9c7143', type: 'stripe', price: 16 },
-    { id: 'black_denim', name: '블랙 데님', base: '#494a52', stripe: '#2c2d33', type: 'denim', price: 18 },
-    { id: 'berry_velvet', name: '베리 벨벳', base: '#9c435a', stripe: '#6e273a', type: 'dots', price: 22 },
+    { id: 'cherry_check', name: '체리 깅엄', base: '#f8c6cd', stripe: '#d95367', type: 'check', price: 20 },
+    { id: 'lavender_dot', name: '라벤더 도트', base: '#e3d6f5', stripe: '#8f73c2', type: 'dots', price: 24 },
+    { id: 'sage_stripe', name: '세이지 스트라이프', base: '#dce8da', stripe: '#678f69', type: 'stripe', price: 24 },
+    { id: 'camel_cord', name: '카멜 코듀로이', base: '#d9b382', stripe: '#9c7143', type: 'stripe', price: 26 },
+    { id: 'black_denim', name: '블랙 데님', base: '#494a52', stripe: '#2c2d33', type: 'denim', price: 30 },
+    { id: 'berry_velvet', name: '베리 벨벳', base: '#9c435a', stripe: '#6e273a', type: 'dots', price: 36 },
     // 무지(단색) 원단 — 원하는 색을 골라 입혀요!
-    { id: 'plain_cotton', name: '무지 코튼', base: '#f6efe2', stripe: '#e4d6bf', type: 'plain', price: 12 },
-    { id: 'plain_linen', name: '무지 린넨', base: '#e8dcc8', stripe: '#d2c0a4', type: 'plain', price: 14 },
-    { id: 'plain_fleece', name: '무지 기모', base: '#f2ded0', stripe: '#dfc2ac', type: 'plain', price: 18 },
-    { id: 'plain_velvet', name: '무지 벨벳', base: '#8a4a66', stripe: '#693650', type: 'plain', price: 20 }
+    { id: 'plain_cotton', name: '무지 코튼', base: '#f6efe2', stripe: '#e4d6bf', type: 'plain', price: 20 },
+    { id: 'plain_linen', name: '무지 린넨', base: '#e8dcc8', stripe: '#d2c0a4', type: 'plain', price: 24 },
+    { id: 'plain_fleece', name: '무지 기모', base: '#f2ded0', stripe: '#dfc2ac', type: 'plain', price: 30 },
+    { id: 'plain_velvet', name: '무지 벨벳', base: '#8a4a66', stripe: '#693650', type: 'plain', price: 32 }
   ];
   // 모든 원단에 입힐 수 있는 색상 팔레트 (stripe = base보다 살짝 진한 톤 — 체크·스트라이프·도트 무늬에 사용)
   const FABRIC_COLORS = [
@@ -6939,112 +7052,112 @@ body {
   // [id, slot, shape, name, color1, color2, price] — 총 100종!
   const BOUTIQUE_RAW = [
     // 모자·후드·스누드 (25종)
-    ['h01','hat','bear_hat','털 곰돌이 모자','#d8b58b','#f5e6d0',18],
-    ['h02','hat','bunny_hat','토끼귀 니트모자','#f7dfe6','#fff7f9',20],
-    ['h03','hat','beanie','뜨개 바라클라바','#e9dcc9','#bfa486',16],
-    ['h04','hat','pom_hat','방울 뜨개 모자','#df7b82','#fff4e8',14],
-    ['h05','hat','ear_hat','에스키모 귀달이','#b99878','#f7efe3',20],
-    ['h06','hat','pom_hat','뽀글이 군밤모자','#c69b6d','#f6ebd8',18],
-    ['h07','hat','straw_hat','꽃밭 밀짚모자','#e8cc85','#e67e85',18],
-    ['h08','hat','bucket','벙거지 버킷햇','#8ca389','#e7eee4',15],
-    ['h09','hat','beret','프렌치 베레모','#b84c57','#f5d6d9',16],
-    ['h10','hat','party','산타 스누드모자','#d6454d','#fffaf3',18],
-    ['h11','hat','gat','전통 갓 모자','#3a3638','#8c7d6e',24],
-    ['h12','hat','party','생일 고깔모자','#f2b64e','#df6d8a',12],
-    ['h13','hat','crown','골드 미니 왕관','#f0c14b','#e86f78',26],
-    ['h14','hat','bear_hat','개구리 모자','#74b36a','#dff0c7',16],
-    ['h15','hat','bear_hat','병아리 모자','#f4d45e','#e88c3a',15],
-    ['h16','hat','pom_hat','딸기 모자','#df5664','#72a868',16],
-    ['h17','hat','dino','드래곤 용과모자','#d15984','#6eb072',22],
-    ['h18','hat','lion','햇님 사자 갈기','#d9913d','#f4c76b',22],
-    ['h19','hat','straw_hat','플라워 스누드','#f4cad8','#f7e695',16],
-    ['h20','hat','ear_hat','귀마개 귀도리','#f0d4dc','#d98d9f',14],
-    ['h21','hat','cap','산책 썬캡 모자','#6b9ac4','#edf3f9',14],
-    ['h22','hat','beret','미니 셰프 모자','#f9f6f0','#d8cfc2',16],
-    ['h23','hat','cap','야구 볼캡','#486688','#f4ead9',15],
-    ['h24','hat','party','마녀 고깔모자','#59436e','#e8b34e',18],
-    ['h25','hat','cap','해군 마린캡','#354b6e','#e8c966',18],
+    ['h01','hat','bear_hat','털 곰돌이 모자','#d8b58b','#f5e6d0',30],
+    ['h02','hat','bunny_hat','토끼귀 니트모자','#f7dfe6','#fff7f9',32],
+    ['h03','hat','beanie','뜨개 바라클라바','#e9dcc9','#bfa486',26],
+    ['h04','hat','pom_hat','방울 뜨개 모자','#df7b82','#fff4e8',24],
+    ['h05','hat','ear_hat','에스키모 귀달이','#b99878','#f7efe3',32],
+    ['h06','hat','pom_hat','뽀글이 군밤모자','#c69b6d','#f6ebd8',30],
+    ['h07','hat','straw_hat','꽃밭 밀짚모자','#e8cc85','#e67e85',30],
+    ['h08','hat','bucket','벙거지 버킷햇','#8ca389','#e7eee4',25],
+    ['h09','hat','beret','프렌치 베레모','#b84c57','#f5d6d9',26],
+    ['h10','hat','party','산타 스누드모자','#d6454d','#fffaf3',30],
+    ['h11','hat','gat','전통 갓 모자','#3a3638','#8c7d6e',40],
+    ['h12','hat','party','생일 고깔모자','#f2b64e','#df6d8a',20],
+    ['h13','hat','crown','골드 미니 왕관','#f0c14b','#e86f78',42],
+    ['h14','hat','bear_hat','개구리 모자','#74b36a','#dff0c7',26],
+    ['h15','hat','bear_hat','병아리 모자','#f4d45e','#e88c3a',25],
+    ['h16','hat','pom_hat','딸기 모자','#df5664','#72a868',26],
+    ['h17','hat','dino','드래곤 용과모자','#d15984','#6eb072',36],
+    ['h18','hat','lion','햇님 사자 갈기','#d9913d','#f4c76b',36],
+    ['h19','hat','straw_hat','플라워 스누드','#f4cad8','#f7e695',26],
+    ['h20','hat','ear_hat','귀마개 귀도리','#f0d4dc','#d98d9f',24],
+    ['h21','hat','cap','산책 썬캡 모자','#6b9ac4','#edf3f9',24],
+    ['h22','hat','beret','미니 셰프 모자','#f9f6f0','#d8cfc2',26],
+    ['h23','hat','cap','야구 볼캡','#486688','#f4ead9',25],
+    ['h24','hat','party','마녀 고깔모자','#59436e','#e8b34e',30],
+    ['h25','hat','cap','해군 마린캡','#354b6e','#e8c966',30],
 
     // 목소품·케이프·턱받이 (25종)
-    ['n01','neck','tie','체크 넥타이','#c94a53','#f5d7a1',10],
-    ['n02','neck','bow','하객룩 보타이','#383942','#f2c86b',12],
-    ['n03','neck','cape','세일러 카라','#4a6c94','#f9f7f2',14],
-    ['n04','neck','cape','진주 프릴케이프','#f7f1e8','#dfb4b8',16],
-    ['n05','neck','cape','체리 레이스케이프','#fff7f4','#d84f5c',15],
-    ['n06','neck','cape','금사 한복케이프','#c94654','#f0c965',22],
-    ['n07','neck','scarf','매화 한복스카프','#f2c6ce','#e06f85',18],
-    ['n08','neck','cape','색동 나비케이프','#e57e5e','#6ea89c',20],
-    ['n09','neck','scarf','양털 한복목도리','#d96b76','#fbf4e8',16],
-    ['n10','neck','scarf','꽃 뽀글이목도리','#f5d7dc','#f2c85b',15],
-    ['n11','neck','bib','하트 턱받이','#f7d2d9','#dc5b6c',10],
-    ['n12','neck','collar','방울 목걸이','#c84f58','#f2c95c',12],
-    ['n13','neck','pearl','진주 목걸이','#faf6ef','#e5b7bf',16],
-    ['n14','neck','cape','하이디 리본케이프','#8db3a1','#e47a82',16],
-    ['n15','neck','cape','유령 케이프','#f4f1ea','#7f738a',14],
-    ['n16','neck','cape','호박 케이프','#e6833c','#597a49',14],
-    ['n17','neck','cape','요정 케이프','#c8bce8','#f5db87',18],
-    ['n18','neck','scarf','산타 니트케이프','#cf444c','#faf4eb',16],
-    ['n19','neck','scarf','루돌프 스카프','#a46e48','#d84d52',15],
-    ['n20','neck','collar','젤리베어 넥쿠션','#f2d4df','#f5e6a8',14],
-    ['n21','neck','scarf','아이스 쿨스카프','#79b6d4','#dff0f7',10],
-    ['n22','neck','bib','과일 턱스카프','#f4cf6a','#e0635a',10],
-    ['n23','neck','cape','블랙 프릴케이프','#433c44','#e6cfd2',15],
-    ['n24','neck','collar','가죽 인식표칼라','#9c6644','#ebd072',12],
-    ['n25','neck','bow','벨벳 리본초커','#8e2e3f','#f0c969',14],
+    ['n01','neck','tie','체크 넥타이','#c94a53','#f5d7a1',16],
+    ['n02','neck','bow','하객룩 보타이','#383942','#f2c86b',20],
+    ['n03','neck','cape','세일러 카라','#4a6c94','#f9f7f2',24],
+    ['n04','neck','cape','진주 프릴케이프','#f7f1e8','#dfb4b8',26],
+    ['n05','neck','cape','체리 레이스케이프','#fff7f4','#d84f5c',25],
+    ['n06','neck','cape','금사 한복케이프','#c94654','#f0c965',36],
+    ['n07','neck','scarf','매화 한복스카프','#f2c6ce','#e06f85',30],
+    ['n08','neck','cape','색동 나비케이프','#e57e5e','#6ea89c',32],
+    ['n09','neck','scarf','양털 한복목도리','#d96b76','#fbf4e8',26],
+    ['n10','neck','scarf','꽃 뽀글이목도리','#f5d7dc','#f2c85b',25],
+    ['n11','neck','bib','하트 턱받이','#f7d2d9','#dc5b6c',16],
+    ['n12','neck','collar','방울 목걸이','#c84f58','#f2c95c',20],
+    ['n13','neck','pearl','진주 목걸이','#faf6ef','#e5b7bf',26],
+    ['n14','neck','cape','하이디 리본케이프','#8db3a1','#e47a82',26],
+    ['n15','neck','cape','유령 케이프','#f4f1ea','#7f738a',24],
+    ['n16','neck','cape','호박 케이프','#e6833c','#597a49',24],
+    ['n17','neck','cape','요정 케이프','#c8bce8','#f5db87',30],
+    ['n18','neck','scarf','산타 니트케이프','#cf444c','#faf4eb',26],
+    ['n19','neck','scarf','루돌프 스카프','#a46e48','#d84d52',25],
+    ['n20','neck','collar','젤리베어 넥쿠션','#f2d4df','#f5e6a8',24],
+    ['n21','neck','scarf','아이스 쿨스카프','#79b6d4','#dff0f7',16],
+    ['n22','neck','bib','과일 턱스카프','#f4cf6a','#e0635a',16],
+    ['n23','neck','cape','블랙 프릴케이프','#433c44','#e6cfd2',25],
+    ['n24','neck','collar','가죽 인식표칼라','#9c6644','#ebd072',20],
+    ['n25','neck','bow','벨벳 리본초커','#8e2e3f','#f0c969',24],
 
     // 옷·아우터·올인원 (25종)
-    ['t01','top','vest','꽃무늬 김장조끼','#d95b62','#f6d574',18],
-    ['t02','top','vest','뽀글이 후리스조끼','#f4ebd8','#c69c72',20],
-    ['t03','top','hoodie','곰후드 올인원','#b99068','#ebd8bd',24],
-    ['t04','top','vest','하트 자수베스트','#e8d5bd','#d96b77',18],
-    ['t05','top','hoodie','양털 포켓올인원','#e9dfd0','#9b7857',24],
-    ['t06','top','coat','떡볶이 더플코트','#b0564a','#e6c78c',26],
-    ['t07','top','coat','카키 하네스패딩','#708064','#e2d8c5',24],
-    ['t08','top','vest','스퀘어 경량패딩','#9eb8c9','#eff4f7',20],
-    ['t09','top','coat','방수 판초 우비','#f1cd56','#558278',22],
-    ['t10','top','dress','블러썸 튜튜원피스','#f4b8c8','#fff2f6',24],
-    ['t11','top','dress','공주 프릴원피스','#d8c2ec','#faf2ff',24],
-    ['t12','top','hanbok','금화단 한복저고리','#678bb0','#f0c965',30],
-    ['t13','top','tee','봄 스트라이프티','#7aa7c7','#faf6ef',14],
-    ['t14','top','hoodie','대학 맨투맨','#4d6c5d','#f4e6d0',18],
-    ['t15','top','tee','래글런 단가라티','#d96d62','#f5ede0',15],
-    ['t16','top','sweater','꽈배기 케이블니트','#e7d2b5','#8a6c4e',20],
-    ['t17','top','sweater','레오파드 실내복','#c69763','#5e3e27',18],
-    ['t18','top','tee','도넛 올인원내복','#f4d6df','#b37c52',16],
-    ['t19','top','hoodie','단추 점프수트','#7698b8','#e8c56b',22],
-    ['t20','top','tee','곰돌이 파자마','#dce9f2','#c9a074',18],
-    ['t21','top','vest','멜빵 진 올인원','#5b7fa6','#f5e6cf',22],
-    ['t22','top','dress','데님 하네스드레스','#698eb4','#eef4fa',24],
-    ['t23','top','coat','스웨이드 무스탕','#a8764f','#f2e7d5',26],
-    ['t24','top','coat','구름 패딩점퍼','#b9ccd9','#f8fafc',26],
-    ['t25','top','tee','하트 패치기모티','#a37b5b','#f3d5dc',16],
+    ['t01','top','vest','꽃무늬 김장조끼','#d95b62','#f6d574',30],
+    ['t02','top','vest','뽀글이 후리스조끼','#f4ebd8','#c69c72',32],
+    ['t03','top','hoodie','곰후드 올인원','#b99068','#ebd8bd',40],
+    ['t04','top','vest','하트 자수베스트','#e8d5bd','#d96b77',30],
+    ['t05','top','hoodie','양털 포켓올인원','#e9dfd0','#9b7857',40],
+    ['t06','top','coat','떡볶이 더플코트','#b0564a','#e6c78c',42],
+    ['t07','top','coat','카키 하네스패딩','#708064','#e2d8c5',40],
+    ['t08','top','vest','스퀘어 경량패딩','#9eb8c9','#eff4f7',32],
+    ['t09','top','coat','방수 판초 우비','#f1cd56','#558278',36],
+    ['t10','top','dress','블러썸 튜튜원피스','#f4b8c8','#fff2f6',40],
+    ['t11','top','dress','공주 프릴원피스','#d8c2ec','#faf2ff',40],
+    ['t12','top','hanbok','금화단 한복저고리','#678bb0','#f0c965',50],
+    ['t13','top','tee','봄 스트라이프티','#7aa7c7','#faf6ef',24],
+    ['t14','top','hoodie','대학 맨투맨','#4d6c5d','#f4e6d0',30],
+    ['t15','top','tee','래글런 단가라티','#d96d62','#f5ede0',25],
+    ['t16','top','sweater','꽈배기 케이블니트','#e7d2b5','#8a6c4e',32],
+    ['t17','top','sweater','레오파드 실내복','#c69763','#5e3e27',30],
+    ['t18','top','tee','도넛 올인원내복','#f4d6df','#b37c52',26],
+    ['t19','top','hoodie','단추 점프수트','#7698b8','#e8c56b',36],
+    ['t20','top','tee','곰돌이 파자마','#dce9f2','#c9a074',30],
+    ['t21','top','vest','멜빵 진 올인원','#5b7fa6','#f5e6cf',36],
+    ['t22','top','dress','데님 하네스드레스','#698eb4','#eef4fa',40],
+    ['t23','top','coat','스웨이드 무스탕','#a8764f','#f2e7d5',42],
+    ['t24','top','coat','구름 패딩점퍼','#b9ccd9','#f8fafc',42],
+    ['t25','top','tee','하트 패치기모티','#a37b5b','#f3d5dc',26],
 
     // 스페셜 소품·가방·핀·신발 (25종)
-    ['a01','acc','glasses','방풍 고글선글라스','#45505e','#8cc0de',16],
-    ['a02','acc','glasses','하트 선글라스','#df5d78','#4e3a42',15],
-    ['a03','acc','glasses','동글 금테안경','#cfa046','#e4f0f5',12],
-    ['a04','acc','bag','햇님사자 백팩','#e6a947','#d46e3b',20],
-    ['a05','acc','bag','산책 배변백팩','#789a87','#ece2ce',18],
-    ['a06','acc','bag','소프트 구름가방','#d9d0ea','#faf7ff',20],
-    ['a07','acc','pin','플라워 뜨개핀','#f2c35e','#fff6f0',8],
-    ['a08','acc','pin','후르츠 머리핀','#e05c58','#74ad68',8],
-    ['a09','acc','pin','진주 스퀘어핀','#f9f3ea','#dcc6ae',10],
-    ['a10','acc','pin','구름 스프링핀','#e9f2f7','#8ec1d9',10],
-    ['a11','acc','pin','벚꽃 머리핀','#f4b8c8','#fff0f5',9],
-    ['a12','acc','pin','곰돌이 똑딱핀','#c69b6d','#f5e6d2',9],
-    ['a13','acc','pin','미니 왕관핀','#f0c14b','#e86c7c',12],
-    ['a14','acc','wings','천사 날개하네스','#faf8f4','#c9d8e5',26],
-    ['a15','acc','wings','악마 날개하네스','#4d3c52','#c94a58',26],
-    ['a16','acc','pin','한복 댕기핀','#cf4958','#f0c663',14],
-    ['a17','acc','pin','폼폼 헤어밴드','#f4c8d4','#8cb8ac',12],
-    ['a18','acc','bag','미니 꽃다발','#e87996','#72a874',16],
-    ['a19','acc','pin','당근 브로치','#ec863f','#6ba35c',9],
-    ['a20','acc','pin','네잎클로버 핀','#66a96a','#d9f0c4',10],
-    ['a21','acc','bag','체크 숄더백','#b98c66','#f2dec0',18],
-    ['a22','acc','socks','미끄럼방지 양말','#f2b6c2','#fff6f8',12],
-    ['a23','acc','socks','캔디 스트라이프양말','#79b5c9','#f5d78a',12],
-    ['a24','acc','socks','방수 고고슈즈','#e5b656','#5b4634',16],
-    ['a25','acc','socks','니트 발토시','#c4d4e0','#f4f7fa',12]
+    ['a01','acc','glasses','방풍 고글선글라스','#45505e','#8cc0de',26],
+    ['a02','acc','glasses','하트 선글라스','#df5d78','#4e3a42',25],
+    ['a03','acc','glasses','동글 금테안경','#cfa046','#e4f0f5',20],
+    ['a04','acc','bag','햇님사자 백팩','#e6a947','#d46e3b',32],
+    ['a05','acc','bag','산책 배변백팩','#789a87','#ece2ce',30],
+    ['a06','acc','bag','소프트 구름가방','#d9d0ea','#faf7ff',32],
+    ['a07','acc','pin','플라워 뜨개핀','#f2c35e','#fff6f0',12],
+    ['a08','acc','pin','후르츠 머리핀','#e05c58','#74ad68',12],
+    ['a09','acc','pin','진주 스퀘어핀','#f9f3ea','#dcc6ae',16],
+    ['a10','acc','pin','구름 스프링핀','#e9f2f7','#8ec1d9',16],
+    ['a11','acc','pin','벚꽃 머리핀','#f4b8c8','#fff0f5',15],
+    ['a12','acc','pin','곰돌이 똑딱핀','#c69b6d','#f5e6d2',15],
+    ['a13','acc','pin','미니 왕관핀','#f0c14b','#e86c7c',20],
+    ['a14','acc','wings','천사 날개하네스','#faf8f4','#c9d8e5',42],
+    ['a15','acc','wings','악마 날개하네스','#4d3c52','#c94a58',42],
+    ['a16','acc','pin','한복 댕기핀','#cf4958','#f0c663',24],
+    ['a17','acc','pin','폼폼 헤어밴드','#f4c8d4','#8cb8ac',20],
+    ['a18','acc','bag','미니 꽃다발','#e87996','#72a874',26],
+    ['a19','acc','pin','당근 브로치','#ec863f','#6ba35c',15],
+    ['a20','acc','pin','네잎클로버 핀','#66a96a','#d9f0c4',16],
+    ['a21','acc','bag','체크 숄더백','#b98c66','#f2dec0',30],
+    ['a22','acc','socks','미끄럼방지 양말','#f2b6c2','#fff6f8',20],
+    ['a23','acc','socks','캔디 스트라이프양말','#79b5c9','#f5d78a',20],
+    ['a24','acc','socks','방수 고고슈즈','#e5b656','#5b4634',26],
+    ['a25','acc','socks','니트 발토시','#c4d4e0','#f4f7fa',20]
   ];
 
   // v42: 양말·슈즈·발토시(shape 'socks')는 별도 부위 'shoes'(신발)로 분리 — 핀·모자·목소품·옷·기타 소품과 동시에 착용할 수 있어요!
@@ -7121,19 +7234,18 @@ body {
     const s = Math.max(0, Math.min(100, Math.round(Number(finalScore) || 0)));
     return s >= 75 ? 15 + (s - 75) : Math.max(5, Math.round(s / 5));
   }
-  // 현재 레벨 이하의 도안을 모두 보유 도안에 추가(무료 잠금 해제). 새로 열린 도안 id 배열을 돌려줘요.
+  // v51: 레벨업 = 상점에 새 부티크 도안이 '열림'(무료 지급 아님) — 이미 보유한 도안·만든 옷은 그대로, 기본 도안 6개는 PATTERNS 로만 제공.
+  // 새로 상점에 열린(unlockLevel 이 prev~level 사이) 도안 id 배열을 돌려줘요. 보유 도안(getBoutiqueOwned)은 손대지 않아요.
   function grantPatternsUpToLevel(level) {
-    const owned = getBoutiqueOwned();
-    const added = [];
-    SHOP_BOUTIQUE.forEach(it => {
-      if (it.unlockLevel <= level && !owned.includes(it.id)) { owned.push(it.id); added.push(it.id); }
-    });
-    if (added.length) setLS(BOUTIQUE_OWNED_KEY, JSON.stringify(owned));
     const prev = parseInt(localStorage.getItem(LEVEL_GRANTED_KEY) || '0', 10) || 0;
+    const opened = [];
+    SHOP_BOUTIQUE.forEach(it => {
+      if (it.unlockLevel > prev && it.unlockLevel <= level) opened.push(it.id);
+    });
     if (level > prev) setLS(LEVEL_GRANTED_KEY, String(level));
-    return added;
+    return opened;
   }
-  // 앱을 열 때: XP 키가 없으면 0으로, 이번 레벨까지 열려야 할 도안이 아직 없으면 자동 지급(기존 사용자 마이그레이션 포함)
+  // 앱을 열 때: XP 키가 없으면 0으로, 레벨 기록(LEVEL_GRANTED_KEY)만 맞춰요 (v51: 도안 자동 지급 없음 · 레벨에 열린 도안은 상점에서 은보빈으로 구매)
   function ensureLevelState() {
     if (localStorage.getItem(XP_KEY) === null) setLS(XP_KEY, '0');
     const lv = getLevel();
@@ -7167,7 +7279,7 @@ body {
 
   /* ===== v42: 🎉 레벨 업 축하 모달 =====
      · addXp 로 레벨이 오르면(옷 완성 · 간식 보너스 등 모든 경로) #levelup-overlay 가 떠요.
-     · 제목 '레벨 업! Lv.N 달성!' (여러 레벨을 한 번에 올라도 최종 레벨) · 펫 이름 축하 문구 · 새로 열린 무료 도안 이름/개수.
+     · 제목 '레벨 업! Lv.N 달성!' (여러 레벨을 한 번에 올라도 최종 레벨) · 펫 이름 축하 문구 · v51: 상점에 새로 열린 도안 이름/개수 + 은보빈 구매 안내.
      · 다른 모달(완성 결과 카드 등)이 떠 있어도 z-index 1370 으로 깔끔하게 그 위에 표시 → 확인을 누르면 아래 모달이 그대로 보여요.
      · 모달이 떠 있는 동안 또 레벨업하면 대기열에 넣어 확인을 누른 직후 차례로 보여 줘요. */
   const levelupQueue = [];
@@ -7212,8 +7324,9 @@ body {
       const names = levelupPatternNames(next.opened);
       if (names.length) {
         patBox.style.display = '';
-        patBox.innerHTML = `<strong class="levelup-patterns-title">🎁 새 도안 ${names.length}종이 열렸어요!</strong>` +
-          `<span class="levelup-patterns-list">${names.slice(0, 8).map(n => esc(n)).join(' · ')}${names.length > 8 ? ` 외 ${names.length - 8}종` : ''}</span>`;
+        patBox.innerHTML = `<strong class="levelup-patterns-title">🏪 새 도안 ${names.length}종이 상점에 열렸어요!</strong>` +
+          `<span class="levelup-patterns-list">${names.slice(0, 8).map(n => esc(n)).join(' · ')}${names.length > 8 ? ` 외 ${names.length - 8}종` : ''}</span>` +
+          `<span class="levelup-patterns-list">은보빈으로 구매할 수 있어요</span>`;
       } else {
         patBox.style.display = 'none';
         patBox.innerHTML = '';
@@ -7249,7 +7362,7 @@ body {
       const text = document.getElementById('home-level-text');
       if (text) text.textContent = xpLabel;
       const sub = document.getElementById('home-level-sub');
-      if (sub) sub.textContent = info.isMax ? '최고 레벨! 모든 도안이 열렸어요' : `다음 레벨까지 ${info.next - info.total} XP`;
+      if (sub) sub.textContent = info.isMax ? '최고 레벨! 모든 도안이 상점에 열려 있어요' : `다음 레벨까지 ${info.next - info.total} XP`;
       const fill = document.getElementById('home-level-fill');
       if (fill) fill.style.width = info.pct.toFixed(1) + '%';
     }
@@ -7262,6 +7375,20 @@ body {
       if (st) st.textContent = xpLabel;
       const sf = document.getElementById('patterns-level-fill');
       if (sf) sf.style.width = info.pct.toFixed(1) + '%';
+    }
+    // v51: 홈 사냥 레벨 카드 — huntLevelInfo() 값 그대로 (사냥터 HUD·맵 카드와 동일)
+    const hInfo = huntLevelInfo();
+    const hCard = document.getElementById('home-hunt-level-card');
+    if (hCard) {
+      hCard.classList.toggle('max', hInfo.maxed);
+      const hb = document.getElementById('home-hunt-level-badge');
+      if (hb) hb.textContent = '🦋 사냥 Lv.' + hInfo.level;
+      const ht = document.getElementById('home-hunt-level-text');
+      if (ht) ht.textContent = hInfo.maxed ? 'MAX · 사냥 Lv.50' : (hInfo.into + ' / ' + hInfo.need + ' XP');
+      const hs = document.getElementById('home-hunt-level-sub');
+      if (hs) hs.textContent = hInfo.maxed ? '사냥 최고 레벨! 모든 사냥터가 열렸어요' : ('다음 사냥 레벨까지 ' + (hInfo.need - hInfo.into) + ' XP');
+      const hf = document.getElementById('home-hunt-level-fill');
+      if (hf) hf.style.width = hInfo.pct.toFixed(1) + '%';
     }
     updateAutoPedalUI();
   }
@@ -10274,7 +10401,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v50';
+  const APP_VERSION = 'v51';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -10880,6 +11007,16 @@ body {
 
     const heroTitle = document.getElementById('closet-hero-title');
     const heroSub = document.getElementById('closet-hero-sub');
+    const heroStat = document.getElementById('closet-hero-stat');
+    if (heroStat) {
+      const hst = huntStatsFromOutfits();
+      const sParts = [];
+      if (hst.top > 0) sParts.push('🛡️ 사냥 보호력 ' + hst.protect + '%');
+      if (hst.shoes > 0) sParts.push('💨 사냥 회피 ' + hst.dodge + '%');
+      if (hst.acc > 0) sParts.push('🎯 사냥 포획 +' + hst.capture + '%p · ✨ 희귀 +' + hst.rareBoost + '%p');
+      if (sParts.length) { heroStat.textContent = sParts.join(' · '); heroStat.hidden = false; }
+      else { heroStat.textContent = ''; heroStat.hidden = true; }
+    }
     if (comboNames.length) {
       heroTitle.textContent = `${comboLabel} 코디 중!`;
       // v32: 고정 안내문 대신 '지금 입은 옷들의 실제 완성도 등급 · 시각 효과'를 설명해요!
@@ -10954,6 +11091,7 @@ body {
         const thumbCatCls = (tier && (tier.key === 'q90' || tier.key === 'q100')) ? (' q-cat-' + cardCat) : '';
         const thumbSpark = (tier && (tier.key === 'q90' || tier.key === 'q100')) ? qualityFxHTML(tier.key, pet.id, 68, null, [cardCat]) : '';
         const itemPreview = `<div class="closet-thumb ${tier ? tier.key : ''}${thumbCatCls}" title="톡 눌러서 바로 입혀보기">${rawPreview}${thumbHoles}${thumbSpark}</div>`;
+        const iStat = huntItemStatInfo(item);
         card.innerHTML = `
           ${itemPreview}
           <button class="lock-btn${locked ? ' on' : ''}" type="button" aria-pressed="${locked ? 'true' : 'false'}" title="${locked ? '잠금 풀기' : '잠그기'}">${locked ? '🔒' : '🔓'}</button>
@@ -10961,6 +11099,7 @@ body {
           <div class="closet-item-name" title="톡 눌러서 바로 입혀보기">${item.patternName} <span style="font-size:11px;color:#8e796a">(${slotTag})</span></div>
           ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
           <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · <strong>${item.accuracy}점</strong></div>
+          <div class="closet-stat" title="사냥터에서 이 옷을 입으면 — ${iStat ? iStat.full : ''}"><span class="cstat-label">사냥 능력치</span>${iStat ? iStat.html : ''}</div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : '입히기'}</button>
             <div class="closet-sub-actions">
@@ -11151,6 +11290,8 @@ body {
     if (bar) bar.style.display = 'flex';
     const st = document.getElementById('closet-fit-status');
     if (st) st.textContent = `${item.patternName} · ${item.accuracy}점 ${c.wornNow ? '· 지금 입고 있음' : '· 미리보기 중'}`;
+    const heroStat3 = document.getElementById('closet-hero-stat');
+    if (heroStat3) { const inf = huntItemStatInfo(item); if (inf) { heroStat3.textContent = '이 옷을 입으면 — ' + inf.full; heroStat3.hidden = false; } }
     const wear = document.getElementById('btn-closet-fit-wear');
     if (wear) wear.textContent = c.wornNow ? '벗기' : '이대로 입기';
     return true;
@@ -11878,16 +12019,16 @@ body {
 
   // 가구 정의: 홈 방·친구 집 방에 배치되는 크기(w·h px) · 기본 위치(ax·ay %) · 깊이(z)
   const FURNI_DEFS = [
-    { key: 'cattower', name: '원목 캣타워', desc: '올라가 앉아 쉬는 원목 타워', price: 45, w: 58, h: 92, ax: 13, ay: 36, z: 2 },
-    { key: 'cushion', name: '포근 쿠션', desc: '구름처럼 폭신한 방석', price: 22, w: 60, h: 38, ax: 32, ay: 78, z: 1 },
-    { key: 'rattan', name: '라탄 화분', desc: '바구니에 담긴 초록 식물', price: 24, w: 40, h: 52, ax: 90, ay: 70, z: 2 },
-    { key: 'checkrug', name: '체크 러그', desc: '아늑한 체크무늬 러그', price: 28, w: 150, h: 86, ax: 50, ay: 76, z: 1 },
-    { key: 'bookshelf', name: '미니 책장', desc: '그림책이 꽂힌 작은 책장', price: 38, w: 48, h: 68, ax: 89, ay: 32, z: 2 },
-    { key: 'moodlamp', name: '무드 스탠드', desc: '노란빛이 은은한 스탠드', price: 26, w: 34, h: 74, ax: 70, ay: 40, z: 2 },
-    { key: 'table', name: '원목 탁자', desc: '머그컵이 올라간 낮은 탁자', price: 34, w: 76, h: 48, ax: 46, ay: 62, z: 2 },
-    { key: 'tent', name: '아늑 텐트하우스', desc: '들어가 쉬는 미니 텐트', price: 42, w: 84, h: 72, ax: 16, ay: 46, z: 2 },
-    { key: 'clock', name: '벽시계', desc: '딸깍딸깍 벽시계', price: 18, w: 34, h: 34, ax: 50, ay: 14, z: 1 },
-    { key: 'famframe', name: '가족 액자', desc: '우리 가족 사진 액자', price: 20, w: 48, h: 40, ax: 68, ay: 16, z: 1 }
+    { key: 'cattower', name: '원목 캣타워', desc: '올라가 앉아 쉬는 원목 타워', price: 75, w: 58, h: 92, ax: 13, ay: 36, z: 2 },
+    { key: 'cushion', name: '포근 쿠션', desc: '구름처럼 폭신한 방석', price: 36, w: 60, h: 38, ax: 32, ay: 78, z: 1 },
+    { key: 'rattan', name: '라탄 화분', desc: '바구니에 담긴 초록 식물', price: 40, w: 40, h: 52, ax: 90, ay: 70, z: 2 },
+    { key: 'checkrug', name: '체크 러그', desc: '아늑한 체크무늬 러그', price: 45, w: 150, h: 86, ax: 50, ay: 76, z: 1 },
+    { key: 'bookshelf', name: '미니 책장', desc: '그림책이 꽂힌 작은 책장', price: 60, w: 48, h: 68, ax: 89, ay: 32, z: 2 },
+    { key: 'moodlamp', name: '무드 스탠드', desc: '노란빛이 은은한 스탠드', price: 42, w: 34, h: 74, ax: 70, ay: 40, z: 2 },
+    { key: 'table', name: '원목 탁자', desc: '머그컵이 올라간 낮은 탁자', price: 55, w: 76, h: 48, ax: 46, ay: 62, z: 2 },
+    { key: 'tent', name: '아늑 텐트하우스', desc: '들어가 쉬는 미니 텐트', price: 70, w: 84, h: 72, ax: 16, ay: 46, z: 2 },
+    { key: 'clock', name: '벽시계', desc: '딸깍딸깍 벽시계', price: 30, w: 34, h: 34, ax: 50, ay: 14, z: 1 },
+    { key: 'famframe', name: '가족 액자', desc: '우리 가족 사진 액자', price: 32, w: 48, h: 40, ax: 68, ay: 16, z: 1 }
   ];
   /* v35: 금색 보빈 전용 프리미엄 가구 3종 — FURNI_DEFS 와 똑같은 규칙(홈 방 드래그 · rotateY 미세 회전 · 접지 그림자 · 친구 집 방문 동기화)으로 배치!
      보빈 상점(SHOP_DECOR)에는 넣지 않아요 — 금보빈 전용 상품이라 PREMIUM_SHOP_ITEMS 에서만 구매해요. */
@@ -11903,13 +12044,13 @@ body {
 
   // 장난감 정의: act = 반응 모션 클래스 · bubble = 반응 말풍선 · tick = 효과음
   const TOY_DEFS = [
-    { key: 'duck', name: '삑삑이 오리', desc: '삑삑! 누르면 소리 나는 오리', price: 18, act: 'toy-bounce', bubble: '삑삑!', tick: 860 },
-    { key: 'nose', name: '노즈워크 매트', desc: '간식을 숨겨 찾는 코 놀이', price: 22, act: 'toy-hop', bubble: '킁킁 신난다!', tick: 600 },
-    { key: 'feather', name: '깃털 낚싯대', desc: '사뿐사뿐 깃털을 쫓아요', price: 20, act: 'toy-hop', bubble: '폴짝!', tick: 640 },
-    { key: 'tug', name: '터그 로프', desc: '질겅질겅 당기며 놀아요', price: 16, act: 'toy-shake', bubble: '질겅질겅!', tick: 520 },
-    { key: 'tennis', name: '미니 테니스공', desc: '통통 튀는 공놀이', price: 14, act: 'toy-bounce', bubble: '통통!', tick: 700 },
-    { key: 'carrot', name: '당근 인형', desc: '알록달록 당근 인형', price: 15, act: 'toy-shake', bubble: '흔들흔들!', tick: 560 },
-    { key: 'laser', name: '레이저 포인터', desc: '빨간 점을 따라 달려가요', price: 24, act: 'toy-hop', bubble: '어디 있지?', tick: 760 }
+    { key: 'duck', name: '삑삑이 오리', desc: '삑삑! 누르면 소리 나는 오리', price: 30, act: 'toy-bounce', bubble: '삑삑!', tick: 860 },
+    { key: 'nose', name: '노즈워크 매트', desc: '간식을 숨겨 찾는 코 놀이', price: 36, act: 'toy-hop', bubble: '킁킁 신난다!', tick: 600 },
+    { key: 'feather', name: '깃털 낚싯대', desc: '사뿐사뿐 깃털을 쫓아요', price: 32, act: 'toy-hop', bubble: '폴짝!', tick: 640 },
+    { key: 'tug', name: '터그 로프', desc: '질겅질겅 당기며 놀아요', price: 26, act: 'toy-shake', bubble: '질겅질겅!', tick: 520 },
+    { key: 'tennis', name: '미니 테니스공', desc: '통통 튀는 공놀이', price: 24, act: 'toy-bounce', bubble: '통통!', tick: 700 },
+    { key: 'carrot', name: '당근 인형', desc: '알록달록 당근 인형', price: 25, act: 'toy-shake', bubble: '흔들흔들!', tick: 560 },
+    { key: 'laser', name: '레이저 포인터', desc: '빨간 점을 따라 달려가요', price: 40, act: 'toy-hop', bubble: '어디 있지?', tick: 760 }
   ];
   const TOY_BY_KEY = {};
   TOY_DEFS.forEach(t => { TOY_BY_KEY[t.key] = t; });
@@ -11925,13 +12066,13 @@ body {
   };
   // 간식 정의: bubble = 전용 말풍선 · xp/coins = 먹으면 소폭 보너스
   const SNACK_DEFS = [
-    { key: 'milk', name: '펫 밀크', desc: '따끈따끈 우유 한 잔', price: 4, bubble: '우유 짱!', xp: 2, coins: 0 },
-    { key: 'salmon', name: '동결건조 연어', desc: '바삭 고소한 연어 큐브', price: 6, bubble: '바삭바삭!', xp: 3, coins: 0 },
-    { key: 'sweetpotato', name: '고구마 말랭이', desc: '쫀득 달콤 고구마', price: 5, bubble: '달콤해!', xp: 2, coins: 1 },
-    { key: 'cheesecube', name: '치즈 큐브', desc: '작은 치즈 깍둑', price: 5, bubble: '냠냠 고소!', xp: 2, coins: 0 },
-    { key: 'dental', name: '덴탈껌', desc: '이를 깨끗이 씹어요', price: 4, bubble: '오물오물!', xp: 2, coins: 0 },
-    { key: 'jerky', name: '닭가슴살 져키', desc: '포만감 든든 져키', price: 7, bubble: '쫄깃쫄깃!', xp: 4, coins: 0 },
-    { key: 'cupcake', name: '미니 컵케이크', desc: '특별한 날 작은 간식', price: 8, bubble: '달냥달냥!', xp: 4, coins: 2 }
+    { key: 'milk', name: '펫 밀크', desc: '따끈따끈 우유 한 잔', price: 6, bubble: '우유 짱!', xp: 2, coins: 0 },
+    { key: 'salmon', name: '동결건조 연어', desc: '바삭 고소한 연어 큐브', price: 10, bubble: '바삭바삭!', xp: 3, coins: 0 },
+    { key: 'sweetpotato', name: '고구마 말랭이', desc: '쫀득 달콤 고구마', price: 8, bubble: '달콤해!', xp: 2, coins: 1 },
+    { key: 'cheesecube', name: '치즈 큐브', desc: '작은 치즈 깍둑', price: 8, bubble: '냠냠 고소!', xp: 2, coins: 0 },
+    { key: 'dental', name: '덴탈껌', desc: '이를 깨끗이 씹어요', price: 6, bubble: '오물오물!', xp: 2, coins: 0 },
+    { key: 'jerky', name: '닭가슴살 져키', desc: '포만감 든든 져키', price: 12, bubble: '쫄깃쫄깃!', xp: 4, coins: 0 },
+    { key: 'cupcake', name: '미니 컵케이크', desc: '특별한 날 작은 간식', price: 12, bubble: '달냥달냥!', xp: 4, coins: 2 }
   ];
   const SNACK_BY_KEY = {};
   SNACK_DEFS.forEach(s => { SNACK_BY_KEY[s.key] = s; });
@@ -11975,29 +12116,29 @@ body {
 
   /* 보빈 상점 (집꾸미기 + 장난감 + 간식) — 일반 재화 은보빈(내부 키 mungotjang_coins) */
   const SHOP_DECOR = [
-    { id: 'rug_pink', type: 'rug', val: 'pink', name: '핑크 러그', desc: '포근한 분홍빛 러그', price: 20, img: 'rug-pink.png' },
-    { id: 'rug_mint', type: 'rug', val: 'mint', name: '민트 러그', desc: '산뜻한 민트 러그', price: 25, img: 'rug-mint.png' },
-    { id: 'sofa_mustard', type: 'sofa', val: 'mustard', name: '머스터드 소파', desc: '따뜻한 노랑 소파', price: 30, img: 'sofa-mustard.png' },
-    { id: 'sofa_navy', type: 'sofa', val: 'navy', name: '네이비 소파', desc: '차분한 네이비 소파', price: 30, img: 'sofa-navy.png' },
-    { id: 'decor_plant', type: 'toggle', val: 'plant', name: '화분 놓기', desc: '초록 화분 (드래그/탭 회전)', price: 15, img: 'decor-plant.png' },
-    { id: 'decor_lamp', type: 'toggle', val: 'lamp', name: '스탠드 조명', desc: '은은한 불빛 (드래그/탭 회전)', price: 25, img: 'decor-lamp.png' },
-    { id: 'decor_frame', type: 'toggle', val: 'frame', name: '하트 벽액자', desc: '벽 액자 (드래그/탭 회전)', price: 15, img: 'decor-frame.png' }
+    { id: 'rug_pink', type: 'rug', val: 'pink', name: '핑크 러그', desc: '포근한 분홍빛 러그', price: 32, img: 'rug-pink.png' },
+    { id: 'rug_mint', type: 'rug', val: 'mint', name: '민트 러그', desc: '산뜻한 민트 러그', price: 40, img: 'rug-mint.png' },
+    { id: 'sofa_mustard', type: 'sofa', val: 'mustard', name: '머스터드 소파', desc: '따뜻한 노랑 소파', price: 50, img: 'sofa-mustard.png' },
+    { id: 'sofa_navy', type: 'sofa', val: 'navy', name: '네이비 소파', desc: '차분한 네이비 소파', price: 50, img: 'sofa-navy.png' },
+    { id: 'decor_plant', type: 'toggle', val: 'plant', name: '화분 놓기', desc: '초록 화분 (드래그/탭 회전)', price: 25, img: 'decor-plant.png' },
+    { id: 'decor_lamp', type: 'toggle', val: 'lamp', name: '스탠드 조명', desc: '은은한 불빛 (드래그/탭 회전)', price: 40, img: 'decor-lamp.png' },
+    { id: 'decor_frame', type: 'toggle', val: 'frame', name: '하트 벽액자', desc: '벽 액자 (드래그/탭 회전)', price: 25, img: 'decor-frame.png' }
   ].concat(FURNI_DEFS.map(f => ({
     id: 'furni_' + f.key, type: 'furni', val: f.key, name: f.name, desc: f.desc + ' (드래그/회전)', price: f.price, img: furniImgSrc(f.key)
   })));
   const SHOP_PET = [
-    { id: 'ball_yellow', type: 'ball', val: 'yellow', name: '노란 방울공', desc: '통통 튀는 공 장난감', price: 15, img: 'ball-red.png', filter: 'hue-rotate(48deg) brightness(1.12)' },
-    { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 15, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' }
+    { id: 'ball_yellow', type: 'ball', val: 'yellow', name: '노란 방울공', desc: '통통 튀는 공 장난감', price: 25, img: 'ball-red.png', filter: 'hue-rotate(48deg) brightness(1.12)' },
+    { id: 'ball_mint', type: 'ball', val: 'mint', name: '민트 털실공', desc: '말랑한 민트 털실공', price: 25, img: 'ball-red.png', filter: 'hue-rotate(155deg) brightness(1.06)' }
   ].concat(TOY_DEFS.map(t => ({
     id: 'toy_' + t.key, type: 'toy', val: t.key, name: t.name, desc: t.desc, price: t.price, img: toyImgSrc(t.key)
   }))).concat([
-    { id: 'snack_tuna', type: 'snack', val: 3, name: '참치·고구마 특식', desc: '3개입 · 주면 기분 UP!', price: 10, img: 'treat-snack.png' },
-    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 8, img: 'dish-kibble.png' }
+    { id: 'snack_tuna', type: 'snack', val: 3, name: '참치·고구마 특식', desc: '3개입 · 주면 기분 UP!', price: 16, img: 'treat-snack.png' },
+    { id: 'snack_kibble', type: 'snack', val: 5, name: '바삭 생선사료 그릇', desc: '5개입 · 든든한 한 끼!', price: 12, img: 'dish-kibble.png' }
   ]).concat(SNACK_DEFS.map(s => ({
     id: 'treat_' + s.key, type: 'treat', val: s.key, name: s.name, desc: s.desc, price: s.price, bubble: s.bubble, xp: s.xp, coins: s.coins, art: SNACK_ART[s.key], artSize: 46
   }))).concat([
-    { id: 'ripper_extra', type: 'ripper_extra', val: 3, name: '실뜯개 여분 (+3회)', desc: '박음질 중 다 쓴 실뜯개를 3회 더!', price: 7 },
-    { id: 'eraser_extra', type: 'eraser_extra', val: 3, name: '🧽 지우개 여분 (+3회)', desc: '본뜨기 중 다 쓴 지우개를 3회 더!', price: 7 }
+    { id: 'ripper_extra', type: 'ripper_extra', val: 3, name: '실뜯개 여분 (+3회)', desc: '박음질 중 다 쓴 실뜯개를 3회 더!', price: 12 },
+    { id: 'eraser_extra', type: 'eraser_extra', val: 3, name: '🧽 지우개 여분 (+3회)', desc: '본뜨기 중 다 쓴 지우개를 3회 더!', price: 12 }
   ]);
 
   /* v34: 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품 (정식 출시 준비 중 — Google Play Billing 연결 지점) */
@@ -12487,7 +12628,7 @@ body {
                       ? `<span class="shop-badge real">${realPets.map(pid => (PETS.find(p => p.id === pid) || {}).name || pid).join('·')} 도트</span>`
                       : `<span class="shop-badge soon">도트 제작중</span>`)));
         const desc = locked
-          ? `${it.slotLabel} · Lv.${it.unlockLevel} 되면 무료로 열려요`
+          ? `${it.slotLabel} · Lv.${it.unlockLevel} 되면 상점에 열려요`
           : (realHere
               ? (owned ? `${it.slotLabel} · 도안 보유 · 만들기 OK!` : `${it.slotLabel} · 도안 사서 직접 만들기`)
               : `${it.slotLabel} · 홈·산책 도트 제작중`);
@@ -12502,7 +12643,7 @@ body {
         `;
         card.querySelector('button').addEventListener('click', () => {
           if (locked) {
-            alert_toast(`Lv.${it.unlockLevel}에 잠금이 풀려요! 옷을 만들어 경험치를 모아 보세요`);
+            alert_toast(`Lv.${it.unlockLevel}에 상점에 열려요! 옷을 만들어 경험치를 모아 보세요`);
             playTick(240, 0.08);
             return;
           }
@@ -14311,7 +14452,7 @@ body {
     if (xpRes.leveledUp) {
       renderShop();
       renderPatternGrid();
-      alert_toast(`🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : ''));
+      alert_toast(`🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 상점에 열렸어요` : ''));
     }
     lastSavedItem = item;
     playTick(523, 0.12);
@@ -14334,7 +14475,7 @@ body {
     }
     title.textContent = `${item.patternName} 완성!`;
     const levelLine = xpRes.leveledUp
-      ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 열렸어요` : '') + `</strong>`
+      ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 상점에 열렸어요` : '') + `</strong>`
       : '';
     meta.innerHTML =
       `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
@@ -15035,10 +15176,10 @@ body {
     if (homeSofaTimer) { clearTimeout(homeSofaTimer); homeSofaTimer = null; }
     if (homeEatTimer) { clearTimeout(homeEatTimer); homeEatTimer = null; }
     homeSofaRestUntil = 0;
-    homeEatRestUntil = Date.now() + 1800 + eatMs + 1200;
+    homeEatRestUntil = Date.now() + 1280 + eatMs + 1200;
     // 걷는 동안에는 가는 방향(왼쪽/오른쪽)을 보고, 그릇은 펫 오른쪽에 있으니 도착하면 오른쪽을 봐요.
     setHomePetPose('walk', spot.x, spot.y, '');
-    // 걸어가는 시간(transition 1.8s) 뒤 그릇 앞에 도착하면 그릇 쪽을 바라보고 먹기 시작
+    // 걸어가는 시간(transition 1.28s) 뒤 그릇 앞에 도착하면 그릇 쪽을 바라보고 먹기 시작
     homeEatTimer = setTimeout(() => {
       if (o.withFood) setHomePetPose('eat', spot.x, spot.y, o.bubble || '냠냠 냠냠 ♥', 'right');
       else setHomePetPose('eat', spot.x, spot.y, '그릇이 비었어요…', 'right');
@@ -15059,7 +15200,7 @@ body {
           homeEatRestUntil = 0;
         }, 1100);
       }, eatMs);
-    }, 1800);
+    }, 1280);
   }
 
   // ===== v22: 보유 장난감으로 홈에서 놀기 · 보유 간식 주기 =====
@@ -15169,7 +15310,7 @@ body {
         setHomePetPose('sit', px, ty, '아, 즐거웠다!');
         homeEatRestUntil = 0;
       }, 1400);
-    }, 1800);
+    }, 1280);
     return true;
   }
   /* ===== v30: 평소 홈에서 공·장난감 짧게 톡 → 기존 놀이 / 끌어다 놓으면 펫이 달려가 '잡았다!' 하며 노는 느낌 ===== */
@@ -17720,7 +17861,7 @@ body {
     if (parkFallingBack) return;
     parkFallingBack = true;
     setTimeout(() => { parkFallingBack = false; }, 4000);
-    showFriendToast('열린 공원에 연결하지 못했어요. 혼자 산책으로 돌아갈게요');
+    showFriendToast('열린 공원에 연결하지 못했어요. 산책으로 돌아갈게요');
     parkFallbackToSolo();
   }
 
@@ -17728,7 +17869,7 @@ body {
     const o = opts || {};
     if (parkJoined) { parkSetModeUI('park'); return; }
     if (!initFirebase()) {
-      if (!o.silent) showFriendToast('오프라인 상태예요. 혼자 산책으로 걸어요');
+      if (!o.silent) showFriendToast('오프라인 상태예요. 산책으로 걸어요');
       parkSetModeUI('solo');
       parkSavePref('solo');
       return;
@@ -18774,6 +18915,7 @@ body {
   /* ===== v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨 (Lv.50, 옷 레벨 LEVEL_MAX=30 과 별도) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 =====
      · 맵 4개 해금: Lv.1 햇살 풀밭(1~9) · Lv.10 개울가 수풀(10~24) · Lv.25 노을 꽃언덕(25~39 · 선공 성난 왕벌 3~5) · Lv.40 깊은 밤나무 숲(40~50 · 선공 장수풍뎅이 2~3 · 가시 밤송이 3~4)
      · 저장 키: mungotjang_hunt_xp(총 사냥 XP) · mungotjang_hunt_dex(도감) · mungotjang_hunt_bag(채집 가방 20칸, 귀환 시 비움) · mungotjang_hunt_map(마지막 맵)
+     · v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만(종류별 sell 가격) · 가방은 귀환해도 비우지 않음
      · 피격/체력 0: 옷·은보빈·도감·XP·가방 그대로 두고 2초 뒤 홈으로 안전 귀환 (잃는 것 없음)
      · 옷 능력치(채점 점수 0~100 → 부위별 가장 높은 점수 1개): 옷(top)=보호력 점수×0.6(최대 60%) · 신발(shoes)=이동·회피 점수×0.2%(최대 20%) · 악세사리(hat·neck·acc)=포획 +점수×0.15%p(최대 +15%p) · 희귀 +점수×0.10%p(최대 +10%p) */
   const HUNT_XP_KEY = 'mungotjang_hunt_xp';
@@ -18814,31 +18956,45 @@ body {
   }
   // 등장 곤충 10종 (온순 7 + 선공 3) · 도감 12칸(10종 + ??? 2칸)
   const HUNT_SPECIES = {
-    white_butterfly: { name: '흰나비', rate: 70, kind: 'gentle', move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', rate: 80, kind: 'gentle', move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', rate: 55, kind: 'gentle', rare: true, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
-    firefly: { name: '반딧불이', rate: 60, kind: 'gentle', move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
-    yellow_butterfly: { name: '노랑나비', rate: 70, kind: 'gentle', move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', rate: 75, kind: 'gentle', move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', rate: 50, kind: 'gentle', rare: true, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
+    // v51: sell = 판매가(은보빈) — 흔한 4~7 · 희귀 12~18
+    white_butterfly: { name: '흰나비', rate: 70, kind: 'gentle', sell: 4, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', rate: 80, kind: 'gentle', sell: 5, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', rate: 55, kind: 'gentle', rare: true, sell: 12, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', rate: 60, kind: 'gentle', sell: 7, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', rate: 70, kind: 'gentle', sell: 5, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', rate: 75, kind: 'gentle', sell: 6, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', rate: 50, kind: 'gentle', rare: true, sell: 18, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
     angry_bee: { name: '성난 왕벌', rate: 0, kind: 'foe', move: 'chase', size: 28, desc: '천천히 쫓아와요! 잡히지 않아요' },
     rhino_beetle: { name: '장수풍뎅이', rate: 0, kind: 'foe', move: 'charge', size: 32, desc: '직선으로 다가와요' },
     chestnut_burr: { name: '가시 밤송이', rate: 0, kind: 'foe', move: 'roll', size: 28, desc: '제자리에서 잠깐 굴러와요' }
   };
   const HUNT_DEX_ORDER = ['white_butterfly', 'ladybug', 'blue_dragonfly', 'firefly', 'yellow_butterfly', 'flower_beetle', 'moon_moth', 'angry_bee', 'rhino_beetle', 'chestnut_burr', null, null];
+  // v51: 사냥터 4 → 8개 (Lv.1 / 6 / 12 / 18 / 25 / 32 / 40 / 46) — 배경 4장 재활용 + 맵별 filter 로 분위기 · 곤충은 기존 10종 그대로
   const HUNT_MAPS = [
-    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, lvRange: 'Lv.1~9', bg: 'hunt-bg-1.jpg', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
-      bagMin: 1, bagMax: 3, xpMin: 2, xpMax: 4, rareRate: 0,
+    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, lvRange: 'Lv.1~5', bg: 'hunt-bg-1.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
+      xpMin: 2, xpMax: 4, rareRate: 0,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: [], foes: [] },
-    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 10, lvRange: 'Lv.10~24', bg: 'hunt-bg-2.jpg', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
-      bagMin: 2, bagMax: 6, xpMin: 4, xpMax: 8, rareRate: 0.12,
+    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 노란 나비',
+      xpMin: 3, xpMax: 5, rareRate: 0.10,
+      bugs: [{ id: 'ladybug', n: 5 }, { id: 'yellow_butterfly', n: 6 }], rares: ['flower_beetle'], foes: [] },
+    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, lvRange: 'Lv.12~17', bg: 'hunt-bg-2.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
+      xpMin: 4, xpMax: 8, rareRate: 0.12,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [] },
-    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~39', bg: 'hunt-bg-3.jpg', blurb: '노을 하늘 · 꽃 언덕 · 벌집 나무',
-      bagMin: 4, bagMax: 10, xpMin: 6, xpMax: 12, rareRate: 0.12,
+    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 반딧불이 총총',
+      xpMin: 5, xpMax: 9, rareRate: 0.12,
+      bugs: [{ id: 'firefly', n: 7 }, { id: 'ladybug', n: 4 }], rares: ['blue_dragonfly'], foes: [] },
+    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 벌집 나무',
+      xpMin: 6, xpMax: 12, rareRate: 0.12,
       bugs: [{ id: 'yellow_butterfly', n: 7 }, { id: 'flower_beetle', n: 5 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 5 }] },
-    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, lvRange: 'Lv.40~50', bg: 'hunt-bg-4.jpg', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
-      bagMin: 6, bagMax: 15, xpMin: 8, xpMax: 16, rareRate: 0.12,
-      bugs: [{ id: 'firefly', n: 8 }], rares: ['moon_moth'], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 3, max: 4 }] }
+    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 꽃무지와 왕벌',
+      xpMin: 7, xpMax: 13, rareRate: 0.12,
+      bugs: [{ id: 'yellow_butterfly', n: 5 }, { id: 'flower_beetle', n: 6 }, { id: 'ladybug', n: 3 }], rares: ['blue_dragonfly'], foes: [{ id: 'angry_bee', min: 3, max: 4 }, { id: 'chestnut_burr', min: 2, max: 3 }] },
+    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
+      xpMin: 8, xpMax: 16, rareRate: 0.12,
+      bugs: [{ id: 'firefly', n: 8 }], rares: ['moon_moth'], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 3, max: 4 }] },
+    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 달빛 나방과 장수풍뎅이',
+      xpMin: 10, xpMax: 18, rareRate: 0.16,
+      bugs: [{ id: 'firefly', n: 6 }, { id: 'white_butterfly', n: 3 }], rares: ['moon_moth', 'blue_dragonfly'], foes: [{ id: 'rhino_beetle', min: 3, max: 4 }, { id: 'chestnut_burr', min: 3, max: 5 }] }
   ];
   function huntMapById(id) { for (let i = 0; i < HUNT_MAPS.length; i++) if (HUNT_MAPS[i].id === id) return HUNT_MAPS[i]; return null; }
   function huntMapUnlocked(map, level) { return (level === undefined ? huntLevelInfo().level : level) >= map.unlock; }
@@ -18882,6 +19038,64 @@ body {
   }
   function getHuntBag() { return huntSanitizeBag(huntReadJson(HUNT_BAG_KEY, [])); }
   function saveHuntBag(bag) { const b = huntSanitizeBag(bag); setLS(HUNT_BAG_KEY, JSON.stringify(b)); return b; }
+  // v51: 곤충 판매 — 종류별 sell 가격(온순 곤충만) · 가방을 종류별로 묶어 판매
+  function huntSellPrice(sid) {
+    const sp = HUNT_SPECIES[sid];
+    return (sp && sp.kind === 'gentle' && sp.sell > 0) ? sp.sell : 0;
+  }
+  function huntMapSellRange(map) {
+    const ids = ((map && map.bugs) || []).map(b => b.id).concat((map && map.rares) || []);
+    let lo = 0, hi = 0;
+    ids.forEach(id => { const v = huntSellPrice(id); if (!v) return; if (!lo || v < lo) lo = v; if (v > hi) hi = v; });
+    return [lo, hi];
+  }
+  function huntBagGroups(bag) {
+    const list = Array.isArray(bag) ? bag : [];
+    const counts = {};
+    list.forEach(b => { if (!b || !b.id || !HUNT_SPECIES[b.id]) return; counts[b.id] = (counts[b.id] || 0) + 1; });
+    const order = HUNT_DEX_ORDER.filter(Boolean);
+    return Object.keys(counts).map(id => {
+      const sell = huntSellPrice(id);
+      return { id: id, name: HUNT_SPECIES[id].name, sell: sell, count: counts[id], total: counts[id] * sell };
+    }).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }
+  function huntBagTotalValue(bag) {
+    return huntBagGroups(bag).reduce((sum, g) => sum + g.total, 0);
+  }
+  function huntSellBug(sid) {
+    const sp = HUNT_SPECIES[sid]; if (!sp) return 0;
+    const price = huntSellPrice(sid); if (price <= 0) return 0;
+    const bag = getHuntBag();
+    const kept = bag.filter(b => b.id !== sid);
+    const sold = bag.length - kept.length;
+    if (sold <= 0) return 0;
+    const gain = sold * price;
+    addCoins(gain);
+    saveHuntBag(kept);
+    huntBagNote = `${sp.name} ${sold}마리를 팔았어요! +${gain} 은보빈`;
+    huntSetToast(huntBagNote);
+    huntRefreshBagViews();
+    return gain;
+  }
+  function huntSellAllBugs() {
+    const bag = getHuntBag();
+    if (!bag.length) return 0;
+    const total = huntBagTotalValue(bag);
+    const n = bag.length;
+    saveHuntBag([]);
+    if (total > 0) addCoins(total);
+    huntBagNote = `곤충 ${n}마리를 전부 팔았어요! +${total} 은보빈`;
+    huntSetToast(huntBagNote);
+    huntRefreshBagViews();
+    return total;
+  }
+  function huntRefreshBagViews() {
+    if (huntState) { huntState.bag = getHuntBag(); try { huntRenderHud(); } catch (e) {} }
+    const ov = document.getElementById('hunt-sheet-overlay');
+    if (ov && ov.classList && ov.classList.contains('show')) huntOpenSheet('bag');
+    const mapsEl = document.getElementById('hunt-maps');
+    if (mapsEl && mapsEl.hidden === false) { try { renderHuntMaps(); } catch (e) {} }
+  }
   // v49: 입고 있는 옷의 제작 점수(0~100) → 사냥 능력치 (부위별 가장 높은 점수 1개만)
   function huntClampScore(x) { const n = Number(x); if (!isFinite(n)) return 0; return Math.max(0, Math.min(100, n)); }
   function huntWornScores() {
@@ -18910,6 +19124,18 @@ body {
     });
     return list;
   }
+  // v51: 옷장 카드·히어로용 — 옷 하나의 사냥 능력치 (huntStatsFromOutfits 와 같은 공식·상수 → 사냥터 HUD %.exact)
+  function huntItemStatInfo(item) {
+    if (!item) return null;
+    const slot = (typeof getItemSlot === 'function') ? getItemSlot(item) : (item.slot || 'top');
+    const score = huntClampScore(typeof item.accuracy === 'number' ? item.accuracy : Number(item.accuracy));
+    const st = huntStatsFromOutfits([{ slot: slot, score: score }]);
+    if (slot === 'top') return { slot: slot, main: '🛡️ 보호 ' + st.protect + '%', sub: '', full: '🛡️ 사냥 보호력 ' + st.protect + '%', html: `<span class="cstat-main">🛡️ 보호 ${st.protect}%</span>` };
+    if (slot === 'shoes') return { slot: slot, main: '💨 회피 ' + st.dodge + '%', sub: '', full: '💨 사냥 회피 ' + st.dodge + '%', html: `<span class="cstat-main">💨 회피 ${st.dodge}%</span>` };
+    return { slot: slot, main: '🎯 포획 +' + st.capture + '%p', sub: '✨ 희귀 +' + st.rareBoost + '%p', full: '🎯 사냥 포획 +' + st.capture + '%p · ✨ 희귀 +' + st.rareBoost + '%p',
+      html: `<span class="cstat-main">🎯 포획 +${st.capture}%p</span><span class="cstat-sub">✨ 희귀 +${st.rareBoost}%p</span>` };
+  }
+
   function huntStatsFromOutfits(list) {
     const sc = Array.isArray(list) ? list : huntWornScores();
     const maxOf = (slots) => {
@@ -18940,6 +19166,7 @@ body {
   let huntState = null;
   let huntMapCardList = [];   // v49: 맵 선택 카드 DOM 목록 (검증·갱신용)
   let huntToastTimer = null;
+  let huntBagNote = '';   // v51: 가방 시트 판매 직후 안내 문구
   let huntPetBubbleTimer = null;
   let huntEntSeq = 0;
   let huntRespawnTimers = [];
@@ -18986,28 +19213,23 @@ body {
         btn.setAttribute('type', 'button');
         btn.setAttribute('data-hunt-map', m.id);
         btn.setAttribute('aria-label', m.name + ' ' + (unlocked ? '입장' : ('사냥 Lv.' + m.unlock + '에 열려요')));
-        const thumb = document.createElement('div');
-        thumb.className = 'hunt-map-thumb';
-        thumb.style.backgroundImage = `url('${m.bg}')`;
+        const textParts = [m.name, '해금 Lv.' + m.unlock];
+        // v51: 이미지 없는 컴팩트 목록 카드 (2열 그리드) — 머리줄: 이모지 + 이름 + Lv 배지
+        const head = document.createElement('div');
+        head.className = 'hunt-map-head';
+        const title = document.createElement('span');
+        title.className = 'hunt-map-title';
+        const emo = document.createElement('span'); emo.className = 'hunt-map-emoji'; emo.textContent = m.emoji; title.appendChild(emo);
+        const nmTxt = document.createElement('span'); nmTxt.className = 'hunt-map-name'; nmTxt.textContent = m.name; title.appendChild(nmTxt);
+        head.appendChild(title);
         const lv = document.createElement('span');
         lv.className = 'hunt-map-lv';
-        lv.textContent = `${m.emoji} ${m.lvRange}`;
-        thumb.appendChild(lv);
-        if (!unlocked) {
-          const lock = document.createElement('div');
-          lock.className = 'hunt-map-lockmsg';
-          lock.textContent = `🔒 사냥 Lv.${m.unlock}에 열려요`;
-          thumb.appendChild(lock);
-        }
-        btn.appendChild(thumb);
-        const nm = document.createElement('div');
-        nm.className = 'hunt-map-name';
-        const nmTxt = document.createElement('span'); nmTxt.textContent = m.name; nm.appendChild(nmTxt);
-        const nmUnlock = document.createElement('span'); nmUnlock.className = 'hunt-map-unlock'; nmUnlock.textContent = '해금 Lv.' + m.unlock; nm.appendChild(nmUnlock);
-        btn.appendChild(nm);
+        lv.textContent = (unlocked ? '' : '🔒 ') + 'Lv.' + m.unlock;
+        head.appendChild(lv);
+        btn.appendChild(head);
+        // 칩: 출현 곤충 · 희귀 · 선공
         const chips = document.createElement('div');
         chips.className = 'hunt-map-chips';
-        const textParts = [m.name, '해금 Lv.' + m.unlock];
         if (!unlocked) textParts.push(`🔒 사냥 Lv.${m.unlock}에 열려요`);
         const addChip = (cls, text) => {
           const c = document.createElement('span');
@@ -19020,8 +19242,22 @@ body {
         (m.rares || []).forEach(id => addChip('rare', '희귀 ' + HUNT_SPECIES[id].name));
         if (m.foes.length) m.foes.forEach(f => addChip('foe', `선공 ${HUNT_SPECIES[f.id].name} ${f.min}~${f.max}`));
         else addChip('', '선공 없음');
-        addChip('reward', `은보빈 ${m.bagMin}~${m.bagMax} · XP ${m.xpMin}~${m.xpMax}`);
         btn.appendChild(chips);
+        // 아래줄: 판매·XP 범위 + 입장 › / 🔒
+        const foot = document.createElement('div');
+        foot.className = 'hunt-map-foot';
+        const sellRange = huntMapSellRange(m);
+        const reward = document.createElement('span');
+        reward.className = 'hunt-map-reward';
+        reward.textContent = `판매 ${sellRange[0]}~${sellRange[1]} · XP ${m.xpMin}~${m.xpMax}`;
+        textParts.push(reward.textContent);
+        foot.appendChild(reward);
+        const go = document.createElement('span');
+        go.className = 'hunt-map-go';
+        go.textContent = unlocked ? '입장 ›' : '🔒';
+        textParts.push(go.textContent);
+        foot.appendChild(go);
+        btn.appendChild(foot);
         btn.addEventListener('click', () => huntOnMapCard(m.id));
         grid.appendChild(btn);
         huntMapCardList.push({ id: m.id, name: m.name, unlocked: unlocked, el: btn, text: textParts.join(' ') });
@@ -19032,6 +19268,8 @@ body {
     if (hint) hint.textContent = `지금 차림 — 🛡️ 보호 ${st.protect}% · 👟 이동/회피 ${st.move}% · ✨ 포획 +${st.capture}%p · 🍀 희귀 +${st.rareBoost}%p`;
     const dmini = document.getElementById('hunt-dex-mini-text');
     if (dmini) dmini.textContent = `📖 곤충 도감 ${huntDexCount()}/${HUNT_DEX_MAX}`;
+    const bmini = document.getElementById('hunt-bag-mini-text');
+    if (bmini) { const bNow = getHuntBag(); const tv = huntBagTotalValue(bNow); bmini.textContent = `🎒 채집 가방 ${bNow.length}/${HUNT_BAG_MAX}` + (tv > 0 ? ` · 팔면 +${tv} 은보빈` : ''); }
   }
   function huntOnMapCard(id) {
     const map = huntMapById(id); if (!map) return;
@@ -19088,17 +19326,17 @@ body {
     const pet = getPet();
     const look = getMyParkLook();
     const stats = huntStatsFromOutfits();
-    huntState = { map: map, hp: HUNT_HP_MAX, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: 50, petY: 80, bag: getHuntBag(), hitCount: 0 };
+    huntState = { map: map, hp: HUNT_HP_MAX, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: 50, petY: 80, bag: getHuntBag(), hitCount: 0, attack: null, dexPause: false };
     const nameEl = document.getElementById('hunt-map-name'); if (nameEl) nameEl.textContent = map.name;
     const lvEl = document.getElementById('hunt-hud-lv'); if (lvEl) lvEl.textContent = '사냥 Lv.' + info.level;
-    const bg = document.getElementById('hunt-bg'); if (bg) bg.src = map.bg;
+    const bg = document.getElementById('hunt-bg'); if (bg) { bg.src = map.bg; if (bg.style) bg.style.filter = map.filter || ''; }   // v51: 배경 4장 재활용 + 맵별 filter tint
     const petEl = document.getElementById('hunt-pet-sprite');
-    if (petEl) { try { petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 64, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc); } catch (e) { petEl.innerHTML = ''; } }
+    if (petEl) { try { petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc); } catch (e) { petEl.innerHTML = ''; } }
     huntPlacePet();
     huntSetView('field');
     huntRenderHud();
     huntSpawnInitial(map);
-    huntSetToast('화면을 톡톡! 곤충을 잡아요 · 선공 몹은 피해요');
+    huntSetToast('곤충을 톡 치면 펫이 뛰어가서 잡아요 · 선공 몹은 피해요');
     huntStartLoop();
   }
   function huntRenderHud() {
@@ -19172,7 +19410,9 @@ body {
     if (e.el && e.el.parentNode) e.el.parentNode.removeChild(e.el);
   }
   function huntClearEnts() {
+    huntDexNewClose(false);   // v51: 맵 나가기·귀환 → 도감 등록 창도 안전하게 닫힘
     if (huntState) {
+      huntAttackCancel();   // v51: 공격 모션 중 맵 나가기·귀환 → 예약 타이머 정리
       for (let i = 0; i < huntState.ents.length; i++) { const el = huntState.ents[i].el; if (el && el.parentNode) el.parentNode.removeChild(el); }
       huntState.ents = [];
     }
@@ -19319,6 +19559,7 @@ body {
   function huntKnockout() {
     const st = huntState; if (!st || st.ko) return;
     st.ko = true; st.running = false;
+    huntAttackCancel();   // v51: 기절하면 예약된 공격 타이머 취소
     const pet = getPet();
     huntSetToast((pet && pet.name ? pet.name : '보리') + '가 지쳤어요! 잠깐 쉬고 홈으로 돌아왔어요');
     huntRenderHud();
@@ -19327,7 +19568,7 @@ body {
   function huntReturnHome() {
     const st = huntState;
     if (st) { huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }
-    saveHuntBag([]);   // 가방은 귀환하면 비워짐 (보상은 이미 받음 — 옷·은보빈·도감·XP 그대로)
+    // v51: 가방은 귀환해도 비우지 않아요 — 채집 가방에서 팔 때만 은보빈으로 바뀌어요 (옷·은보빈·도감·XP 그대로)
     huntClearEnts();
     huntState = null;
     huntPanelOpen = false;
@@ -19344,6 +19585,128 @@ body {
     huntSetView('maps');
     renderHuntMaps();
   }
+  // ===== v51: 공격 모션 — 터치 → 펫이 곤충 옆으로 뛰어감(move) → 웅크림 160ms → 돌진 기울임·발바닥 팡!·몹 밀림 120ms → 반동 180ms → 판정 =====
+  const HUNT_ATTACK_MOVE_MIN = 0.22, HUNT_ATTACK_MOVE_MAX = 0.42, HUNT_ATTACK_MOVE_BASE = 0.16, HUNT_ATTACK_MOVE_PER = 0.0035;
+  const HUNT_ATTACK_WINDUP_MS = 160, HUNT_ATTACK_IMPACT_MS = 120, HUNT_ATTACK_RECOIL_MS = 180;
+  const HUNT_ATTACK_LUNGE_PX = 17, HUNT_ATTACK_KNOCK_PX = 14;
+  function huntAttackPetEl() { return document.getElementById('hunt-pet'); }
+  function huntAttackPetClass(cls) {
+    const el = huntAttackPetEl(); if (!el || !el.classList) return;
+    try { el.classList.remove('is-windup', 'is-attack', 'is-recoil'); } catch (err) {}
+    if (cls) el.classList.add(cls);
+  }
+  function huntAttackBusy() { return !!(huntState && huntState.attack); }
+  function huntAttackCancel() {
+    const st = huntState; if (!st || !st.attack) return false;
+    if (st.attack.timer) { try { clearTimeout(st.attack.timer); } catch (e) {} }
+    const e = st.attack.ent;
+    huntAttackPetClass('');
+    if (e && e.el && e.el.classList) { try { e.el.classList.remove('is-hit'); } catch (err) {} }
+    st.attack = null;
+    return true;
+  }
+  function huntAttackSpot(e, st) {
+    // 곤충 바로 옆(6~8% 옆 · 살짝 아래) — 화면 밖으로 나가지 않게 클램프(x 8~92 · y 16~90)
+    const offX = (e.x >= st.petX) ? -7 : 7;
+    const tx = Math.max(8, Math.min(92, Math.round((e.x + offX) * 10) / 10));
+    const ty = Math.max(16, Math.min(90, Math.round((e.y + 6) * 10) / 10));
+    return { x: tx, y: ty };
+  }
+  function huntAttackStart(e) {
+    const st = huntState; if (!st || st.ko || !e) return false;
+    const sp = HUNT_SPECIES[e.sid]; if (!sp || sp.kind !== 'gentle') return false;
+    if (st.attack) return false;                         // 공격 모션 중 다시 터치 → 무시
+    if (e.state === 'flee') return false;
+    if ((st.bag || []).length >= HUNT_BAG_MAX) { huntSetToast('🎒 채집 가방이 가득 찼어요! 가방에서 곤충을 팔면 비워져요'); return false; }
+    const spot = huntAttackSpot(e, st);
+    const dx = spot.x - st.petX, dy = spot.y - st.petY;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 0;
+    const moveMs = Math.round(Math.max(HUNT_ATTACK_MOVE_MIN, Math.min(HUNT_ATTACK_MOVE_MAX, HUNT_ATTACK_MOVE_BASE + dist * HUNT_ATTACK_MOVE_PER)) * 1000);
+    const dir = (e.x >= st.petX) ? 1 : -1;              // 곤충이 오른쪽이면 +1 · 왼쪽이면 -1 (몸을 그쪽으로 기울여 돌진)
+    st.petX = spot.x; st.petY = spot.y;
+    huntPlacePet();
+    const pet = huntAttackPetEl();
+    if (pet && pet.style) {
+      if (pet.style.setProperty) pet.style.setProperty('--dir', String(dir));
+      if (pet.classList) { pet.classList.remove('is-windup', 'is-attack', 'is-recoil'); if (dir < 0) pet.classList.add('is-face-left'); else pet.classList.remove('is-face-left'); }
+    }
+    st.attack = { ent: e, sid: e.sid, uid: e.uid, phase: 'move', dir: dir, moveMs: moveMs, t0: (typeof Date !== 'undefined' && Date.now) ? Date.now() : 0, timer: 0 };
+    const tok = setTimeout(() => huntAttackWindup(e), moveMs);
+    if (st.attack && st.attack.uid === e.uid) st.attack.timer = tok;
+    huntRespawnTimers.push(tok);
+    return true;
+  }
+  function huntAttackWindup(e) {
+    const st = huntState; if (!st || st.ko || !st.attack) return false;
+    if (st.attack.uid !== (e && e.uid)) return false;
+    if (st.ents.indexOf(e) < 0 || e.state === 'flee') { huntAttackCancel(); return false; }
+    st.attack.phase = 'windup';
+    const spot = huntAttackSpot(e, st);                 // 도착 직전 곤충 좌표로 재보정(움직였으면 따라가요)
+    st.petX = spot.x; st.petY = spot.y;
+    huntPlacePet();
+    huntAttackPetClass('is-windup');
+    const tok = setTimeout(() => huntAttackStrike(e), HUNT_ATTACK_WINDUP_MS);
+    if (st.attack && st.attack.uid === e.uid) st.attack.timer = tok;
+    huntRespawnTimers.push(tok);
+    return true;
+  }
+  function huntAttackStrike(e) {
+    const st = huntState; if (!st || st.ko || !st.attack) return false;
+    if (st.attack.uid !== (e && e.uid)) return false;
+    if (st.ents.indexOf(e) < 0 || e.state === 'flee') { huntAttackCancel(); return false; }
+    st.attack.phase = 'strike';
+    const spot = huntAttackSpot(e, st);
+    st.petX = spot.x; st.petY = spot.y;
+    huntPlacePet();
+    huntAttackPetClass('is-attack');
+    // 몹 밀림 + 부르르 흔들림 + 하얗게 번쩍: 펫 → 곤충 방향으로 확 밀기 (--kx 를 huntKnock 이 읽어요)
+    const kdir = (e.x >= st.petX) ? 1 : -1;
+    if (e.el && e.el.classList) {
+      try {
+        if (e.el.style && e.el.style.setProperty) e.el.style.setProperty('--kx', (kdir * HUNT_ATTACK_KNOCK_PX) + 'px');
+        e.el.classList.remove('is-hit'); e.el.classList.add('is-hit');
+      } catch (err) {}
+    }
+    // 발바닥 팡! — 펫과 곤충 사이 지점에 분홍/크림 발바닥 스탬프 + 임팩트 링 + 별 스파크
+    const bx = Math.round((st.petX * 0.35 + e.x * 0.65) * 10) / 10;
+    const by = Math.round((st.petY * 0.35 + e.y * 0.65) * 10) / 10;
+    huntPawBang(bx, by, kdir);
+    huntPopAt(e.x, Math.max(4, Math.round((e.y - 7) * 10) / 10), '팡!', 'bang');
+    const tok = setTimeout(() => huntAttackRecoil(e), HUNT_ATTACK_IMPACT_MS);
+    if (st.attack && st.attack.uid === e.uid) st.attack.timer = tok;
+    huntRespawnTimers.push(tok);
+    return true;
+  }
+  function huntAttackRecoil(e) {
+    const st = huntState; if (!st || st.ko || !st.attack) return false;
+    if (st.attack.uid !== (e && e.uid)) return false;
+    st.attack.phase = 'recoil';
+    huntAttackPetClass('is-recoil');
+    if (e.el && e.el.classList) { try { e.el.classList.remove('is-hit'); } catch (err) {} }
+    const tok = setTimeout(() => huntAttackResolve(e), HUNT_ATTACK_RECOIL_MS);
+    if (st.attack && st.attack.uid === e.uid) st.attack.timer = tok;
+    huntRespawnTimers.push(tok);
+    return true;
+  }
+  function huntAttackHit(e) { return huntAttackStrike(e); }   // v51 초기 흐름 이름 호환 (바로 타격)
+  function huntAttackResolve(e) {
+    const st = huntState; if (!st || st.ko || !st.attack) return false;
+    if (st.attack.uid !== (e && e.uid)) return false;
+    st.attack = null;
+    huntAttackPetClass('');
+    if (st.ents.indexOf(e) < 0 || e.state === 'flee') return false;   // 그 사이 사라졌으면 취소
+    const sp = HUNT_SPECIES[e.sid]; if (!sp) return false;
+    if ((st.bag || []).length >= HUNT_BAG_MAX) { huntSetToast('🎒 채집 가방이 가득 찼어요! 가방에서 곤충을 팔면 비워져요'); return false; }
+    if (e.el && e.el.classList) { try { e.el.classList.remove('is-hit'); } catch (err) {} }
+    const rate = Math.max(0, Math.min(100, sp.rate + st.stats.capture));
+    if (Math.random() * 100 < rate) { huntCatch(e, sp); return true; }
+    e.state = 'flee'; if (e.el && e.el.classList) e.el.classList.add('is-flee');
+    const ang = Math.atan2(e.y - st.petY, e.x - st.petX);
+    e.fx = Math.cos(ang) * 60; e.fy = Math.sin(ang) * 42;
+    huntPopAt(e.x, e.y, '앗, 놓쳤어요!', 'miss');
+    huntSetToast('앗, 놓쳤어요! 잠시 뒤 다시 나타나요');
+    return false;
+  }
   function huntOnEntTap(e) {
     const st = huntState; if (!st || st.ko || !e) return;
     const sp = HUNT_SPECIES[e.sid]; if (!sp) return;
@@ -19354,28 +19717,19 @@ body {
       return;
     }
     if (e.state === 'flee') return;
-    if ((st.bag || []).length >= HUNT_BAG_MAX) { huntSetToast('🎒 채집 가방이 가득 찼어요! 🏠 귀환하면 비워져요'); return; }
-    const rate = Math.max(0, Math.min(100, sp.rate + st.stats.capture));
-    if (Math.random() * 100 < rate) huntCatch(e, sp);
-    else {
-      e.state = 'flee'; if (e.el && e.el.classList) e.el.classList.add('is-flee');
-      const ang = Math.atan2(e.y - st.petY, e.x - st.petX);
-      e.fx = Math.cos(ang) * 60; e.fy = Math.sin(ang) * 42;
-      huntPopAt(e.x, e.y, '앗, 놓쳤어요!', 'miss');
-      huntSetToast('앗, 놓쳤어요! 잠시 뒤 다시 나타나요');
-    }
+    if (st.attack) return;   // v51: 공격 모션 중 다시 터치 → 무시
+    huntAttackStart(e);      // v51: 터치 → 뛰어가서 웅크림 → 돌진·발바닥 팡!·몹 밀림 → 반동 → 판정
   }
   function huntCatch(e, sp) {
     const st = huntState; if (!st) return;
     const map = st.map;
     const rare = !!sp.rare;
-    const coin = rare ? map.bagMax : huntRand(map.bagMin, map.bagMax);
+    // v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만 받아요
     const xp = rare ? map.xpMax : huntRand(map.xpMin, map.xpMax);
     const before = huntLevelInfo();
     const dexBefore = getHuntDex();
     const first = !(dexBefore[e.sid] && dexBefore[e.sid].n > 0);
     const firstBonus = first ? 10 : 0;
-    addCoins(coin);
     setLS(HUNT_XP_KEY, String(huntSanitizeXp(getHuntXp() + xp + firstBonus)));
     huntMarkDex(e.sid, true);
     st.bag = saveHuntBag((st.bag || []).concat([{ id: e.sid, at: Date.now() }]));
@@ -19384,8 +19738,8 @@ body {
     huntRespawnTimers.push(timer);
     huntSpark(e.x, e.y);
     huntPopAt(e.x, e.y - 4, (rare ? '✨ ' : '') + sp.name + '!', '');
-    huntPopAt(e.x, e.y + 5, `은보빈 +${coin} · XP +${xp + firstBonus}`, 'xp');
-    huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 은보빈 +' + coin + ' · 사냥 XP +' + (xp + firstBonus));
+    huntPopAt(e.x, e.y + 5, `XP +${xp + firstBonus}`, 'xp');
+    huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 사냥 XP +' + (xp + firstBonus));
     huntPetAnim('is-happy');
     huntRenderHud();
     const after = huntLevelInfo();
@@ -19394,7 +19748,36 @@ body {
       huntSetToast('🎉 사냥 Lv.' + after.level + ' 달성!' + (unlocked ? ' 새 사냥터가 열렸어요!' : ''));
       huntShowPetBubble('레벨 업!');
     }
+    if (first) { try { huntOpenDexNew(e.sid); } catch (err) {} }   // v51: 처음 잡은 곤충 → 도감 등록 창 (사냥 루프 일시정지)
   }
+  // ===== v51: 새 곤충 도감 등록 창 — 처음 잡은 곤충일 때 한 번만 · 창이 열려 있는 동안 사냥 루프 일시정지 =====
+  function huntOpenDexNew(sid) {
+    const sp = HUNT_SPECIES[sid]; if (!sp || sp.kind !== 'gentle') return false;
+    const ov = document.getElementById('hunt-dexnew-overlay'); if (!ov) return false;
+    const st = huntState;
+    if (st) { st.dexPause = true; if (st.running) huntStopLoop(); }
+    const spr = document.getElementById('hunt-dexnew-sprite');
+    if (spr) { spr.style.backgroundImage = `url('hunt-bug-${sid}.png')`; spr.setAttribute('data-dexnew-id', sid); }
+    const nm = document.getElementById('hunt-dexnew-name');
+    if (nm) nm.innerHTML = sp.name + (sp.rare ? ' <span class="rare-tag">✨ 희귀</span>' : '');
+    const ds = document.getElementById('hunt-dexnew-desc'); if (ds) ds.textContent = sp.desc || '';
+    const pg = document.getElementById('hunt-dexnew-progress'); if (pg) pg.textContent = `도감 진행 ${huntDexCount()}/${HUNT_DEX_MAX}`;
+    const xpEl = document.getElementById('hunt-dexnew-xp'); if (xpEl) xpEl.textContent = '✨ 사냥 XP +10 (첫 발견 보너스)';
+    ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
+    return true;
+  }
+  function huntDexNewClose(resume) {
+    const ov = document.getElementById('hunt-dexnew-overlay'); if (!ov) return false;
+    const wasShown = ov.classList.contains('show');
+    ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
+    const st = huntState;
+    if (st && st.dexPause) {
+      st.dexPause = false;
+      if (resume !== false && !st.ko) huntStartLoop();   // 닫으면 사냥 재개
+    }
+    return wasShown;
+  }
+  function huntDexNewOpen() { const ov = document.getElementById('hunt-dexnew-overlay'); return !!(ov && ov.classList && ov.classList.contains('show')); }
   function huntMarkDex(sid, caught) {
     const sp = HUNT_SPECIES[sid]; if (!sp) return;
     const dex = getHuntDex();
@@ -19423,6 +19806,45 @@ body {
       setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 600);
     }
   }
+  // v51 v2: 발바닥 팡! — 분홍/크림 젤리 발바닥 도트 SVG 스탬프 + 확 퍼지는 임팩트 링 + 별 스파크 6개
+  function huntPawBangSVG() {
+    return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<circle cx="20" cy="20" r="18.2" fill="#fff6e2" stroke="#e3a98c" stroke-width="2.6"/>'
+      + '<circle cx="20" cy="20" r="14.6" fill="none" stroke="#ffe3c4" stroke-width="1.6"/>'
+      + '<ellipse cx="19.6" cy="25.2" rx="7.0" ry="5.6" fill="#ffb3bb" stroke="#c96a76" stroke-width="1.8"/>'
+      + '<ellipse cx="17.2" cy="23.2" rx="2.6" ry="1.4" fill="#ffd9dd" transform="rotate(-18 17.2 23.2)"/>'
+      + '<ellipse cx="10.6" cy="17.0" rx="3.3" ry="4.2" fill="#ffb3bb" stroke="#c96a76" stroke-width="1.6" transform="rotate(-20 10.6 17.0)"/>'
+      + '<ellipse cx="16.6" cy="11.6" rx="3.3" ry="4.4" fill="#ffb3bb" stroke="#c96a76" stroke-width="1.6"/>'
+      + '<ellipse cx="23.6" cy="11.6" rx="3.3" ry="4.4" fill="#ffb3bb" stroke="#c96a76" stroke-width="1.6"/>'
+      + '<ellipse cx="29.6" cy="17.0" rx="3.3" ry="4.2" fill="#ffb3bb" stroke="#c96a76" stroke-width="1.6" transform="rotate(20 29.6 17.0)"/>'
+      + '<ellipse cx="15.0" cy="10.0" rx="1.0" ry="1.5" fill="#ffe7e9"/>'
+      + '<ellipse cx="24.4" cy="10.0" rx="1.0" ry="1.5" fill="#ffe7e9"/>'
+      + '</svg>';
+  }
+  function huntPawBang(x, y, dir) {
+    const fx = document.getElementById('hunt-fx-layer'); if (!fx) return;
+    const paw = document.createElement('div');
+    paw.className = 'hunt-paw-stamp';
+    paw.style.left = x + '%'; paw.style.top = y + '%';
+    paw.innerHTML = huntPawBangSVG();
+    fx.appendChild(paw);
+    setTimeout(() => { if (paw.parentNode) paw.parentNode.removeChild(paw); }, 700);
+    const ring = document.createElement('div');
+    ring.className = 'hunt-hit-ring';
+    ring.style.left = x + '%'; ring.style.top = y + '%';
+    fx.appendChild(ring);
+    setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 420);
+    const base = (dir >= 0) ? -0.5 : Math.PI + 0.5;
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('div'); s.className = 'hunt-hit-star';
+      s.style.left = x + '%'; s.style.top = y + '%';
+      const a = base + i * Math.PI / 3;
+      const dist = 26 + (i % 2) * 8;
+      if (s.style.setProperty) { s.style.setProperty('--dx', Math.round(Math.cos(a) * dist) + 'px'); s.style.setProperty('--dy', Math.round(Math.sin(a) * dist) + 'px'); }
+      fx.appendChild(s);
+      setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 460);
+    }
+  }
   function huntSetToast(text) {
     const el = document.getElementById('hunt-toast'); if (!el) return;
     el.textContent = text; if (el.classList) el.classList.add('show');
@@ -19437,7 +19859,7 @@ body {
   }
   function huntPetAnim(cls) {
     const el = document.getElementById('hunt-pet'); if (!el || !el.classList) return;
-    el.classList.remove('is-hit', 'is-happy');
+    el.classList.remove('is-hit', 'is-happy', 'is-attack', 'is-windup', 'is-recoil');
     el.classList.add(cls);
     setTimeout(() => { el.classList.remove(cls); }, 340);
   }
@@ -19448,10 +19870,22 @@ body {
     let h = '';
     if (kind === 'bag') {
       const bag = getHuntBag();
+      const groups = huntBagGroups(bag);
+      const totalValue = huntBagTotalValue(bag);
       if (title) title.textContent = '🎒 채집 가방 ' + bag.length + '/' + HUNT_BAG_MAX;
-      h += '<p class="hunt-sheet-hint">잡은 곤충은 여기에 쌓여요 (보상은 바로 받았어요). 🏠 귀환하면 비워져요.</p>';
-      if (!bag.length) h += '<p class="hunt-sheet-hint">아직 잡은 곤충이 없어요!</p>';
-      else h += '<div class="hunt-bag-list">' + bag.map(b => `<span class="hunt-bag-item"><span class="hbi-ico" style="background-image:url('hunt-bug-${b.id}.png')"></span>${HUNT_SPECIES[b.id] ? HUNT_SPECIES[b.id].name : b.id}</span>`).join('') + '</div>';
+      h += '<p class="hunt-sheet-hint">잡은 곤충을 팔아 은보빈으로 바꿔 보세요! 가방은 귀환해도 그대로예요.</p>';
+      if (huntBagNote) h += `<p class="hunt-sell-note" role="status">${huntBagNote}</p>`;
+      if (!groups.length) {
+        h += '<div class="hunt-bag-empty">🎒 가방이 비었어요!<small>사냥터에서 곤충을 잡아 보세요</small></div>';
+      } else {
+        h += '<div class="hunt-sell-list">' + groups.map(g =>
+          `<div class="hunt-sell-row" data-hunt-sell-row="${g.id}">` +
+            `<span class="hbi-ico" style="background-image:url('hunt-bug-${g.id}.png')"></span>` +
+            `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${g.sell} 은보빈</small></span>` +
+            `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${g.total} 은보빈</button>` +
+          `</div>`).join('') + '</div>';
+        h += `<button type="button" class="hunt-sell-all-btn" id="hunt-sell-all">전부 팔기 +${totalValue} 은보빈</button>`;
+      }
     } else {
       const dex = getHuntDex();
       if (title) title.textContent = '📖 곤충 도감 ' + huntDexCount(dex) + '/' + HUNT_DEX_MAX;
@@ -19466,11 +19900,18 @@ body {
       }).join('') + '</div>';
     }
     if (body) body.innerHTML = h;
+    if (kind === 'bag' && body && body.querySelectorAll) {
+      const sellBtns = body.querySelectorAll('[data-hunt-sell]');
+      for (let i = 0; i < sellBtns.length; i++) sellBtns[i].addEventListener('click', () => { try { playTick(680, 0.07); } catch (e) {} huntSellBug(sellBtns[i].getAttribute('data-hunt-sell')); });
+      const allBtn = body.querySelector('#hunt-sell-all');
+      if (allBtn) allBtn.addEventListener('click', () => { try { playTick(700, 0.08); } catch (e) {} huntSellAllBugs(); });
+    }
     ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
   }
   function huntCloseSheet() {
     const ov = document.getElementById('hunt-sheet-overlay'); if (!ov) return;
     ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
+    huntBagNote = '';
   }
   function huntOpenPanel() {
     if (parkJoined) leaveOpenPark({});
@@ -19497,10 +19938,17 @@ body {
     if (dexBtn) dexBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
     const dexBtn2 = document.getElementById('hunt-btn-dex2');
     if (dexBtn2) dexBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
+    const bagBtn2 = document.getElementById('hunt-btn-bag2');
+    if (bagBtn2) bagBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('bag'); });
     const closeBtn = document.getElementById('hunt-sheet-close');
     if (closeBtn) closeBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} huntCloseSheet(); });
     const ov = document.getElementById('hunt-sheet-overlay');
     if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) huntCloseSheet(); });
+    // v51: 새 곤충 도감 등록 창 — 확인 버튼 · 바깥 탭 → 닫고 사냥 재개
+    const dexNewOk = document.getElementById('hunt-dexnew-ok');
+    if (dexNewOk) dexNewOk.addEventListener('click', () => { try { playTick(600, 0.06); } catch (e) {} huntDexNewClose(true); });
+    const dexNewOv = document.getElementById('hunt-dexnew-overlay');
+    if (dexNewOv) dexNewOv.addEventListener('click', (e) => { if (e.target === dexNewOv) huntDexNewClose(true); });
     // v50: 사냥터 화면 탭 → 그 지점으로 펫이 이동 (곤충 탭은 huntOnEntTap 이 처리하므로 펫 이동 생략)
     const scene = document.getElementById('hunt-scene');
     if (scene) scene.addEventListener('pointerdown', (ev) => {
@@ -19521,11 +19969,11 @@ body {
     const soloBtn = document.getElementById('btn-walk-solo');
     const parkBtn = document.getElementById('btn-walk-park');
     if (soloBtn) soloBtn.addEventListener('click', () => {
-      if (huntPanelOpen) { huntClosePanel(); try { showFriendToast('혼자 조용히 산책해요'); return; } catch (e) {} }
+      if (huntPanelOpen) { huntClosePanel(); try { showFriendToast('조용히 산책해요'); return; } catch (e) {} }
       if (parkMode === 'solo' && !parkJoined) return;
       playTick(480, 0.05);
       leaveOpenPark({});
-      showFriendToast('혼자 조용히 산책해요');
+      showFriendToast('조용히 산책해요');
     });
     if (parkBtn) parkBtn.addEventListener('click', () => {
       if (huntPanelOpen) huntClosePanel();
