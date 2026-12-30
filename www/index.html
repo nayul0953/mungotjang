@@ -4929,6 +4929,14 @@ body {
 }
 .cat-filter-btn.active { background: #f7e2e4; border-color: #dc7780; color: #8e343c; font-weight: 700; }
 .cat-filter-empty { grid-column: 1 / -1; padding: 18px 10px; text-align: center; color: #8a7260; font-size: 13px; line-height: 1.5; }
+/* ===== v53: 옷장 → 채집 가방 열기 바 (필터 아래 한 줄 · 360px에서도 줄바꿈·넘침 없음 · 베이지/초록·골드 포인트) ===== */
+.closet-bag-bar { display: flex; align-items: center; justify-content: space-between; gap: 5px; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 7px 9px; border: 1.5px solid #e6d5bb; border-radius: 14px; background: linear-gradient(180deg, #fffaf0 0%, #fbf2df 100%); color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 12px; line-height: 1.2; text-align: left; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 0 #ecdfc9; }
+.closet-bag-bar:active { transform: scale(.985); box-shadow: none; }
+.closet-bag-bar .cbb-main { flex: 0 0 auto; color: #4b3524; }
+.closet-bag-bar .cbb-val { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center; font-size: 11.5px; color: #96806b; }
+.closet-bag-bar.has-bag { border-color: #bfd6a4; background: linear-gradient(180deg, #fbfdf8 0%, #eef6e4 100%); box-shadow: 0 2px 0 #d5e5c2; }
+.closet-bag-bar.has-bag .cbb-val { color: #3f6a2e; font-weight: 700; }
+.closet-bag-bar .cbb-open { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; font-size: 11.5px; }
 /* ===== v44: 🎨 펫 커스터마이징 스튜디오 (레퍼런스 레이아웃 · 멍옷장 톤 #FAF5EE/#FFFDF9 · 점선 · 코랄 #D97A82) ===== */
 .pet-studio-card { max-width: 380px; width: 95%; padding: 12px 14px 14px; border: 2px dashed #d9c4b5; border-radius: 24px; background: #fffdf9; max-height: 94vh; overflow: hidden; text-align: left; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(90, 60, 40, 0.22); }
 .pet-studio { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
@@ -5669,6 +5677,12 @@ body {
       <div id="closet-legacy-eq"></div>
       <!-- v43: 옷장 서브 카테고리 필터 탭 (전체 · 악세사리 · 옷 · 신발) -->
       <div class="cat-filter-tabs" id="closet-cat-tabs" role="tablist" aria-label="옷장 카테고리 필터"></div>
+      <!-- v53: 옷장에서도 채집 가방 열기 · 팔기 — 필터 아래 컴팩트 바, 누르면 기존 채집 가방 시트(huntOpenSheet('bag'))가 열려요 -->
+      <button type="button" class="closet-bag-bar" id="closet-bag-bar" aria-label="채집 가방 0/20 · 비어 있어요 · 열기">
+        <span class="cbb-main" id="closet-bag-bar-main">🎒 채집 가방 0/20</span>
+        <span class="cbb-val" id="closet-bag-bar-val">· 비어 있어요</span>
+        <span class="cbb-open" id="closet-bag-bar-open">열기</span>
+      </button>
       <div class="closet-grid" id="closet-grid"></div>
       <div class="empty-state" id="closet-empty">
         첫 옷으로 체크 조끼나 목도리 어때요?<br>삐뚤빼뚤 박아도 그대로 내 옷장에 남아요.
@@ -6256,7 +6270,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v52</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v53</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -10398,7 +10412,7 @@ body {
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v52';
+  const APP_VERSION = 'v53';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -10985,6 +10999,7 @@ body {
     document.getElementById('home-count').textContent = `${totalClosetCount}벌`;
     document.getElementById('home-wearing').textContent = comboLabel;
     updateCurrencyBadges();   // v35: 홈 방 은보빈 배지 + 상점 헤더 은보빈·금보빈 배지 함께 갱신
+    try { refreshClosetBagBar(); } catch (e) {}   // v53: 옷장 채집 가방 열기 바 (x/20 · 팔면 +N 은보빈) 최신값
     const homeSpriteSize = pet.kind === 'cat' ? 50 : 36;
     const homeMoverEl = document.getElementById('home-pet-mover');
     if (homeMoverEl) { homeMoverEl.style.width = homeSpriteSize + 'px'; homeMoverEl.style.height = homeSpriteSize + 'px'; }
@@ -18912,6 +18927,7 @@ body {
   /* ===== v49: 🦋 사냥터 — 사냥 맵 4개 · 채집/사냥 레벨 (Lv.50, 옷 레벨 LEVEL_MAX=30 과 별도) · 곤충 잡기 · 선공 몹 · 옷 능력치 연동 =====
      · 맵 4개 해금: Lv.1 햇살 풀밭(1~9) · Lv.10 개울가 수풀(10~24) · Lv.25 노을 꽃언덕(25~39 · 선공 성난 왕벌 3~5) · Lv.40 깊은 밤나무 숲(40~50 · 선공 장수풍뎅이 2~3 · 가시 밤송이 3~4)
      · v52: 맵 선택 카드에서 출현 곤충·희귀종·선공 몹 이름을 미리 보여 주지 않음 (목록 카드 = 이모지+이름 / 판매 X~Y · XP A~B / Lv 배지(잠금 🔒 Lv.N) + 입장 ›(잠금 🔒)). 미발견 도감 ??? 규칙은 그대로
+     · v53: 옷장(#screen-closet) 필터 아래 🎒 채집 가방 바(#closet-bag-bar) — x/20 · 팔면 +N 은보빈 · [열기] → 기존 채집 가방 시트(huntOpenSheet('bag')) 그대로 · 판매/닫기/사냥 복귀/옷장 진입 시 refreshClosetBagBar() 로 즉시 갱신
      · 저장 키: mungotjang_hunt_xp(총 사냥 XP) · mungotjang_hunt_dex(도감) · mungotjang_hunt_bag(채집 가방 20칸, 귀환 시 비움) · mungotjang_hunt_map(마지막 맵)
      · v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만(종류별 sell 가격) · 가방은 귀환해도 비우지 않음
      · 피격/체력 0: 옷·은보빈·도감·XP·가방 그대로 두고 2초 뒤 홈으로 안전 귀환 (잃는 것 없음)
@@ -19093,6 +19109,23 @@ body {
     if (ov && ov.classList && ov.classList.contains('show')) huntOpenSheet('bag');
     const mapsEl = document.getElementById('hunt-maps');
     if (mapsEl && mapsEl.hidden === false) { try { renderHuntMaps(); } catch (e) {} }
+    try { refreshClosetBagBar(); } catch (e) {}   // v53: 옷장에서도 팔기 직후 x/20 · 팔면 +N 즉시 갱신
+  }
+  // v53: 옷장 — 채집 가방 열기 바 갱신 (필터 아래 · 🎒 채집 가방 x/20 · 팔면 +N 은보빈 · [열기])
+  //   옷장 진입(refreshSummaryViews) · 판매 직후(huntRefreshBagViews) · 시트 닫기(huntCloseSheet) 마다 최신값으로 맞춰요.
+  function refreshClosetBagBar() {
+    const bar = document.getElementById('closet-bag-bar');
+    if (!bar) return null;
+    const bag = getHuntBag();
+    const total = huntBagTotalValue(bag);
+    const has = bag.length > 0;
+    if (bar.classList) { try { bar.classList.toggle('has-bag', has); } catch (e) {} }
+    const main = document.getElementById('closet-bag-bar-main');
+    if (main) main.textContent = `🎒 채집 가방 ${bag.length}/${HUNT_BAG_MAX}`;
+    const val = document.getElementById('closet-bag-bar-val');
+    if (val) val.textContent = has ? `· 팔면 +${total} 은보빈` : '· 비어 있어요';
+    try { bar.setAttribute('aria-label', has ? `채집 가방 ${bag.length}/${HUNT_BAG_MAX} · 팔면 ${total} 은보빈 · 열기` : `채집 가방 ${bag.length}/${HUNT_BAG_MAX} · 비어 있어요 · 열기`); } catch (e) {}
+    return { count: bag.length, max: HUNT_BAG_MAX, total: total, has: has };
   }
   // v49: 입고 있는 옷의 제작 점수(0~100) → 사냥 능력치 (부위별 가장 높은 점수 1개만)
   function huntClampScore(x) { const n = Number(x); if (!isFinite(n)) return 0; return Math.max(0, Math.min(100, n)); }
@@ -19898,6 +19931,7 @@ body {
     const ov = document.getElementById('hunt-sheet-overlay'); if (!ov) return;
     ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
     huntBagNote = '';
+    try { refreshClosetBagBar(); } catch (e) {}   // v53: 옷장에서 시트를 닫아도 가방 바를 최신값으로
   }
   function huntOpenPanel() {
     if (parkJoined) leaveOpenPark({});
@@ -19926,6 +19960,9 @@ body {
     if (dexBtn2) dexBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
     const bagBtn2 = document.getElementById('hunt-btn-bag2');
     if (bagBtn2) bagBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('bag'); });
+    // v53: 옷장 채집 가방 바 — 누르면 기존 채집 가방 시트(huntOpenSheet('bag')) 그대로 (종류별 묶음 · 항목별 팔기 · 전부 팔기)
+    const closetBagBar = document.getElementById('closet-bag-bar');
+    if (closetBagBar) closetBagBar.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} refreshClosetBagBar(); huntOpenSheet('bag'); });
     const closeBtn = document.getElementById('hunt-sheet-close');
     if (closeBtn) closeBtn.addEventListener('click', () => { try { playTick(480, 0.05); } catch (e) {} huntCloseSheet(); });
     const ov = document.getElementById('hunt-sheet-overlay');
@@ -21260,7 +21297,10 @@ body {
       ['delete-overlay', () => { pendingDeleteItem = null; const o = document.getElementById('delete-overlay'); if (o) o.classList.remove('show'); }],
       ['result-overlay', () => { const o = document.getElementById('result-overlay'); if (o) o.classList.remove('show'); }],
       ['pet-look-overlay', () => { try { closePetLookModal(); } catch (e) { const o = document.getElementById('pet-look-overlay'); if (o) o.classList.remove('show'); } }],
-      ['pet-rename-overlay', () => { const o = document.getElementById('pet-rename-overlay'); if (o) o.classList.remove('show'); }]
+      ['pet-rename-overlay', () => { const o = document.getElementById('pet-rename-overlay'); if (o) o.classList.remove('show'); }],
+      // v53: 사냥터·옷장에서 연 채집 가방/도감 시트·도감 등록 창은 뒤로가기로 먼저 닫아요 (화면은 그대로 — 옷장이면 옷장 유지)
+      ['hunt-sheet-overlay', () => { try { huntCloseSheet(); } catch (e) { const o = document.getElementById('hunt-sheet-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
+      ['hunt-dexnew-overlay', () => { try { huntDexNewClose(true); } catch (e) { const o = document.getElementById('hunt-dexnew-overlay'); if (o) o.classList.remove('show'); } }]
     ];
     for (let i = 0; i < closers.length; i++) {
       if (backOverlayOpen(closers[i][0])) { closers[i][1](); return closers[i][0]; }
