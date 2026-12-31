@@ -5567,6 +5567,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-sell-all-btn { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin: 2px 0 4px; }
 .hunt-sell-all-btn:active { transform: scale(.97); }
 .hunt-dex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.hunt-dex-pages { display: flex; gap: 6px; margin: 6px 0 2px; }
+.hunt-dex-page-btn { flex: 1; padding: 8px 4px; border-radius: 12px; border: 1.5px solid #e6d5bb; background: #fffaf0; color: #8a6d4b; font-size: 13px; font-weight: 700; cursor: pointer; }
+.hunt-dex-page-btn.on { background: #ffe9c4; border-color: #e8b96b; color: #6b4a26; }
 .hunt-dex-cell { background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 6px 4px; text-align: center; font-size: 11px; color: #5b3f2c; }
 .hunt-dex-cell .hdc-ico { width: 44px; height: 44px; margin: 0 auto 2px; background-size: 200% 100%; image-rendering: pixelated; border-radius: 10px; background-color: #f4ecd9; background-repeat: no-repeat; }
 .hunt-dex-cell.seen .hdc-ico { background-position: 0 0; animation: huntFlap .6s steps(1) infinite; }
@@ -5636,6 +5639,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .ground-fx-galaxy i { background: #ffd7ee; }
 .ground-fx-galaxy i:nth-child(1) { left: 28%; bottom: 26%; animation-delay: 0s; }
 .ground-fx-galaxy i:nth-child(2) { left: 62%; bottom: 15%; width: 3px; height: 3px; border-radius: 50%; clip-path: none; background: #9fe3ff; box-shadow: 0 0 3px 1px rgba(255,215,238,.8); animation-delay: 1.6s; }
+.ground-fx-goldsand i { background: #ffe9a8; }
+.ground-fx-goldsand i:nth-child(1) { left: 27%; bottom: 26%; animation-delay: 0s; }
+.ground-fx-goldsand i:nth-child(2) { left: 63%; bottom: 15%; width: 3px; height: 3px; border-radius: 50%; clip-path: none; background: #f0a832; box-shadow: 0 0 3px 1px rgba(255,210,77,.85); animation-delay: 1.6s; }
+.ground-fx-pearl i { background: #e6fff8; }
+.ground-fx-pearl i:nth-child(1) { left: 28%; bottom: 26%; animation-delay: 0s; }
+.ground-fx-pearl i:nth-child(2) { left: 63%; bottom: 15%; width: 3px; height: 3px; border-radius: 50%; clip-path: none; background: #ffd9e8; box-shadow: 0 0 3px 1px rgba(127,216,196,.85); animation-delay: 1.6s; }
 @keyframes fxIdleBreath { 0%, 100% { opacity: 0; transform: translate(0, 2px) scale(.4) rotate(0deg); } 18% { opacity: .95; transform: translate(0, 0) scale(1.3) rotate(45deg); } 30% { opacity: .25; transform: translate(0, -1px) scale(.8) rotate(45deg); } 46% { opacity: 1; transform: translate(1px, -2px) scale(1.45) rotate(90deg); } 60% { opacity: .22; transform: translate(1px, -3px) scale(.85) rotate(90deg); } 76% { opacity: .6; transform: translate(1px, -4px) scale(1.05) rotate(135deg); } }
 /* ② 걸을 때마다 발밑 월드 좌표 바닥에 남는 자잘한 반짝이 트레일 — 레퍼런스 스타일 3요소: ① 궤적을 따라 겹치는 소프트 빛의 띠(미스트) ② 1~2.5px 미세 가루 + 4~7px 반투명 작은 보케 원 ③ 화이트 코어 + 4갈래 십자 반짝이(2~3회 톡톡 트윙클) */
 /*    (.fx-trail-layer 안 · JS 가 스팬 생성 · data-kind = mist | speck | bokeh | spark | motif) */
@@ -5648,6 +5657,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .fx-trail[data-kind="motif"] { animation-name: fxTrailMotif; }
 .fx-trail-leaves[data-kind="motif"] { border-radius: 70% 0 70% 0; }
 .fx-trail-moon[data-kind="motif"] { border-radius: 50%; }
+.fx-trail-pearl[data-kind="motif"] { border-radius: 50%; }
+.fx-trail-goldsand[data-kind="motif"] { border-radius: 38% 62% 55% 45% / 50% 45% 60% 40%; }
 .fx-trail.fx-trail-idle { animation-duration: calc(var(--dur, 1.15s) * 1.25); }
 @keyframes fxTrailSpeck {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
@@ -6566,13 +6577,21 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <div class="boss-event-bosses">
       <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌙</span><span class="beb-where">깊은 밤나무 숲</span><strong class="beb-name">달빛 장수왕</strong><span class="beb-drops">🍂 낙엽</span></div>
       <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌌</span><span class="beb-where">달빛 별자리 숲</span><strong class="beb-name">별자리 나방왕</strong><span class="beb-drops">🌙 달빛</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🏜️</span><span class="beb-where">사막 유적</span><strong class="beb-name">황금 스핑크스</strong><span class="beb-drops">🏜️ 황금 모래</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🐚</span><span class="beb-where">조개 바닷가</span><strong class="beb-name">진주 조개왕</strong><span class="beb-drops">🫧 진주 거품</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">☁️</span><span class="beb-where">구름 하늘섬</span><strong class="beb-name">무지개 고래</strong><span class="beb-drops">🌌 은하수</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">❄️</span><span class="beb-where">오로라 눈밭</span><strong class="beb-name">눈꽃 여왕</strong><span class="beb-drops">🌟 별빛</span></div>
     </div>
     <!-- v60: 보스 드랍 분리 — 이번 드랍은 2종(🍂 낙엽 · 🌙 달빛) · 🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존(추후 공개) -->
     <div class="boss-event-fx" id="boss-event-fx">
       <div class="bef-item"><img src="items/effect-pattern-leaves.png" alt=""/><span>🍂 낙엽</span></div>
       <div class="bef-item"><img src="items/effect-pattern-moon.png" alt=""/><span>🌙 달빛</span></div>
+      <div class="bef-item"><img src="items/effect-pattern-goldsand.png" alt=""/><span>🏜️ 황금 모래</span></div>
+      <div class="bef-item"><img src="items/effect-pattern-pearl.png" alt=""/><span>🫧 진주 거품</span></div>
+      <div class="bef-item"><img src="items/effect-pattern-galaxy.png" alt=""/><span>🌌 은하수</span></div>
+      <div class="bef-item"><img src="items/effect-pattern-starlight.png" alt=""/><span>🌟 별빛</span></div>
     </div>
-    <p class="boss-event-upcoming">🌟 별빛 · 🌌 은하수 이펙트는 추후 공개 예정!</p>
+    <p class="boss-event-upcoming">새 사냥터 4곳 오픈! 사막 유적부터 오로라 눈밭까지 도전해 보세요.</p>
     <p class="boss-event-notice" id="boss-event-notice">출시 전까지만 보스처치시 누구나 증정 · 정식 출시 후엔 최초 처치자 1명에게만!</p>
     <label class="boss-event-hide" for="boss-event-hide-today"><input type="checkbox" id="boss-event-hide-today"/><span>오늘 하루 보지 않기</span></label>
     <button type="button" class="boss-event-ok" id="boss-event-ok">확인</button>
@@ -8238,7 +8257,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const hb = document.getElementById('home-hunt-level-badge');
       if (hb) hb.textContent = '🦋 사냥 Lv.' + hInfo.level;
       const ht = document.getElementById('home-hunt-level-text');
-      if (ht) ht.textContent = hInfo.maxed ? 'MAX · 사냥 Lv.50' : (hInfo.into + ' / ' + hInfo.need + ' XP');
+      if (ht) ht.textContent = hInfo.maxed ? 'MAX · 사냥 Lv.' + HUNT_LEVEL_MAX : (hInfo.into + ' / ' + hInfo.need + ' XP');
       const hs = document.getElementById('home-hunt-level-sub');
       if (hs) hs.textContent = hInfo.maxed ? '사냥 최고 레벨! 모든 사냥터가 열렸어요' : ('다음 사냥 레벨까지 ' + (hInfo.need - hInfo.into) + ' XP');
       const hf = document.getElementById('home-hunt-level-fill');
@@ -8945,7 +8964,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
      · 이동할 때의 반짝이 트레일은 아래 fxTrail* (발밑 월드 좌표 바닥에 입자가 남아 0.9~1.4초 반짝이다 사라짐)
      · petWithGroundFx: 펫 도트를 감싼 래퍼 <div> 첫 자식으로 넣고 스타일 첫머리에 isolation:isolate 추가
      · 옛 effect-outfit-*.png / effect-sleep-*.png(망토 오버레이)는 사용하지 않아요 (맨몸이든 어떤 옷이든 100% 그대로 보임) */
-  const GROUND_FX_DOTS = { leaves: 2, moon: 2, starlight: 2, galaxy: 2 };
+  const GROUND_FX_DOTS = { leaves: 2, moon: 2, starlight: 2, galaxy: 2, goldsand: 2, pearl: 2 };
   function groundFxHTML(effectId) {
     const id = normalizeEffectId(effectId);
     if (typeof EFFECT_PATTERNS === 'undefined' || !EFFECT_PATTERNS[id]) return '';
@@ -8975,38 +8994,50 @@ body.hunt-field-open .menu-fab { display: none !important; }
     leaves:    ['#ffffff', '#fff3d0', '#ffe0a0', '#ffd27a', '#ffb65c', '#ff9a5c', '#e8703c'],
     moon:      ['#ffffff', '#f2fbff', '#d6f1ff', '#a8e0ff', '#6fc9ff', '#38a9ff'],
     starlight: ['#ffffff', '#fff3d0', '#ffe2a8', '#ffd27a', '#9db0ff', '#5b74ff'],
-    galaxy:    ['#ffffff', '#f5d0fe', '#d8b4fe', '#c084fc', '#a855f7', '#f472b6', '#fb7185', '#2dd4bf', '#38bdf8', '#fbbf24']
+    galaxy:    ['#ffffff', '#f5d0fe', '#d8b4fe', '#c084fc', '#a855f7', '#f472b6', '#fb7185', '#2dd4bf', '#38bdf8', '#fbbf24'],
+    goldsand:  ['#ffffff', '#fff3c4', '#ffe08a', '#ffd24d', '#f0a832', '#d9822b'],
+    pearl:     ['#ffffff', '#e6fff8', '#b8f0e2', '#7fd8c4', '#ffd9e8', '#ffb8d4']
   };
   // 빛의 띠(미스트) · 작은 보케 · 4갈래 반짝이 색 — 4종마다 뚜렷이 다른 톤 (베이지 바닥 위에서도 색이 묻히지 않게 진한 채도 + 알파)
   const FX_TRAIL_MIST = {
     leaves:    ['#ffc978', '#ffdba0', '#ffb26b'],
     moon:      ['#5ab9ff', '#7ec8ff', '#a8dcff', '#e8f5ff'],
     starlight: ['#7c9bff', '#ffe2a8', '#93a8ff', '#ffd98a'],
-    galaxy:    ['#a855f7', '#c084fc', '#f472b6', '#fb7185', '#2dd4bf', '#38bdf8', '#a855f7', '#c084fc', '#f472b6']
+    galaxy:    ['#a855f7', '#c084fc', '#f472b6', '#fb7185', '#2dd4bf', '#38bdf8', '#a855f7', '#c084fc', '#f472b6'],
+    goldsand:  ['#ffcf6b', '#ffe2a0', '#ffb84d'],
+    pearl:     ['#8fe3d0', '#b8f0e2', '#ffd9e8']
   };
   const FX_TRAIL_MIST_A = {   // 미스트 radial 그라데이션 [가운데 알파, 45% 알파]
     leaves:    [0.6, 0.34],
     moon:      [0.64, 0.38],
     starlight: [0.42, 0.22],
-    galaxy:    [0.8, 0.52]
+    galaxy:    [0.8, 0.52],
+    goldsand:  [0.58, 0.32],
+    pearl:     [0.5, 0.28]
   };
   const FX_TRAIL_BOKEH = {
     leaves:    ['#ffcf87', '#ffb86b'],
     moon:      ['#7ecfff', '#b6e6ff'],
     starlight: ['#7d94ff', '#ffd98a'],
-    galaxy:    ['#c084fc', '#f472b6', '#2dd4bf', '#fbbf24']
+    galaxy:    ['#c084fc', '#f472b6', '#2dd4bf', '#fbbf24'],
+    goldsand:  ['#ffd98a', '#ffbf5c'],
+    pearl:     ['#b8f0e2', '#ffd9e8']
   };
   const FX_TRAIL_BOKEH_A = {  // 보케 radial 그라데이션 [가운데 알파, 58% 알파]
     leaves:    [0.7, 0.36],
     moon:      [0.7, 0.36],
     starlight: [0.7, 0.36],
-    galaxy:    [0.86, 0.5]
+    galaxy:    [0.86, 0.5],
+    goldsand:  [0.7, 0.36],
+    pearl:     [0.62, 0.32]
   };
   const FX_TRAIL_SPARK = {
     leaves:    ['#ffe9b8', '#fff3d6'],
     moon:      ['#f0fbff', '#ffffff'],
     starlight: ['#ffd27a', '#ffe2a8', '#7c93ff'],
-    galaxy:    ['#ffffff', '#fde68a', '#f9a8d4', '#d8b4fe']
+    galaxy:    ['#ffffff', '#fde68a', '#f9a8d4', '#d8b4fe'],
+    goldsand:  ['#ffe9a8', '#ffd24d'],
+    pearl:     ['#e6fff8', '#ffd9e8']
   };
   const FX_TRAIL_MS_MIN = 900, FX_TRAIL_MS_MAX = 1400;
   const FX_TRAIL_STEP_PX = 5, FX_TRAIL_TICK_MS = 70, FX_TRAIL_IDLE_MS = 820, FX_TRAIL_IDLE_AFTER_MS = 420;
@@ -9052,7 +9083,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const base = Math.max(2, Number(o.size) || 4);
     let kind = o.kind || '';
     if (!kind) kind = idle ? (Math.random() < 0.15 ? 'bokeh' : (Math.random() < 0.32 ? 'spark' : 'speck')) : 'speck';
-    if (kind === 'motif' && id !== 'leaves' && id !== 'moon') kind = 'spark';
+    if (kind === 'motif' && id !== 'leaves' && id !== 'moon' && id !== 'goldsand' && id !== 'pearl') kind = 'spark';
     let w, h, dur, dx, dy, rot = 0, bg;
     if (kind === 'mist') {                                     // 궤적을 따라 은은하게 겹치는 소프트 빛의 띠 (은하수는 더 넓게 · 2스텝마다 이어지는 무지개 띠)
       w = Math.round(base * fxTrailRand(4.6, 7.2) * (id === 'galaxy' ? 1.35 : 1));
@@ -9092,6 +9123,18 @@ body.hunt-field-open .menu-fab { display: none !important; }
         dx = Math.round(fxTrailRand(-1, 1) * 4);
         dy = Math.round(fxTrailRand(-3, 1));
         rot = Math.round(fxTrailRand(-28, 28));
+      } else if (id === 'pearl') {   // 진주 거품 원 — 투명 거품 + 하이라이트
+        w = h = Math.max(6, Math.min(10, Math.round(base * fxTrailRand(1.4, 2.2) * 2) / 2));
+        bg = 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 14%, rgba(255,255,255,0) 30%), radial-gradient(circle, rgba(184,240,226,0.18) 0 58%, rgba(127,216,196,0.75) 78%, rgba(255,184,212,0.85) 100%)';
+        dx = Math.round(fxTrailRand(-1, 1) * 4);
+        dy = Math.round(fxTrailRand(-5, -1));
+        rot = 0;
+      } else if (id === 'goldsand') {   // 황금 모래 알갱이 — 작은 황금 별/알갱이
+        w = h = Math.max(5, Math.min(8, Math.round(base * fxTrailRand(1.2, 1.8) * 2) / 2));
+        bg = 'radial-gradient(circle at 38% 32%, #fff8dc 0%, #ffd24d 48%, #d9822b 100%)';
+        dx = Math.round(fxTrailRand(-1, 1) * 5);
+        dy = Math.round(fxTrailRand(-1, 4));
+        rot = Math.round(fxTrailRand(-40, 40));
       } else {
         w = Math.round(Math.max(6, Math.min(9, base * fxTrailRand(1.3, 1.9))) * 2) / 2;
         h = Math.round(w * 0.68 * 2) / 2;
@@ -9124,7 +9167,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       el.style.width = w + 'px';
       el.style.height = h + 'px';
       el.style.background = bg;
-      if (kind === 'motif') el.style.boxShadow = (id === 'moon') ? '0 0 4px 1px rgba(126,200,255,0.85)' : '0 0 0 0.7px rgba(122,48,18,0.65)';
+      if (kind === 'motif') el.style.boxShadow = (id === 'moon') ? '0 0 4px 1px rgba(126,200,255,0.85)' : (id === 'pearl' ? '0 0 4px 1px rgba(127,216,196,0.7)' : (id === 'goldsand' ? '0 0 4px 1px rgba(255,210,77,0.85)' : '0 0 0 0.7px rgba(122,48,18,0.65)'));
     }
     if (el.setAttribute) {
       el.setAttribute('data-fx', id);
@@ -14344,7 +14387,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { key: 'bronze', row: 0, need: 3, name: '동 트로피', emoji: '🥉', w: 31, h: 36, ax: 26, ay: 44, z: 2, img: 'items/trophy-bronze.png' },
     { key: 'silver', row: 1, need: 3, name: '은 트로피', emoji: '🥈', w: 31, h: 36, ax: 70, ay: 40, z: 2, img: 'items/trophy-silver.png' },
     { key: 'gold', row: 2, need: 3, name: '금 트로피', emoji: '🥇', w: 31, h: 36, ax: 34, ay: 30, z: 2, img: 'items/trophy-gold.png' },
-    { key: 'rainbow', row: 3, need: 3, name: '다이아 트로피', emoji: '💎', w: 36, h: 41, ax: 60, ay: 28, z: 2, img: 'items/trophy-rainbow.png' }
+    { key: 'rainbow', row: 3, need: 3, name: '다이아 트로피', emoji: '💎', w: 36, h: 41, ax: 60, ay: 28, z: 2, img: 'items/trophy-rainbow.png' },
+    // v63: 도감 2페이지 전용 트로피 4종 (홈 배치 이미지는 기존 트로피 그림 재사용)
+    { key: 'desert', row: 4, need: 3, name: '황금 트로피', emoji: '🏜️', w: 31, h: 36, ax: 18, ay: 34, z: 2, img: 'items/trophy-gold.png' },
+    { key: 'beach', row: 5, need: 3, name: '진주 트로피', emoji: '🐚', w: 31, h: 36, ax: 82, ay: 34, z: 2, img: 'items/trophy-silver.png' },
+    { key: 'sky', row: 6, need: 3, name: '무지개 트로피', emoji: '🌈', w: 36, h: 41, ax: 46, ay: 24, z: 2, img: 'items/trophy-rainbow.png' },
+    { key: 'snow', row: 7, need: 3, name: '눈꽃 트로피', emoji: '❄️', w: 31, h: 36, ax: 52, ay: 36, z: 2, img: 'items/trophy-bronze.png' }
   ];
   const TROPHY_FURNI_DEFS = TROPHY_DEFS.map(t => ({ key: 'trophy_' + t.key, name: t.name, desc: '도감 ' + (t.row + 1) + '줄 3종 목표 달성 기념 트로피 (판매 불가)', price: 0, w: t.w, h: t.h, ax: t.ax, ay: t.ay, z: t.z, img: t.img, cls: 'trophy-decor', trophy: true, need: t.need, row: t.row }));
   function getTrophies() {
@@ -14355,9 +14403,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     setLS(TROPHY_KEY, JSON.stringify(clean));
     return clean;
   }
-  function huntTrophyBadgeText() { return '🏆 트로피 ' + getTrophies().length + '/' + TROPHY_DEFS.length + ' (도감 4줄)'; }
+  function huntTrophyBadgeText() { return '🏆 트로피 ' + getTrophies().length + '/' + TROPHY_DEFS.length + ' (도감 8줄)'; }
   // v57: 열린 공원 이름표·친구 목록 배지 — 보유한 '최고 등급' 트로피 (💎 다이아 > 🥇 금 > 🥈 은 > 🥉 동 · 없으면 '')
-  const TROPHY_TOP_ORDER = ['rainbow', 'gold', 'silver', 'bronze'];
+  const TROPHY_TOP_ORDER = ['snow', 'sky', 'beach', 'desert', 'rainbow', 'gold', 'silver', 'bronze'];
   function trophySafeKey(k) { const s = String(k || ''); for (let i = 0; i < TROPHY_DEFS.length; i++) if (TROPHY_DEFS[i].key === s) return s; return ''; }
   function myTopTrophyKey() { const have = getTrophies(); for (let i = 0; i < TROPHY_TOP_ORDER.length; i++) if (have.indexOf(TROPHY_TOP_ORDER[i]) >= 0) return TROPHY_TOP_ORDER[i]; return ''; }
   function trophyEmojiOf(k) { const key = trophySafeKey(k); if (!key) return ''; for (let i = 0; i < TROPHY_DEFS.length; i++) if (TROPHY_DEFS[i].key === key) return TROPHY_DEFS[i].emoji; return ''; }
@@ -21866,9 +21914,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const HUNT_DEX_KEY = 'mungotjang_hunt_dex';
   const HUNT_BAG_KEY = 'mungotjang_hunt_bag';
   const HUNT_MAP_KEY = 'mungotjang_hunt_map';
-  const HUNT_LEVEL_MAX = 50;
+  const HUNT_LEVEL_MAX = 70;   // v63: 레벨 상한 50 → 70 (XP 곡선 연장 · 기존 레벨/XP 보존)
   const HUNT_BAG_MAX = 20;
-  const HUNT_DEX_MAX = 12;
+  const HUNT_DEX_MAX = 24;   // v63: 도감 1페이지 12종 + 2페이지 새 몹 12종
   const HUNT_HP_MAX = 5;
   /* v60: 💊 사냥터 HP 회복 캡슐 알약 — 상점 구매(은보빈 600) + 사냥 중 낮은 확률 드랍(일반 5% · 선공 8% · 보스 20%, 운영자 밸런스 설정) · 탭 시 체력 +2칸 */
   const HUNT_PILL_KEY = 'mungotjang_hp_pills';
@@ -21880,7 +21928,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     for (let l = 1; l < HUNT_LEVEL_MAX; l++) cuts.push(cuts[cuts.length - 1] + huntXpNeedForLevel(l));
     return cuts;
   })();
-  const HUNT_XP_TOTAL = HUNT_LEVEL_CUTS[HUNT_LEVEL_CUTS.length - 1];   // Lv.50 도달 누적 XP
+  const HUNT_XP_TOTAL = HUNT_LEVEL_CUTS[HUNT_LEVEL_CUTS.length - 1];   // Lv.70 도달 누적 XP
   function huntSanitizeXp(v) {
     const n = Math.floor(Number(v) || 0);
     if (!isFinite(n) || n < 0) return 0;
@@ -21917,7 +21965,24 @@ body.hunt-field-open .menu-fab { display: none !important; }
     chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 275, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
     // v56: 👑 보스몹 2종 (깊은 밤나무 숲 · 달빛 별자리 숲) — 크기 1.6~1.8배 + 왕관/오라 · 높은 HP · 탭해서 여러 번 때려 물리쳐요
     night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '달빛이 감도는 밤나무 숲의 왕' },
-    star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '별자리를 수놓은 날개의 왕' }
+    star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '별자리를 수놓은 날개의 왕' },
+    // v63: 새 사냥터 4곳 몹 12종 + 보스 4종
+    golden_scorpion: { name: '황금 전갈', xp: 22, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 300, desc: '황금 집게를 딱딱! 여러 번 때려야 잡아요!' },
+    mummy: { name: '미라', xp: 24, rate: 0, kind: 'foe', move: 'roll', size: 30, sell: 325, desc: '붕대를 풀풀 날리며 굴러와요!' },
+    desert_fox: { name: '사막 여우', xp: 14, rate: 45, kind: 'gentle', rare: true, sell: 300, move: 'dart', size: 30, desc: '큰 귀로 모래바람 소리를 들어요 · 희귀종' },
+    angry_crab: { name: '성난 꽃게', xp: 26, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 350, desc: '집게를 치켜들고 옆으로 돌진해요!' },
+    starfish: { name: '불가사리', xp: 10, rate: 65, kind: 'gentle', sell: 150, move: 'crawl', size: 26, desc: '모래 위에서 느긋하게 일광욕' },
+    hermit_crab: { name: '소라게', xp: 12, rate: 60, kind: 'gentle', sell: 175, move: 'crawl', size: 28, desc: '예쁜 소라집을 짊어지고 다녀요' },
+    cloud_sheep: { name: '구름 양', xp: 14, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 30, desc: '몽글몽글 구름 털이 푹신해요' },
+    rainbow_bird: { name: '무지개 새', xp: 18, rate: 42, kind: 'gentle', rare: true, sell: 375, move: 'flutter', size: 30, desc: '무지개 깃털을 팔랑팔랑 · 희귀종' },
+    star_fairy: { name: '별사탕 요정', xp: 28, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 400, desc: '별 지팡이로 장난을 쳐요! 여러 번 때려야 잡아요!' },
+    snowman: { name: '눈사람', xp: 30, rate: 0, kind: 'foe', move: 'roll', size: 32, sell: 425, desc: '눈덩이를 굴리며 다가와요!' },
+    penguin: { name: '펭귄', xp: 16, rate: 58, kind: 'gentle', sell: 225, move: 'crawl', size: 28, desc: '뒤뚱뒤뚱 귀엽게 걸어요' },
+    arctic_fox: { name: '북극 여우', xp: 20, rate: 40, kind: 'gentle', rare: true, sell: 450, move: 'dart', size: 30, desc: '하얀 털이 눈밭에 스며들어요 · 희귀종' },
+    desert_boss: { name: '황금 스핑크스', xp: 70, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '사막 유적을 지키는 황금의 왕' },
+    beach_boss: { name: '진주 조개왕', xp: 80, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '커다란 진주를 품은 바닷가의 왕' },
+    sky_boss: { name: '무지개 고래', xp: 90, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '구름 바다를 헤엄치는 무지개 고래' },
+    snow_boss: { name: '눈꽃 여왕', xp: 100, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '오로라 아래 눈꽃의 여왕' }
   };
   // v56: 곤충 종별 XP — 맵 표기 XP A~B 는 그 맵에 나오는 곤충·희귀·선공·보스 xp 의 실제 최소~최대
   function huntMapXpRange(map) {
@@ -21930,7 +21995,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!xs.length) return [1, 2];
     return [Math.min.apply(null, xs), Math.max.apply(null, xs)];
   }
-  const HUNT_DEX_ORDER = ['white_butterfly', 'ladybug', 'blue_dragonfly', 'firefly', 'yellow_butterfly', 'flower_beetle', 'moon_moth', 'angry_bee', 'rhino_beetle', 'chestnut_burr', 'night_boss', 'star_boss'];   // v56: ??? 2칸 → 보스 2종 (도감 12종 완성 · 트로피 12종)
+  const HUNT_DEX_ORDER = ['white_butterfly', 'ladybug', 'blue_dragonfly', 'firefly', 'yellow_butterfly', 'flower_beetle', 'moon_moth', 'angry_bee', 'rhino_beetle', 'chestnut_burr', 'night_boss', 'star_boss',
+    'golden_scorpion', 'mummy', 'desert_fox', 'angry_crab', 'starfish', 'hermit_crab', 'cloud_sheep', 'rainbow_bird', 'star_fairy', 'snowman', 'penguin', 'arctic_fox'];   // v63: 도감 2페이지 새 몹 12종 추가 (맵별 3종 × 4줄)
   /* ===== v57: 도감 4줄 × 3종 · 몹별 '목표 마리수' — 한 줄 3종을 모두 목표만큼 잡으면 그 줄 트로피 자동 지급 =====
      · 1줄(흰나비·무당벌레·파란 잠자리) → 🥉 동 트로피   · 2줄(반딧불이·노랑나비·꽃무지) → 🥈 은 트로피
      · 3줄(달빛 나방·성난 왕벌·장수풍뎅이) → 🥇 금 트로피 · 4줄(가시 밤송이·달빛 장수왕·별자리 나방왕) → 💎 다이아 트로피
@@ -21941,21 +22007,33 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { key: 'bronze', label: '1줄', name: '동 트로피', emoji: '🥉' },
     { key: 'silver', label: '2줄', name: '은 트로피', emoji: '🥈' },
     { key: 'gold', label: '3줄', name: '금 트로피', emoji: '🥇' },
-    { key: 'rainbow', label: '4줄', name: '다이아 트로피', emoji: '💎' }
+    { key: 'rainbow', label: '4줄', name: '다이아 트로피', emoji: '💎' },
+    { key: 'desert', label: '사막 줄', name: '황금 트로피', emoji: '🏜️', badge: 'gold' },
+    { key: 'beach', label: '해변 줄', name: '진주 트로피', emoji: '🐚', badge: 'silver' },
+    { key: 'sky', label: '하늘섬 줄', name: '무지개 트로피', emoji: '🌈', badge: 'rainbow' },
+    { key: 'snow', label: '눈밭 줄', name: '눈꽃 트로피', emoji: '❄️', badge: 'bronze' }
   ];
   // v57c: 도감 줄 묶음 아래 한 줄 트로피 안내 (보빈 배지 아이콘과 함께) · 달성하면 ✓ 달성 완료!
   const HUNT_DEX_TROPHY_TIP = {
     bronze: '3종 목표 달성 시 동 트로피 · 홈 배치 & 이름표 배지',
     silver: '3종 목표 달성 시 은 트로피',
     gold: '3종 목표 달성 시 금 트로피',
-    rainbow: '3종 목표 달성 시 다이아 트로피'
+    rainbow: '3종 목표 달성 시 다이아 트로피',
+    desert: '사막 몹 3종 목표 달성 시 황금 트로피',
+    beach: '해변 몹 3종 목표 달성 시 진주 트로피',
+    sky: '하늘섬 몹 3종 목표 달성 시 무지개 트로피',
+    snow: '눈밭 몹 3종 목표 달성 시 눈꽃 트로피'
   };
-  const HUNT_DEX_TROPHY_BEAN = { bronze: '동 보빈', silver: '은 보빈', gold: '금 보빈', rainbow: '핑크 다이아 보빈' };
+  const HUNT_DEX_TROPHY_BEAN = { bronze: '동 보빈', silver: '은 보빈', gold: '금 보빈', rainbow: '핑크 다이아 보빈', desert: '황금 보빈', beach: '진주 보빈', sky: '무지개 보빈', snow: '눈꽃 보빈' };
   const HUNT_DEX_GOALS = {
     white_butterfly: 50, ladybug: 50, blue_dragonfly: 10,
     firefly: 20, yellow_butterfly: 30, flower_beetle: 20,
     moon_moth: 10, angry_bee: 10, rhino_beetle: 10,
-    chestnut_burr: 8, night_boss: 3, star_boss: 3
+    chestnut_burr: 8, night_boss: 3, star_boss: 3,
+    golden_scorpion: 8, mummy: 8, desert_fox: 5,
+    angry_crab: 8, starfish: 15, hermit_crab: 12,
+    cloud_sheep: 12, rainbow_bird: 5, star_fairy: 8,
+    snowman: 8, penguin: 12, arctic_fox: 5
   };
   function huntDexGoal(sid) { const g = HUNT_DEX_GOALS[sid]; return (typeof g === 'number' && g > 0) ? g : 1; }
   function huntDexRowSpecies(rowIdx) { return HUNT_DEX_ORDER.slice(rowIdx * 3, rowIdx * 3 + 3); }
@@ -22001,7 +22079,24 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-star.jpg', filter: '', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
       xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
-      boss: 'star_boss', bossHp: 340, bossDrops: ['moon'] }   // v62: 보스 HP ×2 (170→340) · v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종 (🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존 · 추후 공개)
+      boss: 'star_boss', bossHp: 340, bossDrops: ['moon'] },   // v62: 보스 HP ×2 (170→340) · v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종
+    // v63: 새 사냥터 4곳 (Lv.51~70 · 레벨 상한 70 확장)
+    { id: 'desert', name: '사막 유적', emoji: '🏜️', unlock: 51, minProtect: 56, lvRange: 'Lv.51~56', bg: 'hunt-bg-desert.jpg', filter: '', blurb: '황금빛 모래 · 스핑크스 석상 · 오아시스',
+      xpMin: 14, xpMax: 70, rareRate: 0.10, hpMin: 40, hpMax: 55,
+      bugs: [], rares: ['desert_fox'], foes: [{ id: 'golden_scorpion', min: 2, max: 3 }, { id: 'mummy', min: 1, max: 2 }],
+      boss: 'desert_boss', bossHp: 440, bossDrops: ['goldsand'] },
+    { id: 'beach', name: '조개 바닷가', emoji: '🐚', unlock: 57, minProtect: 57, lvRange: 'Lv.57~62', bg: 'hunt-bg-beach.jpg', filter: '', blurb: '에메랄드 바다 · 조개 모래사장 · 바위 웅덩이',
+      xpMin: 10, xpMax: 80, rareRate: 0.10, hpMin: 46, hpMax: 62,
+      bugs: [{ id: 'starfish', n: 4 }, { id: 'hermit_crab', n: 4 }], rares: [], foes: [{ id: 'angry_crab', min: 2, max: 3 }],
+      boss: 'beach_boss', bossHp: 560, bossDrops: ['pearl'] },
+    { id: 'skyisland', name: '구름 하늘섬', emoji: '☁️', unlock: 63, minProtect: 58, lvRange: 'Lv.63~67', bg: 'hunt-bg-skyisland.jpg', filter: '', blurb: '구름섬 · 무지개 다리 · 폭포',
+      xpMin: 14, xpMax: 90, rareRate: 0.10, hpMin: 52, hpMax: 70,
+      bugs: [{ id: 'cloud_sheep', n: 5 }], rares: ['rainbow_bird'], foes: [{ id: 'star_fairy', min: 2, max: 3 }],
+      boss: 'sky_boss', bossHp: 700, bossDrops: ['galaxy'] },
+    { id: 'snowfield', name: '오로라 눈밭', emoji: '❄️', unlock: 68, minProtect: 59, lvRange: 'Lv.68~70', bg: 'hunt-bg-snowfield.jpg', filter: '', blurb: '오로라 밤하늘 · 얼어붙은 연못 · 발자국 눈길',
+      xpMin: 16, xpMax: 100, rareRate: 0.10, hpMin: 58, hpMax: 78,
+      bugs: [{ id: 'penguin', n: 5 }], rares: ['arctic_fox'], foes: [{ id: 'snowman', min: 2, max: 3 }],
+      boss: 'snow_boss', bossHp: 860, bossDrops: ['starlight'] }
   ];
   HUNT_MAPS.forEach(m => { const r = huntMapXpRange(m); m.xpMin = r[0]; m.xpMax = r[1]; });   // v56: 맵 XP 범위 자동
 
@@ -22066,6 +22161,29 @@ body.hunt-field-open .menu-fab { display: none !important; }
       water: [
         [[52, 44], [72, 43], [100, 44], [100, 78], [84, 79], [66, 72], [54, 64], [40, 58], [36, 52], [44, 46]]
       ],
+      bridges: [], fences: []
+    },
+    // v63: 새 사냥터 4곳 지형 (그림 기준)
+    'hunt-bg-desert.jpg': {
+      label: '오아시스 연못',
+      water: [[[8, 40], [26, 37], [42, 40], [44, 46], [30, 50], [12, 49], [5, 45]]],
+      bridges: [], fences: []
+    },
+    'hunt-bg-beach.jpg': {
+      label: '바다 · 바위 웅덩이',
+      water: [
+        [[38, 0], [100, 0], [100, 26], [82, 24], [64, 18], [48, 10]],
+        [[58, 34], [78, 31], [94, 38], [92, 50], [72, 54], [57, 46]]
+      ],
+      bridges: [], fences: []
+    },
+    'hunt-bg-skyisland.jpg': {
+      label: '구름 위 · 장애물 없음',
+      water: [], bridges: [], fences: []
+    },
+    'hunt-bg-snowfield.jpg': {
+      label: '얼어붙은 연못',
+      water: [[[64, 15], [84, 12], [100, 16], [100, 27], [82, 30], [66, 25]]],
       bridges: [], fences: []
     }
   };
@@ -22292,11 +22410,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const EFFECT_PATTERNS = {
     leaves:    { effectId: 'leaves',    name: '낙엽 이펙트',   emoji: '🍂', desc: '골드·코랄 낙엽 조각이 발밑 바닥에 사락사락 흩뿌려지는 바닥 이펙트 · 깊은 밤나무 숲 보스 드랍', bossMap: 'night', color1: '#f2b35c', color2: '#e0833f' },
     moon:      { effectId: 'moon',      name: '달빛 이펙트',   emoji: '🌙', desc: '실버·블루 달빛 가루가 발밑 바닥에 반짝이는 바닥 이펙트 · 달빛 별자리 숲 보스 드랍',         bossMap: 'star',  color1: '#cfd9ff', color2: '#7f9bff' },
-    // v60: 🌟 별빛 · 🌌 은하수는 보스 드랍에서 제외 — 정의·에셋·기존 보유분은 그대로 보존(추후 공개)
-    starlight: { effectId: 'starlight', name: '별빛 이펙트',   emoji: '🌟', desc: '네이비·진청 별가루가 발밑 바닥에 흩뿌려지는 바닥 이펙트 · 추후 공개 예정', bossMap: '',      color1: '#4a5cc0', color2: '#c9d6ff' },
-    galaxy:    { effectId: 'galaxy',    name: '은하수 이펙트', emoji: '🌌', desc: '라벤더·무지개 빛가루가 발밑 바닥에 흩날리는 바닥 이펙트 · 추후 공개 예정',         bossMap: '',      color1: '#c9a8ff', color2: '#ffd7ee' }
+    // v63: 🌟 별빛 → 오로라 눈밭 · 🌌 은하수 → 구름 하늘섬 보스 드랍으로 공개
+    starlight: { effectId: 'starlight', name: '별빛 이펙트',   emoji: '🌟', desc: '네이비·진청 별가루가 발밑 바닥에 흩뿌려지는 바닥 이펙트 · 오로라 눈밭 보스 드랍', bossMap: 'snowfield', color1: '#4a5cc0', color2: '#c9d6ff' },
+    galaxy:    { effectId: 'galaxy',    name: '은하수 이펙트', emoji: '🌌', desc: '라벤더·무지개 빛가루가 발밑 바닥에 흩날리는 바닥 이펙트 · 구름 하늘섬 보스 드랍',   bossMap: 'skyisland', color1: '#c9a8ff', color2: '#ffd7ee' },
+    goldsand:  { effectId: 'goldsand',  name: '황금 모래 이펙트', emoji: '🏜️', desc: '황금 모래 알갱이가 발밑 바닥에 반짝이며 흩뿌려지는 바닥 이펙트 · 사막 유적 보스 드랍', bossMap: 'desert', color1: '#e8a83c', color2: '#ffe9a8' },
+    pearl:     { effectId: 'pearl',     name: '진주 거품 이펙트', emoji: '🫧', desc: '민트·연분홍 진주 거품이 발밑 바닥에 몽글몽글 피어나는 바닥 이펙트 · 조개 바닷가 보스 드랍', bossMap: 'beach', color1: '#5fc9b8', color2: '#ffd9e8' }
   };
-  const EFFECT_PATTERN_IDS = ['leaves', 'moon', 'starlight', 'galaxy'];
+  const EFFECT_PATTERN_IDS = ['leaves', 'moon', 'starlight', 'galaxy', 'goldsand', 'pearl'];
   function resetPatternCatFilter() { try { patternCatFilter = 'all'; } catch (e) {} return patternCatFilter; }   // v56: 도안 탭 카테고리 필터 초기화
   function effectPatternObj(effectId) {
     const id = normalizeEffectId(effectId);
@@ -22711,6 +22831,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   let huntMapCardList = [];   // v49: 맵 선택 카드 DOM 목록 (검증·갱신용)
   let huntToastTimer = null;
   let huntBagNote = '';   // v51: 가방 시트 판매 직후 안내 문구
+  let huntDexPage = 0;   // v63: 도감 페이지 (0=기존 12종 · 1=새 몹 12종)
   let huntPetBubbleTimer = null;
   let huntEntSeq = 0;
   let huntRespawnTimers = [];
@@ -24376,8 +24497,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
       h += '<p class="hunt-sheet-hint">처음 잡으면 사냥 XP +5! 선공 몹은 \'만난 친구\'로 기록돼요. 몹마다 목표 마리수를 채우면 줄별 트로피를 받아요.</p>';
       try { huntCheckTrophies(); } catch (e) {}   // v57: 목표를 이미 채웠으면 도감을 여는 순간에도 트로피 지급 확인
       const haveTr = getTrophies();
+      const dexPage = (huntDexPage === 1) ? 1 : 0;
+      h += '<div class="hunt-dex-pages" role="tablist">' +
+        '<button type="button" class="hunt-dex-page-btn' + (dexPage === 0 ? ' on' : '') + '" data-dex-page="0">1페이지 · 기존 12종</button>' +
+        '<button type="button" class="hunt-dex-page-btn' + (dexPage === 1 ? ' on' : '') + '" data-dex-page="1">2페이지 · 새 사냥터 12종</button></div>';
       h += '<div class="hunt-dex-grid">';
-      HUNT_DEX_ROWS.forEach((rd, r) => {
+      HUNT_DEX_ROWS.slice(dexPage * 4, dexPage * 4 + 4).forEach((rd, ri) => {
+        const r = dexPage * 4 + ri;
         const rp = huntDexRowProgress(r, dex);
         const got = haveTr.indexOf(rd.key) >= 0;
         const rowDone = !!(rp.complete || got);
@@ -24385,7 +24511,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         h += `<div class="hunt-dex-group${rowDone ? ' done' : ''}" data-dex-group="${r}" data-dex-group-key="${rd.key}">`;
         // v57: 줄별 트로피 진행 배지 — 1줄 🥉 동 2/3 · 2줄 🥈 은 0/3 …
         h += `<div class="hunt-dex-rowtrophy${rp.complete ? ' done' : ''}${got ? ' got' : ''}" data-dex-row="${r}">` +
-             `<span class="hdrt-label">${rd.label}</span><span class="hdrt-trophy"><img class="hdrt-ico" src="items/badge-bobbin-${rd.key}.png" alt=""/> ${rd.name}</span>` +
+             `<span class="hdrt-label">${rd.label}</span><span class="hdrt-trophy"><img class="hdrt-ico" src="items/badge-bobbin-${rd.badge || rd.key}.png" alt=""/> ${rd.name}</span>` +
              `<span class="hdrt-count">${rp.complete ? '✓ ' + rp.done + '/' + rp.need : rp.done + '/' + rp.need}</span></div>`;
         h += '<div class="hunt-dex-group-cards">';
         HUNT_DEX_ORDER.slice(r * 3, r * 3 + 3).map(id => {
@@ -24410,7 +24536,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         const tipBase = HUNT_DEX_TROPHY_TIP[rd.key] || ('3종 목표 달성 시 ' + rd.name);
         const tipText = rowDone ? (rd.key === 'bronze' ? '동 트로피 · 홈 배치 & 이름표 배지' : rd.name) : tipBase;
         h += `<div class="hunt-dex-group-tip" data-dex-tip="${r}" title="${HUNT_DEX_TROPHY_BEAN[rd.key] || rd.name}">` +
-             `<img class="hdg-ico" src="items/badge-bobbin-${rd.key}.png" alt="${HUNT_DEX_TROPHY_BEAN[rd.key] || rd.name}"/>` +
+             `<img class="hdg-ico" src="items/badge-bobbin-${rd.badge || rd.key}.png" alt="${HUNT_DEX_TROPHY_BEAN[rd.key] || rd.name}"/>` +
              (rowDone ? '<span class="hdgt-done">✓ 달성 완료!</span>' : '') +
              `<span class="hdgt-text">${tipText}</span>` +
              `<span class="hdgt-count">${rp.done}/${rp.need}</span></div>`;
@@ -24427,6 +24553,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       for (let i = 0; i < dispBtns.length; i++) dispBtns[i].addEventListener('click', () => { try { playTick(640, 0.07); } catch (e) {} huntCloseSheet(); openTerrariumModal(); });
       const allBtn = body.querySelector('#hunt-sell-all');
       if (allBtn) allBtn.addEventListener('click', () => { try { playTick(700, 0.08); } catch (e) {} huntSellAllBugs(); });
+    }
+    if (kind !== 'bag' && body && body.querySelectorAll) {
+      const pageBtns = body.querySelectorAll('[data-dex-page]');
+      for (let i = 0; i < pageBtns.length; i++) pageBtns[i].addEventListener('click', () => { huntDexPage = (pageBtns[i].getAttribute('data-dex-page') === '1') ? 1 : 0; try { playTick(660, 0.07); } catch (e) {} huntOpenSheet('dex'); });
     }
     ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
   }

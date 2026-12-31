@@ -129,6 +129,22 @@ const PRECACHE_URLS = [
   './hunt-bug-rhino_beetle.png',
   './hunt-bug-white_butterfly.png',
   './hunt-bug-yellow_butterfly.png',
+  './hunt-bug-golden_scorpion.png',
+  './hunt-bug-mummy.png',
+  './hunt-bug-desert_fox.png',
+  './hunt-bug-angry_crab.png',
+  './hunt-bug-starfish.png',
+  './hunt-bug-hermit_crab.png',
+  './hunt-bug-cloud_sheep.png',
+  './hunt-bug-rainbow_bird.png',
+  './hunt-bug-star_fairy.png',
+  './hunt-bug-snowman.png',
+  './hunt-bug-penguin.png',
+  './hunt-bug-arctic_fox.png',
+  './hunt-bug-desert_boss.png',
+  './hunt-bug-beach_boss.png',
+  './hunt-bug-sky_boss.png',
+  './hunt-bug-snow_boss.png',
   './icon-192.png',
   './icon-512.png',
   './index.html',
@@ -310,7 +326,9 @@ const PRECACHE_URLS = [
   './items/effect-pattern-leaves.png',
   './items/effect-pattern-moon.png',
   './items/effect-pattern-starlight.png',
-  './items/effect-pattern-galaxy.png', './items/prem-bag-plus5.png'
+  './items/effect-pattern-galaxy.png',
+  './items/effect-pattern-goldsand.png',
+  './items/effect-pattern-pearl.png', './items/prem-bag-plus5.png'
 , './items/trophy-bronze.png', './items/trophy-silver.png', './items/trophy-gold.png', './items/trophy-rainbow.png'
 , './items/badge-bobbin-bronze.png', './items/badge-bobbin-silver.png', './items/badge-bobbin-gold.png', './items/badge-bobbin-rainbow.png'
 , './items/hp-capsule.png'
