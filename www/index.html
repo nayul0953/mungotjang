@@ -5799,26 +5799,6 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .home-visitor-name { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; background: rgba(255, 249, 235, .9); border: 1px solid rgba(107, 78, 55, .45); color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 9.5px; line-height: 1.2; white-space: nowrap; }
 .home-visitor-heart { position: absolute; left: 50%; top: -8px; font-size: 12px; animation: visitHeartFloat 2.4s ease-out infinite; pointer-events: none; }
 @keyframes homeVisitorRoam { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-16px) translateY(-2px); } 40% { transform: translateX(6px); } 60% { transform: translateX(22px) translateY(-3px); } 80% { transform: translateX(10px); } }
-/* v57: 🛠 운영자 모드 모달 (설정 버전 행 7번 연속 톡 → 비밀 코드 → 4자리 PIN → 운영자 패널) — 일반 화면엔 안 보임 */
-.admin-modal-overlay { padding: 12px; }
-.admin-card { max-width: 340px; width: 92%; max-height: 86vh; overflow-y: auto; background: #fffaf2; border-color: #e2cfb6; }
-.admin-title { margin: 0 0 4px; font-size: 19px; }
-.admin-sub { margin: 2px 0 8px; font-size: 11.5px; color: #8a7260; word-break: keep-all; text-align: center; }
-.admin-input { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 12px; border: 1.5px solid #dfd0ba; background: #fffdf9; font-family: 'Jua', sans-serif; font-size: 15px; color: #4b3524; text-align: center; margin-bottom: 6px; }
-.admin-pin-input { letter-spacing: 6px; }
-.admin-note { margin: 2px 0 8px; min-height: 15px; font-size: 11px; color: #b5555f; text-align: center; word-break: keep-all; }
-.admin-actions { display: flex; gap: 8px; justify-content: center; }
-.admin-head { display: flex; align-items: center; justify-content: space-between; }
-.admin-panel-body { text-align: left; }
-.admin-sec { margin: 0 0 8px; padding: 6px 8px 8px; border-radius: 12px; background: #fffdf8; border: 1.5px solid #ecdfcb; }
-.admin-sec h4 { margin: 0 0 3px; font-family: 'Jua', sans-serif; font-size: 13px; color: #6b4a34; }
-.admin-cur { margin: 0 0 4px; font-size: 10.5px; color: #8a7260; word-break: keep-all; }
-.admin-row { display: flex; align-items: center; gap: 5px; margin: 3px 0; }
-.admin-row label { flex: 0 0 auto; font-size: 11px; color: #6b4a34; white-space: nowrap; }
-.admin-row .admin-input { margin-bottom: 0; padding: 5px 6px; font-size: 13px; flex: 1 1 auto; min-width: 0; }
-.admin-row .admin-num { width: 68px; flex: 0 0 68px; }
-.admin-row-wrap { flex-wrap: wrap; }
-.admin-close-btn { width: 100%; margin-top: 4px; }
 /* v57: 👑 보스 한정 이펙트 증정 안내 — 입장 안내 · 도안/옷장 카드 · 획득 창 공통 작은 안내 줄 */
 .hunt-boss-limit-note { margin: 2px 0 12px; padding: 5px 10px; border-radius: 10px; background: #fbf3ff; border: 1px solid #d9c4ee; color: #6b4a86; font-size: 11px; line-height: 1.35; word-break: keep-all; text-align: center; }
 /* v57b: 🎉 보스 처치 한정 이펙트 이벤트 안내 팝업 (#boss-event-overlay) — 사냥터 탭에 들어가면 하루 한 번 눈에 띄게 떠요 */
@@ -5890,12 +5870,6 @@ body.hunt-field-open .menu-fab { display: none !important; }
 }
 /* v60: 냄새 맡기(sniff) — 부티크 베이스 위 DIY 목도리·손수건 파츠(고개 숙인 자리로 살짝 내림) */
 .diy-neck-sniff { position: absolute; inset: 0; transform: translateY(12%) rotate(5deg); transform-origin: 50% 60%; pointer-events: none; }
-/* v60: 운영자 밸런스 설정 행 */
-.admin-bal-row { display: flex; align-items: center; gap: 5px; margin: 3px 0; flex-wrap: wrap; }
-.admin-bal-row label { flex: 0 0 auto; font-size: 11px; color: #6b4a34; white-space: nowrap; }
-.admin-bal-row .admin-num { width: 62px; flex: 0 0 62px; }
-.admin-bal-row .admin-sum { font-size: 11px; color: #6b4a34; margin-left: auto; }
-.admin-bal-fixed { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #6b4a34; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -6967,42 +6941,6 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <a class="oss-license-link" id="oss-license-link" href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">OFL 1.1 전문 보기 — https://openfontlicense.org</a>
     <p class="oss-license-note">이 두 글꼴은 SIL Open Font License 1.1 에 따라 자유롭게 사용·배포할 수 있어요. 이 앱은 글꼴을 CSS font-family 로 지정해 사용하며, 글꼴 파일(.woff2/.ttf)은 앱에 함께 포함하지 않아요.</p>
     <button type="button" class="mini-btn coral oss-license-close" id="btn-oss-license-close">확인</button>
-  </div>
-</div>
-
-<!-- v57: 🛠 운영자 모드 — 비밀 코드 모달 (설정 '버전' 행 7번 연속 톡으로만 열림 · 일반 화면엔 안 보여요) -->
-<div class="result-overlay admin-modal-overlay" id="admin-code-overlay" style="z-index:1390;" aria-hidden="true">
-  <div class="result-card admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-code-title">
-    <h3 class="result-title admin-title" id="admin-code-title">🛠 운영자 코드</h3>
-    <p class="admin-sub">운영자 비밀 코드를 입력해 주세요.</p>
-    <input type="password" class="admin-input" id="admin-code-input" maxlength="24" placeholder="비밀 코드" autocomplete="off" autocapitalize="off" spellcheck="false"/>
-    <p class="admin-note" id="admin-code-note" role="status"></p>
-    <div class="admin-actions">
-      <button type="button" class="mini-btn coral" id="btn-admin-code-ok">확인</button>
-      <button type="button" class="mini-btn" id="btn-admin-code-cancel">취소</button>
-    </div>
-  </div>
-</div>
-<!-- v57: 🛠 운영자 모드 — 4자리 PIN 설정/입력 모달 -->
-<div class="result-overlay admin-modal-overlay" id="admin-pin-overlay" style="z-index:1391;" aria-hidden="true">
-  <div class="result-card admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-pin-title">
-    <h3 class="result-title admin-title" id="admin-pin-title">🔒 운영자 PIN</h3>
-    <p class="admin-sub" id="admin-pin-sub">4자리 PIN을 입력해 주세요.</p>
-    <input type="password" class="admin-input admin-pin-input" id="admin-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="● ● ● ●" autocomplete="off"/>
-    <div class="admin-pin-confirm-row" id="admin-pin-confirm-row"><input type="password" class="admin-input admin-pin-input" id="admin-pin-confirm" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="PIN 한 번 더" autocomplete="off"/></div>
-    <p class="admin-note" id="admin-pin-note" role="status"></p>
-    <div class="admin-actions">
-      <button type="button" class="mini-btn coral" id="btn-admin-pin-ok">확인</button>
-      <button type="button" class="mini-btn" id="btn-admin-pin-cancel">취소</button>
-    </div>
-  </div>
-</div>
-<!-- v57: 🛠 운영자 패널 — 사냥/재봉 XP·Lv · 은/금보빈 · 가방 칸 · 도감/트로피 · 콤보 · 현재 위치/디버그 -->
-<div class="result-overlay admin-modal-overlay" id="admin-panel-overlay" style="z-index:1392;" aria-hidden="true">
-  <div class="result-card admin-card admin-panel-card" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
-    <div class="admin-head"><h3 class="result-title admin-title" id="admin-panel-title">🛠 운영자 패널</h3><button type="button" class="back-btn" id="btn-admin-panel-close" aria-label="운영자 패널 닫기">×</button></div>
-    <div class="admin-panel-body" id="admin-panel-body"></div>
-    <button type="button" class="mini-btn coral admin-close-btn" id="btn-admin-panel-done">닫기</button>
   </div>
 </div>
 
@@ -12419,256 +12357,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
      - 사용자 이메일·비밀번호·토큰은 절대 싣지 않아요! 연락처는 사용자가 직접 쓴 선택 입력만 담아요.
      - message 는 버그 원문 보존을 위해 filterProfanity 를 거치지 않고, 화면에 보여 줄 때는 esc()로 보호해요.
      - 무료 Firestore 한도를 아끼려고 제출 중 중복 전송 방지 + 10초 쿨다운을 둬요. */
-  /* ===== v57: 🛠 운영자 모드 (비밀 코드 + 4자리 PIN 잠금) =====
-     · 일반 유저에게는 아무것도 보이지 않아요 — 설정 '버전 v57' 행을 2.6초 안에 7번 연속 톡 하면 작은 비밀 코드 모달이 열려요.
-     · 비밀 코드는 해시로만 보관(코드 안에 평문 없음) · 코드가 맞으면 최초 1회 4자리 PIN 설정(localStorage 에 해시 저장) → 이후엔 PIN 으로 열림.
-     · 운영자 패널: 사냥 XP/Lv · 재봉 XP/Lv · 은보빈 · 금보빈 · 가방 확장 칸 · 도감/트로피 · 콤보 테스트 · 현재 위치/디버그 · PIN 재설정
-       — 각 값은 '현재 값만 수정'하며 다른 게임 데이터(옷·도안·가방·도감·트로피)는 건드리지 않아요. */
-  const ADMIN_CODE_HASH = '949e5f49:14';
-  const ADMIN_PIN_KEY = 'mungotjang_admin_pin';
-  const ADMIN_TAP_NEED = 7, ADMIN_TAP_WINDOW_MS = 2600;
-  let adminTapCount = 0, adminTapAt = 0, adminUnlocked = false, adminPinMode = 'verify', adminLastMsg = '';
-  function adminHashStr(str) {
-    const s = 'mungo::' + String(str || '');
-    let h = 2166136261 >>> 0;
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995) >>> 0; h ^= h >>> 15;
-    return ('00000000' + (h >>> 0).toString(16)).slice(-8) + ':' + s.length;
-  }
-  function adminIsPinSet() { try { return !!localStorage.getItem(ADMIN_PIN_KEY); } catch (e) { return false; } }
-  function adminVerifyCode(code) { return adminHashStr(String(code || '').trim().toLowerCase()) === ADMIN_CODE_HASH; }
-  function adminSetPin(pin) { if (!/^\d{4}$/.test(String(pin || ''))) return false; try { setLS(ADMIN_PIN_KEY, adminHashStr('pin:' + pin)); return true; } catch (e) { return false; } }
-  function adminVerifyPin(pin) { try { return localStorage.getItem(ADMIN_PIN_KEY) === adminHashStr('pin:' + String(pin || '')); } catch (e) { return false; } }
-  function adminClearPin() { try { removeLS(ADMIN_PIN_KEY); return true; } catch (e) { return false; } }
-  /* ===== v60: ⚖️ 운영자 밸런스 설정 — 알약 드랍률(일반/선공/보스) · 사냥터 안/밖 체력 자연 회복 주기·량 =====
-     · localStorage(mungotjang_admin_balance) 에 저장 → 사냥터 드랍·회복이 바로 이 값을 읽어요 (실시간 반영).
-     · 값은 항상 안전 범위로 클램프: 드랍률 0~100% · 주기 1초~ · 회복량 0~최대 HP. */
-  const ADMIN_BALANCE_KEY = 'mungotjang_admin_balance';
+  /* v62f: 운영자(관리자) 모드 제거 — 드랍률·자연 회복 기본값만 상수로 유지 */
   const BALANCE_DEFAULTS = { dropGentle: 5, dropFoe: 8, dropBoss: 20, regenInSec: 5, regenInAmt: 0.1, regenOutSec: 60, regenOutAmt: 2 };
-  function balanceClamp(v, lo, hi, d) { const n = Number(v); if (!isFinite(n)) return d; return Math.max(lo, Math.min(hi, Math.round(n * 1000) / 1000)); }
-  function getAdminBalance() {
-    let o = {};
-    try { const raw = JSON.parse(localStorage.getItem(ADMIN_BALANCE_KEY) || '{}'); o = (raw && typeof raw === 'object') ? raw : {}; } catch (e) { o = {}; }
-    return {
-      dropGentle: balanceClamp(o.dropGentle, 0, 100, BALANCE_DEFAULTS.dropGentle),
-      dropFoe: balanceClamp(o.dropFoe, 0, 100, BALANCE_DEFAULTS.dropFoe),
-      dropBoss: balanceClamp(o.dropBoss, 0, 100, BALANCE_DEFAULTS.dropBoss),
-      regenInSec: balanceClamp(o.regenInSec, 1, 3600, BALANCE_DEFAULTS.regenInSec),
-      regenInAmt: balanceClamp(o.regenInAmt, 0, 5, BALANCE_DEFAULTS.regenInAmt),
-      regenOutSec: balanceClamp(o.regenOutSec, 1, 86400, BALANCE_DEFAULTS.regenOutSec),
-      regenOutAmt: balanceClamp(o.regenOutAmt, 0, 5, BALANCE_DEFAULTS.regenOutAmt)
-    };
-  }
-  function saveAdminBalance(patch) {
-    const cur = getAdminBalance();
-    const next = Object.assign({}, cur, (patch && typeof patch === 'object') ? patch : {});
-    const clean = {
-      dropGentle: balanceClamp(next.dropGentle, 0, 100, BALANCE_DEFAULTS.dropGentle),
-      dropFoe: balanceClamp(next.dropFoe, 0, 100, BALANCE_DEFAULTS.dropFoe),
-      dropBoss: balanceClamp(next.dropBoss, 0, 100, BALANCE_DEFAULTS.dropBoss),
-      regenInSec: balanceClamp(next.regenInSec, 1, 3600, BALANCE_DEFAULTS.regenInSec),
-      regenInAmt: balanceClamp(next.regenInAmt, 0, 5, BALANCE_DEFAULTS.regenInAmt),
-      regenOutSec: balanceClamp(next.regenOutSec, 1, 86400, BALANCE_DEFAULTS.regenOutSec),
-      regenOutAmt: balanceClamp(next.regenOutAmt, 0, 5, BALANCE_DEFAULTS.regenOutAmt)
-    };
-    try { setLS(ADMIN_BALANCE_KEY, JSON.stringify(clean)); } catch (e) {}
-    return clean;
-  }
-  function resetAdminBalance() { try { removeLS(ADMIN_BALANCE_KEY); } catch (e) {} return getAdminBalance(); }
-  function adminTapReset() { adminTapCount = 0; adminTapAt = 0; }
-  function adminOnVersionTap(now) {
-    const t = (typeof now === 'number') ? now : Date.now();
-    if (t - adminTapAt > ADMIN_TAP_WINDOW_MS) adminTapCount = 0;
-    adminTapAt = t; adminTapCount++;
-    if (adminTapCount >= ADMIN_TAP_NEED) { adminTapCount = 0; openAdminCodeModal(); return true; }
-    return false;
-  }
-  function adminOverlayShow(id, show) { const ov = document.getElementById(id); if (!ov) return false; if (ov.classList) ov.classList.toggle('show', !!show); ov.setAttribute('aria-hidden', show ? 'false' : 'true'); return true; }
-  function adminCodeModalOpen() { const ov = document.getElementById('admin-code-overlay'); return !!(ov && ov.classList && ov.classList.contains('show')); }
-  function adminPinModalOpen() { const ov = document.getElementById('admin-pin-overlay'); return !!(ov && ov.classList && ov.classList.contains('show')); }
-  function adminPanelOpen() { const ov = document.getElementById('admin-panel-overlay'); return !!(ov && ov.classList && ov.classList.contains('show')); }
-  function adminState() {
-    return { unlocked: adminUnlocked, pinSet: adminIsPinSet(), pinMode: adminPinMode, taps: adminTapCount, codeOpen: adminCodeModalOpen(), pinOpen: adminPinModalOpen(), panelOpen: adminPanelOpen(), lastMsg: adminLastMsg };
-  }
-  function openAdminCodeModal() {
-    const inp = document.getElementById('admin-code-input'); if (inp) inp.value = '';
-    const note = document.getElementById('admin-code-note'); if (note) note.textContent = '';
-    adminOverlayShow('admin-code-overlay', true);
-    return true;
-  }
-  function closeAdminCodeModal() { adminOverlayShow('admin-code-overlay', false); return true; }
-  function openAdminPinModal(mode) {
-    adminPinMode = (mode === 'set') ? 'set' : 'verify';
-    const ttl = document.getElementById('admin-pin-title'); if (ttl) ttl.textContent = adminPinMode === 'set' ? '🔒 운영자 PIN 설정' : '🔒 운영자 PIN 입력';
-    const sub = document.getElementById('admin-pin-sub'); if (sub) sub.textContent = adminPinMode === 'set' ? '처음이에요! 4자리 PIN을 정해 주세요.' : '설정한 4자리 PIN을 입력해 주세요.';
-    const crow = document.getElementById('admin-pin-confirm-row'); if (crow) crow.style.display = adminPinMode === 'set' ? '' : 'none';
-    const i1 = document.getElementById('admin-pin-input'); if (i1) i1.value = '';
-    const i2 = document.getElementById('admin-pin-confirm'); if (i2) i2.value = '';
-    const note = document.getElementById('admin-pin-note'); if (note) note.textContent = '';
-    adminOverlayShow('admin-pin-overlay', true);
-    return true;
-  }
-  function closeAdminPinModal() { adminOverlayShow('admin-pin-overlay', false); return true; }
-  function adminCodeSubmit() {
-    const inp = document.getElementById('admin-code-input');
-    const note = document.getElementById('admin-code-note');
-    const code = inp ? String(inp.value || '').trim() : '';
-    if (!code) { if (note) note.textContent = '비밀 코드를 입력해 주세요.'; return false; }
-    if (!adminVerifyCode(code)) { if (note) note.textContent = '비밀 코드가 맞지 않아요.'; if (inp) inp.value = ''; return false; }
-    closeAdminCodeModal();
-    openAdminPinModal(adminIsPinSet() ? 'verify' : 'set');
-    return true;
-  }
-  function adminPinSubmit() {
-    const i1 = document.getElementById('admin-pin-input');
-    const note = document.getElementById('admin-pin-note');
-    const pin = i1 ? String(i1.value || '').trim() : '';
-    if (!/^\d{4}$/.test(pin)) { if (note) note.textContent = 'PIN은 숫자 4자리예요.'; return false; }
-    if (adminPinMode === 'set') {
-      const i2 = document.getElementById('admin-pin-confirm');
-      const pin2 = i2 ? String(i2.value || '').trim() : '';
-      if (pin !== pin2) { if (note) note.textContent = 'PIN이 서로 달라요. 다시 확인해 주세요.'; return false; }
-      adminSetPin(pin);
-      adminUnlocked = true;
-      closeAdminPinModal();
-      openAdminPanel();
-      return true;
-    }
-    if (!adminVerifyPin(pin)) { if (note) note.textContent = 'PIN이 맞지 않아요.'; if (i1) i1.value = ''; return false; }
-    adminUnlocked = true;
-    closeAdminPinModal();
-    openAdminPanel();
-    return true;
-  }
-  function adminNote(text) { adminLastMsg = text || ''; const n = document.getElementById('admin-note'); if (n) n.textContent = text || ''; return adminLastMsg; }
-  function renderAdminPanel() {
-    const body = document.getElementById('admin-panel-body'); if (!body) return false;
-    const hx = getHuntXp(), hi = huntLevelInfo(hx), sx = getXp(), sl = getLevel();
-    const st = huntState;
-    const bal = getAdminBalance();
-    const dex = getHuntDex(); let dexTotal = 0;
-    HUNT_DEX_ORDER.forEach(id => { const e = dex[id]; dexTotal += (e && typeof e.n === 'number') ? e.n : 0; });
-    const dbgWhen = st ? ('맵 ' + (st.map ? st.map.id : '-') + ' · 펫 (' + st.petX + ', ' + st.petY + ') · HP ' + st.hp + ' · 콤보 x' + (st.combo || 0) + ' · 몹 ' + (st.ents || []).length + '마리' + (st.ko ? ' · 기절' : '')) : '사냥터 밖';
-    body.innerHTML =
-      '<p class="admin-note" id="admin-note" role="status">' + (adminLastMsg || '') + '</p>' +
-      '<section class="admin-sec"><h4>🦋 사냥 XP · Lv</h4>' +
-        '<p class="admin-cur">지금 — 사냥 Lv.' + hi.level + ' · 총 ' + hx + ' / ' + HUNT_XP_TOTAL + ' XP</p>' +
-        '<div class="admin-row"><label for="adm-hunt-xp">사냥 XP</label><input type="number" id="adm-hunt-xp" class="admin-input admin-num" value="' + hx + '" min="0" max="' + HUNT_XP_TOTAL + '"/><button type="button" class="mini-btn coral" data-admin-action="hunt-xp">적용</button></div>' +
-        '<div class="admin-row"><label for="adm-hunt-lv">사냥 Lv</label><input type="number" id="adm-hunt-lv" class="admin-input admin-num" value="' + hi.level + '" min="1" max="' + HUNT_LEVEL_MAX + '"/><button type="button" class="mini-btn coral" data-admin-action="hunt-lv">적용</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>🧵 재봉 XP · Lv</h4>' +
-        '<p class="admin-cur">지금 — 재봉 Lv.' + sl + ' · 총 ' + sx + ' XP</p>' +
-        '<div class="admin-row"><label for="adm-sew-xp">재봉 XP</label><input type="number" id="adm-sew-xp" class="admin-input admin-num" value="' + sx + '" min="0"/><button type="button" class="mini-btn coral" data-admin-action="sew-xp">적용</button></div>' +
-        '<div class="admin-row"><label for="adm-sew-lv">재봉 Lv</label><input type="number" id="adm-sew-lv" class="admin-input admin-num" value="' + sl + '" min="1" max="' + LEVEL_MAX + '"/><button type="button" class="mini-btn coral" data-admin-action="sew-lv">적용</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>💰 재화</h4>' +
-        '<div class="admin-row"><label for="adm-silver">은보빈</label><input type="number" id="adm-silver" class="admin-input admin-num" value="' + getCoins() + '" min="0"/><button type="button" class="mini-btn coral" data-admin-action="silver">적용</button></div>' +
-        '<div class="admin-row"><label for="adm-gold">금보빈</label><input type="number" id="adm-gold" class="admin-input admin-num" value="' + getBobbins() + '" min="0"/><button type="button" class="mini-btn coral" data-admin-action="gold">적용</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>🎒 채집 가방 · 📖 도감 · 🏆 트로피</h4>' +
-        '<p class="admin-cur">가방 지금 ' + getBagCap() + '칸 (확장 ' + getBagPlusBuys() + '/' + BAG_PLUS_MAX_BUYS + ') · 도감 ' + huntDexCount(dex) + '/' + HUNT_DEX_MAX + '종 · 잡은 수 합 ' + dexTotal + ' · 트로피 ' + getTrophies().length + '/' + TROPHY_DEFS.length + '</p>' +
-        '<div class="admin-row"><label for="adm-bagplus">가방 확장</label><input type="number" id="adm-bagplus" class="admin-input admin-num" value="' + getBagPlusBuys() + '" min="0" max="' + BAG_PLUS_MAX_BUYS + '"/><button type="button" class="mini-btn coral" data-admin-action="bagplus">적용</button></div>' +
-        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn" data-admin-action="dex-fill">도감 전체 채우기</button><button type="button" class="mini-btn" data-admin-action="dex-reset">도감 초기화</button></div>' +
-        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn" data-admin-action="trophy-all">트로피 4종 모두 지급</button><button type="button" class="mini-btn" data-admin-action="trophy-reset">트로피 초기화</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>🔥 콤보 테스트</h4>' +
-        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn" data-admin-action="combo-x2">콤보 x2</button><button type="button" class="mini-btn" data-admin-action="combo-x3">콤보 x3</button><button type="button" class="mini-btn" data-admin-action="combo-reset">콤보 리셋</button></div>' +
-      '</section>' +
-      '<section class="admin-sec" id="admin-balance-sec"><h4>⚖️ 밸런스 설정</h4>' +
-        '<p class="admin-cur">💊 회복 알약 드랍률(%) — 기본 일반 ' + BALANCE_DEFAULTS.dropGentle + ' · 선공 ' + BALANCE_DEFAULTS.dropFoe + ' · 보스 ' + BALANCE_DEFAULTS.dropBoss + '</p>' +
-        '<div class="admin-bal-row"><label for="adm-bal-drop-g">일반 드랍률 %</label><input type="number" id="adm-bal-drop-g" class="admin-input admin-num" value="' + bal.dropGentle + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropGentle + '%</span></div>' +
-        '<div class="admin-bal-row"><label for="adm-bal-drop-f">선공 드랍률 %</label><input type="number" id="adm-bal-drop-f" class="admin-input admin-num" value="' + bal.dropFoe + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropFoe + '%</span></div>' +
-        '<div class="admin-bal-row"><label for="adm-bal-drop-b">보스 드랍률 %</label><input type="number" id="adm-bal-drop-b" class="admin-input admin-num" value="' + bal.dropBoss + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropBoss + '%</span></div>' +
-        '<p class="admin-cur">❤️ 사냥터 안 회복 — 마지막 피격 뒤 대기(초)마다 회복량 (기본 ' + BALANCE_DEFAULTS.regenInSec + '초마다 +' + BALANCE_DEFAULTS.regenInAmt + ')</p>' +
-        '<div class="admin-bal-row"><label for="adm-bal-rin-s">대기(초)</label><input type="number" id="adm-bal-rin-s" class="admin-input admin-num" value="' + bal.regenInSec + '" min="1" max="3600" step="1"/><label for="adm-bal-rin-a">회복량</label><input type="number" id="adm-bal-rin-a" class="admin-input admin-num" value="' + bal.regenInAmt + '" min="0" max="5" step="0.1"/></div>' +
-        '<p class="admin-cur">🏠 사냥터 밖 회복 — 주기(초)마다 회복량 (기본 ' + BALANCE_DEFAULTS.regenOutSec + '초마다 +' + BALANCE_DEFAULTS.regenOutAmt + ' · 오프라인 시간도 반영)</p>' +
-        '<div class="admin-bal-row"><label for="adm-bal-rout-s">주기(초)</label><input type="number" id="adm-bal-rout-s" class="admin-input admin-num" value="' + bal.regenOutSec + '" min="1" max="86400" step="1"/><label for="adm-bal-rout-a">회복량</label><input type="number" id="adm-bal-rout-a" class="admin-input admin-num" value="' + bal.regenOutAmt + '" min="0" max="5" step="0.5"/></div>' +
-        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn coral" data-admin-action="balance-save">저장</button><button type="button" class="mini-btn" data-admin-action="balance-reset">기본값 복원</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>📍 현재 위치 · 디버그</h4>' +
-        '<p class="admin-cur">화면: ' + String(typeof currentScreenName === 'string' ? currentScreenName : '-') + ' · 버전 ' + APP_VERSION + '</p>' +
-        '<p class="admin-cur">' + dbgWhen + '</p>' +
-        '<p class="admin-cur">DEV_TEST_MODE=' + DEV_TEST_MODE + ' · PREMIUM_SHOP_ENABLED=' + PREMIUM_SHOP_ENABLED + ' · BOSS_LIMITED_FIRST_ONLY=' + BOSS_LIMITED_FIRST_ONLY + '</p>' +
-        '<div class="admin-row"><label for="adm-petx">펫 X%</label><input type="number" id="adm-petx" class="admin-input admin-num" value="' + (st ? st.petX : 50) + '" min="8" max="92"/><label for="adm-pety">Y%</label><input type="number" id="adm-pety" class="admin-input admin-num" value="' + (st ? st.petY : 80) + '" min="16" max="90"/><button type="button" class="mini-btn coral" data-admin-action="pet-pos">이동</button></div>' +
-      '</section>' +
-      '<section class="admin-sec"><h4>🔒 PIN</h4>' +
-        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn" data-admin-action="pin-clear">PIN 지우고 다시 설정</button></div>' +
-      '</section>';
-    return true;
-  }
-  function openAdminPanel() { renderAdminPanel(); adminOverlayShow('admin-panel-overlay', true); return true; }
-  function closeAdminPanel() { adminOverlayShow('admin-panel-overlay', false); return true; }
-  function adminVal(id) { const el = document.getElementById(id); if (!el) return NaN; return parseInt(String(el.value == null ? '' : el.value).replace(/[^0-9-]/g, ''), 10); }
-  function adminValF(id) { const el = document.getElementById(id); if (!el) return NaN; return parseFloat(String(el.value == null ? '' : el.value).replace(/[^0-9.\-]/g, '')); }
-  function adminAfterChange(msg) {
-    adminNote(msg);
-    try { renderHuntMaps(); } catch (e) {}
-    try { refreshSummaryViews(); } catch (e) {}
-    try { updateCurrencyBadges(); } catch (e) {}
-    try { renderAdminPanel(); } catch (e) {}
-    return true;
-  }
-  function adminDoAction(act) {
-    const a = String(act || '');
-    if (a === 'hunt-xp') { const v = adminVal('adm-hunt-xp'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(HUNT_XP_KEY, String(huntSanitizeXp(v))); try { if (huntState) huntRenderHud(); } catch (e) {} return adminAfterChange('사냥 XP → ' + huntSanitizeXp(v)); }
-    if (a === 'hunt-lv') { const lv = Math.max(1, Math.min(HUNT_LEVEL_MAX, adminVal('adm-hunt-lv') || 1)); setLS(HUNT_XP_KEY, String(HUNT_LEVEL_CUTS[lv - 1])); try { if (huntState) huntRenderHud(); } catch (e) {} return adminAfterChange('사냥 Lv.' + lv + ' → XP ' + HUNT_LEVEL_CUTS[lv - 1]); }
-    if (a === 'sew-xp') { const v = adminVal('adm-sew-xp'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(XP_KEY, String(Math.floor(v))); return adminAfterChange('재봉 XP → ' + Math.floor(v)); }
-    if (a === 'sew-lv') { const lv = Math.max(1, Math.min(LEVEL_MAX, adminVal('adm-sew-lv') || 1)); setLS(XP_KEY, String(LEVEL_CUTS[lv - 1])); return adminAfterChange('재봉 Lv.' + lv + ' → XP ' + LEVEL_CUTS[lv - 1]); }
-    if (a === 'silver') { const v = adminVal('adm-silver'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(COINS_KEY, String(Math.floor(v))); return adminAfterChange('은보빈 → ' + fmtBobbin(Math.floor(v))); }
-    if (a === 'gold') { const v = adminVal('adm-gold'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setBobbins(Math.floor(v)); return adminAfterChange('금보빈 → ' + Math.floor(v)); }
-    if (a === 'bagplus') { const v = adminVal('adm-bagplus'); if (!isFinite(v)) return adminNote('숫자를 입력해 주세요.'); setBagPlusBuys(v); try { huntRenderHud(); refreshClosetBagBar(); } catch (e) {} return adminAfterChange('가방 확장 → ' + getBagCap() + '칸'); }
-    if (a === 'dex-fill') { const dex = getHuntDex(); HUNT_DEX_ORDER.forEach(id => { const cur = dex[id] || { n: 0, m: 0, at: 0 }; cur.n = Math.max(cur.n || 0, huntDexGoal(id)); cur.m = 1; if (!cur.at) cur.at = Date.now(); dex[id] = cur; }); saveHuntDex(dex); let added = []; try { added = huntCheckTrophies(); } catch (e) {} return adminAfterChange('도감 전체 목표 채움' + (added.length ? ' · 트로피 ' + added.length + '개 지급' : '')); }
-    if (a === 'dex-reset') { saveHuntDex({}); return adminAfterChange('도감 초기화 (트로피는 그대로)'); }
-    if (a === 'trophy-all') { const all = TROPHY_DEFS.map(t => t.key); saveTrophies(all); try { const ds = getDecorState(); if (!ds.furni || typeof ds.furni !== 'object') ds.furni = {}; all.forEach(k => { if (ds.furni['trophy_' + k] === undefined) ds.furni['trophy_' + k] = true; }); saveDecorState(ds); } catch (e) {} return adminAfterChange('트로피 4종 모두 지급'); }
-    if (a === 'trophy-reset') { saveTrophies([]); return adminAfterChange('트로피 초기화'); }
-    if (a === 'combo-x2' || a === 'combo-x3') { if (!huntState || !huntState.running) return adminNote('사냥터에 들어가 있을 때만 콤보를 바꿀 수 있어요.'); huntState.combo = (a === 'combo-x3') ? 3 : 2; huntState.comboAt = Date.now(); try { huntUpdateComboBadge(true); } catch (e) {} return adminAfterChange('콤보 x' + huntState.combo + ' 테스트'); }
-    if (a === 'combo-reset') { try { huntComboReset(true); } catch (e) {} return adminAfterChange('콤보 리셋'); }
-    if (a === 'pet-pos') { if (!huntState) return adminNote('사냥터에 들어가 있을 때만 위치를 바꿀 수 있어요.'); const px = Math.max(8, Math.min(92, adminVal('adm-petx'))); const py = Math.max(16, Math.min(90, adminVal('adm-pety'))); if (!isFinite(px) || !isFinite(py)) return adminNote('숫자를 입력해 주세요.'); huntState.petX = px; huntState.petY = py; try { huntPlacePet(); } catch (e) {} return adminAfterChange('펫 위치 → (' + px + ', ' + py + ')'); }
-    if (a === 'balance-save') {
-      const dg = adminValF('adm-bal-drop-g'), df = adminValF('adm-bal-drop-f'), db = adminValF('adm-bal-drop-b');
-      const ris = adminValF('adm-bal-rin-s'), ria = adminValF('adm-bal-rin-a');
-      const ros = adminValF('adm-bal-rout-s'), roa = adminValF('adm-bal-rout-a');
-      if ([dg, df, db, ris, ria, ros, roa].some(v => !isFinite(v))) return adminNote('숫자를 입력해 주세요.');
-      const b = saveAdminBalance({ dropGentle: dg, dropFoe: df, dropBoss: db, regenInSec: ris, regenInAmt: ria, regenOutSec: ros, regenOutAmt: roa });
-      try { if (huntState) huntRenderHud(); } catch (e) {}
-      return adminAfterChange('밸런스 저장 — 드랍 ' + b.dropGentle + '/' + b.dropFoe + '/' + b.dropBoss + '% · 사냥터 안 ' + b.regenInSec + '초마다 +' + b.regenInAmt + ' · 밖 ' + b.regenOutSec + '초마다 +' + b.regenOutAmt);
-    }
-    if (a === 'balance-reset') {
-      const b = resetAdminBalance();
-      try { if (huntState) huntRenderHud(); } catch (e) {}
-      return adminAfterChange('밸런스 기본값 복원 — 드랍 ' + b.dropGentle + '/' + b.dropFoe + '/' + b.dropBoss + '% · 사냥터 안 ' + b.regenInSec + '초마다 +' + b.regenInAmt + ' · 밖 ' + b.regenOutSec + '초마다 +' + b.regenOutAmt);
-    }
-    if (a === 'pin-clear') { adminClearPin(); return adminAfterChange('PIN 을 지웠어요 — 다음 코드 입력 때 새 PIN 을 정해요'); }
-    return false;
-  }
-  function initAdminMode() {
-    try {
-      const verEl = document.getElementById('settings-app-version');
-      const verRow = (verEl && verEl.parentNode) ? verEl.parentNode : null;
-      if (verRow && verRow.addEventListener && !verRow.__v57AdminBound) { verRow.__v57AdminBound = true; verRow.addEventListener('click', () => { adminOnVersionTap(); }); }
-    } catch (e) {}
-    const bind = (id, fn) => { const el = document.getElementById(id); if (el && el.addEventListener) el.addEventListener('click', fn); };
-    bind('btn-admin-code-ok', () => adminCodeSubmit());
-    bind('btn-admin-code-cancel', () => closeAdminCodeModal());
-    bind('btn-admin-pin-ok', () => adminPinSubmit());
-    bind('btn-admin-pin-cancel', () => closeAdminPinModal());
-    bind('btn-admin-panel-close', () => closeAdminPanel());
-    bind('btn-admin-panel-done', () => closeAdminPanel());
-    const body = document.getElementById('admin-panel-body');
-    if (body && body.addEventListener) body.addEventListener('click', (ev) => {
-      let el = ev && ev.target;
-      while (el && el !== body && !(el.getAttribute && el.getAttribute('data-admin-action'))) el = el.parentNode;
-      if (el && el !== body && el.getAttribute) adminDoAction(el.getAttribute('data-admin-action'));
-    });
-    ['admin-code-overlay', 'admin-pin-overlay', 'admin-panel-overlay'].forEach(id => {
-      const ov = document.getElementById(id);
-      if (ov && ov.addEventListener) ov.addEventListener('click', (e) => { if (e.target === ov) adminOverlayShow(id, false); });
-    });
-    return true;
-  }
+  function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62e';
+  const APP_VERSION = 'v62f';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -26367,9 +26061,6 @@ body.hunt-field-open .menu-fab { display: none !important; }
       ['report-overlay', () => { try { closeReportModal(); } catch (e) { const o = document.getElementById('report-overlay'); if (o) o.classList.remove('show'); } }],
       ['gold-frame-overlay', () => { try { closeGoldFrameModal(); } catch (e) { const o = document.getElementById('gold-frame-overlay'); if (o) { o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); } } }],
       // v56: 📄 오픈소스 라이선스 모달 — 설정 위에 뜨므로 설정보다 먼저 닫아요 (뒤로가기)
-      ['admin-code-overlay', () => { try { closeAdminCodeModal(); } catch (e) {} }],
-      ['admin-pin-overlay', () => { try { closeAdminPinModal(); } catch (e) {} }],
-      ['admin-panel-overlay', () => { try { closeAdminPanel(); } catch (e) {} }],
       ['oss-license-overlay', () => { try { closeOssLicenseModal(); } catch (e) {} }],
       ['settings-overlay', () => { try { closeSettingsPanel(); } catch (e) { const o = document.getElementById('settings-overlay'); if (o) o.classList.remove('show'); } }],
       ['premium-coming-overlay', () => { try { closePremiumComingModal(); } catch (e) { const o = document.getElementById('premium-coming-overlay'); if (o) o.classList.remove('show'); } }],
@@ -26518,7 +26209,6 @@ body.hunt-field-open .menu-fab { display: none !important; }
   initFriendsFeature();
   initAppMenu();
   initSettingsFeature();
-  try { initAdminMode(); } catch (e) {}
   initBugReportFeature();
   initGoldFrameFeature();
   initAccountCloudFeature();
