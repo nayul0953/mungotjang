@@ -12474,7 +12474,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v61';
+  const APP_VERSION = 'v61b';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -19940,11 +19940,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     window.addEventListener('offline', () => {
       updateConnBadge();
     });
-    // v60: 앱이 백그라운드로 내려가거나 닫힐 때 놀러가기 중이면 내 방문 기록을 정리 (집주인 홈에 유령 방문자가 남지 않게)
+    // v61b: 앱이 완전히 닫힐 때(pagehide/beforeunload)나 놀러가기 '돌아가기' 버튼으로 나갈 때만 방문 기록 삭제
+    // (visibilitychange는 화면 잠깐 끔·다른 앱 전환 때도 발동해서 상대 홈에서 내 펫이 바로 사라지는 문제가 있었음 — 강제 종료는 3분 TTL이 정리)
     const leaveVisitCleanup = () => { try { if (visitFriendCode || visitMyDoc) removeMyVisitRecord(); } catch (e) {} };
     window.addEventListener('pagehide', leaveVisitCleanup);
     window.addEventListener('beforeunload', leaveVisitCleanup);
-    document.addEventListener('visibilitychange', () => { try { if (document.visibilityState === 'hidden') leaveVisitCleanup(); } catch (e) {} });
     try { if (visitMyDoc || localStorage.getItem(VISIT_MY_DOC_KEY)) removeMyVisitRecord(); } catch (e) {}   // 지난 실행에서 남은 내 방문 문서 정리
   }
 
