@@ -5319,9 +5319,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-xp-track { height: 10px; border-radius: 999px; background: #efe2cd; overflow: hidden; border: 1px solid #e2d1b9; }
 .hunt-xp-fill { height: 100%; background: linear-gradient(90deg, #f5b942, #f08a3c); border-radius: 999px; transition: width .25s; }
 .hunt-maps-hint { margin: 2px 0 8px; font-size: 12px; color: #8a6b52; text-align: center; }
-.hunt-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hunt-map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* v52: 사냥터 목록 카드 — 출현 몹 이름 칩 제거 · 3줄 컴팩트(이모지+이름 / 판매·XP / Lv 배지+입장 ›) · 360px 2열에서도 넘침 없음 */
-.hunt-map-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1.5px solid #e2d1b9; border-radius: 14px; background: #fffaf0; padding: 9px 9px 8px; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
+.hunt-map-card { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; border: 1.5px solid #e2d1b9; border-radius: 14px; background: #fffaf0; padding: 8px 5px 7px; text-align: left; cursor: pointer; box-shadow: 0 2px 0 #e6d5bb; font-family: 'Pretendard', sans-serif; }
 .hunt-map-card:active { transform: scale(0.985); }
 .hunt-map-card.locked { background: #f5eee3; border-color: #e3d8c6; box-shadow: none; cursor: not-allowed; }
 .hunt-map-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
@@ -5329,15 +5329,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-map-emoji { flex: 0 0 auto; font-size: 16px; line-height: 1.1; }
 .hunt-map-name { word-break: keep-all; }
 .hunt-map-card.locked .hunt-map-title { color: #a89a84; }
-.hunt-map-reward { font-size: 10px; font-weight: 700; line-height: 1.2; color: #8a5a1c; white-space: nowrap; }
+.hunt-map-reward { font-size: 9.2px; font-weight: 700; line-height: 1.2; color: #8a5a1c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .hunt-map-card.locked .hunt-map-reward { color: #9d8b72; }
-.hunt-map-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 2px; padding-top: 6px; border-top: 1px dashed #ecdcc5; }
+.hunt-map-foot { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; overflow: hidden; margin-top: 2px; padding-top: 5px; border-top: 1px dashed #ecdcc5; }
 .hunt-map-card.locked .hunt-map-foot { border-top-color: #e0d4c0; }
-.hunt-map-lv { flex: 0 0 auto; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 10px; line-height: 1.1; border-radius: 999px; padding: 2px 7px; border: 1.5px solid #e6b58d; white-space: nowrap; }
+.hunt-map-lv { flex: 0 0 auto; min-width: 0; background: #fff3d6; color: #a45224; font-family: 'Jua', sans-serif; font-size: 8.8px; line-height: 1.1; border-radius: 999px; padding: 1.5px 3.5px; border: 1px solid #e6b58d; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-lv { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
-.hunt-map-protect { flex: 0 0 auto; background: #eef5e6; color: #3f6a2e; font-family: 'Jua', sans-serif; font-size: 9.5px; line-height: 1.1; border-radius: 999px; padding: 2px 5px; border: 1.5px solid #bcd3a7; white-space: nowrap; }
+.hunt-map-protect { flex: 0 0 auto; min-width: 0; background: #eef5e6; color: #3f6a2e; font-family: 'Jua', sans-serif; font-size: 8.3px; line-height: 1.1; border-radius: 999px; padding: 1.5px 2.5px; border: 1px solid #bcd3a7; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-protect { background: #ece3d3; color: #9a8a72; border-color: #d8ccb8; }
-.hunt-map-go { flex: 0 0 auto; font-family: 'Jua', sans-serif; font-size: 10.5px; line-height: 1.1; color: #a8444f; background: #ffeff1; border: 1.5px solid #e8a3aa; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.hunt-map-go { flex: 0 0 auto; min-width: 0; font-family: 'Jua', sans-serif; font-size: 8.8px; line-height: 1.1; color: #a8444f; background: #ffeff1; border: 1px solid #e8a3aa; border-radius: 999px; padding: 1.5px 4px; white-space: nowrap; }
 .hunt-map-card.locked .hunt-map-go { color: #9a8a72; background: #ece3d3; border-color: #d8ccb8; }
 .hunt-dex-mini { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 14px; padding: 8px 10px; font-size: 12px; color: #6b5140; }
 .hunt-dex-mini button { border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; border-radius: 999px; padding: 4px 10px; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; }
@@ -5681,14 +5681,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-dex-group[data-dex-group-key="rainbow"].done .hunt-dex-group-tip .hdgt-done { color: #d63384; font-weight: 700; }
 /* v57c: 작은 트로피 배지 — HD 트로피(96×112)는 16px 에선 뭉개져서, 단순하고 또렷한 도트 보빈(실패) 아이콘 4종(48×48 · 16×16 논리px 3배)으로 교체
    · ::before 로 그려 이름 글자는 그대로 · nowrap 유지 · data-trophy 값 = 트로피 키(rainbow > gold > silver > bronze) · 없으면 배지 없음 */
-.park-house-tag[data-trophy]:not([data-trophy=""])::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 3px; vertical-align: -3px; background-position: center; background-repeat: no-repeat; background-size: contain; image-rendering: pixelated; }
+/* v59: 이름표 옆 트로피 배지 크기 절반(16→8px) · 이름표 글자와 수직 중앙 정렬(vertical-align: middle) — 원본 PNG(48×48)는 그대로 */
+.park-house-tag[data-trophy]:not([data-trophy=""])::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 2px; vertical-align: middle; background-position: center; background-repeat: no-repeat; background-size: contain; image-rendering: pixelated; }
 .park-house-tag[data-trophy="rainbow"]::before { background-image: url('items/badge-bobbin-rainbow.png'); }
 .park-house-tag[data-trophy="gold"]::before { background-image: url('items/badge-bobbin-gold.png'); }
 .park-house-tag[data-trophy="silver"]::before { background-image: url('items/badge-bobbin-silver.png'); }
 .park-house-tag[data-trophy="bronze"]::before { background-image: url('items/badge-bobbin-bronze.png'); }
 .friend-row-trophy { margin-left: 3px; width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; image-rendering: pixelated; }
 /* v57c: 친구 집 놀러가기 배지 · 홈 '놀러왔어요' 이름표 · 도감 줄 배지도 같은 도트 보빈 아이콘 PNG(16×16) 로 통일 — 홈 배치용 큰 트로피(trophy-*.png)는 그대로 */
-.trophy-ico { display: inline-block; width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; image-rendering: pixelated; }
+/* v59: 이름표(놀러왔어요·친구 집 방문 배지) 옆 트로피 배지도 절반(16→8px) · 수직 중앙 정렬 */
+.trophy-ico { display: inline-block; width: 8px; height: 8px; object-fit: contain; vertical-align: middle; image-rendering: pixelated; }
 .hunt-dex-rowtrophy .hdrt-ico { width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; image-rendering: pixelated; }
 /* v57: 친구 집 놀러가기 — 친구 펫 + 내 펫이 같이 놀기 (서로 쫓아다니기 · 하트) */
 .visit-my-pet { position: absolute; z-index: 4; left: 30%; top: 70%; width: 46px; height: 46px; transform: translate(-50%, -50%); pointer-events: none; display: none; }
@@ -6822,7 +6824,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v58</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v59</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7048,7 +7050,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   //   · 간식 600~1,200 · 미니 유리병 테라리움 3,000 · 가구·원단·장난감·집꾸미기·펫용품 전부 ×100
   //   · 금보빈(프리미엄) · 원화 결제 패키지(BOBBIN_PACKS 1,100/2,900/5,500/11,000) 가격은 절대 건드리지 않아요!
   const ECON_V58_SCALE = 100;
-  const ECON_V58_BUG_SCALE = 50;   // v58: 곤충 판매가만 절반(×50) — 흰나비 2 → 100
+  const ECON_V58_BUG_SCALE = 25;   // v59: 곤충 판매가 한 번 더 절반(×25 = v58 ×50 의 절반) — 흰나비 2 → 50 · 50~275 은보빈
   const V58_RESET_SILVER = 10000;  // v58 물가 개편 1회성 리셋·고정 지급 + 신규 유저 첫 시작 지급액
   const ECON_V58_RESET_KEY = 'mungotjang_econ_v58_reset';
   function shopSilverPrice(v54Price) { return Math.max(1, Math.round(Number(v54Price) * ECON_V58_SCALE)); }
@@ -8755,6 +8757,76 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const m = PET_SLEEP_SPRITES[petId] || PET_SLEEP_SPRITES.bori;
     return m.plain;
   }
+  /* ===== v59 2단계: 수면(sleep) 착장 슬롯 레이어 합성 =====
+     잘 때도 입고 자는 모습 — 맨몸 수면 도트({pet}-sleep.png) 위에 슬롯별 투명 레이어를 순서대로 겹쳐요.
+     순서: ① 맨몸 베이스(petLookApply 는 여기만!) → ② 신발 → ③ 상의 → ④ 목 소품 → ⑤ 모자 → ⑥ 소품(acc) → ⑦ 쿨쿨 zZ.
+     · 레이어 파일: sleep-outfit/{pet}-sleep-{slot}-{itemId}.png (4마리 × DIY 6 + 부티크 100 = 424장 · sw.js 런타임 캐시)
+     · 모든 레이어는 수면 도트와 같은 픽셀 캔버스(W×H) — 단, 모자(hat) 레이어만 위쪽에 HAT_PAD 14px 여백을 둔
+       W×(H+14) 캔버스라 SLEEP_LAYER_META 의 padTop 으로 정확히 같은 위치에 정렬해요 (두부 정수리 헤드룸).
+     · 같은 슬롯에 DIY 와 부티크가 겹쳐 있으면(옛 저장) 부티크를 우선해요 — 평소엔 clearDiySlotFor 로 한 슬롯에 하나만.
+     · 사용자 커스텀 도안은 기본 패턴으로 폴백 (item.pattern / custom.pattern → 없으면 슬롯 기본: 상의 vest · 목 scarf · 모자 h03).
+     · DIY 원단 색 커스텀은 수면 레이어에서 기본 패턴 색으로 깔끔히 폴백 (레이어는 패턴 기본 원단색 고정). */
+  const SLEEP_LAYER_META = {
+    bori:   { w: 240, h: 142, padTop: 14 },
+    kkami:  { w: 256, h: 174, padTop: 14 },
+    dubu:   { w: 256, h: 134, padTop: 14 },
+    cheese: { w: 256, h: 170, padTop: 14 }
+  };
+  const SLEEP_LAYER_ORDER = ['shoes', 'top', 'neck', 'hat', 'acc'];
+  const SLEEP_DIY_PATTERN_SLOT = { vest: 'top', raincoat: 'top', overalls: 'top', padding: 'top', scarf: 'neck', bandana: 'neck' };
+  const SLEEP_DIY_FALLBACK = { top: 'vest', neck: 'scarf', hat: 'h03' };
+  function sleepDiyLayerOf(item) {
+    if (!item || item.effectId) return null;
+    const slot = getItemSlot(item);
+    if (slot === 'effect') return null;
+    const pid = item.patternId;
+    if (SLEEP_DIY_PATTERN_SLOT[pid]) return { slot: SLEEP_DIY_PATTERN_SLOT[pid], id: pid };
+    // 사용자 커스텀 도안 → 기본 패턴으로 폴백
+    const custom = (typeof getCustomPatterns === 'function') ? getCustomPatterns().find(p => p.id === pid) : null;
+    const basePid = (item.pattern && SLEEP_DIY_PATTERN_SLOT[item.pattern]) ? item.pattern
+      : ((custom && custom.pattern && SLEEP_DIY_PATTERN_SLOT[custom.pattern]) ? custom.pattern : '');
+    if (basePid) return { slot: SLEEP_DIY_PATTERN_SLOT[basePid], id: basePid };
+    const fb = SLEEP_DIY_FALLBACK[slot];
+    if (!fb) return null;
+    if (fb.charAt(0) === 'h') return { slot: 'hat', id: fb };
+    return { slot: SLEEP_DIY_PATTERN_SLOT[fb], id: fb };
+  }
+  function sleepOutfitLayers(petId, item, accItem, hatItem, eq, skipBoutique) {
+    const layers = {};
+    // ① DIY 착용(내가 만든 옷·목소품·모자) — 슬롯별 하나씩
+    [item, accItem, hatItem].forEach(it => {
+      const r = sleepDiyLayerOf(it);
+      if (r) layers[r.slot] = r.id;
+    });
+    // ② 부티크 착용(eq: hat·neck·top·acc·shoes) — 같은 슬롯이면 부티크가 우선 (벌린 자세의 base 규칙과 동일)
+    if (!skipBoutique && eq && typeof eq === 'object') {
+      ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
+        const bid = eq[sl];
+        if (!bid) return;
+        if (typeof boutiqueItemById === 'function' && !boutiqueItemById(bid)) return;
+        layers[sl] = bid;
+      });
+    }
+    return layers;
+  }
+  function sleepLayerImgHTML(petId, slot, itemId, sz) {
+    const meta = SLEEP_LAYER_META[petId] || SLEEP_LAYER_META.bori;
+    // 맨몸 베이스와 같은 픽셀 비율 유지: 너비 100% → 높이는 비율대로. 아래 기준선은 object-fit:contain(가운데 정렬)과 동일.
+    const bottomPx = (meta.w - meta.h) * sz / (2 * meta.w);
+    const src = `sleep-outfit/${petId}-sleep-${slot}-${itemId}.png`;
+    return `<img class="sleep-layer sleep-layer-${slot}" data-sleep-slot="${slot}" data-sleep-item="${itemId}" src="${src}" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:0;bottom:${bottomPx.toFixed(2)}px;width:100%;height:auto;max-width:none;image-rendering:pixelated;pointer-events:none;user-select:none;"/>`;
+  }
+  function renderSleepPetHTML(p, sz, item, accItem, hatItem, eq, skipBoutique, lookOverride) {
+    const petId = (p && p.id) || 'bori';
+    const m = PET_SLEEP_SPRITES[petId] || PET_SLEEP_SPRITES.bori;
+    const sleepSrc = m.plain;   // v58: 수면은 언제나 맨몸 수면 도트 베이스
+    const layers = sleepOutfitLayers(petId, item, accItem, hatItem, eq, skipBoutique);
+    let layerHTML = '';
+    SLEEP_LAYER_ORDER.forEach(sl => { if (layers[sl]) layerHTML += sleepLayerImgHTML(petId, sl, layers[sl], sz); });
+    return `<div class="boutique-sleep sleep-layered" data-sleep-pet="${petId}" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">` +
+      `<img class="sleep-base" src="${petLookApply(sleepSrc, sleepSrc, lookOverride)}" alt="${p ? p.name : ''}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>` +
+      layerHTML + sleepZzzHTML(sz) + `</div>`;
+  }
   /* ===== v56: 수면(sleep) 자세에도 착용 의상·악세사리 표시 =====
      수면 도트는 몸을 둥글게 말고 누워 있어 위치가 서 있는 도트와 달라요.
      펫별로 머리(모자)·목·몸통(상의)·등(날개)·발(양말) 자리를 얹어, 수면 도트 위에 옷·스카프·모자·악세사리가 자연스럽게 올라가요. */
@@ -9103,14 +9175,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     /* v29: 수면(sleep)은 맨몸·DIY·부티크·조합 전부 진짜 수면 도트로!
        (서 있는 도트를 -16deg 로 눕히던 방식 폐기 · 수면 도트 위에 부티크/DIY 오버레이는 어긋나므로 깔끔하게 Z·z·z 만 얹어요) */
     if (mode === 'sleep') {
-      const sleepMain = (item && !isNeckAcc(item)) ? item : null;
-      const sleepNeck = accItem || (item && isNeckAcc(item) ? item : null);
-      const sleepSrc = pickSleepSprite(p.id, sleepMain, sleepNeck);
-      // v57c 최종: 잘 땐 옷을 모두 빼요 — 맨몸 수면 도트 + 쿨쿨 zZ 만 (스티커 오버레이 0 · 옷 더미 0)
-      return tagNatFace(petWithGroundFx(`<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${petLookApply(sleepSrc, sleepSrc, lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
-          ${sleepZzzHTML(sz)}
-        </div>`, fxId));
+      // v59 2단계: 맨몸 수면 베이스 + 슬롯별 착장 레이어 합성 (신발→상의→목→모자→소품→zZ) · 이펙트는 기존처럼 베이스 뒤 발밑에만
+      const eqSleep = (eqOverride && typeof eqOverride === 'object') ? eqOverride : getBoutiqueEq();
+      return tagNatFace(petWithGroundFx(renderSleepPetHTML(p, sz, item, accItem, hatItem, eqSleep, skipBoutique, lookOv), fxId));
     }
     // eqOverride: 친구 집 펫처럼 '내 집 상태(getBoutiqueEq)'를 건드리지 않고 다른 코디로 그릴 때만 넘겨요!
     const eq = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
@@ -10845,11 +10912,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
         </div>`;
       }
       if (mode === 'sleep') {
-        // v29: 진짜 수면 도트 — 착장 수면 도트(비옷+목도리) 또는 맨몸 수면 도트
-        const sleepSrc = pickSleepSprite(p.id, mainBody, neckAcc);
-        return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${lookSrc(sleepSrc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
-        </div>`;
+        // v59: 맨몸 수면 베이스 + 슬롯별 착장 레이어 (renderPixelPetSVG 수면 분기와 같은 합성)
+        return renderSleepPetHTML(p, sz, item, accItem, null, undefined, false, lookNow);
       }
       if (mode === 'sniff') {
         const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
@@ -10940,11 +11004,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
         }
       }
       if (mode === 'sleep') {
-        // v29: 진짜 수면 도트 — 착장 수면 도트(까미 비옷+목도리) 또는 맨몸 수면 도트(kkami/cheese/dubu-sleep.png)
-        const sleepSrc = pickSleepSprite(p.id, mainBody, neckAcc);
-        return `<div class="boutique-sleep" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${lookSrc(sleepSrc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
-        </div>`;
+        // v59: 맨몸 수면 베이스 + 슬롯별 착장 레이어 (renderPixelPetSVG 수면 분기와 같은 합성)
+        return renderSleepPetHTML(p, sz, item, accItem, null, undefined, false, lookNow);
       }
       // v25: 전용 앉기 그림이 없는 다른 펫(까미·두부·치즈)도 poseClass 로 일관된 앉기 모션
       const petPoseCls = mode === 'sit' ? ' class="boutique-sit"' : '';
@@ -11946,7 +12007,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v58';
+  const APP_VERSION = 'v59';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -16274,8 +16335,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
       }
     }
     saveOutfit(item);
-    const reward = (finalScore >= 85 ? 25 : 15) * ECON_V58_SCALE;   // v58: ×100 (15 → 1,500 · 25 → 2,500)
-    addCoins(reward);
+    // v59: 옷 제작 완료 시 은보빈 보상 제거 — 옷은 '팔 때만' 은보빈을 받아요 (완성 시 addCoins 호출 없음)
+    const reward = 0;
     // 경험치 + 레벨 (레벨이 오르면 그 이하 레벨 도안이 자동으로 열려요)
     const xpGain = xpForScore(finalScore);
     const xpRes = addXp(xpGain);
@@ -16314,9 +16375,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const rareDone = isRareLimitItem(item);
     meta.innerHTML =
       `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
-      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (은보빈 +${fmtBobbin(reward)}개 획득!)<br>` +
+      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong><br>` +
       `<span class="sew-level-bonus" style="display:inline-block;font-size:11px;color:#7a5a3c;background:#fbf3e6;border:1px solid #e8d5b8;border-radius:999px;padding:1px 7px;">🧵 재봉 보너스 +${sewBonusPct}%</span><br>` +
-      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · ${rareDone ? '<span class="rare-limit-badge">✨ 희귀 한정 · 판매 불가</span>' : `예상 판매가 <strong>+${bobbinIcoHTML('silver', 14)}${fmtBobbin(estSell)}</strong>`}<br>` +
+      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · ${rareDone ? '<span class="rare-limit-badge">✨ 희귀 한정 · 판매 불가</span>' : `<span class="est-sell-nowrap" style="white-space:nowrap;display:inline-block;">예상 판매가 <strong style="white-space:nowrap;display:inline-flex;align-items:center;gap:2px;vertical-align:middle;">+${bobbinIcoHTML('silver', 14)}${fmtBobbin(estSell)}</strong></span>`}<br>` +
       `${item.fabricName}${colorName ? ' · ' + colorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · 총 ${item.stitchCount}땀` +
       levelLine +
       (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
@@ -21118,17 +21179,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   // 등장 곤충 10종 (온순 7 + 선공 3) · 도감 12칸(10종 + ??? 2칸)
   const HUNT_SPECIES = {
-    // v58: 곤충 판매가 — 은보빈 물가 ×100 대신 이 곤충들만 절반(×50) · 흔한 100~150 · 희귀 350~500 · 선공 450~550
-    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 100, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 100, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 350, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
-    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
-    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 150, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 150, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 500, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
-    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 450, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
-    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 550, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
-    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 550, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
+    // v59: 곤충 판매가 — v58 값(×50)의 절반(×25) · 흔한 50~75 · 희귀 175~250 · 선공 225~275 (보스는 판매 없음)
+    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 50, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 50, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 175, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 100, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 75, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 75, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 250, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
+    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 225, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
+    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 275, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
+    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 275, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
     // v56: 👑 보스몹 2종 (깊은 밤나무 숲 · 달빛 별자리 숲) — 크기 1.6~1.8배 + 왕관/오라 · 높은 HP · 탭해서 여러 번 때려 물리쳐요
     night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '달빛이 감도는 밤나무 숲의 왕' },
     star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '별자리를 수놓은 날개의 왕' }
