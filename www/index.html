@@ -189,7 +189,7 @@ body {
   color: #fff;
   cursor: pointer;
   box-shadow: 0 5px 0 var(--coral-dark), 0 8px 16px rgba(190, 90, 100, 0.22);
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  transition: transform 0.14s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.14s ease-out;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -197,7 +197,7 @@ body {
   width: 100%;
 }
 .btn-primary:active {
-  transform: translateY(3px);
+  transform: translateY(3px) scale(0.98, 0.96);
   box-shadow: 0 2px 0 var(--coral-dark);
 }
 
@@ -215,9 +215,10 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  transition: transform 0.14s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .btn-secondary:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 /* 도안 목록 */
@@ -237,7 +238,7 @@ body {
   padding: 14px 10px 12px;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.1s ease;
+  transition: transform 0.14s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   background: var(--paper);
   display: flex;
   flex-direction: column;
@@ -247,6 +248,27 @@ body {
 .pattern-card:active {
   transform: scale(0.96);
 }
+/* motion-polish: 카드 stagger 등장 — 처음 10개만 30ms 간격, 전체 500ms 이내 */
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pattern-grid > .pattern-card, .closet-grid > .closet-item {
+  animation: cardEnter 0.28s ease-out both;
+}
+.pattern-grid > .pattern-card:nth-child(2), .closet-grid > .closet-item:nth-child(2) { animation-delay: 30ms; }
+.pattern-grid > .pattern-card:nth-child(3), .closet-grid > .closet-item:nth-child(3) { animation-delay: 60ms; }
+.pattern-grid > .pattern-card:nth-child(4), .closet-grid > .closet-item:nth-child(4) { animation-delay: 90ms; }
+.pattern-grid > .pattern-card:nth-child(5), .closet-grid > .closet-item:nth-child(5) { animation-delay: 120ms; }
+.pattern-grid > .pattern-card:nth-child(6), .closet-grid > .closet-item:nth-child(6) { animation-delay: 150ms; }
+.pattern-grid > .pattern-card:nth-child(7), .closet-grid > .closet-item:nth-child(7) { animation-delay: 180ms; }
+.pattern-grid > .pattern-card:nth-child(8), .closet-grid > .closet-item:nth-child(8) { animation-delay: 210ms; }
+.pattern-grid > .pattern-card:nth-child(9), .closet-grid > .closet-item:nth-child(9) { animation-delay: 240ms; }
+.pattern-grid > .pattern-card:nth-child(10), .closet-grid > .closet-item:nth-child(10) { animation-delay: 270ms; }
+@media (prefers-reduced-motion: reduce) {
+  .pattern-grid > .pattern-card, .closet-grid > .closet-item, .result-overlay.show .result-card { animation: none; }
+}
+
 .pattern-card svg {
   width: 76px;
   height: 76px;
@@ -445,16 +467,18 @@ body {
   box-shadow: 0 3px 8px rgba(60, 40, 20, 0.22);
   white-space: nowrap;
   pointer-events: none;
-  animation: walkRewardPopIn 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  animation: walkRewardPopIn 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 /* v57b: 산책 '발견!' 말풍선 — 누르면 10.5% 확률로 간식 랜덤 1개 증정 · 클릭 즉시 닫힘 (긴 '킁킁! ○○ 발견!' 말풍선은 없앰) */
 .walk-reward-pop.is-found { pointer-events: auto; cursor: pointer; background: #fff5d8; border-color: #c89436; color: #6a3f12; box-shadow: 0 3px 8px rgba(60, 40, 20, .22), 0 0 0 3px rgba(255, 214, 120, .35); }
 /* v57b: 산책 '발견!' 결과 토스트 — 화면 위쪽 가운데에 짧게 (당첨: '🍪 간식 획득! (고구마 말랭이 +1)' · 미당첨: '킁킁! 좋은 풀냄새야!') */
-.walk-discover-toast { position: absolute; left: 50%; top: 12px; transform: translate(-50%, -6px); z-index: 9; max-width: 92%; padding: 6px 14px; border-radius: 999px; background: rgba(58, 42, 30, .92); color: #fff; font-family: 'Jua', sans-serif; font-size: 13px; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; box-shadow: 0 4px 14px rgba(0, 0, 0, .22); }
-.walk-discover-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.walk-discover-toast { position: absolute; left: 50%; top: 12px; transform: translate(-50%, -6px); z-index: 9; max-width: 92%; padding: 6px 14px; border-radius: 999px; background: rgba(58, 42, 30, .92); color: #fff; font-family: 'Jua', sans-serif; font-size: 13px; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none; transition: opacity .16s ease-in, transform .16s ease-in; box-shadow: 0 4px 14px rgba(0, 0, 0, .22); }
+.walk-discover-toast.show { opacity: 1; transform: translate(-50%, 0); transition: opacity .2s ease-out, transform .28s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 .walk-discover-toast.is-hit { background: #fff5d8; color: #6a3f12; border: 2px solid #c89436; box-shadow: 0 4px 14px rgba(0, 0, 0, .18), 0 0 0 3px rgba(255, 214, 120, .35); }
 @keyframes walkRewardPopIn {
-  0% { opacity: 0; transform: translateY(8px) scale(0.86); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.78, 0.72); }
+  45% { opacity: 1; transform: translateY(-2px) scale(1.08, 1.04); }
+  72% { transform: translateY(1px) scale(0.97, 0.98); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -1712,6 +1736,15 @@ body {
 .result-overlay.show {
   display: flex;
 }
+/* motion-polish: 모달 등장 — anticipation + ease-out-back (퇴장은 display 토글이라 CSS만으로는 불가) */
+.result-overlay.show .result-card {
+  animation: modalPopIn 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes modalPopIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.86, 0.82); }
+  55% { opacity: 1; transform: translateY(-2px) scale(1.03, 1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
 .result-card {
   width: 100%;
   max-width: 340px;
@@ -2175,12 +2208,13 @@ body {
   line-height: 1;
   margin: 4px 0 2px;
   display: inline-block;
-  animation: treasurePop 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) both, treasureWiggle 2.2s ease-in-out 0.9s infinite;
+  animation: treasurePop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both, treasureWiggle 2.2s ease-in-out 0.6s infinite;
   filter: drop-shadow(0 4px 6px rgba(180, 120, 20, 0.35));
 }
 @keyframes treasurePop {
-  0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
-  65% { transform: scale(1.18) rotate(4deg); opacity: 1; }
+  0% { transform: scale(0.2, 0.16) rotate(-18deg); opacity: 0; }
+  38% { transform: scale(0.86, 0.8) rotate(-6deg); opacity: 1; }
+  68% { transform: scale(1.16, 1.1) rotate(4deg); opacity: 1; }
   100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 @keyframes treasureWiggle {
@@ -5358,17 +5392,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-hud { background: #fffaf0; border: 2px solid #e2d1b9; border-radius: 16px; padding: 8px 10px; margin-bottom: 8px; }
 /* v56: 사냥 콤보 배지 — 콤보 2 이상일 때만 표시 · 살짝 튀는 팝 애니메이션 */
 .hunt-combo-badge { display: none; align-items: center; gap: 3px; padding: 2px 9px 2px 7px; border-radius: 999px; border: 1.5px solid #f2b24a; background: linear-gradient(180deg, #fff3cf, #ffe1a3); color: #9a4a12; font-family: 'Jua', sans-serif; font-size: 13px; white-space: nowrap; box-shadow: 0 2px 0 rgba(210, 130, 50, .28); }
-.hunt-combo-badge.show { display: inline-flex; animation: huntComboPop .26s cubic-bezier(.25, 1.6, .5, 1); }
+.hunt-combo-badge.show { display: inline-flex; animation: huntComboPop .28s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 .hunt-combo-badge b { font-size: 14px; color: #c2391b; }
 .hunt-combo-badge.pop3 { border-color: #f2844a; background: linear-gradient(180deg, #ffe9c9, #ffc48a); box-shadow: 0 2px 0 rgba(200, 90, 30, .32); }
 @keyframes huntComboPop { 0% { transform: scale(.72); } 55% { transform: scale(1.22); } 100% { transform: scale(1); } }
 /* v56: 선공 몹에게 맞을 때 — 화면 살짝 흔들림 + 하트 훅 떨어지는 연출 */
-.hunt-scene.is-shake { animation: huntSceneShake .22s linear; }
+.hunt-scene.is-shake { animation: huntSceneShake .22s ease-out; }
 @keyframes huntSceneShake { 0% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(3px, -2px); } 75% { transform: translate(-2px, 1px); } 100% { transform: translate(0, 0); } }
 .hunt-hp.is-hurt { animation: huntHpDrop .3s ease-out; }
 @keyframes huntHpDrop { 0% { transform: scale(1); } 40% { transform: scale(1.12) translateY(2px); filter: saturate(1.6); } 100% { transform: scale(1); } }
 /* v56: 선공 몹 공격 모션 — 예고 웅크림(is-alert '!') → 기세 좋게 돌진 → 당당한 포즈(ㅎㅎ) */
-.hunt-ent.is-charge .he-sprite { animation: huntFoeCharge .34s linear infinite; }
+.hunt-ent.is-charge .he-sprite { animation: huntFoeCharge .34s ease-in-out infinite; }
 @keyframes huntFoeCharge { 0%, 100% { transform: translateY(0) rotate(-4deg) scale(1.06); } 50% { transform: translateY(-2px) rotate(4deg) scale(1.1); } }
 .hunt-ent.is-pose .he-sprite { animation: huntFoePose .55s ease-out; }
 @keyframes huntFoePose { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-7px) scale(1.12) rotate(-6deg); } 70% { transform: translateY(-3px) scale(1.04) rotate(5deg); } 100% { transform: translateY(0) scale(1); } }
@@ -5420,7 +5454,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-ent.is-alert .he-mark { display: block; }
 .hunt-ent.is-flee .he-sprite { opacity: 0.75; }
 .hunt-ent.is-hit { animation: huntKnock .14s ease-out; z-index: 4; }   /* v51 v2: 맞는 순간 반대쪽으로 확 밀렸다 부르르 */
-.hunt-ent.is-hit .he-sprite { animation: huntFlash .12s linear; }
+.hunt-ent.is-hit .he-sprite { animation: huntFlash .12s ease-out; }
 @keyframes huntKnock {
   0% { transform: translate(-50%, -50%); }
   22% { transform: translate(calc(-50% + var(--kx, 14px)), calc(-50% - 4px)) rotate(10deg) scale(1.08); }
@@ -5446,7 +5480,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 /* v57b: 말풍선(앗! 등)은 미니 체력바(top −13px) 바로 위에 — 숨긴 🛡️ 배지 자리만큼 내려 top −34px (체력바가 숨겨져 있을 때도 머리 위에 자연스럽게) */
 .hunt-pet-bubble { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); background: #fff; border: 1.5px solid #d9c4a6; border-radius: 999px; padding: 2px 8px; font-family: 'Jua', sans-serif; font-size: 12px; color: #5b3f2c; opacity: 0; transition: opacity .15s; white-space: nowrap; }
 .hunt-pet-bubble.show { opacity: 1; }
-.hunt-pet.is-hit { animation: huntShake .32s linear; }
+.hunt-pet.is-hit { animation: huntShake .32s ease-out; }
 .hunt-pet.is-happy { animation: huntHop .28s ease-out; }
 /* v51 v2: 공격 모션 — 웅크림(160ms) → 곤충 쪽으로 기울며 돌진+발바닥 팡!(120ms) → 반동 복귀(180ms). --dir: 곤충이 오른쪽이면 1 · 왼쪽이면 -1 */
 .hunt-pet.is-face-left .hunt-pet-sprite { transform: scaleX(-1); }
@@ -5489,8 +5523,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
 @keyframes huntPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
 .hunt-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff6c2; box-shadow: 0 0 6px #ffd34d; animation: huntSpark .55s ease-out forwards; }
 @keyframes huntSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2); } }
-.hunt-toast { position: absolute; left: 10px; right: 102px; top: 10px; max-width: none; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transition: opacity .2s; text-align: center; pointer-events: none; z-index: 8; }   /* v58: 우상단 아이콘 버튼(🎒·📖) 자리를 비워 두고 왼쪽 영역 안에서 가운데 정렬 */
-.hunt-toast.show { opacity: 1; }
+.hunt-toast { position: absolute; left: 10px; right: 102px; top: 10px; max-width: none; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transform: translateY(-4px); transition: opacity .16s ease-in, transform .16s ease-in; text-align: center; pointer-events: none; z-index: 8; }   /* v58: 우상단 아이콘 버튼(🎒·📖) 자리를 비워 두고 왼쪽 영역 안에서 가운데 정렬 */
+.hunt-toast.show { opacity: 1; transform: translateY(0); transition: opacity .2s ease-out, transform .24s ease-out; }
 /* v58: 사냥터 필드 우상단 아이콘 버튼 2개 — 🎒 채집 가방(0/20) · 📖 곤충 도감(0/12) 작은 반투명 둥근 버튼 + 아래쪽 숫자 배지 */
 .hunt-corner-dock { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 6px; z-index: 10; }
 .hunt-corner-btn { position: relative; width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid rgba(107, 78, 55, 0.55); background: rgba(255, 250, 242, 0.72); box-shadow: 0 2px 6px rgba(50, 32, 16, 0.22); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
