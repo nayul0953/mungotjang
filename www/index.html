@@ -896,8 +896,8 @@ body {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-2px) rotate(2deg); }
 }
-/* v61: 2프레임 도트 걷기 — 다리가 실제로 교차해요 (기존 waddle 흔들림은 걷기 프레임이 대신해요).
-   오버레이(모자·목소품·소품)는 몸통 bob 에 맞춰 JS 가 translateY 를 걸므로 CSS 흔들림을 꺼요. */
+/* v61: 도트 걷기(4프레임으로 개선) — 다리가 실제로 교차해요 (기존 waddle 흔들림은 걷기 프레임이 대신해요).
+   오버레이(모자·목소품·소품)는 몸통 bob·기울기에 맞춰 JS 가 transform 을 걸므로 CSS 흔들림을 꺼요. */
 .walk-anim { display: inline-block; position: relative; line-height: 0; }
 .walk-anim [data-walk-overlay] { animation: none !important; }
 /* v29: 진짜 수면 도트(둥글게 말아 눈 감고 자는 전용 스프라이트)용 — 기울임 없이(rotate 0deg) 부드러운 숨쉬기만 */
@@ -9256,19 +9256,22 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function sleepClothesPileHTML() { return ''; }
   function sleepWornOverlaysHTML() { return ''; }   // v57c: 옛 이름 호환 — 수면 자세 몸 위 스티커 오버레이도 그리지 않아요
 
-  /* ===== v61: 2프레임 도트 걷기 (다리 교차) =====
-     서 있는 도트 한 장에서 걷기 2프레임을 런타임 canvas 로 만들어요.
+  /* ===== v61: 도트 걷기 (다리 교차) · 4프레임 개선 =====
+     서 있는 도트 한 장에서 걷기 4프레임을 런타임 canvas 로 만들어요.
      · 배 아래(cut)에서는 네 다리가 알파 런으로 깨끗이 분리돼요 — 다리 행(row)을
-       배 쪽 0 → 발끝 최대 보폭으로 점점 밀어(2px 도트 격자 단위) 대각선 쌍이 교차하고,
-       앞으로 나가는 발은 살짝 들려요. 회전·리샘플링이 없어 원본 픽셀·따뜻한 딥톤
-       테두리가 그대로예요.
-     · 몸통(옷·목도리 포함)은 한 덩어리로 2px bob 만 해요 — 의상이 뜨거나 깨지지 않아요.
-     · 모자·목소품·소품 오버레이는 bob 에 맞춰 같이 움직이고, 신발 파츠는 발과 같은
+       배 쪽 0 → 발끝 최대 보폭으로 점점 밀어(2px 도트 격자 단위) 대각선 쌍이 교차해요.
+       극단 자세(0·2) 사이에 몸 아래를 지나는 passing 자세(1·3)가 들어가 흐름이 이어지고,
+       앞으로 넘어가는 쌍은 passing 에서 포물선 아크로 가장 높이(6px) 들려요.
+       회전·리샘플링이 없어 원본 픽셀·따뜻한 딥톤 테두리가 그대로예요.
+     · 몸통(옷·목도리 포함)은 한 덩어리로 passing 에서 2px bob 하고, 반 박자 늦게
+       상단이 최대 1px 가로 shear 로 기울어요 — 의상이 뜨거나 깨지지 않아요.
+     · 모자·목소품·소품 오버레이는 bob·기울기에 맞춰 같이 움직이고, 신발 파츠는 발과 같은
        변환으로 프레임을 따로 만들어 발을 따라가요.
      · 부티크 시트 베이스(128px 칸)·원단/털색 리컬러 dataURL 베이스도 같은 방식으로 돼요.
      · 보폭 속도(cadence)는 화면 이동 속도에 비례해요 — 이동 거리만큼 걸음 phase 가
        쌓이는 방식이라 빨리 움직이면 빨리, 천천히 움직이면 천천히 걸어요.
-       (너무 빠를 때 깜빡임·너무 느릴 때 슬로모션을 막는 상·하한만 있어요)
+       프레임이 2배라 프레임당 이동 거리·간격 상하한은 절반으로 줄여 전체 걸음 속도는
+       기존과 같아요. (너무 빠를 때 깜빡임·너무 느릴 때 슬로모션을 막는 상·하한만 있어요)
      · 멈추면 원래 서 있는 도트로 돌아와요. 실패하면 조용히 정적 도트 폴백. */
   const WALK_ANIM_PETS = {
     // h: 원본 도트 높이(256 너비 기준) · cut: 배 아래 다리 분리선 y · stride: 발 이동량(px)
@@ -9285,16 +9288,26 @@ body.hunt-field-open .menu-fab { display: none !important; }
               legs: { rear_near: [70, 195], rear_far: [112, 189], front_near: [178, 195], front_far: [198, 193] } }
   };
   const WALK_ANIM_ORDER = ['rear_far', 'front_far', 'rear_near', 'front_near']; // 먼 다리 먼저 (교차 시 깊이 유지)
-  const WALK_ANIM_DIRS = [
-    { front_near: 1, rear_far: 1, front_far: -1, rear_near: -1 },
-    { front_near: -1, rear_far: -1, front_far: 1, rear_near: 1 }
+  // 4페이즈: swing = 대각선 쌍 A(front_near+rear_far)의 앞뒤 위치(-1..1, 쌍 B는 반대),
+  // bob = 몸통 상하(px, 256 기준), tilt = 몸통 상단 가로 shear(px, 반 박자 지연),
+  // lift = passing 에서 앞으로 넘어가며 들리는 쌍('A'|'B'|'')
+  const WALK_ANIM_PHASES = [
+    { swing: 1,  bob: 0,  tilt: -1, lift: '' },   // 0: A 앞 · B 뒤 (극단)
+    { swing: 0,  bob: -2, tilt: 1,  lift: 'B' },  // 1: passing — B가 앞으로 넘어가며 들림
+    { swing: -1, bob: 0,  tilt: 1,  lift: '' },   // 2: A 뒤 · B 앞 (극단)
+    { swing: 0,  bob: -2, tilt: -1, lift: 'A' }  // 3: passing — A가 앞으로 넘어가며 들림
   ];
-  const WALK_ANIM_LIFT = 4;          // 앞으로 나가는 발 들림(px, 원본 기준)
+  const WALK_ANIM_LIFT = 6;          // passing 에서 발 들림 최대값(px, 원본 기준 — 기존 4px의 1.5배 아크)
   const WALK_ANIM_TICK_MS = 50;      // 이동 속도 측정 간격
-  const WALK_ANIM_STEP_FRAC = 0.55;  // 한 걸음(프레임)마다 이동하는 거리 = 펫 표시 너비 × 이 값
-  const WALK_ANIM_MIN_MS = 140;      // 프레임 최소 간격 (깜빡임 방지 상한 속도)
-  const WALK_ANIM_MAX_MS = 420;      // 프레임 최대 간격 (슬로모션 방지 하한 속도)
-  const walkAnimFrameCache = new Map(); // key -> Promise<[frame0, frame1] | null>
+  const WALK_ANIM_STEP_FRAC = 0.275; // 한 프레임마다 이동하는 거리 = 펫 표시 너비 × 이 값 (4프레임이라 기존 절반)
+  const WALK_ANIM_MIN_MS = 70;       // 프레임 최소 간격 (깜빡임 방지 상한 속도, 기존 절반)
+  const WALK_ANIM_MAX_MS = 210;      // 프레임 최대 간격 (슬로모션 방지 하한 속도, 기존 절반)
+  function walkAnimLegPairA(leg) { return leg === 'front_near' || leg === 'rear_far'; }
+  function walkAnimLegSwing(ph, leg) { return walkAnimLegPairA(leg) ? ph.swing : -ph.swing; }
+  function walkAnimLegLift(ph, leg) { // passing 에서 앞으로 넘어가는 쌍만 1, 나머지 0
+    return ph.lift && (ph.lift === 'A') === walkAnimLegPairA(leg) ? 1 : 0;
+  }
+  const walkAnimFrameCache = new Map(); // key -> Promise<[frame0..frame3] | null>
   const walkAnimImgCache = new Map();   // src -> Promise<Image | null>
   const walkAnimState = new WeakMap();  // .walk-anim 엘리먼트 -> 상태
   let walkAnimTimer = 0;
@@ -9323,7 +9336,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     walkAnimImgCache.set(src, pr);
     return pr;
   }
-  // src(파일명/dataURL) + cell(부티크 시트 칸 {col,row} 또는 null) → 걷기 2프레임 dataURL
+  // src(파일명/dataURL) + cell(부티크 시트 칸 {col,row} 또는 null) → 걷기 4프레임 dataURL
   function walkAnimFrames(petId, src, cell) {
     const def = WALK_ANIM_PETS[petId];
     if (!def || !src) return Promise.resolve(null);
@@ -9386,20 +9399,25 @@ body.hunt-field-open .menu-fab { display: none !important; }
       });
     }
     const quant = v => (scale >= 0.99 ? Math.round(v / 2) * 2 : Math.round(v));
-    return WALK_ANIM_DIRS.map((dirs, fi) => {
-      const bob = fi === 0 ? Math.round(-2 * scale) : 0;
+    return WALK_ANIM_PHASES.map(ph => {
+      const bob = Math.round(ph.bob * scale);
       const c = document.createElement('canvas');
       c.width = W; c.height = H;
       const ctx = c.getContext('2d');
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(srcC, 0, 0, W, cutY, 0, bob, W, cutY); // 몸통+옷 한 덩어리 bob
+      // 몸통+옷 한 덩어리: bob + 상단으로 갈수록 커지는 가로 shear(기울기, 반 박자 지연)
+      for (let y = 0; y < cutY; y++) {
+        const shear = Math.round(ph.tilt * scale * Math.max(0, 1 - y / Math.max(1, cutY)));
+        ctx.drawImage(srcC, 0, y, W, 1, shear, y + bob, W, 1);
+      }
       WALK_ANIM_ORDER.forEach(leg => {
-        const d = dirs[leg];
+        const d = walkAnimLegSwing(ph, leg);
+        const lift = walkAnimLegLift(ph, leg);
         const bottom = yOff + def.legs[leg][1] * scale;
         legRows[leg].forEach(([y, x0, x1]) => {
           const t = Math.max(0, Math.min(1, (y - cutY) / Math.max(1, bottom - cutY)));
-          const dx = d * quant(def.stride * scale * Math.pow(t, def.curve || 1.15));
-          const dy = (d > 0 ? -quant(WALK_ANIM_LIFT * scale * t * t) : 0) + (t < 0.5 ? bob : 0);
+          const dx = quant(d * def.stride * scale * Math.pow(t, def.curve || 1.15));
+          const dy = (lift ? -quant(WALK_ANIM_LIFT * scale * t * t) : 0) + (t < 0.5 ? bob : 0);
           ctx.drawImage(srcC, x0, y, x1 - x0 + 1, 1, x0 + dx, y + dy, x1 - x0 + 1, 1);
           if (bob && t > 0.4 && t < 0.6) { // bob 이 풀리는 자리 1행 메우기
             ctx.drawImage(srcC, x0, y, x1 - x0 + 1, 1, x0 + dx, y + dy + 1, x1 - x0 + 1, 1);
@@ -9504,20 +9522,23 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (fr) walkAnimApplySheet(t, fr[frame]);
     });
     const sz = wrap.clientWidth || 0;
-    // v62: DIY 부츠를 다리 교차와 같은 방향·보폭으로 이동 (앞으로 나가는 발은 살짝 들림)
+    const ph = WALK_ANIM_PHASES[frame];
+    // v62: DIY 부츠를 다리 교차와 같은 방향·보폭으로 이동 (passing 에서 앞으로 넘어가는 발은 들림)
     const walkDef = WALK_ANIM_PETS[petId];
     if (walkDef && tg.shoeSvgs && tg.shoeSvgs.length) {
-      const dirs = WALK_ANIM_DIRS[frame];
       tg.shoeSvgs.forEach(t => t.boots.forEach(b => {
-        const d = dirs[b.leg] || 0;
+        const d = walkAnimLegSwing(ph, b.leg);
         const dx = d * walkDef.stride * sz / 256;
-        const dy = (d > 0 ? -WALK_ANIM_LIFT * sz / 256 : 0) + (frame === 0 ? -2 * sz / 256 * 0.5 : 0);
+        const dy = (walkAnimLegLift(ph, b.leg) ? -WALK_ANIM_LIFT * sz / 256 : 0) + ph.bob * sz / 256 * 0.5;
         b.el.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
       }));
     }
-    const bobPx = frame === 0 ? (-2 * sz / 256) : 0;
+    // 몸통 오버레이: bob + 기울기(상단 shear 를 ±0.5° 회전으로 근사) 동기화
+    const bobPx = ph.bob * sz / 256;
+    const tiltDeg = ph.tilt * 0.5;
     tg.bobs.forEach(t => {
-      t.el.style.transform = bobPx ? `translateY(${bobPx.toFixed(2)}px)` : t.origTransform;
+      t.el.style.transform = (t.origTransform ? t.origTransform + ' ' : '') +
+        `translateY(${bobPx.toFixed(2)}px) rotate(${tiltDeg.toFixed(2)}deg)`;
     });
     st.frame = frame;
     wrap.setAttribute('data-walk-frame', String(frame));
@@ -9560,7 +9581,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const byDist = dist / Math.max(4, rect.width * WALK_ANIM_STEP_FRAC);
       const advance = Math.max(dt / WALK_ANIM_MAX_MS, Math.min(dt / WALK_ANIM_MIN_MS, byDist));
       st.phase += advance;
-      walkAnimApplyFrame(wrap, st, Math.floor(st.phase) % 2);
+      walkAnimApplyFrame(wrap, st, Math.floor(st.phase) % WALK_ANIM_PHASES.length);
     });
   }
   try { window.__mungoWalkDebug = { pets: WALK_ANIM_PETS, cache: walkAnimFrameCache, tick: walkAnimTick }; } catch (e) {}

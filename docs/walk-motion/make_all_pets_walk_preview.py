@@ -13,11 +13,28 @@ PETS = {
                          'front_near': (178, 195), 'front_far': (198, 193)}, 188),
 }
 ORDER = ['rear_far', 'front_far', 'rear_near', 'front_near']
-FRAMES = [
-    {'front_near': 1, 'rear_far': 1, 'front_far': -1, 'rear_near': -1},
-    {'front_near': -1, 'rear_far': -1, 'front_far': 1, 'rear_near': 1},
+# 4 phases: swing = diagonal pair A (front_near+rear_far) position -1..1
+# (pair B opposite), bob = body px, tilt = body-top shear px (half-beat lag),
+# lift = pair swinging forward through passing ('A'|'B'|'')
+PHASES = [
+    {'swing': 1,  'bob': 0,  'tilt': -1, 'lift': ''},
+    {'swing': 0,  'bob': -2, 'tilt': 1,  'lift': 'B'},
+    {'swing': -1, 'bob': 0,  'tilt': 1,  'lift': ''},
+    {'swing': 0,  'bob': -2, 'tilt': -1, 'lift': 'A'},
 ]
-LIFT = 4
+LIFT = 6
+
+
+def leg_pair_a(leg):
+    return leg in ('front_near', 'rear_far')
+
+
+def leg_swing(ph, leg):
+    return ph['swing'] if leg_pair_a(leg) else -ph['swing']
+
+
+def leg_lift(ph, leg):
+    return 1 if ph['lift'] and (ph['lift'] == 'A') == leg_pair_a(leg) else 0
 
 
 def leg_runs(im, pet):
@@ -45,18 +62,22 @@ def leg_runs(im, pet):
     return out
 
 
-def make_frame(src, pet, dirs, bob):
+def make_frame(src, pet, ph):
     cut, stride, legs, _ = PETS[pet]
+    bob = ph['bob']
     im = Image.new('RGBA', src.size, (0, 0, 0, 0))
-    im.alpha_composite(src.crop((0, 0, src.width, cut)), (0, bob))
+    # body (incl. coat/scarf) as one piece: bob + top shear tilt
+    for y in range(cut):
+        shear = round(ph['tilt'] * max(0.0, 1 - y / cut))
+        im.alpha_composite(src.crop((0, y, src.width, y + 1)), (shear, y + bob))
     runs = leg_runs(src, pet)
     for leg in ORDER:
-        d, bottom = dirs[leg], legs[leg][1]
+        d, bottom = leg_swing(ph, leg), legs[leg][1]
         for (y, x0, x1) in runs[leg]:
             t = max(0.0, min(1.0, (y - cut) / max(1, bottom - cut)))
             curve = 0.85 if pet in ('kkami', 'cheese') else 1.15
-            dx = d * round(stride * (t ** curve) / 2) * 2
-            dy = (-round(LIFT * (t ** 2) / 2) * 2 if d > 0 else 0) + (bob if t < 0.5 else 0)
+            dx = round(d * stride * (t ** curve) / 2) * 2
+            dy = (-round(LIFT * (t ** 2) / 2) * 2 if leg_lift(ph, leg) else 0) + (bob if t < 0.5 else 0)
             strip = src.crop((x0, y, x1 + 1, y + 1))
             im.alpha_composite(strip, (x0 + dx, y + dy))
             if bob and 0.4 < t < 0.6:
@@ -73,7 +94,7 @@ def main():
         for pet in ['bori', 'kkami', 'dubu', 'cheese']:
             path = f'{www}/pet-{pet}.png' if suffix is None else f'{www}/{pet}-{suffix}.png'
             src = Image.open(path).convert('RGBA')
-            frames = [make_frame(src, pet, f, b) for f, b in zip(FRAMES, (-2, 0))]
+            frames = [make_frame(src, pet, ph) for ph in PHASES]
             row.append((f'{names[pet]} · {kind}', frames))
         rows.append(row)
 
@@ -81,7 +102,7 @@ def main():
     W, H = PW * 4, PH * 2
     font = ImageFont.truetype(font_path, 20)
     gif_frames = []
-    for fi in range(2):
+    for fi in range(4):
         canvas = Image.new('RGB', (W, H), (251, 243, 223))
         d = ImageDraw.Draw(canvas)
         for ri, row in enumerate(rows):
@@ -105,9 +126,10 @@ def main():
 
     pal = gif_frames[0].quantize(colors=256, method=Image.MEDIANCUT, dither=Image.Dither.NONE)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in gif_frames]
-    q[0].save(gif_path, save_all=True, append_images=q[1:], duration=260, loop=0, optimize=True)
-    sheet = Image.new('RGB', (W, H * 2), (251, 243, 223))
-    sheet.paste(gif_frames[0], (0, 0)); sheet.paste(gif_frames[1], (0, H))
+    q[0].save(gif_path, save_all=True, append_images=q[1:], duration=130, loop=0, optimize=True)
+    sheet = Image.new('RGB', (W * 2, H * 2), (251, 243, 223))
+    for i, fr in enumerate(gif_frames):
+        sheet.paste(fr, ((i % 2) * W, (i // 2) * H))
     sheet.save(sheet_path)
     print('wrote', gif_path, sheet_path)
 
