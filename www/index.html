@@ -21976,29 +21976,29 @@ body.hunt-field-open .menu-fab { display: none !important; }
   //      v54: 노을 꽃언덕(25)·호박빛 숲길(32)·깊은 밤나무 숲(40)·달빛 별자리 숲(46)부터는 온순 몹 0 · 선공 몹만! (희귀 온순 곤충은 앞 4맵 — 개울·연못 — 에서만)
   //      사냥 XP 범위도 v51 의 약 절반으로 하향 (최소 1)
   const HUNT_MAPS = [
-    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, minProtect: 0, lvRange: 'Lv.1~5', bg: 'hunt-bg-1.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
+    { id: 'meadow', name: '햇살 풀밭', emoji: '🌼', unlock: 1, minProtect: 0, lvRange: 'Lv.1~5', bg: 'hunt-bg-meadow.jpg', filter: '', blurb: '클로버 풀밭길 · 나무울타리 · 밝은 햇살',
       xpMin: 1, xpMax: 2, rareRate: 0, hpMin: 1, hpMax: 2,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: [], foes: [] },
-    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, minProtect: 15, lvRange: 'Lv.6~11', bg: 'hunt-bg-1.jpg', filter: 'hue-rotate(-14deg) saturate(1.12) brightness(1.03)', blurb: '싱그러운 클로버 들길 · 산들바람',
+    { id: 'clover', name: '클로버 들길', emoji: '🍀', unlock: 6, minProtect: 15, lvRange: 'Lv.6~11', bg: 'hunt-bg-clover.jpg', filter: '', blurb: '싱그러운 클로버 들길 · 산들바람',
       xpMin: 2, xpMax: 3, rareRate: 0.10, hpMin: 5, hpMax: 9,
       bugs: [{ id: 'ladybug', n: 5 }, { id: 'yellow_butterfly', n: 6 }], rares: ['flower_beetle'], foes: [{ id: 'angry_bee', min: 1, max: 2 }] },
-    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, minProtect: 25, lvRange: 'Lv.12~17', bg: 'hunt-bg-2.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
+    { id: 'stream', name: '개울가 수풀', emoji: '🌿', unlock: 12, minProtect: 25, lvRange: 'Lv.12~17', bg: 'hunt-bg-stream.jpg', filter: '', blurb: '개울 · 돌다리 · 갈대 · 버드나무',
       xpMin: 2, xpMax: 4, rareRate: 0.12, hpMin: 10, hpMax: 15,
       bugs: [{ id: 'white_butterfly', n: 6 }, { id: 'ladybug', n: 5 }], rares: ['blue_dragonfly', 'firefly'], foes: [{ id: 'angry_bee', min: 2, max: 3 }] },
-    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, minProtect: 32, lvRange: 'Lv.18~24', bg: 'hunt-bg-2.jpg', filter: 'hue-rotate(175deg) saturate(.95) brightness(.74) contrast(1.04)', blurb: '해 질 녘 연못가 · 잔물결 반짝',
+    { id: 'pond', name: '반딧불 연못가', emoji: '✨', unlock: 18, minProtect: 32, lvRange: 'Lv.18~24', bg: 'hunt-bg-pond.jpg', filter: '', blurb: '해 질 녘 연못가 · 잔물결 반짝',
       xpMin: 3, xpMax: 5, rareRate: 0.12, hpMin: 13, hpMax: 19,
       bugs: [{ id: 'firefly', n: 7 }, { id: 'ladybug', n: 4 }], rares: ['blue_dragonfly', 'moon_moth'], foes: [{ id: 'angry_bee', min: 3, max: 4 }] },
-    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, minProtect: 38, lvRange: 'Lv.25~31', bg: 'hunt-bg-3.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 언덕길',
+    { id: 'sunset', name: '노을 꽃언덕', emoji: '🌇', unlock: 25, minProtect: 38, lvRange: 'Lv.25~31', bg: 'hunt-bg-sunset.jpg', filter: '', blurb: '노을 하늘 · 꽃 언덕 · 언덕길',
       xpMin: 3, xpMax: 6, rareRate: 0, hpMin: 20, hpMax: 28,
       bugs: [], rares: [], foes: [{ id: 'angry_bee', min: 3, max: 4 }, { id: 'rhino_beetle', min: 1, max: 2 }] },
-    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, minProtect: 44, lvRange: 'Lv.32~39', bg: 'hunt-bg-3.jpg', filter: 'hue-rotate(-22deg) saturate(1.18) brightness(.86) contrast(1.05)', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
+    { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, minProtect: 44, lvRange: 'Lv.32~39', bg: 'hunt-bg-amber.jpg', filter: '', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
       xpMin: 4, xpMax: 7, rareRate: 0, hpMin: 25, hpMax: 35,
       bugs: [], rares: [], foes: [{ id: 'angry_bee', min: 3, max: 5 }, { id: 'rhino_beetle', min: 2, max: 3 }] },
-    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
+    { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-night.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
       xpMin: 4, xpMax: 8, rareRate: 0, hpMin: 28, hpMax: 40,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
       boss: 'night_boss', bossHp: 220, bossDrops: ['leaves'] },   // v60: 보스 드랍 분리 — 깊은 밤나무 숲(달빛 장수왕) → 🍂 낙엽 1종 · v62: 보스 HP ×2 (110→220)
-    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
+    { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-star.jpg', filter: '', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
       xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
       boss: 'star_boss', bossHp: 340, bossDrops: ['moon'] }   // v62: 보스 HP ×2 (170→340) · v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종 (🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존 · 추후 공개)
@@ -22006,65 +22006,72 @@ body.hunt-field-open .menu-fab { display: none !important; }
   HUNT_MAPS.forEach(m => { const r = huntMapXpRange(m); m.xpMin = r[0]; m.xpMax = r[1]; });   // v56: 맵 XP 범위 자동
 
   /* ===== v57: 🗺️ 사냥터 지형(물 · 개울 · 울타리 · 다리) — 배경 4장에 맞춘 지형 영역 + 웨이포인트 길찾기 =====
-     · 배경 이미지(hunt-bg-N.jpg 720×1280)의 % 좌표로 정의하고, object-fit:cover 로 잘려 보이는 실제 화면 위치(씬 %)와 변환해요
+     · 배경 이미지(hunt-bg-{맵id}.jpg 720×1280)의 % 좌표로 정의하고, object-fit:cover 로 잘려 보이는 실제 화면 위치(씬 %)와 변환해요
        · water  : 폴리곤 [[x,y], ...] (옛 타원 [cx, cy, rx, ry] 도 그대로 지원) — 물은 못 건너요 (물 위 스폰 금지 · 몹/곤충도 못 들어감)
        · bridges: 다리 폴리곤 — 다리 위는 물이어도 건널 수 있어요
        · fences : 선분 [x1,y1,x2,y2,두께] — 울타리는 못 지나가고 양 끝·가운데 틈으로 돌아가요
      · 24×24 격자 BFS 로 길을 찾고(시야 단축), 펫은 huntStep 에서 웨이포인트를 따라 움직여요
-     · v57b: 4장(hunt-bg-1~4.jpg) 모두 배경 그림 픽셀을 직접 열어 보고 색을 분석해 물·다리·울타리 좌표를 그림에 1:1 로 다시 맞췄어요
-       · hunt-bg-1: 나무울타리 2줄(맨 위 한 줄 + 가운데 한 줄 · 가운데 출입구) · hunt-bg-2: 개울(위 연못 → 돌다리 → 아래 연못) + 돌다리 1
-       · hunt-bg-3: 작은 울타리 1개 · hunt-bg-4: 개울 2줄기(귀틀다리 위·아래) + 귀틀다리 · 밧줄다리 */
+     · v57b: 옛 4장 지형을 그림에 1:1로 맞췄고, 이후 맵별 고유 배경 8장(hunt-bg-{맵id}.jpg)으로 교체하며 지형 좌표를 새 그림에 맞춰 다시 땄어요
+       · meadow: 나무울타리 2줄 · stream: 개울+돌다리 · pond: 연못 물길 · night: 개울+나무다리 · star: 별빛 호수 · clover/sunset/amber: 장애물 없음 */
   const HUNT_BG_NAT = { w: 720, h: 1280 };
   const HUNT_TERRAIN = {
-    'hunt-bg-1.jpg': {
+    'hunt-bg-meadow.jpg': {
       label: '나무울타리 2줄 · 가운데 출입구',
       water: [], bridges: [],
-      fences: [[0, 14.0, 37, 8.4, 4], [62, 8.3, 100, 15.0, 4], [0, 33.8, 30, 39.2, 4], [68.5, 39.4, 100, 34.3, 4]]
+      fences: [[0, 11.5, 34, 7.5, 4], [62, 7.5, 100, 12, 4], [0, 32.5, 31, 38.5, 4], [65, 38.5, 100, 33, 4]]
     },
-    'hunt-bg-2.jpg': {
+    'hunt-bg-clover.jpg': {
+      label: '클로버 들길 · 장애물 없음',
+      water: [], bridges: [], fences: []
+    },
+    'hunt-bg-stream.jpg': {
       label: '개울 · 돌다리',
       water: [
-        [[84.9, 62.4], [79.3, 61.4], [79.3, 58.8], [73.1, 58.2], [73.1, 55.8], [68.9, 55.1], [62.1, 52.0], [55.7, 52.8],
-          [46.0, 56.9], [55.6, 59.9], [57.8, 65.5], [56.4, 68.0], [50.1, 71.2], [46.4, 72.1], [46.8, 74.1], [42.5, 74.6],
-          [40.3, 73.6], [34.2, 74.7], [31.5, 77.7], [28.1, 77.2], [27.2, 78.4], [23.1, 78.6], [21.1, 77.4], [15.4, 78.8],
-          [15.3, 81.7], [6.8, 81.6], [6.7, 80.4], [0.0, 81.5], [0.0, 88.4], [0.8, 86.2], [9.7, 86.8], [10.8, 88.4],
-          [15.4, 88.3], [16.0, 92.0], [22.1, 91.2], [22.2, 90.0], [26.9, 89.5], [31.2, 86.8], [38.2, 86.4], [40.0, 84.8],
-          [46.4, 85.0], [49.4, 82.8], [53.5, 81.9], [58.9, 82.0], [61.0, 80.5], [63.9, 80.6], [64.0, 80.0], [58.5, 79.9],
-          [58.5, 78.8], [61.0, 78.3], [61.5, 76.2], [63.8, 76.1], [64.7, 77.0], [64.6, 75.0], [69.0, 74.2], [69.2, 72.8],
-          [73.1, 73.2], [73.6, 71.0], [77.9, 69.6], [81.0, 69.7], [81.1, 71.2], [82.5, 70.9], [82.9, 69.4], [87.6, 66.6]],
-        [[92.8, 20.3], [89.3, 18.5], [77.8, 18.0], [77.5, 17.1], [72.1, 16.6], [70.6, 18.1], [65.8, 17.8], [56.8, 22.9],
-          [51.4, 23.7], [50.0, 25.9], [47.1, 26.9], [43.1, 26.7], [42.2, 24.9], [37.8, 25.1], [37.5, 26.2], [32.2, 25.9],
-          [26.1, 27.5], [25.0, 28.6], [27.2, 32.4], [25.0, 33.4], [16.2, 32.8], [11.2, 38.1], [11.2, 40.0], [14.6, 42.9],
-          [23.6, 42.9], [24.3, 44.3], [27.2, 44.1], [27.4, 45.2], [29.7, 45.9], [29.6, 47.6], [33.5, 48.0], [42.4, 44.2],
-          [46.8, 43.4], [39.7, 39.2], [40.7, 35.7], [36.9, 35.0], [38.1, 32.7], [40.4, 31.8], [45.7, 32.3], [46.1, 31.3],
-          [54.3, 29.6], [55.4, 26.4], [58.8, 26.3], [58.9, 27.1], [61.8, 27.3], [63.8, 25.0], [67.5, 23.8], [74.3, 23.2],
-          [75.3, 21.6], [82.4, 21.7], [83.5, 22.5], [86.1, 20.3]]
+        [[54, 0], [71, 0], [76, 8], [83, 16], [85, 24], [80, 30], [68, 35], [60, 41], [47, 47], [37, 53],
+          [30, 60], [34, 68], [48, 72], [62, 70], [74, 74], [78, 82], [70, 88], [52, 90], [36, 94], [22, 98],
+          [0, 100], [0, 90], [14, 86], [28, 80], [24, 70], [18, 60], [24, 50], [36, 42], [43, 36], [40, 30],
+          [48, 20], [52, 10]]
       ],
-      bridges: [[[30.2, 48.6], [34.5, 46.9], [40, 45.5], [47, 44.2], [52, 44.6], [60, 45.7], [68.5, 46.7], [70.9, 46.4], [71.3, 50.3], [70.5, 52.0], [65, 52.4], [59, 52.7], [55, 53.0], [49, 54.6], [43.6, 56.8], [42.9, 58.4], [41.0, 58.0], [39.4, 57.0], [34.9, 56.2], [31.0, 54.8], [30.0, 52.8]]],
+      bridges: [[[37, 29.5], [66, 31.5], [68, 36.5], [40, 36.5]]],
       fences: []
     },
-    'hunt-bg-3.jpg': {
-      label: '작은 울타리',
-      water: [], bridges: [],
-      fences: [[71, 66.9, 88, 68.4, 3]]
-    },
-    'hunt-bg-4.jpg': {
-      label: '개울 · 귀틀다리 · 밧줄다리',
+    'hunt-bg-pond.jpg': {
+      label: '연못 물길 · 연잎',
       water: [
-        [[51.1, 51.8], [54.0, 54.9], [52.4, 56.6], [59.6, 58.7], [61.5, 62.7], [60.4, 63.9], [63.3, 63.8], [62.1, 62.3],
-          [63.3, 62.3], [63.5, 61.2], [66.7, 62.8], [69.7, 61.2], [73.3, 61.2], [75.3, 62.1], [77.8, 60.6], [79.7, 60.8],
-          [79.3, 59.9], [70.0, 59.3], [67.6, 58.0], [61.0, 57.1], [60.1, 55.7], [61.7, 52.2], [55.1, 50.6]],
-        [[18.9, 43.0], [18.9, 45.4], [22.4, 45.2], [25.1, 46.2], [25.3, 47.0], [27.6, 47.0], [29.2, 48.0], [36.5, 48.1],
-          [39.0, 48.9], [39.3, 47.7], [44.4, 48.0], [44.3, 48.5], [41.4, 48.6], [41.2, 49.3], [46.5, 48.2], [41.5, 46.5],
-          [31.1, 45.9], [30.4, 44.5], [24.6, 43.7], [23.9, 43.0]]
+        [[38, 12], [51, 12], [56, 18], [49, 24], [42, 30], [52, 34], [66, 38], [68, 44], [55, 48], [40, 50],
+          [28, 55], [22, 62], [30, 68], [48, 68], [62, 64], [78, 68], [84, 74], [76, 80], [58, 80], [44, 84],
+          [35, 90], [31, 100], [59, 100], [63, 90], [72, 84], [86, 80], [88, 72], [74, 63], [58, 58], [40, 58],
+          [26, 60], [24, 52], [36, 45], [52, 40], [58, 33], [46, 27], [36, 20]]
       ],
-      bridges: [[[39.4, 49.6], [50.9, 47.3], [57.9, 49.6], [48.3, 51.8]], [[25.5, 82.6], [30.6, 81.3], [42.4, 83.8], [31.0, 86.8]]],
+      bridges: [], fences: []
+    },
+    'hunt-bg-sunset.jpg': {
+      label: '노을 꽃언덕 · 장애물 없음',
+      water: [], bridges: [], fences: []
+    },
+    'hunt-bg-amber.jpg': {
+      label: '호박빛 숲길 · 장애물 없음',
+      water: [], bridges: [], fences: []
+    },
+    'hunt-bg-night.jpg': {
+      label: '개울 · 나무다리',
+      water: [
+        [[8, 48], [40, 47], [62, 48], [92, 52], [92, 62], [60, 63], [35, 62], [8, 58]]
+      ],
+      bridges: [[[27, 50], [58, 46], [63, 52], [34, 58]]],
       fences: []
+    },
+    'hunt-bg-star.jpg': {
+      label: '별빛 호수',
+      water: [
+        [[52, 44], [72, 43], [100, 44], [100, 78], [84, 79], [66, 72], [54, 64], [40, 58], [36, 52], [44, 46]]
+      ],
+      bridges: [], fences: []
     }
   };
   const HUNT_GRID_N = 24;
   let huntTerrainGridCache = { key: '', grid: null };
-  function huntMapTerrain(map) { const bg = (map && map.bg) || 'hunt-bg-1.jpg'; return HUNT_TERRAIN[bg] || HUNT_TERRAIN['hunt-bg-1.jpg']; }
+  function huntMapTerrain(map) { const bg = (map && map.bg) || 'hunt-bg-meadow.jpg'; return HUNT_TERRAIN[bg] || HUNT_TERRAIN['hunt-bg-meadow.jpg']; }
   // 배경 커버(object-fit:cover) 매핑 — 씬 크기(실측, 없으면 360×400) 기준
   function huntBgCover() {
     let w = 360, h = 400;
