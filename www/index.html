@@ -655,6 +655,9 @@ body {
   bottom: 6px;
   left: 50%;
   transform: translateX(-50%);
+  max-width: calc(100% - 18px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(255, 253, 249, 0.94);
   border: 2px solid #6b4e37;
   border-radius: 999px;
@@ -1745,9 +1748,11 @@ body {
   border-radius: 20px;
   padding: 14px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   margin-bottom: 14px;
+  text-align: center;
 }
 .closet-hero img {
   width: 82px;
@@ -1756,8 +1761,10 @@ body {
   flex-shrink: 0;
 }
 .closet-hero-info {
-  flex: 1;
+  flex: 0 0 auto;
+  width: 100%;
   min-width: 0;
+  text-align: center;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -5384,14 +5391,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-hud-title { font-family: 'Jua', sans-serif; font-size: 15px; color: #4b3524; display: flex; align-items: center; gap: 6px; min-width: 0; }
 .hunt-hud-lv { font-size: 11px; background: #ffe9b8; color: #7a4a17; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
 .hunt-hud-menu { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #e2d1b9; background: #fff; font-size: 16px; cursor: pointer; color: #6b5140; }
-.hunt-hud-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-.hunt-hp { display: flex; gap: 3px; }
-.hunt-heart { position: relative; width: 22px; height: 22px; display: inline-block; }
+.hunt-hud-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 5px; margin-bottom: 5px; flex-wrap: wrap; }
+.hunt-hp { display: flex; gap: 2px; flex: 0 0 auto; }
+.hunt-heart { position: relative; width: 19px; height: 19px; display: inline-block; }
 .hunt-heart .hh-bg, .hunt-heart .hh-fill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1; }
 .hunt-heart .hh-bg { color: #e7d6c3; }
 .hunt-heart .hh-fill { color: #e85666; overflow: hidden; white-space: nowrap; }
-.hunt-shield { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5b6b3a; background: #eef5e4; border: 1px solid #cfe0bc; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
-.hunt-shield strong { font-family: 'Jua', sans-serif; color: #3f5a22; }
+.hunt-shield { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; font-size: 10.5px; line-height: 1.1; color: #5b6b3a; background: #eef5e4; border: 1px solid #cfe0bc; border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+.hunt-shield strong { font-family: 'Jua', sans-serif; font-size: 11px; color: #3f5a22; }
 .hunt-hud-xp { display: flex; align-items: center; gap: 6px; }
 .hunt-hud-xp .hunt-xp-track { flex: 1; height: 8px; }
 .hunt-hud-xp span { font-size: 10px; color: #8a6b52; white-space: nowrap; min-width: 52px; text-align: right; }
@@ -5711,8 +5718,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .visit-heart.h3 { left: 48%; animation-delay: 1.9s; }
 @keyframes visitHeartFloat { 0% { opacity: 0; transform: translateY(6px) scale(.7); } 20% { opacity: 1; transform: translateY(-4px) scale(1.05); } 100% { opacity: 0; transform: translateY(-34px) scale(1.15) rotate(8deg); } }
 /* v57: 내 홈 — 친구가 놀러왔어요 알림 배지 + 방 안에 놀러온 친구 펫 */
-.home-visitor-note { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); z-index: 12; padding: 4px 10px; border-radius: 999px; background: #fff3f4; border: 1.5px solid #f2a9b2; color: #a8444d; font-family: 'Jua', sans-serif; font-size: 11.5px; line-height: 1.1; white-space: nowrap; box-shadow: 0 2px 6px rgba(120, 60, 60, .18); cursor: pointer; }
-.home-visitor-pet { position: absolute; z-index: 6; left: 26%; top: 72%; width: 44px; height: 44px; transform: translate(-50%, -50%); pointer-events: none; }
+/* v60: 은보빈 알약(room-coin-pill · top 10px)과 겹치지 않게 그 아래(top 42px)로 · 긴 글자 말줄임 */
+.home-visitor-note { position: absolute; left: 50%; top: 42px; transform: translateX(-50%); z-index: 12; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; padding: 4px 10px; border-radius: 999px; background: #fff3f4; border: 1.5px solid #f2a9b2; color: #a8444d; font-family: 'Jua', sans-serif; font-size: 11.5px; line-height: 1.1; white-space: nowrap; box-shadow: 0 2px 6px rgba(120, 60, 60, .18); cursor: pointer; }
+.home-visitor-pet { position: absolute; z-index: 6; left: 26%; top: 72%; width: 52px; height: 52px; transform: translate(-50%, -50%); pointer-events: none; }
 .home-visitor-pet .home-visitor-inner { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; animation: homeVisitorRoam 7.4s ease-in-out infinite; }
 .home-visitor-name { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; background: rgba(255, 249, 235, .9); border: 1px solid rgba(107, 78, 55, .45); color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 9.5px; line-height: 1.2; white-space: nowrap; }
 .home-visitor-heart { position: absolute; left: 50%; top: -8px; font-size: 12px; animation: visitHeartFloat 2.4s ease-out infinite; pointer-events: none; }
@@ -5793,6 +5801,27 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .terrarium-btn-off { border: 1.5px solid #d9c4b5; background: #faf5ee; color: #6b5343; }
 .terrarium-btn-remove { border: 1.5px solid #d6c4ee; background: #f6f0fd; color: #6b4a86; }
 .terrarium-btn-close { border: 1.5px solid #d97a82; background: #d97a82; color: #fff; }
+
+/* ===== v60 ===== */
+/* v60: 🦋 사냥터 필드 알약 복용 버튼 — 우상단 corner dock 안(가방·도감 왼쪽) · 작은 캡슐 아이콘 + 남은 개수 배지 */
+.hunt-corner-btn .hcb-icon { width: 22px; height: 22px; object-fit: contain; image-rendering: pixelated; pointer-events: none; display: block; }
+.hunt-corner-btn.hunt-pill-btn { border-color: rgba(150, 60, 60, 0.65); }
+.hunt-corner-btn.hunt-pill-btn.is-empty { filter: saturate(0.45); opacity: 0.82; }
+.hunt-corner-btn.hunt-pill-btn .hcb-count { background: rgba(150, 40, 48, 0.92); }
+/* v60: 🎉 보스 이벤트 안내 — 이번 드랍 2종(낙엽·달빛) + 추후 공개 안내 */
+.boss-event-upcoming { margin: 4px 0 0; font-size: 10.5px; line-height: 1.3; color: #9a7a52; word-break: keep-all; }
+@media (max-width: 380px) {
+  .hunt-hud-title { font-size: 14px; }
+  .hunt-hud-lv { font-size: 10.5px; padding: 2px 6px; }
+}
+/* v60: 냄새 맡기(sniff) — 부티크 베이스 위 DIY 목도리·손수건 파츠(고개 숙인 자리로 살짝 내림) */
+.diy-neck-sniff { position: absolute; inset: 0; transform: translateY(12%) rotate(5deg); transform-origin: 50% 60%; pointer-events: none; }
+/* v60: 운영자 밸런스 설정 행 */
+.admin-bal-row { display: flex; align-items: center; gap: 5px; margin: 3px 0; flex-wrap: wrap; }
+.admin-bal-row label { flex: 0 0 auto; font-size: 11px; color: #6b4a34; white-space: nowrap; }
+.admin-bal-row .admin-num { width: 62px; flex: 0 0 62px; }
+.admin-bal-row .admin-sum { font-size: 11px; color: #6b4a34; margin-left: auto; }
+.admin-bal-fixed { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #6b4a34; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -6208,6 +6237,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
             <div class="hunt-toast" id="hunt-toast" role="status" aria-live="polite"></div>
             <!-- v58: 사냥터 필드 안 우상단 작은 반투명 아이콘 버튼 2개 (🎒 가방 · 📖 도감) — 아래 큰 2버튼(#hunt-dock) 제거 · 숫자 배지(0/20 · 0/12) 실시간 갱신 -->
             <div class="hunt-corner-dock" id="hunt-corner-dock">
+              <!-- v60: 💊 회복 캡슐 알약 복용 버튼 (남은 개수 배지 · 탭 시 체력 +2칸) -->
+              <button type="button" class="hunt-corner-btn hunt-pill-btn" id="hunt-btn-pill" aria-label="회복 알약 먹기 (체력 +2칸)"><img class="hcb-icon" src="items/hp-capsule.png" alt="" aria-hidden="true" draggable="false"/><span class="hcb-count" id="hunt-pill-count">0</span></button>
               <button type="button" class="hunt-corner-btn" id="hunt-btn-bag" aria-label="채집 가방 열기"><span class="hcb-emoji" aria-hidden="true">🎒</span><span class="hcb-count" id="hunt-bag-count">0/20</span></button>
               <button type="button" class="hunt-corner-btn" id="hunt-btn-dex" aria-label="곤충 도감 열기"><span class="hcb-emoji" aria-hidden="true">📖</span><span class="hcb-count" id="hunt-dex-count">0/12</span></button>
             </div>
@@ -6493,15 +6524,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <h3 class="boss-event-title" id="boss-event-title">🎉 보스 처치 한정 이펙트 이벤트</h3>
     <p class="boss-event-lead">보스를 처치하면 <b>발밑 바닥 이펙트 도안</b>을 받을 수 있어요!</p>
     <div class="boss-event-bosses">
-      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌙</span><span class="beb-where">깊은 밤나무 숲</span><strong class="beb-name">달빛 장수왕</strong><span class="beb-drops">🍂 낙엽 · 🌙 달빛</span></div>
-      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌌</span><span class="beb-where">달빛 별자리 숲</span><strong class="beb-name">별자리 나방왕</strong><span class="beb-drops">🌟 별빛 · 🌌 은하수</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌙</span><span class="beb-where">깊은 밤나무 숲</span><strong class="beb-name">달빛 장수왕</strong><span class="beb-drops">🍂 낙엽</span></div>
+      <div class="boss-event-boss"><span class="beb-emoji" aria-hidden="true">🌌</span><span class="beb-where">달빛 별자리 숲</span><strong class="beb-name">별자리 나방왕</strong><span class="beb-drops">🌙 달빛</span></div>
     </div>
+    <!-- v60: 보스 드랍 분리 — 이번 드랍은 2종(🍂 낙엽 · 🌙 달빛) · 🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존(추후 공개) -->
     <div class="boss-event-fx" id="boss-event-fx">
       <div class="bef-item"><img src="items/effect-pattern-leaves.png" alt=""/><span>🍂 낙엽</span></div>
       <div class="bef-item"><img src="items/effect-pattern-moon.png" alt=""/><span>🌙 달빛</span></div>
-      <div class="bef-item"><img src="items/effect-pattern-starlight.png" alt=""/><span>🌟 별빛</span></div>
-      <div class="bef-item"><img src="items/effect-pattern-galaxy.png" alt=""/><span>🌌 은하수</span></div>
     </div>
+    <p class="boss-event-upcoming">🌟 별빛 · 🌌 은하수 이펙트는 추후 공개 예정!</p>
     <p class="boss-event-notice" id="boss-event-notice">출시 전까지만 보스처치시 누구나 증정 · 정식 출시 후엔 최초 처치자 1명에게만!</p>
     <label class="boss-event-hide" for="boss-event-hide-today"><input type="checkbox" id="boss-event-hide-today"/><span>오늘 하루 보지 않기</span></label>
     <button type="button" class="boss-event-ok" id="boss-event-ok">확인</button>
@@ -6752,6 +6783,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <span class="app-menu-ico">🧭</span>
     <span class="app-menu-txt"><strong>📖 튜토리얼 다시 보기</strong><small>6단계 말풍선 안내를 처음부터 다시</small></span>
   </button>
+  <!-- v60: 📢 공지 · 이벤트 다시 보기 — '오늘 하루 보지 않기' 를 눌렀어도 ≡ 메뉴에서 언제든 보스 이벤트 안내를 다시 열어요 -->
+  <button type="button" class="app-menu-item" id="btn-menu-notice" role="menuitem">
+    <span class="app-menu-ico">📢</span>
+    <span class="app-menu-txt"><strong>📢 공지 · 이벤트</strong><small>보스 처치 한정 이펙트 이벤트 안내 다시 보기</small></span>
+  </button>
   <button type="button" class="app-menu-item" id="btn-menu-settings" role="menuitem">
     <span class="app-menu-ico">⚙️</span>
     <span class="app-menu-txt"><strong>⚙️ 설정</strong><small>🎵 배경음악 · 🔊 효과음 ON/OFF 와 음량</small></span>
@@ -6824,7 +6860,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v59</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v60</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7050,6 +7086,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   //   · 간식 600~1,200 · 미니 유리병 테라리움 3,000 · 가구·원단·장난감·집꾸미기·펫용품 전부 ×100
   //   · 금보빈(프리미엄) · 원화 결제 패키지(BOBBIN_PACKS 1,100/2,900/5,500/11,000) 가격은 절대 건드리지 않아요!
   const ECON_V58_SCALE = 100;
+  const HUNT_PILL_PRICE = 600;     // v60: 💊 회복 알약 1개 = 은보빈 600 (v58 1=1원 물가 — 간식 600~1,800 과 같은 단위) · 상점 판매가(×100 재적용 안 함)
   const ECON_V58_BUG_SCALE = 25;   // v59: 곤충 판매가 한 번 더 절반(×25 = v58 ×50 의 절반) — 흰나비 2 → 50 · 50~275 은보빈
   const V58_RESET_SILVER = 10000;  // v58 물가 개편 1회성 리셋·고정 지급 + 신규 유저 첫 시작 지급액
   const ECON_V58_RESET_KEY = 'mungotjang_econ_v58_reset';
@@ -7551,6 +7588,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     return { ...base, name: getPetDisplayName(base) };
   }
 
+  // v60: 홈·방문자·친구 집 방문 화면 공통 펫 크기 기준 (개 36px · 고양이 50px) — 같은 종이면 어디서나 같은 크기
+  function homeSpriteSizeOf(petDef) {
+    const id = (typeof petDef === 'string') ? petDef : ((petDef && petDef.id) || '');
+    const p = PETS.find(x => x.id === id) || (petDef && petDef.kind ? petDef : getPet());
+    return (p && p.kind === 'cat') ? 50 : 36;
+  }
   function sideOutfitSVG(petId, item, sz) {
     if (item && item.effectId) return '';   // v56: 한정 이펙트 옷은 전용 망토 오버레이(effect-outfit-*.png)로 그려요
     const isCat = petId === 'kkami' || petId === 'cheese';
@@ -8570,11 +8613,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // v41: sniff-sheet-{pet}.png 400칸을 직접 재서(그리드 측정) 헤드·목·발 위치를 실제 도트에 다시 맞췄어요.
   //      특히 pin(머리핀) 이 예전 앵커(bori 44,38 · dubu 46,20)에서는 머리엥서 동떨어져 허공에 떠 보이던 '엔젤링' 문제를 4펫 전부 수정!
   //      brooch(당근 브로치)는 v32 가슴 앵커 그대로 유지.
+  /* v60: 🐛 냄새 맡기(sniff) 모자 사라짐 수정 — v41 재보정 때 hat 상자가 13~15%로 너무 작아져(핀 크기) 모자가 3~4px 로 줄어 사라진 것처럼 보였어요.
+     sniff-sheet 400칸(96px)에서 모자 영역(h25·h21·h23 실측)을 다시 재서 머리에 맞는 크기·위치로 복원했어요. */
   const BQ_SNIFF_ANCHORS = {
-    bori:   { hat: [69, 40, 14, 13], neck: [57, 60, 14, 13], glasses: [67, 75, 14, 11], bag: [21, 41, 14, 22], pin: [55, 27, 15, 12], brooch: [60, 55, 22, 20], wings: [21, 21, 32, 26], socks: [14, 81, 75, 16] },
-    kkami:  { hat: [81, 69, 13, 12], neck: [79, 74, 14, 12], glasses: [77, 69, 19, 17], bag: [26, 40, 29, 23], pin: [80, 71, 14, 12], brooch: [62, 52, 22, 20], wings: [36, 34, 25, 23], socks: [14, 83, 78, 14] },
-    dubu:   { hat: [69, 45, 19, 15], neck: [53, 67, 14, 11], glasses: [65, 71, 27, 16], bag: [24, 33, 21, 28], pin: [60, 52, 14, 13], brooch: [56, 56, 22, 20], wings: [37, 21, 26, 30], socks: [9, 81, 84, 16] },
-    cheese: { hat: [80, 60, 17, 13], neck: [67, 69, 14, 12], glasses: [75, 73, 21, 14], bag: [25, 41, 23, 26], pin: [81, 62, 14, 12], brooch: [64, 50, 22, 20], wings: [36, 23, 23, 30], socks: [11, 81, 82, 16] }
+    bori:   { hat: [52, 38, 40, 30], neck: [57, 60, 14, 13], glasses: [67, 75, 14, 11], bag: [21, 41, 14, 22], pin: [55, 27, 15, 12], brooch: [60, 55, 22, 20], wings: [21, 21, 32, 26], socks: [14, 81, 75, 16] },
+    kkami:  { hat: [74, 53, 24, 22], neck: [79, 74, 14, 12], glasses: [77, 69, 19, 17], bag: [26, 40, 29, 23], pin: [80, 71, 14, 12], brooch: [62, 52, 22, 20], wings: [36, 34, 25, 23], socks: [14, 83, 78, 14] },
+    dubu:   { hat: [67, 40, 26, 27], neck: [53, 67, 14, 11], glasses: [65, 71, 27, 16], bag: [24, 33, 21, 28], pin: [60, 52, 14, 13], brooch: [56, 56, 22, 20], wings: [37, 21, 26, 30], socks: [9, 81, 84, 16] },
+    cheese: { hat: [73, 60, 25, 21], neck: [67, 69, 14, 12], glasses: [75, 73, 21, 14], bag: [25, 41, 23, 26], pin: [81, 62, 14, 12], brooch: [64, 50, 22, 20], wings: [36, 23, 23, 30], socks: [11, 81, 82, 16] }
   };
 
   /* v32: 당근 브로치(a19)처럼 이름에 '브로치'가 들어간 acc 소품은 머리핀(pin)이 아니라 가슴 위치(brooch)에 그려요! */
@@ -8817,15 +8862,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
     return `<img class="sleep-layer sleep-layer-${slot}" data-sleep-slot="${slot}" data-sleep-item="${itemId}" src="${src}" alt="" aria-hidden="true" draggable="false" style="position:absolute;left:0;bottom:${bottomPx.toFixed(2)}px;width:100%;height:auto;max-width:none;image-rendering:pixelated;pointer-events:none;user-select:none;"/>`;
   }
   function renderSleepPetHTML(p, sz, item, accItem, hatItem, eq, skipBoutique, lookOverride) {
+    /* v60: 😴 수면 모션은 다시 깔끔한 맨몸 수면 — 옷·모자·악세사리 착장 레이어를 그리지 않고
+       맨몸 수면 도트({pet}-sleep.png · petLookApply 로 털색 반영) + 쿨쿨 zZ 만 보여 줘요.
+       (sleep-outfit/*.png 424장과 sleepOutfitLayers 함수는 나중에 다시 쓸 수 있게 그대로 두고 호출만 안 해요.)
+       발밑 이펙트는 renderPixelPetSVG 의 petWithGroundFx 가 베이스 뒤에 그대로 깔아 줘요. */
     const petId = (p && p.id) || 'bori';
     const m = PET_SLEEP_SPRITES[petId] || PET_SLEEP_SPRITES.bori;
-    const sleepSrc = m.plain;   // v58: 수면은 언제나 맨몸 수면 도트 베이스
-    const layers = sleepOutfitLayers(petId, item, accItem, hatItem, eq, skipBoutique);
-    let layerHTML = '';
-    SLEEP_LAYER_ORDER.forEach(sl => { if (layers[sl]) layerHTML += sleepLayerImgHTML(petId, sl, layers[sl], sz); });
-    return `<div class="boutique-sleep sleep-layered" data-sleep-pet="${petId}" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">` +
+    const sleepSrc = m.plain;
+    return `<div class="boutique-sleep sleep-naked" data-sleep-pet="${petId}" data-sleep-layers="0" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">` +
       `<img class="sleep-base" src="${petLookApply(sleepSrc, sleepSrc, lookOverride)}" alt="${p ? p.name : ''}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>` +
-      layerHTML + sleepZzzHTML(sz) + `</div>`;
+      sleepZzzHTML(sz) + `</div>`;
   }
   /* ===== v56: 수면(sleep) 자세에도 착용 의상·악세사리 표시 =====
      수면 도트는 몸을 둥글게 말고 누워 있어 위치가 서 있는 도트와 달라요.
@@ -9274,7 +9320,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
       item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
-      realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' && mode !== 'sniff' ? diyNeckPartOverlayHTML(p.id, accItem, sz) : '',
+      realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck'
+        ? (mode === 'sniff' ? `<div class="diy-neck-sniff">${diyNeckPartOverlayHTML(p.id, accItem, sz)}</div>` : diyNeckPartOverlayHTML(p.id, accItem, sz)) : '',
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : '',
       sleepZzz
     ].filter(Boolean).join('');
@@ -10373,22 +10420,22 @@ body.hunt-field-open .menu-fab { display: none !important; }
     bori: {
       label: '포메라니안 — 풍성한 털·얼굴 주변 색 변화, 가슴 풍성한 턱받이',
       spots:  { slots: [[0.30, 0.34], [0.52, 0.30], [0.20, 0.50], [0.44, 0.44]], radii: [0.155, 0.108, 0.086, 0.068], blend: 0.92, edge: 0.070, tLo: 0.52, tHi: 0.86, toneL: 0.68, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.02 },
-      socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 14, bibRad: 23, tint: 'white' }   // v57: 가슴 턱받이 페더 반경 확대(14→23)
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.82, rad: 14, bibRad: 10, tint: 'white' }   // v60: 가슴 턱받이 페더 반경 23→10 (무늬 색 번짐 수정)
     },
     kkami: {
       label: '검은 고양이 — 또렷한 턱받이·발끝, 밝은 털 대비',
       spots:  { slots: [[0.36, 0.32], [0.58, 0.44], [0.22, 0.46]], radii: [0.160, 0.110, 0.086], blend: 0.92, edge: 0.060, tLo: 0.50, tHi: 0.86, toneL: 0.72, toneDarkL: 2.30, toneDarkAdd: 0.06, toneDarkMax: 0.44, toneS: 0.90 },
-      socks:  { bib: 1.0, paws: 1.0, blend: 0.90, rad: 14, bibRad: 23, tint: 'white' }
+      socks:  { bib: 1.0, paws: 1.0, blend: 0.90, rad: 14, bibRad: 10, tint: 'white' }
     },
     dubu: {
       label: '흰 강아지 — 밝은 털 위 은은한 크림 변화, 낮은 대비·부드러운 경계',
       spots:  { slots: [[0.36, 0.32], [0.58, 0.42], [0.24, 0.46]], radii: [0.165, 0.112, 0.088], blend: 0.88, edge: 0.085, tLo: 0.62, tHi: 0.92, toneL: 0.72, toneDarkL: 1.40, toneDarkAdd: 0.06, toneDarkMax: 0.62, toneS: 1.45 },
-      socks:  { bib: 0.92, paws: 0.88, blend: 0.60, rad: 14, bibRad: 23, tint: 'cream' }
+      socks:  { bib: 0.92, paws: 0.88, blend: 0.60, rad: 14, bibRad: 10, tint: 'cream' }
     },
     cheese: {
       label: '치즈태비 — 기존 태비 무늬 보존, 태비 털결 위에 얼룩',
       spots:  { slots: [[0.40, 0.34], [0.64, 0.42], [0.24, 0.46], [0.54, 0.26]], radii: [0.150, 0.105, 0.082, 0.066], blend: 0.90, edge: 0.060, tLo: 0.42, tHi: 0.74, toneL: 0.66, toneDarkL: 1.30, toneDarkAdd: 0.04, toneDarkMax: 0.50, toneS: 1.05 },
-      socks:  { bib: 1.0, paws: 0.95, blend: 0.80, rad: 13, bibRad: 22, tint: 'white' }
+      socks:  { bib: 1.0, paws: 0.95, blend: 0.80, rad: 13, bibRad: 9, tint: 'white' }
     }
   };
   function petLookProfile(petId) { return PET_PATTERN_PROFILES[petId] || PET_PATTERN_PROFILES.bori; }
@@ -10434,8 +10481,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function petLookZoneWeightFromRatio(ratio, inZone, zoneVal, ix, iy, seed) {
     if (!inZone && zoneVal !== 0) return 0;
     if (!inZone && ratio < 0.24) return 0;
-    // v57: 경계가 더 넓고 은은하게 스며들도록 — 시작 비율 0.14→0.10 · 곡선 power 1.15→1.35
-    const tt = Math.max(0, Math.min(1, (ratio - 0.10) / 0.66));
+    // v60: 🐛 '가슴/양말' 무늬 색이 털 전체로 번지던 문제 — 시작 비율 0.10→0.16 · 범위 0.66→0.58 로 좁혀
+    //      가슴 턱받이·네 발 끝(양말) 안쪽과 그 가장자리 몇 px 에만 자연스럽게 들어가요 (등·얼굴·귀·꼬리는 털 색 그대로)
+    const tt = Math.max(0, Math.min(1, (ratio - 0.16) / 0.58));
     const sm = tt * tt * (3 - 2 * tt);
     let w = Math.pow(sm, 1.35);
     const edgeZone = 4 * sm * (1 - sm);
@@ -10480,7 +10528,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const row = y * width, srow = (y + 1) * W1, prow = y * W1;
       for (let x = 0; x < width; x++) {
         const i = row + x;
-        if (holeMap[i] || petLookZoneMatchK(zoneMap[i], kind)) rowSum++;
+        // v60: 🐛 옷·눈·외곽선(holeMap)을 부위 픽셀처럼 세면 옷을 입은 셀(부티크 시트)이나 눈 주변까지
+        //      '가슴/양말' 비율이 부풀어 무늬 색이 몸 전체를 덮었어요 → 실제 부위 픽셀만 셉니다.
+        if (petLookZoneMatchK(zoneMap[i], kind)) rowSum++;
         sat[srow + x + 1] = sat[prow + x + 1] + rowSum;
       }
     }
@@ -10663,10 +10713,20 @@ body.hunt-field-open .menu-fab { display: none !important; }
         oc = [oc[0] * (1 - wk) + 80 * wL * wk, oc[1] * (1 - wk) + 58 * wL * wk, oc[2] * (1 - wk) + 44 * wL * wk];
         // HSL 밝기 ≠ 지각 휘도 — 채도 높은 색은 같은 l 이라도 더 밝아 보여요 → 원본 라인 휘도(Lv) 를 넘지 않게 마지막으로 맞춤
         const Lo = (0.299 * oc[0] + 0.587 * oc[1] + 0.114 * oc[2]) / 255;
-        const kL = (Lo > Lv && Lo > 1e-6) ? (Lv / Lo) : 1;
-        out[p] = Math.max(0, Math.min(255, Math.round(oc[0] * kL)));
-        out[p + 1] = Math.max(0, Math.min(255, Math.round(oc[1] * kL)));
-        out[p + 2] = Math.max(0, Math.min(255, Math.round(oc[2] * kL)));
+        let kL = (Lo > Lv && Lo > 1e-6) ? (Lv / Lo) : 1;
+        let ocF = [oc[0] * kL, oc[1] * kL, oc[2] * kL];
+        // v60: 🐈 고양이(치즈 등)가 밝은 털색을 골랐을 때 외곽선이 검정처럼 진해지던 문제 —
+        //      밝은/파스텔 털(fur base L ≥ 0.45)은 원본 라인 휘도의 86% 아래로 내려가지 않게 바닥을 둬 따뜻한 딥브라운 톤 유지.
+        //      검정·차콜 같은 어두운 털색은 기존 그대로 짙은 무채색 라인 (v50 동작 보존).
+        const furBaseL = (furHsl && furHsl[2]) ? furHsl[2][2] : 0.5;
+        if (furBaseL >= 0.45) {
+          const lf = Lv * 0.86;
+          const LoF = (0.299 * ocF[0] + 0.587 * ocF[1] + 0.114 * ocF[2]) / 255;
+          if (LoF > 1e-6 && LoF < lf) { const kUp = Math.min(Lv > 1e-6 ? Lv / LoF : 1, lf / LoF); ocF = [ocF[0] * kUp, ocF[1] * kUp, ocF[2] * kUp]; }
+        }
+        out[p] = Math.max(0, Math.min(255, Math.round(ocF[0])));
+        out[p + 1] = Math.max(0, Math.min(255, Math.round(ocF[1])));
+        out[p + 2] = Math.max(0, Math.min(255, Math.round(ocF[2])));
       }
     }
     return out;
@@ -10746,6 +10806,27 @@ body.hunt-field-open .menu-fab { display: none !important; }
     } catch (e) {}
     return swapped;
   }
+  /* v60: 부티크 시트(1280px)·냄새맡기 시트(960px)는 CSS background-image 라서 <img> 교체가 안 돼요.
+     리컬러가 끝나면 petLookSheetDirty → homes·옷장·결과창·공원·스튜디오를 한 번만 다시 그려 즉시 바뀐 색으로 보여요. */
+  let petLookSheetDirty = false;
+  let petLookSheetTimer = null;
+  function notifyPetLookSheetReady() {
+    petLookSheetDirty = true;
+    if (petLookSheetTimer) return;
+    const fire = () => {
+      petLookSheetTimer = null;
+      if (petLookPending.size > 0) { try { petLookSheetTimer = setTimeout(fire, 160); } catch (e) {} return; }
+      if (!petLookSheetDirty) return;
+      petLookSheetDirty = false;
+      try { refreshSummaryViews(); } catch (e) {}
+      try { refreshOpenPetStudios(); } catch (e) {}
+      try { if (parkJoined) parkRefreshAllVisitors(); } catch (e) {}
+      try { refreshResultOverlaySprite(); } catch (e) {}
+      try { if (currentScreenName === 'patterns') renderPatternGrid(); } catch (e) {}
+      try { if (currentScreenName === 'shop') renderShop(); } catch (e) {}
+    };
+    try { petLookSheetTimer = setTimeout(fire, 120); } catch (e) { fire(); }
+  }
   function notifyPetLookReady(orig, url) {
     if (orig && url) { petLookDoneQ.push({ orig: orig, url: url }); if (petLookDoneQ.length > 80) petLookDoneQ.shift(); }
     if (petLookNotifyTimer) return;
@@ -10819,6 +10900,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           try { petLookDebug.studioImmediate = (petLookDebug.studioImmediate || 0) + 1; } catch (e) {}
           try { petStudioSync(tok.studio, { previewOnly: true }); } catch (e) {}
         } else if (job.kind === 'sprite') notifyPetLookReady(job.src, url);
+        else if (job.kind === 'sheet') notifyPetLookSheetReady();   // v60: 부티크·냄새맡기 시트 리컬러가 끝나면 화면을 다시 그려 즉시 반영 (치즈 털색 안 바뀜 수정)
       }
       next();
     };
@@ -11508,15 +11590,38 @@ body.hunt-field-open .menu-fab { display: none !important; }
     petStudioInst.modal.open = false;
   }
   function savePetLookFromModal() {
-    const saved = saveMyPetLook(petStudioInst.modal.look || getMyPetLook());
+    /* v60: 🐛 커스터마이징 '이대로 저장' 이 털·무늬만 저장하고 **다른 펫으로 바꾼 것(petId)** 은 적용하지 않아
+       홈 펫이 그대로였어요(펫 변경 안 됨). 저장할 때 펫도 함께 바꾸고, 홈·옷장·산책·사냥터·공원·친구 집까지 즉시 다시 그려요. */
+    const inst = petStudioInst.modal;
+    const pickedId = (inst && inst.petId && PETS.some(p => p.id === inst.petId)) ? inst.petId : currentPetId;
+    const changedPet = pickedId !== currentPetId;
+    if (changedPet) {
+      currentPetId = pickedId;
+      try { setLS(PET_KEY, currentPetId); } catch (e) {}
+      try { setLS(PET_LOCKED_KEY, '1'); } catch (e) {}
+    }
+    const saved = saveMyPetLook((inst && inst.look) || getMyPetLook());
     closePetLookModal();
     try { refreshSummaryViews(); } catch (e) {}
+    try { renderPetPicker(); } catch (e) {}
+    try { updateHomeTitle(); } catch (e) {}
     try { renderPatternGrid(); } catch (e) {}
     try { renderShop(); } catch (e) {}
+    try { rerenderHuntPetSprite(); } catch (e) {}
     try { scheduleHouseSync(0); } catch (e) {}
     try { if (parkJoined) parkQueueWrite(parkPose, true); } catch (e) {}
-    try { alert_toast('우리 아이 꾸미기를 저장했어요! 🎨'); } catch (e) {}
+    try { alert_toast(changedPet ? ('우리 아이를 ' + getPet().name + '(으)로 바꿨어요! 🎨') : '우리 아이 꾸미기를 저장했어요! 🎨'); } catch (e) {}
     return saved;
+  }
+  // v60: 사냥터 필드에 들어가 있는 동안 커스터마이징으로 펫·털색이 바뀌면 사냥터 펫 도트도 바로 다시 그려요
+  function rerenderHuntPetSprite() {
+    if (!huntState) return false;
+    const petEl = document.getElementById('hunt-pet-sprite');
+    if (!petEl) return false;
+    const pet = getPet();
+    const look = getMyParkLook();
+    petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '');
+    return true;
   }
   function initPetLookModal() {
     const ov = document.getElementById('pet-look-overlay');
@@ -11841,6 +11946,41 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function adminSetPin(pin) { if (!/^\d{4}$/.test(String(pin || ''))) return false; try { setLS(ADMIN_PIN_KEY, adminHashStr('pin:' + pin)); return true; } catch (e) { return false; } }
   function adminVerifyPin(pin) { try { return localStorage.getItem(ADMIN_PIN_KEY) === adminHashStr('pin:' + String(pin || '')); } catch (e) { return false; } }
   function adminClearPin() { try { removeLS(ADMIN_PIN_KEY); return true; } catch (e) { return false; } }
+  /* ===== v60: ⚖️ 운영자 밸런스 설정 — 알약 드랍률(일반/선공/보스) · 사냥터 안/밖 체력 자연 회복 주기·량 =====
+     · localStorage(mungotjang_admin_balance) 에 저장 → 사냥터 드랍·회복이 바로 이 값을 읽어요 (실시간 반영).
+     · 값은 항상 안전 범위로 클램프: 드랍률 0~100% · 주기 1초~ · 회복량 0~최대 HP. */
+  const ADMIN_BALANCE_KEY = 'mungotjang_admin_balance';
+  const BALANCE_DEFAULTS = { dropGentle: 5, dropFoe: 8, dropBoss: 20, regenInSec: 5, regenInAmt: 0.1, regenOutSec: 60, regenOutAmt: 2 };
+  function balanceClamp(v, lo, hi, d) { const n = Number(v); if (!isFinite(n)) return d; return Math.max(lo, Math.min(hi, Math.round(n * 1000) / 1000)); }
+  function getAdminBalance() {
+    let o = {};
+    try { const raw = JSON.parse(localStorage.getItem(ADMIN_BALANCE_KEY) || '{}'); o = (raw && typeof raw === 'object') ? raw : {}; } catch (e) { o = {}; }
+    return {
+      dropGentle: balanceClamp(o.dropGentle, 0, 100, BALANCE_DEFAULTS.dropGentle),
+      dropFoe: balanceClamp(o.dropFoe, 0, 100, BALANCE_DEFAULTS.dropFoe),
+      dropBoss: balanceClamp(o.dropBoss, 0, 100, BALANCE_DEFAULTS.dropBoss),
+      regenInSec: balanceClamp(o.regenInSec, 1, 3600, BALANCE_DEFAULTS.regenInSec),
+      regenInAmt: balanceClamp(o.regenInAmt, 0, 5, BALANCE_DEFAULTS.regenInAmt),
+      regenOutSec: balanceClamp(o.regenOutSec, 1, 86400, BALANCE_DEFAULTS.regenOutSec),
+      regenOutAmt: balanceClamp(o.regenOutAmt, 0, 5, BALANCE_DEFAULTS.regenOutAmt)
+    };
+  }
+  function saveAdminBalance(patch) {
+    const cur = getAdminBalance();
+    const next = Object.assign({}, cur, (patch && typeof patch === 'object') ? patch : {});
+    const clean = {
+      dropGentle: balanceClamp(next.dropGentle, 0, 100, BALANCE_DEFAULTS.dropGentle),
+      dropFoe: balanceClamp(next.dropFoe, 0, 100, BALANCE_DEFAULTS.dropFoe),
+      dropBoss: balanceClamp(next.dropBoss, 0, 100, BALANCE_DEFAULTS.dropBoss),
+      regenInSec: balanceClamp(next.regenInSec, 1, 3600, BALANCE_DEFAULTS.regenInSec),
+      regenInAmt: balanceClamp(next.regenInAmt, 0, 5, BALANCE_DEFAULTS.regenInAmt),
+      regenOutSec: balanceClamp(next.regenOutSec, 1, 86400, BALANCE_DEFAULTS.regenOutSec),
+      regenOutAmt: balanceClamp(next.regenOutAmt, 0, 5, BALANCE_DEFAULTS.regenOutAmt)
+    };
+    try { setLS(ADMIN_BALANCE_KEY, JSON.stringify(clean)); } catch (e) {}
+    return clean;
+  }
+  function resetAdminBalance() { try { removeLS(ADMIN_BALANCE_KEY); } catch (e) {} return getAdminBalance(); }
   function adminTapReset() { adminTapCount = 0; adminTapAt = 0; }
   function adminOnVersionTap(now) {
     const t = (typeof now === 'number') ? now : Date.now();
@@ -11911,6 +12051,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const body = document.getElementById('admin-panel-body'); if (!body) return false;
     const hx = getHuntXp(), hi = huntLevelInfo(hx), sx = getXp(), sl = getLevel();
     const st = huntState;
+    const bal = getAdminBalance();
     const dex = getHuntDex(); let dexTotal = 0;
     HUNT_DEX_ORDER.forEach(id => { const e = dex[id]; dexTotal += (e && typeof e.n === 'number') ? e.n : 0; });
     const dbgWhen = st ? ('맵 ' + (st.map ? st.map.id : '-') + ' · 펫 (' + st.petX + ', ' + st.petY + ') · HP ' + st.hp + ' · 콤보 x' + (st.combo || 0) + ' · 몹 ' + (st.ents || []).length + '마리' + (st.ko ? ' · 기절' : '')) : '사냥터 밖';
@@ -11939,6 +12080,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
       '<section class="admin-sec"><h4>🔥 콤보 테스트</h4>' +
         '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn" data-admin-action="combo-x2">콤보 x2</button><button type="button" class="mini-btn" data-admin-action="combo-x3">콤보 x3</button><button type="button" class="mini-btn" data-admin-action="combo-reset">콤보 리셋</button></div>' +
       '</section>' +
+      '<section class="admin-sec" id="admin-balance-sec"><h4>⚖️ 밸런스 설정</h4>' +
+        '<p class="admin-cur">💊 회복 알약 드랍률(%) — 기본 일반 ' + BALANCE_DEFAULTS.dropGentle + ' · 선공 ' + BALANCE_DEFAULTS.dropFoe + ' · 보스 ' + BALANCE_DEFAULTS.dropBoss + '</p>' +
+        '<div class="admin-bal-row"><label for="adm-bal-drop-g">일반 드랍률 %</label><input type="number" id="adm-bal-drop-g" class="admin-input admin-num" value="' + bal.dropGentle + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropGentle + '%</span></div>' +
+        '<div class="admin-bal-row"><label for="adm-bal-drop-f">선공 드랍률 %</label><input type="number" id="adm-bal-drop-f" class="admin-input admin-num" value="' + bal.dropFoe + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropFoe + '%</span></div>' +
+        '<div class="admin-bal-row"><label for="adm-bal-drop-b">보스 드랍률 %</label><input type="number" id="adm-bal-drop-b" class="admin-input admin-num" value="' + bal.dropBoss + '" min="0" max="100" step="1"/><span class="admin-bal-sum">지금 ' + bal.dropBoss + '%</span></div>' +
+        '<p class="admin-cur">❤️ 사냥터 안 회복 — 마지막 피격 뒤 대기(초)마다 회복량 (기본 ' + BALANCE_DEFAULTS.regenInSec + '초마다 +' + BALANCE_DEFAULTS.regenInAmt + ')</p>' +
+        '<div class="admin-bal-row"><label for="adm-bal-rin-s">대기(초)</label><input type="number" id="adm-bal-rin-s" class="admin-input admin-num" value="' + bal.regenInSec + '" min="1" max="3600" step="1"/><label for="adm-bal-rin-a">회복량</label><input type="number" id="adm-bal-rin-a" class="admin-input admin-num" value="' + bal.regenInAmt + '" min="0" max="5" step="0.1"/></div>' +
+        '<p class="admin-cur">🏠 사냥터 밖 회복 — 주기(초)마다 회복량 (기본 ' + BALANCE_DEFAULTS.regenOutSec + '초마다 +' + BALANCE_DEFAULTS.regenOutAmt + ' · 오프라인 시간도 반영)</p>' +
+        '<div class="admin-bal-row"><label for="adm-bal-rout-s">주기(초)</label><input type="number" id="adm-bal-rout-s" class="admin-input admin-num" value="' + bal.regenOutSec + '" min="1" max="86400" step="1"/><label for="adm-bal-rout-a">회복량</label><input type="number" id="adm-bal-rout-a" class="admin-input admin-num" value="' + bal.regenOutAmt + '" min="0" max="5" step="0.5"/></div>' +
+        '<div class="admin-row admin-row-wrap"><button type="button" class="mini-btn coral" data-admin-action="balance-save">저장</button><button type="button" class="mini-btn" data-admin-action="balance-reset">기본값 복원</button></div>' +
+      '</section>' +
       '<section class="admin-sec"><h4>📍 현재 위치 · 디버그</h4>' +
         '<p class="admin-cur">화면: ' + String(typeof currentScreenName === 'string' ? currentScreenName : '-') + ' · 버전 ' + APP_VERSION + '</p>' +
         '<p class="admin-cur">' + dbgWhen + '</p>' +
@@ -11953,6 +12105,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function openAdminPanel() { renderAdminPanel(); adminOverlayShow('admin-panel-overlay', true); return true; }
   function closeAdminPanel() { adminOverlayShow('admin-panel-overlay', false); return true; }
   function adminVal(id) { const el = document.getElementById(id); if (!el) return NaN; return parseInt(String(el.value == null ? '' : el.value).replace(/[^0-9-]/g, ''), 10); }
+  function adminValF(id) { const el = document.getElementById(id); if (!el) return NaN; return parseFloat(String(el.value == null ? '' : el.value).replace(/[^0-9.\-]/g, '')); }
   function adminAfterChange(msg) {
     adminNote(msg);
     try { renderHuntMaps(); } catch (e) {}
@@ -11977,6 +12130,20 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (a === 'combo-x2' || a === 'combo-x3') { if (!huntState || !huntState.running) return adminNote('사냥터에 들어가 있을 때만 콤보를 바꿀 수 있어요.'); huntState.combo = (a === 'combo-x3') ? 3 : 2; huntState.comboAt = Date.now(); try { huntUpdateComboBadge(true); } catch (e) {} return adminAfterChange('콤보 x' + huntState.combo + ' 테스트'); }
     if (a === 'combo-reset') { try { huntComboReset(true); } catch (e) {} return adminAfterChange('콤보 리셋'); }
     if (a === 'pet-pos') { if (!huntState) return adminNote('사냥터에 들어가 있을 때만 위치를 바꿀 수 있어요.'); const px = Math.max(8, Math.min(92, adminVal('adm-petx'))); const py = Math.max(16, Math.min(90, adminVal('adm-pety'))); if (!isFinite(px) || !isFinite(py)) return adminNote('숫자를 입력해 주세요.'); huntState.petX = px; huntState.petY = py; try { huntPlacePet(); } catch (e) {} return adminAfterChange('펫 위치 → (' + px + ', ' + py + ')'); }
+    if (a === 'balance-save') {
+      const dg = adminValF('adm-bal-drop-g'), df = adminValF('adm-bal-drop-f'), db = adminValF('adm-bal-drop-b');
+      const ris = adminValF('adm-bal-rin-s'), ria = adminValF('adm-bal-rin-a');
+      const ros = adminValF('adm-bal-rout-s'), roa = adminValF('adm-bal-rout-a');
+      if ([dg, df, db, ris, ria, ros, roa].some(v => !isFinite(v))) return adminNote('숫자를 입력해 주세요.');
+      const b = saveAdminBalance({ dropGentle: dg, dropFoe: df, dropBoss: db, regenInSec: ris, regenInAmt: ria, regenOutSec: ros, regenOutAmt: roa });
+      try { if (huntState) huntRenderHud(); } catch (e) {}
+      return adminAfterChange('밸런스 저장 — 드랍 ' + b.dropGentle + '/' + b.dropFoe + '/' + b.dropBoss + '% · 사냥터 안 ' + b.regenInSec + '초마다 +' + b.regenInAmt + ' · 밖 ' + b.regenOutSec + '초마다 +' + b.regenOutAmt);
+    }
+    if (a === 'balance-reset') {
+      const b = resetAdminBalance();
+      try { if (huntState) huntRenderHud(); } catch (e) {}
+      return adminAfterChange('밸런스 기본값 복원 — 드랍 ' + b.dropGentle + '/' + b.dropFoe + '/' + b.dropBoss + '% · 사냥터 안 ' + b.regenInSec + '초마다 +' + b.regenInAmt + ' · 밖 ' + b.regenOutSec + '초마다 +' + b.regenOutAmt);
+    }
     if (a === 'pin-clear') { adminClearPin(); return adminAfterChange('PIN 을 지웠어요 — 다음 코드 입력 때 새 PIN 을 정해요'); }
     return false;
   }
@@ -12007,7 +12174,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v59';
+  const APP_VERSION = 'v60';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -12618,7 +12785,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     document.getElementById('home-wearing').textContent = comboLabel;
     updateCurrencyBadges();   // v35: 홈 방 은보빈 배지 + 상점 헤더 은보빈·금보빈 배지 함께 갱신
     try { refreshClosetBagBar(); } catch (e) {}   // v53: 옷장 채집 가방 열기 바 (x/20 · 팔면 +N 은보빈) 최신값
-    const homeSpriteSize = pet.kind === 'cat' ? 50 : 36;
+    const homeSpriteSize = homeSpriteSizeOf(pet);
     const homeMoverEl = document.getElementById('home-pet-mover');
     if (homeMoverEl) { homeMoverEl.style.width = homeSpriteSize + 'px'; homeMoverEl.style.height = homeSpriteSize + 'px'; }
     document.getElementById('home-pet-sprite').innerHTML = renderPixelPetSVG(pet, wearing, homeSpriteSize, (petPose === 'eat' ? 'sit' : petPose), wearingAcc, wearingHat);
@@ -13892,6 +14059,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
   SNACK_DEFS.forEach(s2 => { if (s2.price) s2.price = shopSilverPrice(s2.price); });
   SHOP_DECOR.forEach(it => { if (it.price) it.price = shopSilverPrice(it.price); });
   SHOP_PET.forEach(it => { if (it.price) it.price = shopSilverPrice(it.price); });
+  // v60: 💊 사냥터 HP 회복 캡슐 알약 — 은보빈 600개(1개) · 간식 탭·전체에 표시 · 구매 시 보유량(mungotjang_hp_pills) +1
+  SHOP_PET.push({ id: 'hp_pill', type: 'pill', val: 1, name: '💊 회복 알약', desc: '사냥터에서 탭하면 체력 +2칸 회복', price: HUNT_PILL_PRICE, img: 'items/hp-capsule.png' });
 
   /* v34: 금색 보빈 충전 패키지 4종 + 금색 보빈 전용 프리미엄 상품 (정식 출시 준비 중 — Google Play Billing 연결 지점) */
   const BOBBIN_PACKS = [
@@ -14224,7 +14393,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const isTerrarium = entry.type === 'terrarium';
       const isRipper = entry.type === 'ripper_extra';
       const isEraser = entry.type === 'eraser_extra';
-      const isConsumable = isSnack || isTreat || isRipper || isEraser;
+      const isPill = entry.type === 'pill';   // v60: 💊 회복 알약
+      const isConsumable = isSnack || isTreat || isRipper || isEraser || isPill;
       const toysOwned = getToysOwned();
       const snacksOwned = getSnacksOwned();
       const furniOn = (st.furni && typeof st.furni === 'object') ? st.furni : {};
@@ -14249,7 +14419,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         : (isEraser ? `<div class="shop-ripper-ico" style="transform:none;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;">🧽</div>`
         : (entry.art ? `<div class="shop-item-art">${shopArtWrap(entry.art, entry.artSize || 46)}</div>`
         : (entry.img ? `<img src="${entry.img}" alt="${entry.name}" style="width:46px;height:46px;object-fit:contain;image-rendering:pixelated;filter:${entry.filter || 'none'};margin-bottom:2px;"/>` : '')));
-      const countNote = isTreat ? ` <span class="shop-item-own">보유 ${snacksOwned[entry.val] || 0}개</span>` : (isToy && owned ? ' <span class="shop-item-own">보유</span>' : '');
+      const countNote = isPill ? ` <span class="shop-item-own">보유 ${getHpPills()}개</span>` : (isTreat ? ` <span class="shop-item-own">보유 ${snacksOwned[entry.val] || 0}개</span>` : (isToy && owned ? ' <span class="shop-item-own">보유</span>' : ''));
       card.innerHTML = `
         ${imgTag}
         <div class="shop-item-name">${entry.name}</div>
@@ -14257,6 +14427,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
         <button type="button" class="shop-buy-btn ${equipped ? 'equipped' : (owned ? 'owned' : '')}">${btnText}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
+        if (isPill) {
+          if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
+          addCoins(-entry.price);
+          addHpPills(entry.val);
+          playTick(680, 0.08);
+          renderShop();
+          alert_toast(`💊 회복 알약을 샀어요! (보유 ${getHpPills()}개 · 사냥터에서 +2칸 회복)`);
+          return;
+        }
         if (isRipper) {
           if (getCoins() < entry.price) { showHomeMood('은보빈 부족!'); alert_toast('은보빈이 부족해요! 옷을 팔아 모아 보세요.'); return; }
           addCoins(-entry.price);
@@ -14387,7 +14566,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     // 카테고리별 필터: 사료 · 간식 · 장난감 · 실뜯개 · 전체
     SHOP_PET.filter(e => {
       if (cat === 'feed') return e.type === 'snack';
-      if (cat === 'snack') return e.type === 'treat';
+      if (cat === 'snack') return e.type === 'treat' || e.type === 'pill';   // v60: 💊 회복 알약도 간식 탭에
       if (cat === 'toy') return e.type === 'ball' || e.type === 'toy';
       if (cat === 'ripper') return e.type === 'ripper_extra' || e.type === 'eraser_extra';
       if (cat === 'pattern' || cat === 'fabric' || cat === 'decor' || cat === 'premium') return false;
@@ -16967,7 +17146,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const inner = document.getElementById('home-pet-sprite');
     if (!mover || !inner) return;
     const petObjCheck = getPet();
-    const boxSize = petObjCheck.kind === 'cat' ? 50 : 36;
+    const boxSize = homeSpriteSizeOf(petObjCheck);
     mover.style.width = boxSize + 'px';
     mover.style.height = boxSize + 'px';
     const items = loadCloset();
@@ -16978,7 +17157,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
     const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
     const petObj = getPet();
-    const homeSize = petObj.kind === 'cat' ? 50 : 36;
+    const homeSize = homeSpriteSizeOf(petObj);
     // 'eat' 포즈는 앉은 자세 그대로 + 냠냠 고개 까닥임(munch) CSS 애니메이션으로 보여 줘요
     const renderPose = pose === 'eat' ? 'sit' : pose;
     inner.innerHTML = renderPixelPetSVG(petObj, wearing, homeSize, renderPose, wearingAcc, wearingHat);
@@ -18473,12 +18652,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
 
   function buildHousePayload() {
     const pet = getPet();
+    const w = getMyWornOutfits();
     return {
       code: getMyFriendCode(),
       petId: pet.id,
       petName: pet.name,
       petLook: getMyPetLook(),   // v43: 털색·코색 — 친구 집에서도 내 펫 색으로 보여요
       houseName: getHouseName(),
+      // v60: 친구 집 방문 화면에서 집주인 펫 옷이 빠지던 문제 — DIY 옷 3슬롯도 함께 저장·복원 (안전한 최소 필드만)
+      wearing: parkSafeOutfit(w.wearing),
+      wearingAcc: parkSafeOutfit(w.wearingAcc),
+      wearingHat: parkSafeOutfit(w.wearingHat),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
       boutiqueAcc: getMyBoutiqueAcc(),
       decorState: getDecorState(),
@@ -18920,7 +19104,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (titleEl) titleEl.textContent = '🏠 ' + houseTitle(data);
 
     const spriteEl = document.getElementById('visit-pet-sprite');
-    if (spriteEl) spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 46, 'sit', null, null, false, eq, data.boutiqueAcc || null, data.petLook, '');
+    // v60: 집주인 펫 — DIY 옷 3슬롯 + 부티크 5슬롯 + 커스텀 룩 전부 복원 · 크기는 홈 펫과 같은 homeSpriteSizeOf 기준
+    if (spriteEl) {
+      const wW = parkSafeOutfit(data.wearing), wA = parkSafeOutfit(data.wearingAcc), wH = parkSafeOutfit(data.wearingHat);
+      const accRaw = (data.boutiqueAcc && typeof data.boutiqueAcc === 'object') ? data.boutiqueAcc : null;
+      spriteEl.innerHTML = renderPixelPetSVG(petDef, wW, homeSpriteSizeOf(petDef), 'sit', wA, wH, false, eq, accRaw, data.petLook, '');
+    }
 
     const badgeEl = document.getElementById('visit-pet-badge');
     if (badgeEl) {
@@ -19053,6 +19242,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     visitFriendCode = '';
     const ov = document.getElementById('friend-visit-overlay');
     if (ov) ov.classList.remove('show');
+    // v60: 놀러가기 화면을 나가면 내 방문 기록을 즉시 삭제 → 집주인 홈의 방문자 펫·배너가 바로 사라져요
+    try { removeMyVisitRecord(); } catch (e) {}
+    if (homeVisitPendingRefresh && fbReady) { homeVisitPendingRefresh = false; try { initHomeVisitWatch(); } catch (e) {} }
   }
 
   function attachVisitListeners(code) {
@@ -19125,34 +19317,82 @@ body.hunt-field-open .menu-fab { display: none !important; }
      · 미로그인·오프라인·권한 오류는 전부 조용히 넘어가요 (놀러가기 화면은 그대로) */
   const VISIT_SEEN_KEY = 'mungotjang_visit_seen_at';     // 내가 마지막으로 확인한 방문 시각(ms)
   const VISIT_RECENT_MS = 24 * 60 * 60 * 1000;            // 24시간 안의 방문만 알림
+  const VISIT_TTL_MS = 3 * 60 * 1000;                      // v60: 방문 표시 TTL 3분 — 나가면 즉시 삭제 · 앱 강제 종료 시엔 3분 뒤 자동으로 사라져요
+  const VISIT_HEARTBEAT_MS = 60 * 1000;                    // v60: 놀러가기 화면에 있는 동안 60초마다 at 갱신 (TTL 연장)
+  const VISIT_MY_DOC_KEY = 'mungotjang_visit_my_doc';      // v60: 내가 남긴 방문 문서 { code, id } — 나갈 때 즉시 삭제 + 다음 실행 때 정리
   const VISIT_LOG_LIMIT = 5;
   let homeVisitUnsub = null;
   let homeVisitLatest = null;
+  let homeVisitPendingRefresh = false;
+  let visitMyDoc = null;          // 이번에 내가 만든 방문 문서 { code, id }
+  let visitHeartbeatTimer = null;
   function normalizeVisitRecord(d) {
     const src = (d && typeof d === 'object') ? d : {};
     const petId = PETS.some(p => p.id === src.petId) ? src.petId : 'bori';
     const at = (typeof src.at === 'number' && isFinite(src.at)) ? src.at : 0;
+    const accSrc = (src.boutiqueAcc && typeof src.boutiqueAcc === 'object') ? src.boutiqueAcc : {};
+    const accOut = {};
+    ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => { const v = accSrc[sl]; if (typeof v === 'number' && isFinite(v)) accOut[sl] = Math.max(0, Math.min(100, Math.round(v))); });
     return {
       visitorCode: (typeof src.visitorCode === 'string' && FRIEND_CODE_RE.test(src.visitorCode)) ? src.visitorCode : '',
       petId: petId,
       petName: parkCleanText(src.petName, 10) || '친구',
+      houseName: parkCleanText(src.houseName, 14),          // v60: 방문자 이름표 = 집 이름 (없으면 펫 이름)
       petLook: normalizePetLook(src.petLook),
+      wearing: parkSafeOutfit(src.wearing),                 // v60: DIY 옷 3슬롯 — 방문자 펫이 옷을 다 입고 보여요
+      wearingAcc: parkSafeOutfit(src.wearingAcc),
+      wearingHat: parkSafeOutfit(src.wearingHat),
       boutiqueEq: normalizeBoutiqueEq(src.boutiqueEq),
+      boutiqueAcc: accOut,
       topTrophy: (typeof trophySafeKey === 'function') ? trophySafeKey(src.topTrophy) : '',
+      active: src.active !== false,
       at: at
     };
   }
   function buildVisitRecord(now) {
     const pet = getPet();
+    const w = getMyWornOutfits();
     return {
       visitorCode: getMyFriendCode(),
       petId: pet.id,
       petName: pet.name,
+      houseName: getHouseName(),                            // v60: 집 이름도 함께 (홈 방문자 이름표)
       petLook: getMyPetLook(),
+      wearing: parkSafeOutfit(w.wearing),
+      wearingAcc: parkSafeOutfit(w.wearingAcc),
+      wearingHat: parkSafeOutfit(w.wearingHat),
       boutiqueEq: normalizeBoutiqueEq(getBoutiqueEq()),
+      boutiqueAcc: getMyBoutiqueAcc(),
       topTrophy: (typeof myTopTrophyKey === 'function') ? myTopTrophyKey() : '',
+      active: true,
       at: (typeof now === 'number') ? now : Date.now()
     };
+  }
+  function saveVisitMyDoc(doc) {
+    visitMyDoc = doc || null;
+    try { if (doc) setLS(VISIT_MY_DOC_KEY, JSON.stringify(doc)); else removeLS(VISIT_MY_DOC_KEY); } catch (e) {}
+  }
+  function startVisitHeartbeat(code, id) {
+    stopVisitHeartbeat();
+    visitHeartbeatTimer = setInterval(() => {
+      try {
+        if (!visitMyDoc || !fbReady) return;
+        fbDb.collection('houses').doc(visitMyDoc.code).collection('visits').doc(visitMyDoc.id).update({ at: Date.now(), active: true }).catch(() => {});
+      } catch (e) {}
+    }, VISIT_HEARTBEAT_MS);
+  }
+  function stopVisitHeartbeat() { if (visitHeartbeatTimer) { try { clearInterval(visitHeartbeatTimer); } catch (e) {} visitHeartbeatTimer = null; } }
+  // v60: 친구 집에서 나가면 내 방문 문서를 즉시 삭제 → 집주인 홈의 방문자 펫·'친구가 놀러왔어요!' 배너가 바로 사라져요
+  function removeMyVisitRecord() {
+    stopVisitHeartbeat();
+    let doc = visitMyDoc;
+    if (!doc) { try { const raw = JSON.parse(localStorage.getItem(VISIT_MY_DOC_KEY) || 'null'); if (raw && raw.code && raw.id) doc = raw; } catch (e) { doc = null; } }
+    saveVisitMyDoc(null);
+    if (!doc) return Promise.resolve(false);
+    try {
+      if (!fbReady && !initFirebase()) return Promise.resolve(false);
+      return fbDb.collection('houses').doc(doc.code).collection('visits').doc(doc.id).delete().then(() => true).catch(() => false);
+    } catch (e) { return Promise.resolve(false); }
   }
   // 친구 집에 놀러간 기록을 남겨요 — 실패해도 조용히 넘어감(오프라인·미로그인 폴백)
   function recordFriendVisit(code) {
@@ -19160,7 +19400,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (!code) return Promise.resolve(false);
       if (!fbReady && !initFirebase()) return Promise.resolve(false);
       const rec = buildVisitRecord();
-      return fbDb.collection('houses').doc(code).collection('visits').add(rec).then(() => true).catch(() => false);
+      return fbDb.collection('houses').doc(code).collection('visits').add(rec).then(ref => {
+        const id = (ref && ref.id) ? ref.id : '';
+        if (id) { saveVisitMyDoc({ code: code, id: id }); startVisitHeartbeat(code, id); }
+        return true;
+      }).catch(() => false);
     } catch (e) { return Promise.resolve(false); }
   }
   function getVisitSeenAt() { try { return parseInt(localStorage.getItem(VISIT_SEEN_KEY) || '0', 10) || 0; } catch (e) { return 0; } }
@@ -19184,10 +19428,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
       return null;
     }
     const petDef = PETS.find(p => p.id === rec.petId) || PETS[0];
-    if (spriteEl) { try { spriteEl.innerHTML = renderPixelPetSVG(petDef, null, 30, 'sit', null, null, false, rec.boutiqueEq, null, rec.petLook, ''); } catch (e) { spriteEl.innerHTML = ''; } }
+    // v60: 홈 방문자 펫 — 내 펫과 같은 homeSpriteSizeOf 크기 기준 · DIY 옷 3슬롯 + 부티크 5슬롯 + 커스텀 룩 전부 복원
+    if (spriteEl) {
+      try { spriteEl.innerHTML = renderPixelPetSVG(petDef, parkSafeOutfit(rec.wearing), homeSpriteSizeOf(petDef), 'sit', parkSafeOutfit(rec.wearingAcc), parkSafeOutfit(rec.wearingHat), false, rec.boutiqueEq, rec.boutiqueAcc || null, rec.petLook, ''); }
+      catch (e) { spriteEl.innerHTML = ''; }
+    }
     // v57b: 이름 옆 트로피 — 이모지 대신 HD 도트 보빈 트로피 PNG 배지
     const tr = trophySafeKey(rec.topTrophy || '');
-    if (nameEl) nameEl.innerHTML = (tr ? `<img class="trophy-ico" src="items/badge-bobbin-${tr}.png" alt="" title="${esc(trophyNameOf(tr))}"/> ` : '') + esc(rec.petName || petDef.name);
+    // v60: 이름표 = 집 이름 우선(역정보리 등) · 집 이름이 없으면 펫 이름 → 기본 종 이름
+    const visitLabelName = (rec.houseName || rec.petName || petDef.name || '').slice(0, 14);
+    if (nameEl) nameEl.innerHTML = (tr ? `<img class="trophy-ico" src="items/badge-bobbin-${tr}.png" alt="" title="${esc(trophyNameOf(tr))}"/> ` : '') + esc(visitLabelName);
     if (petEl) { petEl.hidden = false; petEl.style.display = ''; petEl.setAttribute('data-pet', rec.petId); }
     const unseen = (rec.at > getVisitSeenAt());
     if (note) {
@@ -19205,12 +19455,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!code) return false;
     try {
       homeVisitUnsub = fbDb.collection('houses').doc(code).collection('visits').orderBy('at', 'desc').limit(VISIT_LOG_LIMIT).onSnapshot(snap => {
-        if (visitFriendCode) return;   // 친구 집 구경 중엔 내 홈 알림을 건드리지 않아요
+        if (visitFriendCode) { homeVisitPendingRefresh = true; return; }   // v60: 친구 집 구경 중엔 미루고, 돌아오면 바로 다시 읽어요
         const now = Date.now();
         let latest = null;
         snap.forEach(doc => {
           const rec = normalizeVisitRecord(doc.data());
-          if (!rec.at || (now - rec.at) > VISIT_RECENT_MS) return;
+          if (rec.active === false) return;                               // v60: 나간 방문(비활성)은 표시하지 않아요
+          if (!rec.at || (now - rec.at) > VISIT_TTL_MS) return;            // v60: 3분 지난 방문 표시는 자동으로 사라져요 (강제 종료 대비 TTL)
           if (rec.visitorCode && rec.visitorCode === code) return;
           if (!latest || rec.at > latest.at) latest = rec;
         });
@@ -19228,7 +19479,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       try {
         const pet = getPet();
         const look = getMyParkLook();
-        mineEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 30, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '');
+        mineEl.innerHTML = renderPixelPetSVG(pet, look.wearing, homeSpriteSizeOf(pet), 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '');   // v60: 집주인 펫과 같은 크기 기준
       } catch (e) { mineEl.innerHTML = ''; }
     }
     if (room && room.classList) room.classList.add('co-play');
@@ -19389,6 +19640,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     window.addEventListener('offline', () => {
       updateConnBadge();
     });
+    // v60: 앱이 백그라운드로 내려가거나 닫힐 때 놀러가기 중이면 내 방문 기록을 정리 (집주인 홈에 유령 방문자가 남지 않게)
+    const leaveVisitCleanup = () => { try { if (visitFriendCode || visitMyDoc) removeMyVisitRecord(); } catch (e) {} };
+    window.addEventListener('pagehide', leaveVisitCleanup);
+    window.addEventListener('beforeunload', leaveVisitCleanup);
+    document.addEventListener('visibilitychange', () => { try { if (document.visibilityState === 'hidden') leaveVisitCleanup(); } catch (e) {} });
+    try { if (visitMyDoc || localStorage.getItem(VISIT_MY_DOC_KEY)) removeMyVisitRecord(); } catch (e) {}   // 지난 실행에서 남은 내 방문 문서 정리
   }
 
   /* ===== v22: 상단햄버거(☰) 메뉴 — 하단 탭에서 빠진 친구·계정을 여기서 열어요 ===== */
@@ -19454,6 +19711,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (sBtn) sBtn.addEventListener('click', () => {
       playTick(560, 0.05);
       openSettingsPanel();
+    });
+    // v60: ☰ → 📢 공지 · 이벤트 다시 보기 — '오늘 하루 보지 않기' 와 상관없이 보스 이벤트 안내를 다시 열어요
+    const noticeBtn = document.getElementById('btn-menu-notice');
+    if (noticeBtn) noticeBtn.addEventListener('click', () => {
+      playTick(560, 0.05);
+      setMenuOpen(false);
+      try { openBossEventModal(); } catch (e) {}
     });
     // v36: ☰ → 🐞 버그 제보 모달
     const bugBtn = document.getElementById('btn-menu-bug-report');
@@ -19707,7 +19971,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     return (pet && pet.kind === 'cat') ? '야옹!' : '멍!';
   }
 
-  function getMyParkLook() {
+  // v60: 지금 입은 DIY 옷 3슬롯(상의·목·모자) — 공원·친구 집·방문 기록이 모두 같은 값을 써요
+  function getMyWornOutfits() {
     const items = loadCloset();
     const wearRaw = items.find(x => x.id === getWearingId()) || null;
     const accRaw = items.find(x => x.id === getWearingAccId()) || null;
@@ -19715,7 +19980,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const wearing = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
     const wearingAcc = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
     const wearingHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
-    return { wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat, boutiqueEq: getBoutiqueEq(), boutiqueAcc: getMyBoutiqueAcc(), effectId: getEquippedEffectId() };
+    return { wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat };
+  }
+  function getMyParkLook() {
+    const w = getMyWornOutfits();
+    return { wearing: w.wearing, wearingAcc: w.wearingAcc, wearingHat: w.wearingHat, boutiqueEq: getBoutiqueEq(), boutiqueAcc: getMyBoutiqueAcc(), effectId: getEquippedEffectId() };
   }
 
   function parkCurrentXY() {
@@ -21149,6 +21418,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const HUNT_BAG_MAX = 20;
   const HUNT_DEX_MAX = 12;
   const HUNT_HP_MAX = 5;
+  /* v60: 💊 사냥터 HP 회복 캡슐 알약 — 상점 구매(은보빈 600) + 사냥 중 낮은 확률 드랍(일반 5% · 선공 8% · 보스 20%, 운영자 밸런스 설정) · 탭 시 체력 +2칸 */
+  const HUNT_PILL_KEY = 'mungotjang_hp_pills';
+  const HUNT_PILL_HEAL = 2;
+  const HUNT_HP_KEY = 'mungotjang_hunt_hp';         // 사냥터 밖 체력 저장 { hp, at } — 60초마다 +2 회복(오프라인 경과분 반영)
   function huntXpNeedForLevel(level) { return 10 + (Math.max(1, Math.min(HUNT_LEVEL_MAX, level)) - 1) * 6; }
   const HUNT_LEVEL_CUTS = (function () {
     const cuts = [0];
@@ -21272,11 +21545,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
       xpMin: 4, xpMax: 8, rareRate: 0, hpMin: 28, hpMax: 40,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
-      boss: 'night_boss', bossHp: 110, bossDrops: ['leaves', 'moon'] },
+      boss: 'night_boss', bossHp: 110, bossDrops: ['leaves'] },   // v60: 보스 드랍 분리 — 깊은 밤나무 숲(달빛 장수왕) → 🍂 낙엽 1종
     { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
       xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
-      boss: 'star_boss', bossHp: 170, bossDrops: ['starlight', 'galaxy'] }
+      boss: 'star_boss', bossHp: 170, bossDrops: ['moon'] }   // v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종 (🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존 · 추후 공개)
   ];
   HUNT_MAPS.forEach(m => { const r = huntMapXpRange(m); m.xpMin = r[0]; m.xpMax = r[1]; });   // v56: 맵 XP 범위 자동
 
@@ -21557,9 +21830,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function normalizeEffectId(id) { const k = String(id || ''); return (k === 'goldfirefly') ? 'moon' : k; }
   const EFFECT_PATTERNS = {
     leaves:    { effectId: 'leaves',    name: '낙엽 이펙트',   emoji: '🍂', desc: '골드·코랄 낙엽 조각이 발밑 바닥에 사락사락 흩뿌려지는 바닥 이펙트 · 깊은 밤나무 숲 보스 드랍', bossMap: 'night', color1: '#f2b35c', color2: '#e0833f' },
-    moon:      { effectId: 'moon',      name: '달빛 이펙트',   emoji: '🌙', desc: '실버·블루 달빛 가루가 발밑 바닥에 반짝이는 바닥 이펙트 · 깊은 밤나무 숲 보스 드랍',         bossMap: 'night', color1: '#cfd9ff', color2: '#7f9bff' },
-    starlight: { effectId: 'starlight', name: '별빛 이펙트',   emoji: '🌟', desc: '네이비·진청 별가루가 발밑 바닥에 초롱초롱 흩뿌려지는 바닥 이펙트 · 달빛 별자리 숲 보스 드랍', bossMap: 'star',  color1: '#4a5cc0', color2: '#c9d6ff' },
-    galaxy:    { effectId: 'galaxy',    name: '은하수 이펙트', emoji: '🌌', desc: '라벤더·무지개 빛가루가 발밑 바닥에 흩날리는 바닥 이펙트 · 달빛 별자리 숲 보스 드랍',         bossMap: 'star',  color1: '#c9a8ff', color2: '#ffd7ee' }
+    moon:      { effectId: 'moon',      name: '달빛 이펙트',   emoji: '🌙', desc: '실버·블루 달빛 가루가 발밑 바닥에 반짝이는 바닥 이펙트 · 달빛 별자리 숲 보스 드랍',         bossMap: 'star',  color1: '#cfd9ff', color2: '#7f9bff' },
+    // v60: 🌟 별빛 · 🌌 은하수는 보스 드랍에서 제외 — 정의·에셋·기존 보유분은 그대로 보존(추후 공개)
+    starlight: { effectId: 'starlight', name: '별빛 이펙트',   emoji: '🌟', desc: '네이비·진청 별가루가 발밑 바닥에 흩뿌려지는 바닥 이펙트 · 추후 공개 예정', bossMap: '',      color1: '#4a5cc0', color2: '#c9d6ff' },
+    galaxy:    { effectId: 'galaxy',    name: '은하수 이펙트', emoji: '🌌', desc: '라벤더·무지개 빛가루가 발밑 바닥에 흩날리는 바닥 이펙트 · 추후 공개 예정',         bossMap: '',      color1: '#c9a8ff', color2: '#ffd7ee' }
   };
   const EFFECT_PATTERN_IDS = ['leaves', 'moon', 'starlight', 'galaxy'];
   function resetPatternCatFilter() { try { patternCatFilter = 'all'; } catch (e) {} return patternCatFilter; }   // v56: 도안 탭 카테고리 필터 초기화
@@ -21973,6 +22247,94 @@ body.hunt-field-open .menu-fab { display: none !important; }
   let huntEntSeq = 0;
   let huntRespawnTimers = [];
   function huntRand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  /* ===== v60: 💊 회복 알약 보유량 · 복용 · 드랍 · 자연 회복 ===== */
+  function getHpPills() {
+    try { const n = parseInt(localStorage.getItem(HUNT_PILL_KEY) || '0', 10); return (isFinite(n) && n > 0) ? Math.min(9999, n) : 0; } catch (e) { return 0; }
+  }
+  function updateHuntPillBadge() {
+    const n = getHpPills();
+    const cnt = document.getElementById('hunt-pill-count'); if (cnt) cnt.textContent = String(n);
+    const btn = document.getElementById('hunt-btn-pill'); if (btn && btn.classList) btn.classList.toggle('is-empty', n <= 0);
+    return n;
+  }
+  function setHpPills(n) {
+    const v = Math.max(0, Math.min(9999, Math.floor(Number(n) || 0)));
+    try { setLS(HUNT_PILL_KEY, String(v)); } catch (e) {}
+    updateHuntPillBadge();
+    return v;
+  }
+  function addHpPills(delta) { return setHpPills(getHpPills() + (parseInt(delta, 10) || 0)); }
+  // 사냥터 필드에서 알약 복용 — 체력 +2칸(최대 HP 초과 방지) · 만피면 사용 안 됨 · 알약 없으면 안내
+  function huntUseHpPill() {
+    const st = huntState;
+    if (!st || st.ko) return { ok: false, reason: 'no-field', hp: st ? st.hp : null };
+    if (st.hp >= HUNT_HP_MAX - 1e-9) { try { huntSetToast('이미 체력이 가득해요!'); } catch (e) {} return { ok: false, reason: 'full', hp: st.hp }; }
+    if (getHpPills() <= 0) { try { huntSetToast('💊 회복 알약이 없어요 — 상점에서 살 수 있어요'); } catch (e) {} return { ok: false, reason: 'empty', hp: st.hp }; }
+    const before = st.hp;
+    st.hp = Math.min(HUNT_HP_MAX, Math.round((st.hp + HUNT_PILL_HEAL) * 100) / 100);
+    addHpPills(-1);
+    const b = getAdminBalance();
+    st.regenNextAt = Date.now() + Math.max(1000, b.regenInSec * 1000);
+    try { huntShowPetBubble('냠!'); } catch (e) {}
+    try { playTick(760, 0.08); } catch (e) {}
+    try { huntRenderHud(); } catch (e) {}
+    const healed = Math.round((st.hp - before) * 100) / 100;
+    try { huntSetToast('💊 회복 알약! 체력 +' + healed + ' (남은 알약 ' + getHpPills() + '개)'); } catch (e) {}
+    return { ok: true, hp: st.hp, healed: healed, left: getHpPills() };
+  }
+  function huntPillDropChance(kind) {
+    const b = getAdminBalance();
+    return kind === 'boss' ? b.dropBoss : (kind === 'foe' ? b.dropFoe : b.dropGentle);
+  }
+  // 처치 종류별 알약 드랍 판정 — 일반 5% · 선공 8% · 보스 20% (Math.random() · 운영자 설정값) → 성공 시 보유량 +1
+  function huntPillDropRoll(kind) {
+    const pct = huntPillDropChance(kind);
+    if (!(pct > 0)) return false;
+    if (Math.random() * 100 >= pct) return false;
+    addHpPills(1);
+    return true;
+  }
+  // 사냥터 밖 체력 — 저장된 hp + 경과 시간만큼 회복(주기 기본 60초 · +2칸 · 최대 HP) · 오프라인 경과분도 안전하게 반영
+  function huntReadSavedHp(now) {
+    const t = (typeof now === 'number' && isFinite(now)) ? now : Date.now();
+    const b = getAdminBalance();
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(HUNT_HP_KEY) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object' || typeof o.hp !== 'number' || !isFinite(o.hp)) return { hp: HUNT_HP_MAX, at: t, ticks: 0 };
+    let hp = Math.max(0, Math.min(HUNT_HP_MAX, o.hp));
+    const at = (typeof o.at === 'number' && isFinite(o.at)) ? o.at : t;
+    const elapsed = Math.max(0, t - at);
+    let ticks = 0;
+    if (hp < HUNT_HP_MAX && b.regenOutAmt > 0) {
+      ticks = Math.floor(elapsed / Math.max(1000, b.regenOutSec * 1000));
+      hp = Math.min(HUNT_HP_MAX, Math.round((hp + ticks * b.regenOutAmt) * 100) / 100);
+    }
+    return { hp: hp, at: t, ticks: ticks };
+  }
+  function huntSaveHp(hp, now) {
+    const t = (typeof now === 'number' && isFinite(now)) ? now : Date.now();
+    const v = Math.round(Math.max(0, Math.min(HUNT_HP_MAX, Number(hp) || 0)) * 100) / 100;
+    try { setLS(HUNT_HP_KEY, JSON.stringify({ hp: v, at: t })); } catch (e) {}
+    return v;
+  }
+  function huntPersistHp(now) { if (huntState) return huntSaveHp(huntState.hp, now); return null; }
+  // 사냥터 안 자연 회복 — 마지막 피격(lastHitAt) 뒤 대기(기본 5초)마다 +0.1칸 (최대 HP까지)
+  function huntHpRegenStep(now) {
+    const st = huntState; if (!st || st.ko || !st.running) return false;
+    const b = getAdminBalance();
+    if (!(b.regenInAmt > 0) || st.hp >= HUNT_HP_MAX - 1e-9) return false;
+    const t = (typeof now === 'number' && isFinite(now)) ? now : Date.now();
+    const waitMs = Math.max(1000, b.regenInSec * 1000);
+    const lastHit = (typeof st.lastHitAt === 'number') ? st.lastHitAt : 0;
+    if ((t - lastHit) < waitMs) return false;
+    if (typeof st.regenNextAt !== 'number') st.regenNextAt = lastHit + waitMs;
+    if (t < st.regenNextAt) return false;
+    const before = st.hp;
+    st.hp = Math.min(HUNT_HP_MAX, Math.round((st.hp + b.regenInAmt) * 100) / 100);
+    st.regenNextAt = t + waitMs;
+    if (st.hp !== before) { try { huntRenderHud(); } catch (e) {} return true; }
+    return false;
+  }
   function huntSetModeUI() {
     const scr = document.getElementById('screen-walk');
     if (scr && scr.classList) scr.classList.toggle('is-hunt', huntPanelOpen);
@@ -22230,7 +22592,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const look = getMyParkLook();
     const stats = huntStatsFromOutfits();
     const startSpot = huntSnapWalkable(map, 50, 80);   // v57: 시작 자리가 물·울타리면 가장 가까운 통행 가능 자리로
-    huntState = { map: map, hp: HUNT_HP_MAX, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: startSpot.x, petY: startSpot.y, petPath: null, petPathI: 0, bag: getHuntBag(), hitCount: 0, attack: null, dexPause: false, combo: 0, comboAt: 0, comboTimer: 0, comboXpCarry: 0, attackQueue: [] };
+    // v60: 사냥터 밖에 있는 동안의 체력(60초마다 +2 회복)을 불러와 이어서 시작 · 기절 직후(0)라도 최소 1칸은 확보
+    const savedHp = huntReadSavedHp();
+    const hpStart = Math.max(1, Math.min(HUNT_HP_MAX, savedHp.hp));
+    const regenWait0 = Math.max(1000, getAdminBalance().regenInSec * 1000);
+    huntState = { map: map, hp: hpStart, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: startSpot.x, petY: startSpot.y, petPath: null, petPathI: 0, bag: getHuntBag(), hitCount: 0, attack: null, dexPause: false, combo: 0, comboAt: 0, comboTimer: 0, comboXpCarry: 0, attackQueue: [], lastHitAt: Date.now(), regenNextAt: Date.now() + regenWait0 };
     const nameEl = document.getElementById('hunt-map-name'); if (nameEl) nameEl.textContent = map.name;
     const lvEl = document.getElementById('hunt-hud-lv'); if (lvEl) lvEl.textContent = '사냥 Lv.' + info.level;
     const bg = document.getElementById('hunt-bg'); if (bg) { bg.src = map.bg; if (bg.style) bg.style.filter = map.filter || ''; }   // v51: 배경 4장 재활용 + 맵별 filter tint
@@ -22313,6 +22679,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const bag = st.bag || [];
     const bagCount = document.getElementById('hunt-bag-count'); if (bagCount) bagCount.textContent = bag.length + '/' + getBagCap();
     const dexCount = document.getElementById('hunt-dex-count'); if (dexCount) dexCount.textContent = huntDexCount() + '/' + HUNT_DEX_MAX;
+    try { updateHuntPillBadge(); } catch (e) {}
     const shield = document.getElementById('hunt-shield-pct'); if (shield) shield.textContent = st.stats.protect + '%';
     const atkEl = document.getElementById('hunt-atk-num'); if (atkEl) atkEl.textContent = String(st.stats.atk);
     const badge = document.getElementById('hunt-pet-badge'); if (badge) badge.textContent = '🛡️ ' + st.stats.protect;
@@ -22741,6 +23108,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const st = huntState; if (!st || !st.running || st.ko) return;
     const tnow = (typeof now === 'number') ? now : Date.now();
     try { huntAttackWatchdog(tnow); } catch (err) {}   // v57c: stuck 공격 상태 안전망 — 정리하고 대기열 이어서
+    try { huntHpRegenStep(tnow); } catch (err) {}      // v60: 사냥터 안 자연 회복 — 마지막 피격 5초 뒤부터 5초마다 +0.1
     if (st.petPath && st.petPath.length) { huntPetPathStep(dt); if (huntState !== st) return; }   // v57: 펫이 웨이포인트를 따라 이동
     for (let i = st.ents.length - 1; i >= 0; i--) {
       const e = st.ents[i]; const sp = HUNT_SPECIES[e.sid]; if (!sp) continue;
@@ -22854,6 +23222,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (e.provoked === true && e.kind === 'gentle') dmg = Math.max(HUNT_GENTLE_ANGER_MIN_DMG, dmg);   // v58: 화난 온순 곤충 반격 — 보호력이 높아도 최소 0.25칸
     st.hp = Math.max(0, Math.round((st.hp - dmg) * 100) / 100);
     st.invUntil = now + 1200;
+    st.lastHitAt = now;   // v60: 마지막 피격 시각 — 이 뒤 기본 5초마다 +0.1 자연 회복
+    st.regenNextAt = now + Math.max(1000, getAdminBalance().regenInSec * 1000);
     st.hitCount++;
     huntShowPetBubble('앗!');
     huntPetAnim('is-hit');
@@ -22899,6 +23269,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     huntSetToast((pet && pet.name ? pet.name : '보리') + '가 기절했어요!');
     const res = huntFaintLoss(getHuntXp());
     if (res.lose > 0) setLS(HUNT_XP_KEY, String(huntSanitizeXp(res.after)));
+    huntSaveHp(0);   // v60: 기절 → 체력 0 저장 · 밖에서 60초마다 +2 회복 (최소 1칸으로 입장)
     st.faintLose = res.lose;
     huntRenderHud();
     try { huntOpenFaintModal(res.lose); } catch (e) {}
@@ -22941,7 +23312,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function huntLeaveFieldToTab(tab) {
     const to = tab || 'home';
     const st = huntState;
-    if (st) { huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }
+    if (st) { huntSaveHp(st.hp); huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }   // v60: 나갈 때 체력 저장 (밖에서 60초마다 +2 회복)
     huntClearEnts();
     huntState = null;
     huntPanelOpen = false;
@@ -22970,7 +23341,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   function huntReturnHome() {
     const st = huntState;
-    if (st) { huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }
+    if (st) { huntSaveHp(st.hp); huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; } }   // v60: 체력 저장
     // v51: 가방은 귀환해도 비우지 않아요 — 채집 가방에서 팔 때만 은보빈으로 바뀌어요 (옷·은보빈·도감·XP 그대로)
     huntClearEnts();
     huntState = null;
@@ -22982,6 +23353,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   function huntLeaveFieldToMaps() {
     const st = huntState; if (!st) return;
+    huntSaveHp(st.hp);   // v60: 체력 저장 (기절 0 이면 밖에서 60초마다 +2 회복)
     huntStopLoop(); if (st.koToken) { clearTimeout(st.koToken); st.koToken = null; }
     huntClearEnts();
     huntState = null;
@@ -23191,7 +23563,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     huntSpark(e.x, e.y);
     huntPopAt(e.x, e.y - 4, sp.name + ' 물리쳤다!', '');
     huntPopAt(e.x, Math.min(88, e.y + 5), 'XP +' + xp + (lowLvHalf ? ' (저레벨 50%)' : ''), 'xp');
-    huntSetToast(sp.name + '을(를) 물리쳤어요! 사냥 XP +' + xp + (lowLvHalf ? ' (저레벨 50%)' : '') + (bagFullNow ? ' · 🎒 가방이 가득 차서 담지 못했어요' : ' · 🎒 가방에 담았어요'));
+    // v60: 💊 선공 몹 물리침 → 회복 알약 8% 확률 드랍
+    const pillDropF = huntPillDropRoll('foe');
+    if (pillDropF) { try { huntPopAt(e.x, Math.max(4, e.y - 11), '💊 +1', 'xp'); } catch (err) {} }
+    huntSetToast(sp.name + '을(를) 물리쳤어요! 사냥 XP +' + xp + (lowLvHalf ? ' (저레벨 50%)' : '') + (bagFullNow ? ' · 🎒 가방이 가득 차서 담지 못했어요' : ' · 🎒 가방에 담았어요') + (pillDropF ? ' · 💊 회복 알약 +1' : ''));
     huntPetAnim('is-happy');
     huntRenderHud();
     const after = huntLevelInfo();
@@ -23231,6 +23606,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (drop) {
         try { huntOpenDropModal(drop); } catch (err) {}
       }
+    }
+    // v60: 💊 보스 물리침 → 회복 알약 20% 확률 드랍 (한정 도안 드랍과 별개 판정)
+    const pillDropB = huntPillDropRoll('boss');
+    if (pillDropB) {
+      try { huntPopAt(e.x, Math.max(4, e.y - 13), '💊 +1', 'xp'); } catch (err) {}
+      huntSetToast('💊 보스가 회복 알약을 떨어뜨렸어요! (+1 · 남은 알약 ' + getHpPills() + '개)');
     }
     const after = huntLevelInfo();
     if (after.level > beforeLv) {
@@ -23361,10 +23742,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
     huntSpark(e.x, e.y);
     huntPopAt(e.x, e.y - 4, (rare ? '✨ ' : '') + sp.name + '!', '');
     huntPopAt(e.x, e.y + 5, `XP +${xpGain}` + (lowLvHalf ? ' (저레벨 50%)' : ''), 'xp');
+    // v60: 💊 회복 알약 낮은 확률 드랍 (일반 5% · 선공 8% · 보스 20%) — 성공 시 보유량 +1 · 토스트에 함께 안내
+    const pillDrop = huntPillDropRoll('gentle');
+    const pillNote = pillDrop ? ' · 💊 회복 알약 +1' : '';
+    if (pillDrop) { try { huntPopAt(e.x, Math.max(4, e.y - 11), '💊 +1', 'xp'); } catch (err) {} }
     if (bagFullNow) {
-      huntSetToast(`🎒 가방이 가득 차서 곤충은 담기지 않았어요 · XP +${xpGain}` + (lowLvHalf ? ' (저레벨 50%)' : '') + comboNote);
+      huntSetToast(`🎒 가방이 가득 차서 곤충은 담기지 않았어요 · XP +${xpGain}` + (lowLvHalf ? ' (저레벨 50%)' : '') + comboNote + pillNote);
     } else {
-      huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 사냥 XP +' + xpGain + (lowLvHalf ? ' (저레벨 50%)' : '') + comboNote);
+      huntSetToast((rare ? '✨ 희귀 ' : '') + sp.name + '를 잡았다! 사냥 XP +' + xpGain + (lowLvHalf ? ' (저레벨 50%)' : '') + comboNote + pillNote);
     }
     huntPetAnim('is-happy');
     huntRenderHud();
@@ -23713,6 +24098,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (faintOkBtn) faintOkBtn.addEventListener('click', () => { try { playTick(560, 0.06); } catch (e) {} huntFaintConfirm(); });
     const exitOv = document.getElementById('hunt-exit-overlay');
     if (exitOv) exitOv.addEventListener('click', (e) => { if (e.target === exitOv) huntCloseExitConfirm(true); });
+    // v60: 💊 필드 우상단 회복 알약 버튼 — pointerdown 전파를 막아 필드 이동·공격과 안 겹침 · 탭 시 체력 +2칸
+    const pillBtn = document.getElementById('hunt-btn-pill');
+    if (pillBtn) {
+      const stopPill = (ev) => { try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {} };
+      pillBtn.addEventListener('pointerdown', stopPill);
+      pillBtn.addEventListener('touchstart', stopPill, { passive: true });
+      pillBtn.addEventListener('click', (ev) => { stopPill(ev); try { playTick(620, 0.06); } catch (e) {} huntUseHpPill(); });
+    }
     const bagBtn = document.getElementById('hunt-btn-bag');
     if (bagBtn) huntBindCornerBtn(bagBtn, 'bag');   // v58: 필드 우상단 🎒 아이콘 — pointerdown 전파를 막아 필드 이동·공격과 안 겹침
     const dexBtn = document.getElementById('hunt-btn-dex');
@@ -23779,6 +24172,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (hitEnt) { huntOnEntTap(hitEnt); return; }
       huntMovePetTo(ev.clientX, ev.clientY);
     });
+    try { updateHuntPillBadge(); } catch (e) {}
     renderHuntMaps();
   }
 
@@ -23860,6 +24254,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (k === 'mungotjang_walk_mode') return false;          // 산책 모드 기억은 기기별 UI 설정이라 제외
     if (k === 'mungotjang_boss_first_pending') return false; // v56: 보스 최초 처치 오프라인 보류는 기기 로컬
     if (k === 'mungotjang_boss_event_hidden_date') return false; // v57b: 보스 처치 이벤트 팝업 '오늘 하루 보지 않기' 날짜는 기기별 UI 설정
+    if (k === 'mungotjang_admin_balance') return false;       // v60: 운영자 밸런스 설정은 기기 로컬
+    if (k === 'mungotjang_hunt_hp') return false;             // v60: 사냥터 체력·회복 타임스탬프는 기기 로컬
     if (k.indexOf('mungotjang_cloud_') === 0) return false;  // 클라우드 동기화 자체의 메모는 제외
     if (/password|passwd|secret/i.test(k)) return false;     // 방어: 비밀번호 같은 키는 절대 올리지 않아요
     return true;
