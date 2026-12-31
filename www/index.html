@@ -22081,19 +22081,19 @@ body.hunt-field-open .menu-fab { display: none !important; }
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
       boss: 'star_boss', bossHp: 340, bossDrops: ['moon'] },   // v62: 보스 HP ×2 (170→340) · v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종
     // v63: 새 사냥터 4곳 (Lv.51~70 · 레벨 상한 70 확장)
-    { id: 'desert', name: '사막 유적', emoji: '🏜️', unlock: 51, minProtect: 56, lvRange: 'Lv.51~56', bg: 'hunt-bg-desert.jpg', filter: '', blurb: '황금빛 모래 · 스핑크스 석상 · 오아시스',
+    { id: 'desert', name: '사막 유적', emoji: '🏜️', unlock: 51, minProtect: 58, lvRange: 'Lv.51~56', bg: 'hunt-bg-desert.jpg', filter: '', blurb: '황금빛 모래 · 스핑크스 석상 · 오아시스',
       xpMin: 14, xpMax: 70, rareRate: 0.10, hpMin: 40, hpMax: 55,
       bugs: [], rares: ['desert_fox'], foes: [{ id: 'golden_scorpion', min: 2, max: 3 }, { id: 'mummy', min: 1, max: 2 }],
       boss: 'desert_boss', bossHp: 440, bossDrops: ['goldsand'] },
-    { id: 'beach', name: '조개 바닷가', emoji: '🐚', unlock: 57, minProtect: 57, lvRange: 'Lv.57~62', bg: 'hunt-bg-beach.jpg', filter: '', blurb: '에메랄드 바다 · 조개 모래사장 · 바위 웅덩이',
+    { id: 'beach', name: '조개 바닷가', emoji: '🐚', unlock: 57, minProtect: 63, lvRange: 'Lv.57~62', bg: 'hunt-bg-beach.jpg', filter: '', blurb: '에메랄드 바다 · 조개 모래사장 · 바위 웅덩이',
       xpMin: 10, xpMax: 80, rareRate: 0.10, hpMin: 46, hpMax: 62,
       bugs: [{ id: 'starfish', n: 4 }, { id: 'hermit_crab', n: 4 }], rares: [], foes: [{ id: 'angry_crab', min: 2, max: 3 }],
       boss: 'beach_boss', bossHp: 560, bossDrops: ['pearl'] },
-    { id: 'skyisland', name: '구름 하늘섬', emoji: '☁️', unlock: 63, minProtect: 58, lvRange: 'Lv.63~67', bg: 'hunt-bg-skyisland.jpg', filter: '', blurb: '구름섬 · 무지개 다리 · 폭포',
+    { id: 'skyisland', name: '구름 하늘섬', emoji: '☁️', unlock: 63, minProtect: 68, lvRange: 'Lv.63~67', bg: 'hunt-bg-skyisland.jpg', filter: '', blurb: '구름섬 · 무지개 다리 · 폭포',
       xpMin: 14, xpMax: 90, rareRate: 0.10, hpMin: 52, hpMax: 70,
       bugs: [{ id: 'cloud_sheep', n: 5 }], rares: ['rainbow_bird'], foes: [{ id: 'star_fairy', min: 2, max: 3 }],
       boss: 'sky_boss', bossHp: 700, bossDrops: ['galaxy'] },
-    { id: 'snowfield', name: '오로라 눈밭', emoji: '❄️', unlock: 68, minProtect: 59, lvRange: 'Lv.68~70', bg: 'hunt-bg-snowfield.jpg', filter: '', blurb: '오로라 밤하늘 · 얼어붙은 연못 · 발자국 눈길',
+    { id: 'snowfield', name: '오로라 눈밭', emoji: '❄️', unlock: 68, minProtect: 72, lvRange: 'Lv.68~70', bg: 'hunt-bg-snowfield.jpg', filter: '', blurb: '오로라 밤하늘 · 얼어붙은 연못 · 발자국 눈길',
       xpMin: 16, xpMax: 100, rareRate: 0.10, hpMin: 58, hpMax: 78,
       bugs: [{ id: 'penguin', n: 5 }], rares: ['arctic_fox'], foes: [{ id: 'snowman', min: 2, max: 3 }],
       boss: 'snow_boss', bossHp: 860, bossDrops: ['starlight'] }
@@ -22817,12 +22817,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const r1 = (x) => Math.round(x * 10) / 10;
     return {
       top: top, shoes: shoes, acc: acc,
-      protect: r1(top * 0.6),
+      protect: r1(top * 0.75),   // v63: 새 사냥터(Lv.51~70) 밸런스 — 상한 60% → 75%
       move: r1(shoes * 0.2),
       dodge: r1(shoes * 0.2),
-      atk: 1 + Math.round(shoes * 0.08),   // v56: 맨발 1 · 신발 100점 9 (신발/발토시 점수에 비례) — 기본 맨발 공격력으로 진행 막힘 없음
-      capture: r1(acc * 0.075),   // v56: 악세사리 포획 보너스 계수 절반 (×0.15 → ×0.075 · 83점 6.2%p)
-      rareBoost: r1(acc * 0.10)
+      atk: 1 + Math.round(shoes * 0.20),   // v63: 맨발 1 · 신발 100점 21 (보스 30~45방 기준)
+      capture: r1(acc * 0.12),   // v63: 악세사리 포획 보너스 상향 (100점 +12%p)
+      rareBoost: r1(acc * 0.15)   // v63: 악세사리 희귀 보너스 상향 (100점 +15%p)
     };
   }
 
@@ -23621,7 +23621,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     st = st || huntState; if (!st || !e) return;
     const dx = st.petX - e.x, dy = st.petY - e.y;
     const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
-    if (typeof e.dmgBase !== 'number') e.dmgBase = (sp.kind === 'boss') ? 2 : ((st.map && (st.map.minProtect || 0) >= 25) ? 1.5 : 1);
+    if (typeof e.dmgBase !== 'number') {
+      const mp = (st.map && (st.map.minProtect || 0)) || 0;
+      e.dmgBase = (sp.kind === 'boss') ? (mp >= 58 ? 2.5 : 2) : (mp >= 58 ? 2 : (mp >= 25 ? 1.5 : 1));
+    }
     if (e.provoked === true && e.kind === 'gentle') e.dmgBase = HUNT_GENTLE_ANGER_DMG;   // v58: 화난 온순 곤충 반격 데미지 0.5칸
     if (!e.state || e.state === 'attack') { e.state = 'idle'; e.cd = (typeof e.cd === 'number' && e.cd > 0) ? e.cd : (1.0 + Math.random() * 1.2); e.atkTime = 0; e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0; }
     if (e.state === 'idle') {
@@ -23805,8 +23808,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
       return;
     }
     // v56: 선공 몹 피격 — 훅훅 깎이는 타격감! 기본 1칸 · 높은 사냥터 선공 1.5칸 · 보스 2칸 / 보호력으로 최대 60% 경감
-    const dmgBase = (typeof e.dmgBase === 'number') ? e.dmgBase : (sp.kind === 'boss' ? 2 : ((st.map && (st.map.minProtect || 0) >= 25) ? 1.5 : 1));
-    const red = Math.max(0, Math.min(0.6, (st.stats.protect || 0) / 100));
+    const mpHit = (st.map && (st.map.minProtect || 0)) || 0;
+    const dmgBase = (typeof e.dmgBase === 'number') ? e.dmgBase : (sp.kind === 'boss' ? (mpHit >= 58 ? 2.5 : 2) : (mpHit >= 58 ? 2 : (mpHit >= 25 ? 1.5 : 1)));
+    const red = Math.max(0, Math.min(0.75, (st.stats.protect || 0) / 100));
     let dmg = Math.max(0.1, Math.round(dmgBase * (1 - red) * 100) / 100);
     if (e.provoked === true && e.kind === 'gentle') dmg = Math.max(HUNT_GENTLE_ANGER_MIN_DMG, dmg);   // v58: 화난 온순 곤충 반격 — 보호력이 높아도 최소 0.25칸
     st.hp = Math.max(0, Math.round((st.hp - dmg) * 100) / 100);
