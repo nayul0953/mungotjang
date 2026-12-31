@@ -4780,14 +4780,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
 /* ===== 사료 먹는 모션 =====
    밥그릇은 펫 오른쪽에 있고 펫은 오른쪽을 보고 먹어요. 고개를 그릇 쪽(시계 방향, +deg)으로
    까딱까닥 숙여야 냠냠처럼 보여요. 단, .flip으로 좌우 반전된 도트(원래 왼쪽을 보고 그린
-   bori-sit*.png 등)는 반전 좌표계라 회전 부호가 뒤집혀 보이므로 munchFlip을 따로 써요! */
-.room-pet-inner.eating svg,
-.room-pet-inner.eating img {
+   bori-sit*.png 등)는 반전 좌표계라 회전 부호가 뒤집혀 보이므로 munchFlip을 따로 써요!
+   v62: 목도리(목 소품) 위치 버그 수정 — 예전엔 svg/img 마다 따로 munch 를 걸어서, 배경 시트
+   div 로 그려지는 부티크 목 소품은 가만히 있고 몸만 숙여 목도리가 턱 밑에 떠 보였어요.
+   이제 펫 전체 래퍼(.pet-quality) 하나에만 애니메이션을 걸어 몸·목 소품·모자·신발이
+   한 덩어리로 움직여요 (4마리 공통 · DIY 목도리 파츠 img 도 함께 움직임). */
+.room-pet-inner.eating > div {   /* 펫 전체 래퍼(.pet-quality 또는 베이스 div) */
   transform-origin: center bottom;
   animation: munch 0.52s ease-in-out infinite;
 }
-.room-pet-inner.flip.eating svg,
-.room-pet-inner.flip.eating img {
+.room-pet-inner.flip.eating > div {
   animation-name: munchFlip;
 }
 @keyframes munch {
@@ -7083,8 +7085,20 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { id: 'vest', name: '체크 조끼', diff: '보통', cls: 'diff-mid', curve: 46, bg: '#faf0ce', defaultFabric: 'yellow_check', desc: '살짝 곡선', sewGuide: 'curve' },
     { id: 'raincoat', name: '후드 비옷', diff: '보통', cls: 'diff-mid', curve: 56, bg: '#f6ecc4', defaultFabric: 'mint_check', desc: '곡선 박기', sewGuide: 'arch' },
     { id: 'overalls', name: '멜빵바지', diff: '보통', cls: 'diff-mid', curve: 62, bg: '#dfebf3', defaultFabric: 'denim', desc: '주머니+끈', sewGuide: 'curve' },
-    { id: 'padding', name: '패딩 점퍼', diff: '어려움', cls: 'diff-hard', curve: 78, bg: '#dfe9e2', defaultFabric: 'mint_check', desc: '지그재그', sewGuide: 'zigzag' }
+    { id: 'padding', name: '패딩 점퍼', diff: '어려움', cls: 'diff-hard', curve: 78, bg: '#dfe9e2', defaultFabric: 'mint_check', desc: '지그재그', sewGuide: 'zigzag' },
+    // v62: DIY 기본 신발 도안 추가 — 패딩 점퍼 옆 2열 빈 칸 · 신발 슬롯(shoes) · 이동/회피 스탯 연결
+    { id: 'boots', name: '아기 털부츠 / 니트 양말', diff: '보통', cls: 'diff-mid', curve: 40, bg: '#f3e7da', defaultFabric: 'ivory_sherpa', desc: '발토시 박기', sewGuide: 'straight', slot: 'shoes' }
   ];
+  // v62: 원단색·무늬·실색을 자유롭게 고를 수 있는 건 DIY 기본 도안 7종뿐이에요.
+  // 부티크 도안 100종·보스 한정 이펙트 도안은 고정 디자인이라 1 원단 단계가 잠기고(자동 선택),
+  // 완성 카드에도 임의 원단명을 표시하지 않아요. (직접 그린 커스텀 도안은 내 디자인이니 기존대로 자유 선택)
+  function isDiyBasicPattern(pattern) {
+    return !!(pattern && !pattern.isBoutique && !pattern.effectId && PATTERNS.some(p => p.id === pattern.id));
+  }
+  function isFabricLockedPattern(pattern) {
+    if (!pattern || isDiyBasicPattern(pattern) || pattern.isCustom) return false;
+    return !!(pattern.isBoutique || pattern.effectId || isBoutiquePatternId(pattern.id));
+  }
 
   // v58: 은보빈 현실 물가 개편 (1 은보빈 ≈ 1원 느낌) — v54 기본가 ×100 (v55 의 1.5배 기준은 폐지)
   //   · 간식 600~1,200 · 미니 유리병 테라리움 3,000 · 가구·원단·장난감·집꾸미기·펫용품 전부 ×100
@@ -7214,6 +7228,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const WEARING_KEY = 'mungotjang_wearing';
   const WEARING_ACC_KEY = 'mungotjang_wearing_acc';
   const WEARING_HAT_KEY = 'mungotjang_wearing_hat';
+  const WEARING_SHOES_KEY = 'mungotjang_wearing_shoes';   // v62: DIY 신발(아기 털부츠/니트 양말) 착용 슬롯
   const EFFECT_EQ_KEY = 'mungotjang_effect_eq';   // v56: 보스 한정 바닥 이펙트 전용 슬롯 — 장착한 이펙트 아이템 id (상의·신발·악세사리와 완전 별개 · 4종 중 택1)
   function getEquippedEffectItemId() { try { return localStorage.getItem(EFFECT_EQ_KEY) || ''; } catch (e) { return ''; } }
   function getEquippedEffectItem() {
@@ -7708,6 +7723,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (bi) return bi.slot;
     }
     if (item.patternId === 'scarf' || item.patternId === 'bandana') return 'neck';
+    if (item.patternId === 'boots' || item.slot === 'shoes') return 'shoes';   // v62: DIY 신발 도안
     const custom = (typeof getCustomPatterns === 'function')
       ? getCustomPatterns().find(p => p.id === item.patternId)
       : null;
@@ -9375,7 +9391,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const sheetDiv = baseImg ? null : wrap.querySelector('div[role="img"]');
     if (!baseImg && !sheetDiv) return null;
     if (baseImg && /blink/.test(baseImg.getAttribute('src') || '')) return null; // 눈 감은 도트로는 만들지 않아요
-    const targets = { base: null, shoes: [], bobs: [] };
+    const targets = { base: null, shoes: [], shoeSvgs: [], bobs: [] };   // v62: shoeSvgs = DIY 부츠 SVG 오버레이
     if (baseImg) {
       targets.base = { el: baseImg, kind: 'img', src: baseImg.getAttribute('src') || '', cell: null };
     } else {
@@ -9386,6 +9402,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
         origPos: sheetDiv.style.backgroundPosition };
     }
     wrap.querySelectorAll('[data-walk-overlay]').forEach(el => {
+      if (el.getAttribute('data-walk-overlay') === 'shoes-svg') {
+        // v62: DIY 부츠 — 부츠 그룹(data-walk-shoe-leg)마다 다리 교차 방향으로 이동시켜 발을 따라가요
+        const boots = [];
+        el.querySelectorAll('[data-walk-shoe-leg]').forEach(g => boots.push({ el: g, leg: g.getAttribute('data-walk-shoe-leg') }));
+        if (boots.length) { targets.shoeSvgs.push({ el: el, boots: boots }); return; }
+      }
       if (el.getAttribute('data-walk-overlay') === 'shoes') {
         const parsed = walkAnimParseSheet(el);
         if (parsed) {
@@ -9423,6 +9445,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       t.el.style.backgroundPosition = t.origPos;
     });
     tg.bobs.forEach(t => { t.el.style.transform = t.origTransform; });
+    (tg.shoeSvgs || []).forEach(t => t.boots.forEach(b => { b.el.removeAttribute('transform'); }));
     st.frame = -1;
     wrap.setAttribute('data-walk-frame', '');
   }
@@ -9447,6 +9470,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (fr) walkAnimApplySheet(t, fr[frame]);
     });
     const sz = wrap.clientWidth || 0;
+    // v62: DIY 부츠를 다리 교차와 같은 방향·보폭으로 이동 (앞으로 나가는 발은 살짝 들림)
+    const walkDef = WALK_ANIM_PETS[petId];
+    if (walkDef && tg.shoeSvgs && tg.shoeSvgs.length) {
+      const dirs = WALK_ANIM_DIRS[frame];
+      tg.shoeSvgs.forEach(t => t.boots.forEach(b => {
+        const d = dirs[b.leg] || 0;
+        const dx = d * walkDef.stride * sz / 256;
+        const dy = (d > 0 ? -WALK_ANIM_LIFT * sz / 256 : 0) + (frame === 0 ? -2 * sz / 256 * 0.5 : 0);
+        b.el.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+      }));
+    }
     const bobPx = frame === 0 ? (-2 * sz / 256) : 0;
     tg.bobs.forEach(t => {
       t.el.style.transform = bobPx ? `translateY(${bobPx.toFixed(2)}px)` : t.origTransform;
@@ -9497,7 +9531,38 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   try { window.__mungoWalkDebug = { pets: WALK_ANIM_PETS, cache: walkAnimFrameCache, tick: walkAnimTick }; } catch (e) {}
 
-  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride, lookOverride, effectOverride) {
+  // v62: DIY 신발(아기 털부츠 / 니트 양말) 오버레이 — 네 발 위치(WALK_ANIM_PETS 다리 좌표)에
+  // 원단색·무늬·실색을 입힌 부츠를 그려요. 먼 다리 먼저 그려 교차 시 깊이를 유지하고,
+  // 걷기 중에는 data-walk-shoe-leg 그룹이 다리 교차 방향대로 따라 움직여요 (walkAnimApplyFrame).
+  function diyBootsOverlayHTML(petId, item, sz) {
+    if (!item || item.patternId !== 'boots') return '';
+    const def = WALK_ANIM_PETS[petId] || WALK_ANIM_PETS.bori;
+    const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe, item.fabricPattern);
+    const fd = getFabricFillDef(fObj, item.fabricColor);
+    const thread = item.threadColor || '#5e4535';
+    const yOff = (256 - def.h) / 2;   // 스프라이트는 정사각 박스 가운데 정렬 (object-fit: contain)
+    const boot = (leg, far) => {
+      const cx = def.legs[leg][0], by = yOff + def.legs[leg][1] + 2;
+      const w = far ? 28 : 34, h = far ? 24 : 28;
+      const x0 = Math.round(cx - w * 0.42), y0 = Math.round(by - h);
+      const shade = far ? ' opacity="0.88"' : '';
+      return `<g data-walk-shoe-leg="${leg}"${shade}>
+        <path d="M${x0} ${y0} L${x0 + Math.round(w * 0.6)} ${y0} L${x0 + Math.round(w * 0.6)} ${y0 + Math.round(h * 0.52)} Q${x0 + w} ${y0 + Math.round(h * 0.62)} ${x0 + w} ${by - 5} Q${x0 + w} ${by} ${x0 + w - 5} ${by} L${x0 + 4} ${by} Q${x0} ${by} ${x0} ${by - 5} Z" fill="${fd.fill}" stroke="#5e4535" stroke-width="3.2" stroke-linejoin="round"/>
+        <rect x="${x0 - 1}" y="${y0 - 2}" width="${Math.round(w * 0.6) + 2}" height="9" rx="4" fill="#fff6ea" stroke="#5e4535" stroke-width="2.8"/>
+        <path d="M${x0 + 3} ${y0 + Math.round(h * 0.42)} L${x0 + Math.round(w * 0.52)} ${y0 + Math.round(h * 0.42)} M${x0 + 3} ${y0 + Math.round(h * 0.62)} L${x0 + Math.round(w * 0.52)} ${y0 + Math.round(h * 0.62)}" fill="none" stroke="${thread}" stroke-width="2.2" stroke-dasharray="4 3.5" stroke-linecap="round"/>
+        <path d="M${x0} ${by - 5} L${x0 + w} ${by - 5}" fill="none" stroke="#5e4535" stroke-width="2.4"/>
+      </g>`;
+    };
+    return `<div data-walk-overlay="shoes-svg" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"><svg viewBox="0 0 256 256" width="100%" height="100%" style="display:block;">${fd.defs}${boot('rear_far', true)}${boot('front_far', true)}${boot('rear_near', false)}${boot('front_near', false)}</svg></div>`;
+  }
+  function getWearingShoesId() { try { return localStorage.getItem(WEARING_SHOES_KEY) || ''; } catch (e) { return ''; } }
+  function getWearingShoesItem() {
+    const id = getWearingShoesId(); if (!id) return null;
+    const it = loadCloset().find(x => x.id === id);
+    return (it && it.patternId === 'boots') ? it : null;
+  }
+
+  function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride, lookOverride, effectOverride, shoesOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
@@ -9514,6 +9579,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
       else if (typeof effectOverride === 'string' && effectOverride && effectOverride !== 'none') fxId = normalizeEffectId(effectOverride);
     }
     if (fxId && (typeof EFFECT_PATTERNS === 'undefined' || !EFFECT_PATTERNS[fxId])) fxId = '';
+    // v62: DIY 신발 — shoesOverride: undefined=내 착용 부츠(손님 코디 eqOverride 가 있으면 표시 안 함) · null=없음 · item=그 부츠
+    let diyShoesItem = null;
+    if (item && item.patternId === 'boots') { diyShoesItem = item; item = null; }
+    else if (shoesOverride !== undefined) diyShoesItem = (shoesOverride && shoesOverride.patternId === 'boots') ? shoesOverride : null;
+    else if (!skipBoutique && !(eqOverride && typeof eqOverride === 'object')) diyShoesItem = getWearingShoesItem();
     /* v29: 수면(sleep)은 맨몸·DIY·부티크·조합 전부 진짜 수면 도트로!
        (서 있는 도트를 -16deg 로 눕히던 방식 폐기 · 수면 도트 위에 부티크/DIY 오버레이는 어긋나므로 깔끔하게 Z·z·z 만 얹어요) */
     if (mode === 'sleep') {
@@ -9533,7 +9603,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (typeof qCatAcc[cat] !== 'number' || acc > qCatAcc[cat]) qCatAcc[cat] = acc;
       bestAcc = bestAcc === null ? acc : Math.max(bestAcc, acc);
     };
-    [item, accItem, hatItem].forEach(it => { if (it) noteQualityCat(it, it.accuracy); });
+    [item, accItem, hatItem, diyShoesItem].forEach(it => { if (it) noteQualityCat(it, it.accuracy); });   // v62: DIY 신발도 신발 카테고리 광채
     if (!skipBoutique && eq && typeof eq === 'object') {
       ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
         const bid = eq[sl];
@@ -9599,6 +9669,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     }
     base = petWithGroundFx(base, fxId);   // v56: 발밑 바닥 반짝이 — 펫 뒤(z-index:-1)에만 깔려요
     if (skipBoutique) {
+      if (diyShoesItem && mode !== 'sniff') base = base.replace(/<\/div>\s*$/, `${diyBootsOverlayHTML(p.id, diyShoesItem, sz)}</div>`);
       const skipped = tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
       return mode === 'walk' ? walkAnimWrap(skipped, p.id, sz) : skipped;
     }
@@ -9616,6 +9687,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
       bqParts.join(''),
+      // v62: DIY 부츠 — 부티크 신발(eq.shoes)이 없을 때만 (같은 슬롯 1개 규칙)
+      (diyShoesItem && !eq.shoes) ? diyBootsOverlayHTML(p.id, diyShoesItem, sz) : '',
       item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
@@ -10194,7 +10267,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       wrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
       wrap.innerHTML = wrapPetQuality(wrap.innerHTML, 120, item.accuracy, pet.id, { [qualityCategoryOfItem(item)]: item.accuracy });
     } else {
-      wrap.innerHTML = renderPixelPetSVG(pet, slot === 'top' ? item : null, 128, 'sit', slot === 'neck' ? item : null, slot === 'hat' ? item : null, null, null, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined);
+      wrap.innerHTML = renderPixelPetSVG(pet, slot === 'top' ? item : null, 128, 'sit', slot === 'neck' ? item : null, slot === 'hat' ? item : null, null, null, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined, slot === 'shoes' ? item : null);   // v62: DIY 부츠 완성 카드
     }
     return true;
   }
@@ -11920,7 +11993,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!petEl) return false;
     const pet = getPet();
     const look = getMyParkLook();
-    petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '');
+    petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '', (look.boutiqueEq && look.boutiqueEq.shoes) ? null : getWearingShoesItem());
     return true;
   }
   function initPetLookModal() {
@@ -12474,7 +12547,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v61b';
+  const APP_VERSION = 'v62';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -12760,6 +12833,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     let inner = '';
     if (slot === 'neck') inner = renderPixelPetSVG(p, null, 68, 'sit', previewItem, null, false, emptyEq);
     else if (slot === 'hat') inner = renderPixelPetSVG(p, null, 68, 'sit', null, previewItem, false, emptyEq);
+    else if (slot === 'shoes') inner = renderPixelPetSVG(p, null, 68, 'sit', null, null, false, emptyEq, null, null, '', previewItem);   // v62: DIY 부츠 카드 미리보기
     else inner = renderPixelPetSVG(p, previewItem, 68, 'sit', null, null, false, emptyEq);
     return `<div class="closet-card-pet" data-slot="${slot}">${inner}</div>`;
   }
@@ -12832,6 +12906,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
         <line x1="50" y1="24" x2="50" y2="84" stroke="${s}" stroke-width="2.5"/>
       </svg>`;
     }
+    if (patternId === 'boots') {   // v62: 아기 털부츠 / 니트 양말 — 한 쌍의 통통한 발토시
+      const boot = (x, flip) => `<g transform="translate(${x} 0)${flip ? ' scale(-1 1) translate(-34 0)' : ''}">
+        <path d="M8 22 L26 22 L26 58 Q26 66 34 68 L34 80 Q34 84 30 84 L8 84 Q4 84 4 80 L4 30 Q4 22 8 22 Z" fill="${fill}" stroke="${s}" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="4" y="22" width="22" height="10" rx="4" fill="#fff6ea" stroke="${s}" stroke-width="3"/>
+        <path d="M4 74 L34 74" fill="none" stroke="${s}" stroke-width="2.5"/>
+        <path d="M9 40 L21 40 M9 50 L21 50" fill="none" stroke="${s}" stroke-width="2" stroke-dasharray="3.5 3.5"/>
+      </g>`;
+      return `<svg viewBox="0 0 100 100" width="${w}" height="${w}">${defs}${boot(14, false)}${boot(52, true)}</svg>`;
+    }
     if (patternId === 'hat') {
       return `<svg viewBox="0 0 100 100" width="${w}" height="${w}">${defs}
         <path d="M26 64 Q24 40 34 27 Q42 16 50 16 Q58 16 66 27 Q76 40 74 64 Z" fill="${fill}" stroke="${s}" stroke-width="3.5" stroke-linejoin="round"/>
@@ -12871,14 +12954,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
 
   let pendingDeleteItem = null;
   function openDeleteConfirm(item) {
-    // v56: 희귀 한정(보스 드랍 도안으로 만든 완성 옷)은 판매·삭제 불가
-    if (item && isRareLimitItem(item)) {
-      try { alert_toast('✨ 희귀 한정 이펙트는 팔거나 지울 수 없어요 (판매 불가)'); } catch (e) {}
-      return false;
-    }
+    // v62: 희귀 한정(보스 드랍 도안으로 만든 완성 이펙트)도 옷장에서 삭제는 허용해요 (판매 불가는 그대로)
     pendingDeleteItem = item;
     document.getElementById('del-meta').textContent =
-      `${item.fabricName} ${item.patternName} (${item.accuracy}점)을(를) 옷장에서 삭제할까요?`;
+      `${item.fabricName ? item.fabricName + ' ' : ''}${item.patternName} (${item.accuracy}점)을(를) 옷장에서 삭제할까요?` +
+      (isRareLimitItem(item) ? ' 희귀 한정 이펙트라 판매는 안 되지만, 지우면 되돌릴 수 없어요.' : '');
     document.getElementById('delete-overlay').classList.add('show');
     return true;
   }
@@ -12891,17 +12971,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
       try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
       return;
     }
-    if (isRareLimitItem(pendingDeleteItem)) {   // v56: 희귀 한정 옷은 영구 보관 — 판매·삭제 불가
-      pendingDeleteItem = null;
-      const dov2 = document.getElementById('delete-overlay');
-      if (dov2) dov2.classList.remove('show');
-      try { alert_toast('✨ 희귀 한정 이펙트는 팔거나 지울 수 없어요 (판매 불가)'); } catch (e) {}
-      return;
-    }
+    // v62: 희귀 한정 이펙트도 삭제 허용 (판매 불가는 유지) — 장착 중이면 이펙트 슬롯도 함께 비워요
     removeLS(ITEM_PREFIX + pendingDeleteItem.id);
     if (getWearingId() === pendingDeleteItem.id) {
       removeLS(WEARING_KEY);
     }
+    if (getWearingAccId() === pendingDeleteItem.id) removeLS(WEARING_ACC_KEY);
+    if (getWearingHatId() === pendingDeleteItem.id) removeLS(WEARING_HAT_KEY);
+    if (typeof getWearingShoesId === 'function' && getWearingShoesId() === pendingDeleteItem.id) removeLS(WEARING_SHOES_KEY);
+    if (getEquippedEffectItemId() === pendingDeleteItem.id) removeLS(EFFECT_EQ_KEY);
     if (pendingDeleteItem.boutiqueId) clearBoutiqueEqForItem(pendingDeleteItem);
     pendingDeleteItem = null;
     document.getElementById('delete-overlay').classList.remove('show');
@@ -12929,11 +13007,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
      (서로 다른 부위 top·hat·neck·acc 끼리는 기존처럼 자유롭게 함께 착용) */
   function clearDiySlotFor(slot) {
     const items = loadCloset();
-    [WEARING_KEY, WEARING_ACC_KEY, WEARING_HAT_KEY].forEach(k => {
+    [WEARING_KEY, WEARING_ACC_KEY, WEARING_HAT_KEY, WEARING_SHOES_KEY].forEach(k => {
       const id = localStorage.getItem(k) || '';
       if (!id) return;
       const it = items.find(x => x.id === id);
-      const sl = it ? getItemSlot(it) : (k === WEARING_ACC_KEY ? 'neck' : (k === WEARING_HAT_KEY ? 'hat' : 'top'));
+      const sl = it ? getItemSlot(it) : (k === WEARING_ACC_KEY ? 'neck' : (k === WEARING_HAT_KEY ? 'hat' : (k === WEARING_SHOES_KEY ? 'shoes' : 'top')));
       if (sl === slot) removeLS(k);
     });
     return true;
@@ -12959,7 +13037,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     // 일반 옷을 입히면 같은 슬롯의 부티크 도안 착장은 벗겨요 (입힌 옷이 바로 보이도록)
     const curEqReg = getBoutiqueEq();
     if (curEqReg[slot]) { applyBoutiqueEquip(curEqReg, getPet().id, slot, ''); saveBoutiqueEq(curEqReg); }
-    if (slot === 'hat') {
+    if (slot === 'shoes') {   // v62: DIY 신발 슬롯
+      if (getWearingShoesId() === item.id) removeLS(WEARING_SHOES_KEY);
+      else { clearDiySlotFor('shoes'); setLS(WEARING_SHOES_KEY, item.id); }
+    } else if (slot === 'hat') {
       if (getWearingHatId() === item.id) removeLS(WEARING_HAT_KEY);
       else { clearDiySlotFor('hat'); setLS(WEARING_HAT_KEY, item.id); }
     } else if (slot === 'neck') {
@@ -12988,7 +13069,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const curEqReg2 = getBoutiqueEq();
     if (curEqReg2[slot]) { applyBoutiqueEquip(curEqReg2, getPet().id, slot, ''); saveBoutiqueEq(curEqReg2); }
     clearDiySlotFor(slot);
-    if (slot === 'hat') setLS(WEARING_HAT_KEY, item.id);
+    if (slot === 'shoes') setLS(WEARING_SHOES_KEY, item.id);   // v62
+    else if (slot === 'hat') setLS(WEARING_HAT_KEY, item.id);
     else if (slot === 'neck') setLS(WEARING_ACC_KEY, item.id);
     else setLS(WEARING_KEY, item.id);
     refreshSummaryViews();
@@ -13071,6 +13153,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (wearingHat) comboNames.push(wearingHat.patternName);
     if (wearing) comboNames.push(wearing.patternName);
     if (wearingAcc) comboNames.push(wearingAcc.patternName);
+    const wearingShoesNow = getWearingShoesItem();   // v62: DIY 신발 코디 이름
+    if (wearingShoesNow && !bEq.shoes) comboNames.push(wearingShoesNow.patternName);
     ['hat', 'neck', 'top', 'acc', 'shoes'].forEach(sl => {
       const bi = bEq[sl] ? SHOP_BOUTIQUE.find(x => x.id === bEq[sl]) : null;
       if (bi) comboNames.push(bi.name);
@@ -13118,7 +13202,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (comboNames.length) {
       heroTitle.textContent = `${comboLabel} 코디 중!`;
       // v32: 고정 안내문 대신 '지금 입은 옷들의 실제 완성도 등급 · 시각 효과'를 설명해요!
-      const hasOutfitNow = !!(wearing || wearingAcc || wearingHat || ['hat', 'neck', 'top', 'acc', 'shoes'].some(sl => bEq[sl]));
+      const hasOutfitNow = !!(wearing || wearingAcc || wearingHat || wearingShoesNow || ['hat', 'neck', 'top', 'acc', 'shoes'].some(sl => bEq[sl]));
       heroSub.innerHTML = (!hasOutfitNow && fxNowDef)
         ? `${fxNowDef.emoji} ${fxNowDef.name} — 발밑 바닥에 반짝이가 흩뿌려져요 · 옷과 따로 장착돼요`
         : heroEffectDescHTML(wearing, wearingAcc, wearingHat, bEq, items);
@@ -13176,7 +13260,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       }
       // 직접 만든 옷들만 차곡차곡! (부티크 도안으로 만든 옷도 여기에) — 팔기·삭제 버튼은 직접 만들어 완성한 옷에만 붙어요.
       closetVisibleItems.forEach(item => {
-        const isOn = (item.id === wearId) || (item.id === accId) || (item.id === hatId) || isBoutiqueMadeWorn(item) || (!!item.effectId && getEquippedEffectItemId() === item.id);
+        const isOn = (item.id === wearId) || (item.id === accId) || (item.id === hatId) || (item.id === getWearingShoesId()) || isBoutiqueMadeWorn(item) || (!!item.effectId && getEquippedEffectItemId() === item.id);
         const sKey = getItemSlot(item);
         const slotTag = (sKey === 'effect') ? '이펙트' : (sKey === 'hat' ? '모자' : (sKey === 'neck' ? '목 소품' : (sKey === 'shoes' ? '신발' : (sKey === 'acc' ? '소품' : '상의'))));
         const locked = item.locked === true;   // v32: 🔒 잠금 — 잠기면 팔기·삭제 막힘 (입히기/벗기·미리보기는 자유)
@@ -13203,13 +13287,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
           ${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''}
           ${rareLimit ? '<span class="rare-limit-badge" title="보스 드랍 한정 이펙트 도안으로 만든 이펙트 · 판매 불가">✨ 희귀 한정 · 판매 불가</span>' : ''}
           ${rareLimit ? `<span class="rare-limit-note">${BOSS_LIMITED_NOTICE}</span>` : ''}
-          <div class="closet-item-score">${item.boutiqueId ? '부티크 도안 · ' : ''}${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · <strong>${item.accuracy}점</strong></div>
+          <div class="closet-item-score">${(item.boutiqueId || rareLimit) ? (item.boutiqueId ? '부티크 도안 · 고정 디자인' : '고정 디자인') : `${item.fabricName}${item.fabricColorName ? ' (' + item.fabricColorName + ')' : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''}`} · <strong>${item.accuracy}점</strong></div>
           <div class="closet-stat" title="${sKey === 'effect' ? '옷과 따로 장착하는 발밑 바닥 이펙트' : '사냥터에서 이 옷을 입으면 — ' + (iStat ? iStat.full : '')}"><span class="cstat-label">${sKey === 'effect' ? '이펙트' : '사냥 능력치'}</span>${iStat ? iStat.html : ''}</div>
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : (sKey === 'effect' ? '장착' : '입히기')}</button>
             <div class="closet-sub-actions">
               <button class="sell-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒 판매 불가' : `팔기 +${bobbinIcoHTML('silver', 13)}${fmtBobbin(sellPrice)}`}</button>
-              <button class="del-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒' : '×'}</button>
+              <button class="del-btn" type="button"${locked ? ' disabled' : ''} title="삭제">${rareLimit ? '삭제' : '×'}</button>
             </div>
           </div>
           <div class="closet-preview-hint">👆 톡 눌러서 바로 입혀보기</div>
@@ -13244,6 +13328,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           if (getWearingId() === item.id) removeLS(WEARING_KEY);
           if (getWearingAccId() === item.id) removeLS(WEARING_ACC_KEY);
           if (getWearingHatId() === item.id) removeLS(WEARING_HAT_KEY);
+          if (getWearingShoesId() === item.id) removeLS(WEARING_SHOES_KEY);
           if (item.boutiqueId) clearBoutiqueEqForItem(item);
           if (previewItem && previewItem.id === item.id) closeClosetPreview();
           addCoins(sellPrice);
@@ -13253,11 +13338,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           renderShop();
         });
         card.querySelector('.del-btn').addEventListener('click', () => {
-          if (rareLimit) {
-            try { alert_toast('✨ 희귀 한정 이펙트는 지울 수 없어요 (판매 불가)'); } catch (e) {}
-            playTick(240, 0.07);
-            return;
-          }
+          // v62: 희귀 한정 이펙트도 확인 팝업을 거쳐 삭제할 수 있어요 (판매 불가는 그대로)
           if (item.locked === true) {
             try { alert_toast('잠겨 있어요! 🔒를 풀고 팔거나 지워 주세요'); } catch (e) {}
             playTick(240, 0.07);
@@ -13267,9 +13348,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
         });
         // disabled 버튼은 브라우저가 click 을 삼키므로, 잠긴 카드의 하위 버튼 영역 pointerdown 에서 안내 토스트를 띄워요
         const subActions = card.querySelector('.closet-sub-actions');
-        if (subActions && subActions.addEventListener) subActions.addEventListener('pointerdown', () => {
-          if (rareLimit) {
-            try { alert_toast('✨ 희귀 한정 이펙트는 팔거나 지울 수 없어요 (판매 불가)'); } catch (e) {}
+        if (subActions && subActions.addEventListener) subActions.addEventListener('pointerdown', (ev) => {
+          const onSellBtn = !!(ev && ev.target && ev.target.closest && ev.target.closest('.sell-btn'));
+          if (rareLimit && !locked && onSellBtn) {   // v62: 삭제 버튼을 누를 땐 안내 토스트 없이 바로 확인 팝업으로
+            try { alert_toast('✨ 희귀 한정 이펙트는 팔 수 없어요 (삭제는 가능해요)'); } catch (e) {}
             playTick(240, 0.07);
             return;
           }
@@ -13311,6 +13393,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const sl = getItemSlot(item);
     if (sl === 'effect') return getEquippedEffectItemId() === item.id;
     if (item.boutiqueId) return getBoutiqueEq()[sl] === item.boutiqueId;
+    if (sl === 'shoes') return getWearingShoesId() === item.id;   // v62
     if (sl === 'hat') return getWearingHatId() === item.id;
     if (sl === 'neck') return getWearingAccId() === item.id;
     return getWearingId() === item.id;
@@ -13329,6 +13412,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq());
     const wornNow = isItemWorn(item);
     let fxPreviewId;
+    let shoesPreviewItem = getWearingShoesItem();   // v62
     if (previewTryOn || wornNow) {
       const sl = getItemSlot(item);
       if (sl === 'effect') {
@@ -13342,11 +13426,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
         eq[sl] = '';
         if (sl === 'hat') wearingHat = item;
         else if (sl === 'neck') wearingAcc = item;
+        else if (sl === 'shoes') shoesPreviewItem = item;   // v62: DIY 부츠 미리보기
         else wearing = item;
       }
     }
     const petEl = document.getElementById('closet-preview-pet');
-    if (petEl) petEl.innerHTML = renderPixelPetSVG(pet, wearing, 200, 'sit', wearingAcc, wearingHat, false, eq, undefined, undefined, fxPreviewId);
+    if (petEl) petEl.innerHTML = renderPixelPetSVG(pet, wearing, 200, 'sit', wearingAcc, wearingHat, false, eq, undefined, undefined, fxPreviewId, eq.shoes ? null : shoesPreviewItem);
     const nameEl = document.getElementById('closet-preview-name');
     if (nameEl) nameEl.textContent = item.patternName;
     const tier = qualityTier(item.accuracy);
@@ -13354,7 +13439,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (metaEl) {
       metaEl.innerHTML =
         `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''} <strong>${item.accuracy}점</strong><br>` +
-        `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
+        `${(item.boutiqueId || isRareLimitItem(item)) ? '고정 디자인' + (item.boutiqueId ? ' · 부티크 도안' : '') : `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''}`}<br>` +
         `팔면 <strong>+${bobbinIcoHTML('silver', 14)}${fmtBobbin(sellPriceForAccuracy(item.accuracy))}</strong>` +
         (wornNow ? '<br><span style="color:#2f5e54;font-weight:700">지금 입고 있어요!</span>' : '');
     }
@@ -13378,6 +13463,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const eq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq());
     const wornNow = isItemWorn(item);
     let fxPreviewId;
+    let shoesPreviewItem = getWearingShoesItem();   // v62
     if (previewTryOn || wornNow) {
       const sl = getItemSlot(item);
       if (sl === 'effect') {
@@ -13391,10 +13477,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
         eq[sl] = '';
         if (sl === 'hat') wearingHat = item;
         else if (sl === 'neck') wearingAcc = item;
+        else if (sl === 'shoes') shoesPreviewItem = item;   // v62: DIY 부츠 미리보기
         else wearing = item;
       }
     }
-    return { pet: pet, wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat, eq: eq, wornNow: wornNow, fxId: fxPreviewId };
+    return { pet: pet, wearing: wearing, wearingAcc: wearingAcc, wearingHat: wearingHat, eq: eq, wornNow: wornNow, fxId: fxPreviewId, shoesItem: eq.shoes ? null : shoesPreviewItem };
   }
 
   // 상단 큰 펫(#closet-pet-sprite)에 그 옷을 즉시 임시 착장 + 상태/확정/되돌리기 바 표시
@@ -13407,7 +13494,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     }
     const c = computeClosetPreviewCombo(item);
     const sprite = document.getElementById('closet-pet-sprite');
-    if (sprite) sprite.innerHTML = renderPixelPetSVG(c.pet, c.wearing, 136, 'sit', c.wearingAcc, c.wearingHat, false, c.eq, undefined, undefined, c.fxId);
+    if (sprite) sprite.innerHTML = renderPixelPetSVG(c.pet, c.wearing, 136, 'sit', c.wearingAcc, c.wearingHat, false, c.eq, undefined, undefined, c.fxId, c.shoesItem);
     const title = document.getElementById('closet-hero-title');
     const isFxPrev = getItemSlot(item) === 'effect';
     if (title) title.textContent = c.wornNow ? `${item.patternName} ${isFxPrev ? '장착 중!' : '입고 있는 중!'}` : `${item.patternName} ${isFxPrev ? '미리 보기' : '미리 입혀 보기'}`;
@@ -15015,10 +15102,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     return false;
   }
   function renderSwatches() {
-    const pinPattern = isPinPattern(currentPattern);
+    // v62: 원단색·무늬·실색 자유 선택은 DIY 기본 도안 7종만 — 부티크·보스 한정 이펙트(핀 포함)는
+    // 고정 디자인이라 1 원단 단계에서 원단·실 1종씩만 보여 주고 자동 선택해요 (잠금)
+    const pinPattern = isPinPattern(currentPattern) || isFabricLockedPattern(currentPattern);
     const pinFabric = pinPattern ? (FABRICS.find(f => f.id === currentPattern.defaultFabric) || FABRICS[0]) : null;
     if (pinPattern) {
-      // 핀은 원단·실을 딱 한 종류씩 자동 선택 — 고민 없이 바로 다음 단계로! (v41: 무지 옵션도 적용 안 함 — 핀 단순화 규칙 유지)
       currentFabric = pinFabric;
       currentFabricColor = null;
       currentPlain = false;
@@ -15407,6 +15495,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
           [360, 156], [336, 198], [288, 166],
           [300, 276], [140, 276], [152, 166],
           [104, 198], [80, 156], [158, 72]
+        ];
+        break;
+      case 'boots': // v62: 아기 털부츠 / 니트 양말 (발목 통 + 발등 + 밑창)
+        verts = [
+          [168, 62], [252, 62], [252, 196], [316, 222], [316, 272],
+          [124, 272], [124, 222], [168, 196], [168, 62]
         ];
         break;
       case 'vest': // 체크 조끼 (V넥 + 암홀)
@@ -16783,14 +16877,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
 
     // 합격선 없음: 0~100점 모든 완성 옷을 옷장에 저장하고 완성도 등급(명품~누더기)으로 보여 줘요.
     const af = getActiveFabric();
-    const colorName = getSelectedColorName();
+    // v62: 부티크·보스 한정 이펙트는 고정 디자인 — 임의 원단명·색상명을 저장/표시하지 않아요
+    const fabricLockedDone = isFabricLockedPattern(currentPattern);
+    const colorName = fabricLockedDone ? '' : getSelectedColorName();
     const item = {
       id: Date.now().toString(36),
       patternId: currentPattern.isBoutique ? currentPattern.basePattern : currentPattern.id,
       patternName: currentPattern.name,
       boutiqueId: currentPattern.isBoutique ? currentPattern.boutiqueId : undefined,
       fabricId: currentFabric.id,
-      fabricName: currentFabric.name,
+      fabricName: fabricLockedDone ? '' : currentFabric.name,
       fabricColor: af.base,
       fabricStripe: af.stripe,
       fabricColorName: colorName,
@@ -16844,7 +16940,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
         itemSlotDone === 'neck' ? item : null,
         itemSlotDone === 'hat' ? item : null,
         null, null, null, null,
-        itemSlotDone === 'effect' ? normalizeEffectId(item.effectId) : undefined
+        itemSlotDone === 'effect' ? normalizeEffectId(item.effectId) : undefined,
+        itemSlotDone === 'shoes' ? item : null   // v62: 완성 카드에 DIY 부츠 착용 모습
       );
     }
     title.textContent = `${item.patternName} 완성!`;
@@ -16857,7 +16954,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong><br>` +
       `<span class="sew-level-bonus" style="display:inline-block;font-size:11px;color:#7a5a3c;background:#fbf3e6;border:1px solid #e8d5b8;border-radius:999px;padding:1px 7px;">🧵 재봉 보너스 +${sewBonusPct}%</span><br>` +
       `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · ${rareDone ? '<span class="rare-limit-badge">✨ 희귀 한정 · 판매 불가</span>' : `<span class="est-sell-nowrap" style="white-space:nowrap;display:inline-block;">예상 판매가 <strong style="white-space:nowrap;display:inline-flex;align-items:center;gap:2px;vertical-align:middle;">+${bobbinIcoHTML('silver', 14)}${fmtBobbin(estSell)}</strong></span>`}<br>` +
-      `${item.fabricName}${colorName ? ' · ' + colorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · 총 ${item.stitchCount}땀` +
+      `${item.fabricName ? item.fabricName + (colorName ? ' · ' + colorName : '') + (item.fabricPattern === 'plain' ? ' · 무지' : '') + ' · ' : (fabricLockedDone ? '고정 디자인 · ' : '')}총 ${item.stitchCount}땀` +
       levelLine +
       (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
     passActions.style.display = 'flex';
@@ -19779,7 +19876,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       try {
         const pet = getPet();
         const look = getMyParkLook();
-        mineEl.innerHTML = renderPixelPetSVG(pet, look.wearing, homeSpriteSizeOf(pet), 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '');   // v60: 집주인 펫과 같은 크기 기준
+        mineEl.innerHTML = renderPixelPetSVG(pet, look.wearing, homeSpriteSizeOf(pet), 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '', (look.boutiqueEq && look.boutiqueEq.shoes) ? null : getWearingShoesItem());   // v60: 집주인 펫과 같은 크기 기준
       } catch (e) { mineEl.innerHTML = ''; }
     }
     if (room && room.classList) room.classList.add('co-play');
@@ -21845,11 +21942,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-4.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
       xpMin: 4, xpMax: 8, rareRate: 0, hpMin: 28, hpMax: 40,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
-      boss: 'night_boss', bossHp: 110, bossDrops: ['leaves'] },   // v60: 보스 드랍 분리 — 깊은 밤나무 숲(달빛 장수왕) → 🍂 낙엽 1종
+      boss: 'night_boss', bossHp: 220, bossDrops: ['leaves'] },   // v60: 보스 드랍 분리 — 깊은 밤나무 숲(달빛 장수왕) → 🍂 낙엽 1종 · v62: 보스 HP ×2 (110→220)
     { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-4.jpg', filter: 'hue-rotate(32deg) saturate(1.25) brightness(1.12) contrast(1.06)', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
       xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48,
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
-      boss: 'star_boss', bossHp: 170, bossDrops: ['moon'] }   // v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종 (🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존 · 추후 공개)
+      boss: 'star_boss', bossHp: 340, bossDrops: ['moon'] }   // v62: 보스 HP ×2 (170→340) · v60: 달빛 별자리 숲(별자리 나방왕) → 🌙 달빛 1종 (🌟 별빛 · 🌌 은하수는 정의·에셋·기존 보유분만 보존 · 추후 공개)
   ];
   HUNT_MAPS.forEach(m => { const r = huntMapXpRange(m); m.xpMin = r[0]; m.xpMax = r[1]; });   // v56: 맵 XP 범위 자동
 
@@ -22074,7 +22171,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // 보스 처치로만 얻는 한정 도안 — 상점 판매 불가 · 그로 만든 완성 옷도 판매 불가(rareLimit)
   const BOSS_DROPS_KEY = 'mungotjang_boss_drops';     // 보유한 한정 도안 effectId 배열 (setLS → 클라우드 동기화)
   const HUNT_BOSS_DROP_RATE = 0.5;                    // 첫 처치 확정 → 이후 처치 50% 확률 (아직 없는 도안이 있을 때만)
-  const HUNT_BOSS_RESPAWN_MS = 14000;
+  const HUNT_BOSS_RESPAWN_MS = 5 * 60 * 1000;   // v62: 보스 리스폰 14초 → 5분
+  const HUNT_BOSS_MAP_RESPAWN_MS = 5 * 60 * 1000;   // v62: 보스와 함께 있는 몹(보스맵 선공 몹)도 리스폰 5분
+  function huntRespawnMs(map, normalMs) { return (map && map.boss) ? HUNT_BOSS_MAP_RESPAWN_MS : normalMs; }
   const HUNT_ATTACK_QUEUE_MAX = 3;   // v56: 멀티 탭 연계 공격 — 대기열 최대 3마리 (처치 직후 첫 대기열로 바로 돌진)                 // 보스를 물리치면 14초 뒤 다시 등장
   /* ===== v56: 보스 한정 도안 증정 스위치 — BOSS_LIMITED_FIRST_ONLY =====
      false (지금 · 출시 전): 누구든 보스를 잡으면 지금처럼 한정 도안 드랍 (첫 처치 확정 · 이후 50%)
@@ -22157,9 +22256,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function ownsEffectPattern(effectId) { return getBossDrops().indexOf(normalizeEffectId(effectId)) >= 0; }
   function isRareLimitItem(item) { return !!(item && (item.rareLimit === true || item.effectId)); }
   // 보스 처치 → 한정 도안 드랍: 첫 처치 확정 · 이후 HUNT_BOSS_DROP_RATE 확률 · 이미 다 가진 도안이면 없음
+  // v62: 보스 한정 이펙트 증정은 1인 1회 — 이미 획득한 도안은 같은 보스를 다시 잡아도 중복 증정·획득 팝업 없음
   function huntBossDropRoll(map) {
     const pool = (map && map.bossDrops) || [];
     if (!pool.length) return null;
+    if (pool.every(id => ownsEffectPattern(id))) return null;   // v62: 이미 가진 이펙트 도안뿐이면 증정 자체를 하지 않아요
     const owned = getBossDrops();
     const have = pool.filter(id => owned.indexOf(id) < 0);
     const killKey = 'mungotjang_boss_' + (map.id || '') + '_killed';
@@ -22484,6 +22585,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (wearing) list.push({ slot: 'top', name: wearing.patternName || '', score: huntClampScore(wearing.accuracy) });
     if (wearingAcc) list.push({ slot: getItemSlot(wearingAcc), name: wearingAcc.patternName || '', score: huntClampScore(wearingAcc.accuracy) });
     if (wearingHat) list.push({ slot: 'hat', name: wearingHat.patternName || '', score: huntClampScore(wearingHat.accuracy) });
+    // v62: DIY 신발(아기 털부츠/니트 양말) — 이동/회피·공격 스탯 연결 (부티크 신발과 같은 shoes 슬롯 공식)
+    try {
+      const diyShoes = (typeof getWearingShoesItem === 'function') ? getWearingShoesItem() : null;
+      if (diyShoes) list.push({ slot: 'shoes', name: diyShoes.patternName || '', score: huntClampScore(diyShoes.accuracy) });
+    } catch (e) {}
     let bEq = {};
     try { bEq = getBoutiqueEq() || {}; } catch (e) { bEq = {}; }
     ['top', 'neck', 'hat', 'acc', 'shoes'].forEach(sl => {
@@ -22901,7 +23007,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const lvEl = document.getElementById('hunt-hud-lv'); if (lvEl) lvEl.textContent = '사냥 Lv.' + info.level;
     const bg = document.getElementById('hunt-bg'); if (bg) { bg.src = map.bg; if (bg.style) bg.style.filter = map.filter || ''; }   // v51: 배경 4장 재활용 + 맵별 filter tint
     const petEl = document.getElementById('hunt-pet-sprite');
-    if (petEl) { try { petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || ''); } catch (e) { petEl.innerHTML = ''; } }
+    if (petEl) { try { petEl.innerHTML = renderPixelPetSVG(pet, look.wearing, 48, 'walk', look.wearingAcc, look.wearingHat, false, look.boutiqueEq, look.boutiqueAcc, undefined, look.effectId || '', (look.boutiqueEq && look.boutiqueEq.shoes) ? null : getWearingShoesItem()); } catch (e) { petEl.innerHTML = ''; } }
     huntPlacePet();
     huntSetView('field');
     huntRenderHud();
@@ -23419,7 +23525,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           if (e.x < -6 || e.x > 106 || e.y < -6 || e.y > 106) {
             huntRemoveEnt(e);
             if (st.running && !st.ko) {
-              const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(st.map, false); }, 300);
+              const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(st.map, false); }, huntRespawnMs(st.map, 300));
               huntRespawnTimers.push(timer);
             }
           } else huntPlaceEnt(e);
@@ -23877,10 +23983,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     }
     const timer = setTimeout(() => {
       if (huntState === st && st.running && !st.ko) huntSpawnFoe(e.sid);
-    }, 3600 + Math.random() * 2200);
+    }, huntRespawnMs(map, 3600 + Math.random() * 2200));   // v62: 보스맵 동행 몹은 5분
     huntRespawnTimers.push(timer);
   }
-  // v56: 보스몹 처치 — 큰 사냥 XP + 한정 이펙트 옷 도안 드랍(첫 처치 확정 · 이후 50%) + 14초 뒤 재등장
+  // v56: 보스몹 처치 — 큰 사냥 XP + 한정 이펙트 옷 도안 드랍(첫 처치 확정 · 이후 50%) + v62: 5분 뒤 재등장
   function huntBossDefeat(e, sp) {
     const st = huntState; if (!st) return;
     const map = st.map;
@@ -24037,7 +24143,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     huntMarkDex(e.sid, true);
     st.bag = bagFullNow ? bagBefore : saveHuntBag(bagBefore.concat([{ id: e.sid, at: Date.now() }]));
     huntRemoveEnt(e);
-    const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(map, false); }, 900 + Math.random() * 900);
+    const timer = setTimeout(() => { if (huntState === st && st.running && !st.ko) huntSpawnGentle(map, false); }, huntRespawnMs(map, 900 + Math.random() * 900));
     huntRespawnTimers.push(timer);
     huntSpark(e.x, e.y);
     huntPopAt(e.x, e.y - 4, (rare ? '✨ ' : '') + sp.name + '!', '');
