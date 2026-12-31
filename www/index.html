@@ -872,6 +872,10 @@ body {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-2px) rotate(2deg); }
 }
+/* v61: 2프레임 도트 걷기 — 다리가 실제로 교차해요 (기존 waddle 흔들림은 걷기 프레임이 대신해요).
+   오버레이(모자·목소품·소품)는 몸통 bob 에 맞춰 JS 가 translateY 를 걸므로 CSS 흔들림을 꺼요. */
+.walk-anim { display: inline-block; position: relative; line-height: 0; }
+.walk-anim [data-walk-overlay] { animation: none !important; }
 /* v29: 진짜 수면 도트(둥글게 말아 눈 감고 자는 전용 스프라이트)용 — 기울임 없이(rotate 0deg) 부드러운 숨쉬기만 */
 @keyframes sleepBreathe {
   0%, 100% { transform: rotate(0deg) scaleY(1) translateY(0); }
@@ -6860,7 +6864,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v60</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v61</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7639,7 +7643,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
            <circle cx="47" cy="60" r="2.8" fill="#d9a15b" stroke="${st}" stroke-width="1.5"/>`;
     }
     // v31: 실제 <img> 영역(sz×sz · object-fit:contain)에 viewBox 0 0 100 100 을 정확히 겹치도록 left/top/width/height 고정
-    return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:${sz}px;height:${sz}px;pointer-events:none;">${defs}${shape}</svg>`;
+    return `<svg data-walk-overlay="bob" viewBox="0 0 100 100" width="${sz}" height="${sz}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:${sz}px;height:${sz}px;pointer-events:none;">${defs}${shape}</svg>`;
   }
 
   const BORI_OUTFITS = {
@@ -7765,7 +7769,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${tightVB}"`);
     }
     svg = svg.replace(/width="\d+"\s+height="\d+"/, 'preserveAspectRatio="xMidYMax meet" style="width:100%;height:100%;display:block;"');
-    return `<div style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${slot === 'hat' ? 5 : 4};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.28));${rot}">${svg}</div>`;
+    return `<div data-walk-overlay="bob" style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${slot === 'hat' ? 5 : 4};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.28));${rot}">${svg}</div>`;
   }
 
   /* ===== 2026 부티크 100종 (도트 픽셀 아트 엔진 + 4슬롯 상시 착장!) ===== */
@@ -8663,7 +8667,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (pid !== 'scarf' && pid !== 'bandana') return '';
     const src = (DIY_NECK_PART_SRC[petId] || DIY_NECK_PART_SRC.bori)[pid];
     if (!src) return '';
-    return `<img src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
+    return `<img data-walk-overlay="bob" src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
   }
   function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt) {
     if (!item) return '';
@@ -8678,7 +8682,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (usePartSheet && slot !== 'top') {
       const realStyle = boutiquePartSheetStyle(petId, item.id);
       if (realStyle) {
-        return `<div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));${realStyle}"></div>`;
+        // v61: 신발(socks) 파츠는 발을 따라가야 해서 걷기 프레임으로 따로 생성해요 (data-walk-overlay="shoes")
+        return `<div data-walk-overlay="${slot === 'shoes' ? 'shoes' : 'bob'}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));${realStyle}"></div>`;
       }
     }
     const tab = ((mode === 'sniff' && sniffArt) ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
@@ -8697,7 +8702,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const align = slot === 'hat' ? 'xMidYMax meet' : 'xMidYMid meet';
     svg = svg.replace(/width="\d+"\s+height="\d+"/, `preserveAspectRatio="${align}"`).replace(/\sstyle="display:block;margin:0 auto;image-rendering:pixelated;"/, ' style="width:100%;height:100%;display:block;image-rendering:pixelated;"');
     const zvOld = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
-    return `<div style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zvOld};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
+    return `<div data-walk-overlay="bob" style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zvOld};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
   }
 
   // 부티크 실제 도트 전용 냄새 맡기 스프라이트 시트 (펫별 10열×10행, 96px 칸 — 다리 고정 + 얼굴만 숙인 실제 도트!)
@@ -9201,6 +9206,297 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function sleepClothesPileHTML() { return ''; }
   function sleepWornOverlaysHTML() { return ''; }   // v57c: 옛 이름 호환 — 수면 자세 몸 위 스티커 오버레이도 그리지 않아요
 
+  /* ===== v61: 2프레임 도트 걷기 (다리 교차) =====
+     서 있는 도트 한 장에서 걷기 2프레임을 런타임 canvas 로 만들어요.
+     · 배 아래(cut)에서는 네 다리가 알파 런으로 깨끗이 분리돼요 — 다리 행(row)을
+       배 쪽 0 → 발끝 최대 보폭으로 점점 밀어(2px 도트 격자 단위) 대각선 쌍이 교차하고,
+       앞으로 나가는 발은 살짝 들려요. 회전·리샘플링이 없어 원본 픽셀·따뜻한 딥톤
+       테두리가 그대로예요.
+     · 몸통(옷·목도리 포함)은 한 덩어리로 2px bob 만 해요 — 의상이 뜨거나 깨지지 않아요.
+     · 모자·목소품·소품 오버레이는 bob 에 맞춰 같이 움직이고, 신발 파츠는 발과 같은
+       변환으로 프레임을 따로 만들어 발을 따라가요.
+     · 부티크 시트 베이스(128px 칸)·원단/털색 리컬러 dataURL 베이스도 같은 방식으로 돼요.
+     · 보폭 속도(cadence)는 화면 이동 속도에 비례해요 — 이동 거리만큼 걸음 phase 가
+       쌓이는 방식이라 빨리 움직이면 빨리, 천천히 움직이면 천천히 걸어요.
+       (너무 빠를 때 깜빡임·너무 느릴 때 슬로모션을 막는 상·하한만 있어요)
+     · 멈추면 원래 서 있는 도트로 돌아와요. 실패하면 조용히 정적 도트 폴백. */
+  const WALK_ANIM_PETS = {
+    // h: 원본 도트 높이(256 너비 기준) · cut: 배 아래 다리 분리선 y · stride: 발 이동량(px)
+    // legs: 다리별 [중심 x, 발끝 y] · split: 앞다리 두 개가 붙어 있는 고양이의 분리 x
+    // curve: 다리 이동 분포 지수 — 고양이는 다리가 길어 cut 을 엉덩이 쪽으로 올리고 지수를 낮춰
+    //        발끝만이 아니라 다리 전체가 움직이게 해요
+    bori:   { h: 256, cut: 212, stride: 12, split: 0, curve: 1.15,
+              legs: { rear_near: [30, 251], rear_far: [73, 243], front_near: [144, 255], front_far: [192, 247] } },
+    kkami:  { h: 188, cut: 140, stride: 10, split: 184, curve: 0.85,
+              legs: { rear_near: [68, 187], rear_far: [105, 181], front_near: [175, 187], front_far: [193, 183] } },
+    dubu:   { h: 241, cut: 200, stride: 12, split: 0, curve: 1.15,
+              legs: { rear_near: [28, 238], rear_far: [70, 230], front_near: [145, 240], front_far: [188, 230] } },
+    cheese: { h: 196, cut: 144, stride: 10, split: 188, curve: 0.85,
+              legs: { rear_near: [70, 195], rear_far: [112, 189], front_near: [178, 195], front_far: [198, 193] } }
+  };
+  const WALK_ANIM_ORDER = ['rear_far', 'front_far', 'rear_near', 'front_near']; // 먼 다리 먼저 (교차 시 깊이 유지)
+  const WALK_ANIM_DIRS = [
+    { front_near: 1, rear_far: 1, front_far: -1, rear_near: -1 },
+    { front_near: -1, rear_far: -1, front_far: 1, rear_near: 1 }
+  ];
+  const WALK_ANIM_LIFT = 4;          // 앞으로 나가는 발 들림(px, 원본 기준)
+  const WALK_ANIM_TICK_MS = 50;      // 이동 속도 측정 간격
+  const WALK_ANIM_STEP_FRAC = 0.55;  // 한 걸음(프레임)마다 이동하는 거리 = 펫 표시 너비 × 이 값
+  const WALK_ANIM_MIN_MS = 140;      // 프레임 최소 간격 (깜빡임 방지 상한 속도)
+  const WALK_ANIM_MAX_MS = 420;      // 프레임 최대 간격 (슬로모션 방지 하한 속도)
+  const walkAnimFrameCache = new Map(); // key -> Promise<[frame0, frame1] | null>
+  const walkAnimImgCache = new Map();   // src -> Promise<Image | null>
+  const walkAnimState = new WeakMap();  // .walk-anim 엘리먼트 -> 상태
+  let walkAnimTimer = 0;
+  let walkAnimLastTs = 0;
+
+  function walkAnimWrap(html, petId, sz) {
+    walkAnimEnsureStarted();
+    return `<div class="walk-anim" data-walk-pet="${petId}" style="width:${sz}px;height:${sz}px;">${html}</div>`;
+  }
+  function walkAnimEnsureStarted() {
+    if (walkAnimTimer || typeof document === 'undefined') return;
+    walkAnimLastTs = Date.now();
+    walkAnimTimer = setInterval(walkAnimTick, WALK_ANIM_TICK_MS);
+  }
+  function walkAnimLoadImage(src) {
+    if (walkAnimImgCache.has(src)) return walkAnimImgCache.get(src);
+    const pr = new Promise(resolve => {
+      try {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      } catch (e) { resolve(null); }
+    });
+    if (walkAnimImgCache.size > 60) walkAnimImgCache.clear();
+    walkAnimImgCache.set(src, pr);
+    return pr;
+  }
+  // src(파일명/dataURL) + cell(부티크 시트 칸 {col,row} 또는 null) → 걷기 2프레임 dataURL
+  function walkAnimFrames(petId, src, cell) {
+    const def = WALK_ANIM_PETS[petId];
+    if (!def || !src) return Promise.resolve(null);
+    const key = petId + '|' + (cell ? cell.col + ',' + cell.row : '-') + '|' + src;
+    if (walkAnimFrameCache.has(key)) return walkAnimFrameCache.get(key);
+    const pr = walkAnimLoadImage(src).then(img => {
+      if (!img || !img.width) return null;
+      try { return walkAnimBuildFrames(def, img, cell); } catch (e) { return null; }
+    }).catch(() => null);
+    if (walkAnimFrameCache.size > 48) walkAnimFrameCache.clear();
+    walkAnimFrameCache.set(key, pr);
+    return pr;
+  }
+  function walkAnimBuildFrames(def, img, cell) {
+    // 원본(또는 시트 칸)을 캔버스에 옮겨요 — 시트 칸은 펫이 가운데 정렬돼 있어요
+    const srcC = document.createElement('canvas');
+    if (cell) {
+      srcC.width = Math.floor(img.width / 10);
+      srcC.height = Math.floor(img.height / 10);
+      srcC.getContext('2d').drawImage(img, cell.col * srcC.width, cell.row * srcC.height,
+        srcC.width, srcC.height, 0, 0, srcC.width, srcC.height);
+    } else {
+      srcC.width = img.width;
+      srcC.height = img.height;
+      srcC.getContext('2d').drawImage(img, 0, 0);
+    }
+    const W = srcC.width, H = srcC.height;
+    const scale = W / 256;
+    const yOff = (H - def.h * scale) / 2;
+    const cutY = Math.round(yOff + def.cut * scale);
+    const px = srcC.getContext('2d').getImageData(0, 0, W, H).data;
+    // 다리별 행 구간 수집
+    const legRows = { rear_near: [], rear_far: [], front_near: [], front_far: [] };
+    const legIds = Object.keys(def.legs);
+    for (let y = cutY; y < H; y++) {
+      const runs = [];
+      let s = -1;
+      for (let x = 0; x < W; x++) {
+        const on = px[(y * W + x) * 4 + 3] > 8;
+        if (on && s < 0) s = x;
+        if (!on && s >= 0) { runs.push([s, x - 1]); s = -1; }
+      }
+      if (s >= 0) runs.push([s, W - 1]);
+      const segs = [];
+      runs.forEach(([x0, x1]) => {
+        const splitX = def.split * scale;
+        if (def.split && x0 < splitX && splitX < x1 && x0 > 120 * scale) {
+          segs.push([x0, Math.floor(splitX) - 1], [Math.floor(splitX), x1]);
+        } else segs.push([x0, x1]);
+      });
+      segs.forEach(([x0, x1]) => {
+        if (x1 - x0 < 3 * scale) return;
+        const cx = (x0 + x1) / 2;
+        let best = legIds[0], bestD = Infinity;
+        legIds.forEach(id => {
+          const d = Math.abs(def.legs[id][0] * scale - cx);
+          if (d < bestD) { bestD = d; best = id; }
+        });
+        legRows[best].push([y, x0, x1]);
+      });
+    }
+    const quant = v => (scale >= 0.99 ? Math.round(v / 2) * 2 : Math.round(v));
+    return WALK_ANIM_DIRS.map((dirs, fi) => {
+      const bob = fi === 0 ? Math.round(-2 * scale) : 0;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(srcC, 0, 0, W, cutY, 0, bob, W, cutY); // 몸통+옷 한 덩어리 bob
+      WALK_ANIM_ORDER.forEach(leg => {
+        const d = dirs[leg];
+        const bottom = yOff + def.legs[leg][1] * scale;
+        legRows[leg].forEach(([y, x0, x1]) => {
+          const t = Math.max(0, Math.min(1, (y - cutY) / Math.max(1, bottom - cutY)));
+          const dx = d * quant(def.stride * scale * Math.pow(t, def.curve || 1.15));
+          const dy = (d > 0 ? -quant(WALK_ANIM_LIFT * scale * t * t) : 0) + (t < 0.5 ? bob : 0);
+          ctx.drawImage(srcC, x0, y, x1 - x0 + 1, 1, x0 + dx, y + dy, x1 - x0 + 1, 1);
+          if (bob && t > 0.4 && t < 0.6) { // bob 이 풀리는 자리 1행 메우기
+            ctx.drawImage(srcC, x0, y, x1 - x0 + 1, 1, x0 + dx, y + dy + 1, x1 - x0 + 1, 1);
+          }
+        });
+      });
+      return c.toDataURL('image/png');
+    });
+  }
+  function walkAnimParseSheet(el) {
+    const bg = (el.style && el.style.backgroundImage) || '';
+    const m = /url\(["']?(.*?)["']?\)/.exec(bg);
+    if (!m) return null;
+    const pos = ((el.style && el.style.backgroundPosition) || '0% 0%').split(/\s+/);
+    const col = Math.round((parseFloat(pos[0]) || 0) / 100 * 9);
+    const row = Math.round((parseFloat(pos[1]) || 0) / 100 * 9);
+    return { src: m[1], cell: { col: col, row: row } };
+  }
+  function walkAnimTargets(wrap) {
+    let st = walkAnimState.get(wrap);
+    if (st && st.targets) return st;
+    const baseImg = wrap.querySelector('img:not([data-walk-overlay])');
+    const sheetDiv = baseImg ? null : wrap.querySelector('div[role="img"]');
+    if (!baseImg && !sheetDiv) return null;
+    if (baseImg && /blink/.test(baseImg.getAttribute('src') || '')) return null; // 눈 감은 도트로는 만들지 않아요
+    const targets = { base: null, shoes: [], bobs: [] };
+    if (baseImg) {
+      targets.base = { el: baseImg, kind: 'img', src: baseImg.getAttribute('src') || '', cell: null };
+    } else {
+      const parsed = walkAnimParseSheet(sheetDiv);
+      if (!parsed) return null;
+      targets.base = { el: sheetDiv, kind: 'sheet', src: parsed.src, cell: parsed.cell,
+        origBg: sheetDiv.style.backgroundImage, origSize: sheetDiv.style.backgroundSize,
+        origPos: sheetDiv.style.backgroundPosition };
+    }
+    wrap.querySelectorAll('[data-walk-overlay]').forEach(el => {
+      if (el.getAttribute('data-walk-overlay') === 'shoes') {
+        const parsed = walkAnimParseSheet(el);
+        if (parsed) {
+          targets.shoes.push({ el: el, kind: 'sheet', src: parsed.src, cell: parsed.cell,
+            origBg: el.style.backgroundImage, origSize: el.style.backgroundSize,
+            origPos: el.style.backgroundPosition });
+          return;
+        }
+      }
+      targets.bobs.push({ el: el, origTransform: el.style.transform || '' });
+    });
+    st = st || { phase: 0, frame: -1, prevX: null, prevY: null, speed: 0, stillMs: 0 };
+    st.targets = targets;
+    st.framesReady = null;
+    walkAnimState.set(wrap, st);
+    return st;
+  }
+  function walkAnimApplySheet(t, frameUrl) {
+    t.el.style.backgroundImage = `url("${frameUrl}")`;
+    t.el.style.backgroundSize = '100% 100%';
+    t.el.style.backgroundPosition = '0% 0%';
+  }
+  function walkAnimRestore(wrap, st) {
+    if (!st || !st.targets || st.frame < 0) return;
+    const tg = st.targets;
+    if (tg.base.kind === 'img') tg.base.el.setAttribute('src', tg.base.src);
+    else {
+      tg.base.el.style.backgroundImage = tg.base.origBg;
+      tg.base.el.style.backgroundSize = tg.base.origSize;
+      tg.base.el.style.backgroundPosition = tg.base.origPos;
+    }
+    tg.shoes.forEach(t => {
+      t.el.style.backgroundImage = t.origBg;
+      t.el.style.backgroundSize = t.origSize;
+      t.el.style.backgroundPosition = t.origPos;
+    });
+    tg.bobs.forEach(t => { t.el.style.transform = t.origTransform; });
+    st.frame = -1;
+    wrap.setAttribute('data-walk-frame', '');
+  }
+  function walkAnimApplyFrame(wrap, st, frame) {
+    const petId = wrap.getAttribute('data-walk-pet') || 'bori';
+    if (!st.framesReady) {
+      const jobs = [walkAnimFrames(petId, st.targets.base.src, st.targets.base.cell)]
+        .concat(st.targets.shoes.map(t => walkAnimFrames(petId, t.src, t.cell)));
+      st.framesReady = Promise.all(jobs).then(all => {
+        st.frames = all;
+        return all;
+      }).catch(() => null);
+      return; // 프레임이 준비되면 다음 틱부터 적용해요
+    }
+    if (!st.frames || !st.frames[0]) return; // 생성 실패 → 정적 도트 폴백
+    if (st.frame === frame) return;
+    const tg = st.targets;
+    if (tg.base.kind === 'img') tg.base.el.setAttribute('src', st.frames[0][frame]);
+    else walkAnimApplySheet(tg.base, st.frames[0][frame]);
+    tg.shoes.forEach((t, i) => {
+      const fr = st.frames[i + 1];
+      if (fr) walkAnimApplySheet(t, fr[frame]);
+    });
+    const sz = wrap.clientWidth || 0;
+    const bobPx = frame === 0 ? (-2 * sz / 256) : 0;
+    tg.bobs.forEach(t => {
+      t.el.style.transform = bobPx ? `translateY(${bobPx.toFixed(2)}px)` : t.origTransform;
+    });
+    st.frame = frame;
+    wrap.setAttribute('data-walk-frame', String(frame));
+  }
+  function walkAnimTick() {
+    const now = Date.now();
+    const dt = Math.min(500, Math.max(1, now - walkAnimLastTs));
+    walkAnimLastTs = now;
+    if (typeof document === 'undefined' || document.hidden) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.walk-anim').forEach(wrap => {
+      const rect = wrap.getBoundingClientRect();
+      if (!rect.width) return;
+      if (wrap.closest && wrap.closest('.fountain-jump')) { // 분수대 첨벙 점프 중엔 다리 고정
+        const st0 = walkAnimState.get(wrap);
+        if (st0) { walkAnimRestore(wrap, st0); st0.prevX = null; st0.speed = 0; }
+        return;
+      }
+      const st = walkAnimTargets(wrap);
+      if (!st) return;
+      const cx = rect.left + rect.width / 2 + (window.scrollX || 0);
+      const cy = rect.top + rect.height / 2 + (window.scrollY || 0);
+      let dist = 0;
+      if (st.prevX !== null && dt < 400) {
+        const dx = cx - st.prevX, dy = (cy - st.prevY) * 0.85;
+        dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > rect.width * 2) dist = 0; // 화면 전환·레이아웃 점프는 이동으로 치지 않아요
+      }
+      st.prevX = cx; st.prevY = cy;
+      const speed = dist / (dt / 1000); // px/s
+      st.speed = st.speed * 0.55 + speed * 0.45;
+      wrap.setAttribute('data-walk-speed', String(Math.round(st.speed)));
+      if (st.speed < 8) {
+        st.stillMs += dt;
+        if (st.stillMs > 180) walkAnimRestore(wrap, st); // 멈추면 서 있는 도트로
+        return;
+      }
+      st.stillMs = 0;
+      // 이동 거리 비례 phase + 프레임 간격 상·하한
+      const byDist = dist / Math.max(4, rect.width * WALK_ANIM_STEP_FRAC);
+      const advance = Math.max(dt / WALK_ANIM_MAX_MS, Math.min(dt / WALK_ANIM_MIN_MS, byDist));
+      st.phase += advance;
+      walkAnimApplyFrame(wrap, st, Math.floor(st.phase) % 2);
+    });
+  }
+  try { window.__mungoWalkDebug = { pets: WALK_ANIM_PETS, cache: walkAnimFrameCache, tick: walkAnimTick }; } catch (e) {}
+
   function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride, lookOverride, effectOverride) {
     const p = pet || PETS[0];
     const sz = size || 72;
@@ -9302,7 +9598,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       base = renderPixelPetBaseHTML(pet, item, size, pose, accItem, lookOv);
     }
     base = petWithGroundFx(base, fxId);   // v56: 발밑 바닥 반짝이 — 펫 뒤(z-index:-1)에만 깔려요
-    if (skipBoutique) return tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
+    if (skipBoutique) {
+      const skipped = tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
+      return mode === 'walk' ? walkAnimWrap(skipped, p.id, sz) : skipped;
+    }
     // 부티크 4슬롯 겹쳐 입기: 베이스 레이어(realSlot)를 뺀 나머지 장착 슬롯(hat·neck·acc…)을 투명 파츠로 같은 래퍼 안에 겹쳐요!
     // v28: DIY 옷이 base일 때도 부티크 hat·neck·acc 파츠를 그대로 겹쳐 입혀요!
     const sniffArtBase = (mode === 'sniff' && petBaseSniffArt);
@@ -9326,7 +9625,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
       sleepZzz
     ].filter(Boolean).join('');
     const withOverlays = overlays ? base.replace(/<\/div>\s*$/, `${overlays}</div>`) : base;
-    return tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc, p.id, qCatAcc));
+    const rendered = tagNatFace(wrapPetQuality(withOverlays, sz, bestAcc, p.id, qCatAcc));
+    return mode === 'walk' ? walkAnimWrap(rendered, p.id, sz) : rendered;
   }
 
   /* ===== v30: 원단 색·무늬 실시간 반영 — diff 마스크 + Canvas 염색 + 메모리 캐시 =====
@@ -12174,7 +12474,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v60';
+  const APP_VERSION = 'v61';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
