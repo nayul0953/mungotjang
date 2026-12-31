@@ -12668,7 +12668,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62d';
+  const APP_VERSION = 'v62e';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -17717,6 +17717,58 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (mood) showHomeMood(mood);
   }
 
+  // v62e: 홈 유리병(테라리움) 회피 — 목표가 유리병 안이거나 직선 경로가 가로지르면 주변으로 돌아가요
+  function getTerrariumBox() {
+    const el = document.getElementById('decor-terrarium');
+    if (!el || el.style.display === 'none') return null;
+    try { const ts = getTerrariumState(); if (!ts || !ts.owned || !ts.on) return null; } catch (e) {}
+    const tx = parseFloat(el.style.left); const ty = parseFloat(el.style.top);
+    if (!isFinite(tx) || !isFinite(ty)) return null;
+    return { x: tx, y: ty, rx: 17, ry: 15 };
+  }
+  function hitTerrarium(x, y, b) {
+    return b && Math.abs(x - b.x) < b.rx && Math.abs(y - b.y) < b.ry;
+  }
+  function avoidTerrariumSpot(x, y) {
+    const b = getTerrariumBox();
+    if (!hitTerrarium(x, y, b)) return [x, y];
+    const mover = document.getElementById('home-pet-mover');
+    const curX = mover ? (parseFloat(mover.style.left) || homeLastX || 50) : (homeLastX || 50);
+    const curY = mover ? (parseFloat(mover.style.top) || 60) : 60;
+    // 현재 위치에서 유리병을 가로지르지 않고 가까운 바깥 둘레 4개 후보 중 선택
+    const cands = [
+      [Math.max(14, b.x - b.rx - 2), b.y],
+      [Math.min(86, b.x + b.rx + 2), b.y],
+      [b.x, Math.max(46, b.y - b.ry - 2)],
+      [b.x, Math.min(78, b.y + b.ry + 2)]
+    ].filter(p => !hitTerrarium(p[0], p[1], b));
+    if (!cands.length) return [x, y];
+    cands.sort((a, c) => (Math.hypot(a[0] - x, a[1] - y) + Math.hypot(a[0] - curX, a[1] - curY) * 0.4) - (Math.hypot(c[0] - x, c[1] - y) + Math.hypot(c[0] - curX, c[1] - curY) * 0.4));
+    return cands[0];
+  }
+  function avoidTerrariumWalk(toX, toY) {
+    const b = getTerrariumBox();
+    if (!b) return [toX, toY];
+    const mover = document.getElementById('home-pet-mover');
+    const fromX = mover ? (parseFloat(mover.style.left) || homeLastX || 50) : (homeLastX || 50);
+    const fromY = mover ? (parseFloat(mover.style.top) || 60) : 60;
+    // 목적지 자체가 유리병 안이면 바깥 둘레로 이동
+    if (hitTerrarium(toX, toY, b)) return avoidTerrariumSpot(toX, toY);
+    // 직선 경로가 유리병을 관통하는지 샘플 체크
+    let crosses = false;
+    for (let i = 1; i <= 8; i++) {
+      const t = i / 9;
+      if (hitTerrarium(fromX + (toX - fromX) * t, fromY + (toY - fromY) * t, b)) { crosses = true; break; }
+    }
+    if (!crosses) return [toX, toY];
+    // 관통하면 위/아래 우회점 중 더 짧고 방 안에 드는 쪽으로 먼저 걸어요
+    const above = [b.x, Math.max(46, b.y - b.ry - 2)];
+    const below = [b.x, Math.min(78, b.y + b.ry + 2)];
+    const dAbove = Math.hypot(above[0] - fromX, above[1] - fromY) + Math.hypot(toX - above[0], toY - above[1]);
+    const dBelow = Math.hypot(below[0] - fromX, below[1] - fromY) + Math.hypot(toX - below[0], toY - below[1]);
+    return dBelow <= dAbove ? below : above;
+  }
+
   function stepHomeRoam() {
     if (Date.now() < homeSofaRestUntil || Date.now() < homeEatRestUntil) return;
     const rPick = Math.random();
@@ -17727,9 +17779,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       return;
     }
     if (rPick < 0.35) {
-      // Sit neatly on the rug (unless touching sofa!)
-      const sx0 = 28 + Math.random() * 44;
-      const sy0 = 56 + Math.random() * 14;
+      // Sit neatly on the rug (unless touching sofa or terrarium!)
+      let sx0 = 28 + Math.random() * 44;
+      let sy0 = 56 + Math.random() * 14;
+      [sx0, sy0] = avoidTerrariumSpot(sx0, sy0);
       if (sofaEl) {
         const sx = parseFloat(sofaEl.style.left) || 76;
         const sy = parseFloat(sofaEl.style.top) || 50;
@@ -17740,9 +17793,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       }
       setHomePetPose('sit', sx0, sy0, getPet().kind === 'cat' ? '골골…' : '휴식 중');
     } else {
-      // Walk / chase across the rug (curl up on sofa if touching it!)
-      const nextX = 22 + Math.random() * 56;
-      const nextY = 50 + Math.random() * 24;
+      // Walk / chase across the rug (go around terrarium, curl up on sofa if touching it!)
+      let nextX = 22 + Math.random() * 56;
+      let nextY = 50 + Math.random() * 24;
+      [nextX, nextY] = avoidTerrariumWalk(nextX, nextY);
       if (sofaEl) {
         const sx = parseFloat(sofaEl.style.left) || 76;
         const sy = parseFloat(sofaEl.style.top) || 50;
