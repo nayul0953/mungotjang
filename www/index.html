@@ -5750,6 +5750,29 @@ body.hunt-field-open .menu-fab { display: none !important; }
 /* v59: 이름표(놀러왔어요·친구 집 방문 배지) 옆 트로피 배지도 절반(16→8px) · 수직 중앙 정렬 */
 .trophy-ico { display: inline-block; width: 8px; height: 8px; object-fit: contain; vertical-align: middle; image-rendering: pixelated; }
 .hunt-dex-rowtrophy .hdrt-ico { width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; image-rendering: pixelated; }
+/* v62d: 홈 트로피 반짝임 (은은한 광택 + 번갈아 깜빡이는 별빛 두 개) */
+@keyframes trophyGlowPulse {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 2px rgba(255,244,200,.35)); }
+  50% { filter: brightness(1.16) drop-shadow(0 0 7px rgba(255,232,150,.78)); }
+}
+@keyframes trophyStarTwinkle {
+  0%, 100% { opacity: 0; transform: scale(.35) rotate(0deg); }
+  20% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+  45% { opacity: .25; transform: scale(.5) rotate(24deg); }
+  65% { opacity: 0; transform: scale(.3) rotate(30deg); }
+}
+.trophy-decor img { animation: trophyGlowPulse 2.8s ease-in-out infinite; }
+.trophy-decor::before, .trophy-decor::after {
+  content: ''; position: absolute; pointer-events: none; z-index: 2;
+  width: 9px; height: 9px; background: #fff9d8;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  box-shadow: 0 0 5px 1px rgba(255,240,165,.9);
+  animation: trophyStarTwinkle 2.6s ease-in-out infinite;
+}
+.trophy-decor::before { top: 6%; left: 10%; animation-delay: 0s; }
+.trophy-decor::after { top: 22%; right: 6%; width: 7px; height: 7px; animation-delay: 1.3s; }
+.trophy-decor[data-decor="trophy_silver"]::before, .trophy-decor[data-decor="trophy_silver"]::after { background: #f2f9ff; box-shadow: 0 0 5px 1px rgba(190,228,255,.95); }
+.trophy-decor[data-decor="trophy_rainbow"]::before, .trophy-decor[data-decor="trophy_rainbow"]::after { background: #ffe8f6; box-shadow: 0 0 6px 1px rgba(255,160,215,.95); }
 /* v57: 친구 집 놀러가기 — 친구 펫 + 내 펫이 같이 놀기 (서로 쫓아다니기 · 하트) */
 .visit-my-pet { position: absolute; z-index: 4; left: 30%; top: 70%; width: 46px; height: 46px; transform: translate(-50%, -50%); pointer-events: none; display: none; }
 .visit-room.co-play .visit-my-pet { display: block; }
@@ -12645,7 +12668,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62c';
+  const APP_VERSION = 'v62d';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
