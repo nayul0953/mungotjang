@@ -9661,9 +9661,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     // 확대 검수 보정: 커프가 발목 털과 겹치게 높이를 키우고, 고양이 앞 먼발은 가까운 발 오른쪽으로
     // 비켜 그려 네 발이 다 보이게 했어요 (먼발 발끝이 가까운 부츠 옆으로 나와요).
     const BOOT_FIT = {
-      bori:   { rear_near: [8, 44, 46], rear_far: [60, 40, 42], front_near: [128, 48, 46], front_far: [178, 42, 42] },
+      bori:   { rear_near: [8, 40, 42], rear_far: [62, 36, 38], front_near: [130, 42, 42], front_far: [180, 38, 38] },
       kkami:  { rear_near: [60, 32, 42], rear_far: [96, 30, 36], front_near: [162, 30, 42], front_far: [188, 30, 36] },
-      dubu:   { rear_near: [8, 44, 46], rear_far: [58, 40, 42], front_near: [128, 48, 46], front_far: [176, 42, 42] },
+      dubu:   { rear_near: [8, 40, 42], rear_far: [60, 36, 38], front_near: [130, 42, 42], front_far: [180, 38, 38] },
       cheese: { rear_near: [56, 34, 42], rear_far: [98, 32, 36], front_near: [166, 30, 42], front_far: [192, 30, 36] }
     };
     const fitTab = BOOT_FIT[petId] || BOOT_FIT.bori;
@@ -9696,8 +9696,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const x0 = fit[0], Wc = fit[1] / 2, Hr = fit[2] / 2;          // 셀 단위 너비·높이
       const by = 2 * Math.round((yOff + def.legs[leg][1] + 1) / 2); // 밑창 바닥 (2px 격자)
       const y0 = by - fit[2];
-      const Aw = Math.max(8, Math.round(Wc * 0.72));                // 발목 너비(셀) — 다리 털 너비에 가깝게
-      const cuffW = Math.min(Wc - 1, Aw + 3);                       // 뽀글이 커프는 발목보다 넓게, 털과 겹쳐 틈이 안 보이게
+      const dog = petId === 'bori' || petId === 'dubu';
+      const Aw = Math.max(8, Math.round(Wc * (dog ? 0.80 : 0.72)));   // 발목 너비(셀) — 강아지는 복슬 다리 털 너비와 거의 같게
+      const cuffW = dog ? Wc : Math.min(Wc - 1, Aw + 3);                       // 뽀글이 커프는 발목보다 넓게, 털과 겹쳐 틈이 안 보이게
       // 행별 실루엣 [시작 셀, 끝 셀] — 커프(6행) → 발목 → 통통한 발등이 앞으로 계단처럼 → 밑창(2행)
       // 발등을 일찍·넓게 벌려야 발끝 털이 부츠 옆으로 삐져나오지 않아요 (실측 발 너비 기준)
       const spans = [];
