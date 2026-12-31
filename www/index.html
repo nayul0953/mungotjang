@@ -3402,11 +3402,34 @@ body {
 }
 .app-menu-badge.on { background: #e3f2e7; color: #2f5e54; border-color: #b9d4bf; }
 /* v34: ☰ → ⚙️ 설정 패널 (🎵 배경음악 · 🔊 효과음 ON/OFF + 0~100% 음량) */
+/* v58: 설정 패널이 뷰포트보다 길어도 위·아래가 절대 잘리지 않게 — 오버레이 자체가 스크롤(align-items: flex-start)
+   + 위아래 safe-area 를 포함한 넉넉한 여백 · 카드는 잘림 없이 끝까지 내려가요 (앱 정보 · 버전 v58 카드까지 시원하게) */
+.settings-overlay {
+  align-items: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(40px + env(safe-area-inset-bottom, 0px));
+}
+.settings-overlay.show { display: flex; }
 .settings-card {
   max-width: 340px;
+  margin: 0 auto;
   border-color: #d8b796;
   background: #fffaf2;
   text-align: left;
+  padding-bottom: 28px;
+}
+/* v58: 설정 패널·사냥터 필드가 열려 있는 동안엔 우상단 플로팅 ☰ 를 숨겨 — 카드·HUD 가림 방지 */
+body.settings-open .menu-fab,
+body.hunt-field-open .menu-fab { display: none !important; }
+/* v58: 설정 행 아래 작은 설명 — 계정 연동 안내와 어울리는 보조 텍스트(11.5px · 부드러운 색)로 통일 */
+.settings-row-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin: 6px 0 0;
+  word-break: keep-all;
 }
 .settings-head {
   display: flex;
@@ -5453,11 +5476,14 @@ body {
 @keyframes huntPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
 .hunt-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff6c2; box-shadow: 0 0 6px #ffd34d; animation: huntSpark .55s ease-out forwards; }
 @keyframes huntSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2); } }
-.hunt-toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 92%; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transition: opacity .2s; text-align: center; pointer-events: none; z-index: 8; }
+.hunt-toast { position: absolute; left: 10px; right: 102px; top: 10px; max-width: none; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transition: opacity .2s; text-align: center; pointer-events: none; z-index: 8; }   /* v58: 우상단 아이콘 버튼(🎒·📖) 자리를 비워 두고 왼쪽 영역 안에서 가운데 정렬 */
 .hunt-toast.show { opacity: 1; }
-.hunt-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }   /* v55: 🏠 귀환 제거 — 채집 가방 · 곤충 도감 2버튼 균등 */
-.hunt-dock-btn { min-height: 40px; border-radius: 12px; border: 1.5px solid #e2d1b9; background: #fffaf0; color: #5b3f2c; font-family: 'Jua', sans-serif; font-size: 12px; cursor: pointer; padding: 4px 4px; }
-.hunt-dock-btn:active { transform: scale(.97); }
+/* v58: 사냥터 필드 우상단 아이콘 버튼 2개 — 🎒 채집 가방(0/20) · 📖 곤충 도감(0/12) 작은 반투명 둥근 버튼 + 아래쪽 숫자 배지 */
+.hunt-corner-dock { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 6px; z-index: 10; }
+.hunt-corner-btn { position: relative; width: 38px; height: 38px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid rgba(107, 78, 55, 0.55); background: rgba(255, 250, 242, 0.72); box-shadow: 0 2px 6px rgba(50, 32, 16, 0.22); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.hunt-corner-btn:active { transform: scale(0.94); background: rgba(255, 250, 242, 0.92); }
+.hunt-corner-btn .hcb-emoji { font-size: 17px; line-height: 1; pointer-events: none; }
+.hunt-corner-btn .hcb-count { position: absolute; right: -4px; bottom: -5px; padding: 1px 5px; border-radius: 999px; background: rgba(60, 38, 16, 0.86); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 9.5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); pointer-events: none; }
 /* v55: 사냥터에서 나갈 때 확인 모달 — 베이지/코랄 둥근 카드 (계속 사냥하기 · 나가기) */
 .hunt-exit-overlay .result-card { max-width: 320px; width: 86%; text-align: center; background: #fffaf2; border-color: #e8cfb4; }
 .hunt-exit-emoji { font-size: 30px; line-height: 1; margin: 2px 0 6px; }
@@ -5524,6 +5550,12 @@ body {
 .hunt-ent .he-hp-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffb46a, #f2757d); border-radius: 999px; transition: width .16s ease-out; }
 .hunt-ent.is-foe.has-hp .he-mark { top: -23px; }
 .hunt-ent.is-foe.has-hp .he-hp { top: -12px; }
+/* v58: 맞아서 화난 온순 곤충 반격(.is-provoked) — 선공 몹처럼 빨간 '!' 마크·이름표·살짝 붉은 기 (평소엔 숨김) */
+.hunt-ent.is-provoked .he-mark { display: block; }
+.hunt-ent.is-provoked .he-label { display: block; }
+.hunt-ent.is-provoked .he-sprite { animation-duration: 0.3s; filter: drop-shadow(0 0 2px rgba(209,59,46,.85)) drop-shadow(0 1px 1px rgba(40,25,10,.3)); }
+.hunt-ent.is-provoked.has-hp .he-mark { top: -23px; }
+.hunt-ent.is-provoked.has-hp .he-hp { top: -12px; }
 .hunt-ent.is-boss { z-index: 5; }
 .hunt-ent.is-boss .he-sprite { animation-duration: .62s; filter: drop-shadow(0 0 6px rgba(255,224,130,.85)) drop-shadow(0 2px 1px rgba(30,20,50,.45)); }
 .hunt-ent.is-boss .he-hp { display: block; width: 50px; height: 6px; top: -15px; }
@@ -6172,10 +6204,11 @@ body {
             </div>
             <div class="hunt-fx-layer" id="hunt-fx-layer"></div>
             <div class="hunt-toast" id="hunt-toast" role="status" aria-live="polite"></div>
-          </div>
-          <div class="hunt-dock">
-            <button type="button" class="hunt-dock-btn" id="hunt-btn-bag">🎒 채집 가방 <span id="hunt-bag-count">0/20</span></button>
-            <button type="button" class="hunt-dock-btn" id="hunt-btn-dex">📖 곤충 도감 <span id="hunt-dex-count">0/12</span></button>
+            <!-- v58: 사냥터 필드 안 우상단 작은 반투명 아이콘 버튼 2개 (🎒 가방 · 📖 도감) — 아래 큰 2버튼(#hunt-dock) 제거 · 숫자 배지(0/20 · 0/12) 실시간 갱신 -->
+            <div class="hunt-corner-dock" id="hunt-corner-dock">
+              <button type="button" class="hunt-corner-btn" id="hunt-btn-bag" aria-label="채집 가방 열기"><span class="hcb-emoji" aria-hidden="true">🎒</span><span class="hcb-count" id="hunt-bag-count">0/20</span></button>
+              <button type="button" class="hunt-corner-btn" id="hunt-btn-dex" aria-label="곤충 도감 열기"><span class="hcb-emoji" aria-hidden="true">📖</span><span class="hcb-count" id="hunt-dex-count">0/12</span></button>
+            </div>
           </div>
           <p class="hunt-tip" id="hunt-tip">곤충을 톡 치면 펫이 뛰어가서 공격해요 · 선공 몹은 톡 쳐서 물리쳐요!</p>
         </div>
@@ -6760,7 +6793,7 @@ body {
         <span class="settings-row-label">🎨 내 펫 꾸미기</span>
         <button type="button" class="mini-btn" id="btn-open-pet-look">꾸미기</button>
       </div>
-      <p class="settings-row-sub">우리 펫의 털색·무늬·눈·코를 바꿔요 (v56 파스텔·얼룩무늬 C안 반영)</p>
+      <p class="settings-row-sub">우리 펫의 털색·무늬·눈·코를 바꿔요</p>
     </div>
     <p class="settings-note">설정은 이 기기와 클라우드 저장에 함께 보관돼요.</p>
     <!-- v56: 📄 오픈소스 라이선스 — BM JUA · Pretendard (SIL Open Font License 1.1) 저작권 고지 -->
@@ -6789,7 +6822,7 @@ body {
       <div class="settings-about-title">앱 정보</div>
       <div class="settings-about-row"><span>앱 이름</span><strong>멍옷장</strong></div>
       <div class="settings-about-row"><span>제작자</span><strong id="settings-about-maker">Nayul lee &amp; Chatti</strong></div>
-      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v57</strong></div>
+      <div class="settings-about-row"><span>버전</span><strong id="settings-app-version">v58</strong></div>
       <div class="settings-about-row"><span>문의</span><strong>☰ 메뉴 → 🐞 버그 제보</strong></div>
       <div class="settings-about-copy">© 2026 Nayul lee</div>
     </div>
@@ -7011,9 +7044,22 @@ body {
     { id: 'padding', name: '패딩 점퍼', diff: '어려움', cls: 'diff-hard', curve: 78, bg: '#dfe9e2', defaultFabric: 'mint_check', desc: '지그재그', sewGuide: 'zigzag' }
   ];
 
-  // v55: 상점 은보빈 품목 전체 1.5배 인상 — v54 가격 기준 Math.round(v54*1.5) (최소 1) · 무료(0)·금보빈(PREMIUM) 품목은 제외
-  const SHOP_PRICE_SCALE_V55 = 1.5;
-  function shopSilverPrice(v54Price) { return Math.max(1, Math.round(Number(v54Price) * SHOP_PRICE_SCALE_V55)); }
+  // v58: 은보빈 현실 물가 개편 (1 은보빈 ≈ 1원 느낌) — v54 기본가 ×100 (v55 의 1.5배 기준은 폐지)
+  //   · 간식 600~1,200 · 미니 유리병 테라리움 3,000 · 가구·원단·장난감·집꾸미기·펫용품 전부 ×100
+  //   · 금보빈(프리미엄) · 원화 결제 패키지(BOBBIN_PACKS 1,100/2,900/5,500/11,000) 가격은 절대 건드리지 않아요!
+  const ECON_V58_SCALE = 100;
+  const ECON_V58_BUG_SCALE = 50;   // v58: 곤충 판매가만 절반(×50) — 흰나비 2 → 100
+  const V58_RESET_SILVER = 10000;  // v58 물가 개편 1회성 리셋·고정 지급 + 신규 유저 첫 시작 지급액
+  const ECON_V58_RESET_KEY = 'mungotjang_econ_v58_reset';
+  function shopSilverPrice(v54Price) { return Math.max(1, Math.round(Number(v54Price) * ECON_V58_SCALE)); }
+  // v58: 은보빈 숫자 세 자리 콤마 (1,200 · 7,200 · 10,000) — Intl 없이 어디서나 같은 결과
+  function fmtBobbin(n) {
+    const v = Math.round(Number(n) || 0);
+    const s = String(Math.abs(v));
+    let out = '';
+    for (let i = 0; i < s.length; i++) { if (i > 0 && (s.length - i) % 3 === 0) out += ','; out += s.charAt(i); }
+    return (v < 0 ? '-' : '') + out;
+  }
   const FABRICS = [
     { id: 'yellow_check', name: '노랑 체크', base: '#f7e59d', stripe: '#ebd06b', type: 'check' },
     { id: 'pink_stripe', name: '분홍 스트라이프', base: '#f8d5d9', stripe: '#eba8b1', type: 'stripe' },
@@ -7034,7 +7080,7 @@ body {
     { id: 'plain_velvet', name: '무지 벨벳', base: '#8a4a66', stripe: '#693650', type: 'plain', price: 32 }
   ];
   // v55: 상점 원단(은보빈 품목) 가격 1.5배 — 기본 지급 원단 5종(price 없음)은 무료 그대로
-  FABRICS.forEach(f => { if (f.price) f.price = shopSilverPrice(f.price); });
+  FABRICS.forEach(f => { if (f.price) f.price = shopSilverPrice(f.price); });   // v58: 원단 기본가 ×100
   // 모든 원단에 입힐 수 있는 색상 팔레트 (stripe = base보다 살짝 진한 톤 — 체크·스트라이프·도트 무늬에 사용)
   const FABRIC_COLORS = [
     { id: 'cream', name: '크림', base: '#fff6e6', stripe: '#ead7b8' },
@@ -7187,6 +7233,39 @@ body {
     updateCurrencyBadges();
     return next;
   }
+  /* v58: 은보빈 현실 물가 개편(×100) 1회성 마이그레이션
+     · 기존 유저: 잔액을 V58_RESET_SILVER(10,000)로 리셋/고정 지급 + 플래그 mungotjang_econ_v58_reset='1'
+     · 신규 유저(빈 기기): 첫 시작(펫 고르기 완료) 때 10,000 지급 — 빈 기기 판정(isLocalStateEmpty)을 깨지 않게 부팅 땐 건너뜁니다
+     · 플래그가 생기면 다시 지급하지 않아요 (그 뒤에 번·쓴 은보빈은 그대로) */
+  function grantEconomyV58Starter() {
+    try {
+      if (localStorage.getItem(ECON_V58_RESET_KEY) === '1') return false;
+      setLS(COINS_KEY, String(V58_RESET_SILVER));
+      setLS(ECON_V58_RESET_KEY, '1');
+      try { updateCurrencyBadges(); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+  function migrateEconomyV58Once() {
+    try {
+      if (localStorage.getItem(ECON_V58_RESET_KEY) === '1') return { applied: false, coins: getCoins() };
+      let fresh = false;
+      try { fresh = (typeof isLocalStateEmpty === 'function') ? isLocalStateEmpty() : false; } catch (e) { fresh = false; }
+      if (fresh) return { applied: false, pendingStarter: true, coins: getCoins() };
+      const ok = grantEconomyV58Starter();
+      return { applied: ok, coins: getCoins() };
+    } catch (e) { return { applied: false, coins: 0 }; }
+  }
+  // v58: 구버전(물가 개편 전 · 플래그 없음) 서버 저장본을 불러왔으면 옛 잔액은 버리고 10,000 으로 리셋
+  function reconcileEconomyV58AfterRestore(serverData) {
+    try {
+      if (serverData && serverData[ECON_V58_RESET_KEY] === '1') return false;
+      setLS(COINS_KEY, String(V58_RESET_SILVER));
+      setLS(ECON_V58_RESET_KEY, '1');
+      try { updateCurrencyBadges(); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
   /* v34: 금색 보빈 — 기본 0 · 음수 방지 · setLS 자동 저장(setLS → users/{uid} 클라우드 동기화에 자동 포함) */
   function getBobbins() {
     const n = parseInt(localStorage.getItem(BOBBINS_KEY) || '0', 10);
@@ -7212,9 +7291,9 @@ body {
   function updateCurrencyBadges() {
     const roomCoins = document.getElementById('room-coins');
     const roomCoinCount = document.getElementById('room-coin-count');
-    if (roomCoinCount) roomCoinCount.textContent = String(getCoins());
+    if (roomCoinCount) roomCoinCount.textContent = fmtBobbin(getCoins());   // v58: 세 자리 콤마 (예: 10,000)
     const coinEl = document.getElementById('shop-coin-count');
-    if (coinEl) coinEl.textContent = String(getCoins());
+    if (coinEl) coinEl.textContent = fmtBobbin(getCoins());
     const bobbinEl = document.getElementById('shop-bobbin-count');
     if (bobbinEl && PREMIUM_SHOP_ENABLED) bobbinEl.textContent = String(getBobbins());
     return { coins: getCoins(), bobbins: getBobbins() };
@@ -7800,7 +7879,7 @@ body {
   // v42: 양말·슈즈·발토시(shape 'socks')는 별도 부위 'shoes'(신발)로 분리 — 핀·모자·목소품·옷·기타 소품과 동시에 착용할 수 있어요!
   const SHOP_BOUTIQUE = BOUTIQUE_RAW.map(([id, slot, shape, name, c1, c2, price]) => {
     const equipSlot = (slot === 'acc' && shape === 'socks') ? 'shoes' : slot;
-    const p55 = shopSilverPrice(price);
+    const p55 = Math.max(1, Math.round(price * 1.5));   // v55 기준가(1.5배) — v56 ×3·레벨 가중치 → v57 가격 → v58 ×100
     return {
       id, slot: equipSlot, shape, name, c1, c2, price: p55, v55Price: p55,   // v56: 최종 가격은 unlockLevel 배정 뒤 ×3 × 레벨 가중치로 다시 계산
       slotLabel: equipSlot === 'hat' ? '모자' : equipSlot === 'neck' ? '목소품' : equipSlot === 'top' ? '옷' : equipSlot === 'shoes' ? '신발' : '소품'
@@ -7875,7 +7954,8 @@ body {
     //   · 다른 품목(원단·사료·간식·장난감·가구·집꾸미기·펫용품·유리병·금보빈 프리미엄) 가격은 그대로
     SHOP_BOUTIQUE.forEach(it => {
       const lv = it.unlockLevel || 1;
-      it.price = Math.max(1, Math.round(it.v55Price * 3 * (1 + (lv - 1) * 0.025)));
+      it.v57Price = Math.max(1, Math.round(it.v55Price * 3 * (1 + (lv - 1) * 0.025)));   // v57 가격(예: 72)
+      it.price = it.v57Price * ECON_V58_SCALE;   // v58: v57 가격 ×100 (72 → 7,200)
     });
   })();
   function getXp() {
@@ -7901,7 +7981,7 @@ body {
   // 완성도 점수(0~100) → 판매 은보빈: 100점에 가까울수록 확 오르는 곡선 (60 이하→10, 75→14, 85→24, 95→42, 100→55)
   function sellPriceForAccuracy(accuracy) {
     const acc = Number(accuracy) || 0;
-    return Math.max(10, Math.round(10 + Math.pow(Math.max(0, acc - 60) / 40, 2.5) * 45));
+    return Math.max(10, Math.round(10 + Math.pow(Math.max(0, acc - 60) / 40, 2.5) * 45)) * ECON_V58_SCALE;   // v58: ×100 (60점 1,000 ~ 100점 5,500)
   }
   // 옷 완성 1벌당 경험치(합격선 없음): 75점 이상은 15 + (점수-75), 그 미만은 최소 5XP (Math.max(5, round(점수/5)))
   // 0~25→5 / 30→6 / 50→10 / 59→12 / 60→12 / 74→15 / 75→15 / 90→30 / 100→40 XP
@@ -8660,8 +8740,10 @@ body {
     return `<span class="sleep-zzz" aria-hidden="true" style="font-size:${fs}px;"><i>Z</i><i>z</i><i>z</i></span>`;
   }
 
-  /* v29: 진짜 수면 도트 — 둥글게 말아 눈 꼭 감고 자는 전용 스프라이트.
-     전용 착장 수면 도트(보리·까미 비옷+목도리)가 있으면 그것, 없으면 맨몸 수면 도트(bori/kkami/dubu/cheese-sleep.png). */
+  /* v29: 진짜 수면 도트 — 둥글게 말아 눈 꼭 감고 자는 전용 스프라이트. (보리·까미·두부·치즈 수면 도트)
+     v58: 잘 때는 어떤 옷을 입고 있든(기본 옷·전용 착장 수면 도트·부티크 옷·목 소품·신발·모자) 예외 없이
+     맨몸 수면 도트({pet}-sleep.png)만 보여 줘요! — 착장 수면 도트(bori/kkami-sleep-raincoat-scarf.png)는 더 이상 고르지 않아요.
+     (mainBody·neckAcc 인자는 옛 호출부 호환용으로만 받고 무시해요) */
   const PET_SLEEP_SPRITES = {
     bori: { plain: 'bori-sleep.png', raincoat_scarf: 'bori-sleep-raincoat-scarf.png' },
     kkami: { plain: 'kkami-sleep.png', raincoat_scarf: 'kkami-sleep-raincoat-scarf.png' },
@@ -8669,11 +8751,8 @@ body {
     cheese: { plain: 'cheese-sleep.png' }
   };
   function pickSleepSprite(petId, mainBody, neckAcc) {
+    // v58: 수면은 언제나 맨몸 수면 도트만! — 입고 있는 옷/악세사리는 수면 도트에 그리지 않아요.
     const m = PET_SLEEP_SPRITES[petId] || PET_SLEEP_SPRITES.bori;
-    const comboKey = mainBody && neckAcc ? `${mainBody.patternId}_${neckAcc.patternId}` : '';
-    if (comboKey && m[comboKey]) return m[comboKey];
-    if (mainBody && m[mainBody.patternId]) return m[mainBody.patternId];
-    if (!mainBody && neckAcc && m[neckAcc.patternId]) return m[neckAcc.patternId];
     return m.plain;
   }
   /* ===== v56: 수면(sleep) 자세에도 착용 의상·악세사리 표시 =====
@@ -10944,6 +11023,7 @@ body {
       const typed = String(inst.name || '').trim().slice(0, 10);
       if (typed) setLS(PET_NAME_KEY, typed); else removeLS(PET_NAME_KEY);
       saveMyPetLook(inst.look);   // v44/v48: 첫 시작에서 고른 털색·무늬 저장
+      try { grantEconomyV58Starter(); } catch (e) {}   // v58: 신규 유저 첫 시작 은보빈 10,000 지급 (1회)
       playTick(680, 0.09);
       setTimeout(() => playTick(880, 0.09), 80);
       ov.classList.remove('show');
@@ -11603,12 +11683,17 @@ body {
     try { setMenuOpen(false); } catch (e) {}
     updateSettingsUI();
     const ov = document.getElementById('settings-overlay');
-    if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
+    if (ov) {
+      ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
+      try { if (ov.scrollTop !== undefined) ov.scrollTop = 0; } catch (e) {}   // v58: 열 때마다 맨 위(헤더)부터
+    }
+    try { if (document.body && document.body.classList) document.body.classList.add('settings-open'); } catch (e) {}   // v58: 플로팅 ☰ 가림 방지
     return true;
   }
   function closeSettingsPanel() {
     const ov = document.getElementById('settings-overlay');
     if (ov) { ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true'); }
+    try { if (document.body && document.body.classList) document.body.classList.remove('settings-open'); } catch (e) {}
   }
   /* ===== v56: 📄 오픈소스 라이선스 — BM JUA · Pretendard (SIL Open Font License 1.1) ===== */
   function openOssLicenseModal() {
@@ -11821,7 +11906,7 @@ body {
     if (a === 'hunt-lv') { const lv = Math.max(1, Math.min(HUNT_LEVEL_MAX, adminVal('adm-hunt-lv') || 1)); setLS(HUNT_XP_KEY, String(HUNT_LEVEL_CUTS[lv - 1])); try { if (huntState) huntRenderHud(); } catch (e) {} return adminAfterChange('사냥 Lv.' + lv + ' → XP ' + HUNT_LEVEL_CUTS[lv - 1]); }
     if (a === 'sew-xp') { const v = adminVal('adm-sew-xp'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(XP_KEY, String(Math.floor(v))); return adminAfterChange('재봉 XP → ' + Math.floor(v)); }
     if (a === 'sew-lv') { const lv = Math.max(1, Math.min(LEVEL_MAX, adminVal('adm-sew-lv') || 1)); setLS(XP_KEY, String(LEVEL_CUTS[lv - 1])); return adminAfterChange('재봉 Lv.' + lv + ' → XP ' + LEVEL_CUTS[lv - 1]); }
-    if (a === 'silver') { const v = adminVal('adm-silver'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(COINS_KEY, String(Math.floor(v))); return adminAfterChange('은보빈 → ' + Math.floor(v)); }
+    if (a === 'silver') { const v = adminVal('adm-silver'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setLS(COINS_KEY, String(Math.floor(v))); return adminAfterChange('은보빈 → ' + fmtBobbin(Math.floor(v))); }
     if (a === 'gold') { const v = adminVal('adm-gold'); if (!isFinite(v) || v < 0) return adminNote('숫자를 입력해 주세요.'); setBobbins(Math.floor(v)); return adminAfterChange('금보빈 → ' + Math.floor(v)); }
     if (a === 'bagplus') { const v = adminVal('adm-bagplus'); if (!isFinite(v)) return adminNote('숫자를 입력해 주세요.'); setBagPlusBuys(v); try { huntRenderHud(); refreshClosetBagBar(); } catch (e) {} return adminAfterChange('가방 확장 → ' + getBagCap() + '칸'); }
     if (a === 'dex-fill') { const dex = getHuntDex(); HUNT_DEX_ORDER.forEach(id => { const cur = dex[id] || { n: 0, m: 0, at: 0 }; cur.n = Math.max(cur.n || 0, huntDexGoal(id)); cur.m = 1; if (!cur.at) cur.at = Date.now(); dex[id] = cur; }); saveHuntDex(dex); let added = []; try { added = huntCheckTrophies(); } catch (e) {} return adminAfterChange('도감 전체 목표 채움' + (added.length ? ' · 트로피 ' + added.length + '개 지급' : '')); }
@@ -11861,7 +11946,7 @@ body {
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v57';
+  const APP_VERSION = 'v58';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -12595,7 +12680,7 @@ body {
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : (sKey === 'effect' ? '장착' : '입히기')}</button>
             <div class="closet-sub-actions">
-              <button class="sell-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒 판매 불가' : `팔기 +${bobbinIcoHTML('silver', 13)}${sellPrice}`}</button>
+              <button class="sell-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒 판매 불가' : `팔기 +${bobbinIcoHTML('silver', 13)}${fmtBobbin(sellPrice)}`}</button>
               <button class="del-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒' : '×'}</button>
             </div>
           </div>
@@ -12742,7 +12827,7 @@ body {
       metaEl.innerHTML =
         `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span>` : ''} <strong>${item.accuracy}점</strong><br>` +
         `${item.fabricName}${item.fabricColorName ? ' · ' + item.fabricColorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''}${item.boutiqueId ? ' · 부티크 도안' : ''}<br>` +
-        `팔면 <strong>+${bobbinIcoHTML('silver', 14)}${sellPriceForAccuracy(item.accuracy)}</strong>` +
+        `팔면 <strong>+${bobbinIcoHTML('silver', 14)}${fmtBobbin(sellPriceForAccuracy(item.accuracy))}</strong>` +
         (wornNow ? '<br><span style="color:#2f5e54;font-weight:700">지금 입고 있어요!</span>' : '');
     }
     const wearBtn = document.getElementById('btn-closet-preview-wear');
@@ -13672,6 +13757,8 @@ body {
   ];
   const SNACK_BY_KEY = {};
   SNACK_DEFS.forEach(s => { SNACK_BY_KEY[s.key] = s; });
+  // v58: 간식 먹으면 주는 보너스 은보빈도 ×100 (고구마 말랭이 1 → 100 · 미니 컵케이크 2 → 200) — SHOP_PET 복사 전에 적용
+  SNACK_DEFS.forEach(s => { if (s.coins) s.coins = s.coins * ECON_V58_SCALE; });
 
   // v22: 보유 장난감 · 간식 저장 (setLS → users/{uid} 클라우드 동기화에 자동 포함!)
   const TOYS_OWNED_KEY = 'mungotjang_toys_owned';
@@ -14015,7 +14102,7 @@ body {
 
   function shopBalanceText() {
     const bobbinPart = PREMIUM_SHOP_ENABLED ? ` · 금보빈 ${getBobbins()}개` : '';   // v39: 출시 무료 모드에서는 금보빈 표시 없음
-    return `보유 은보빈: ${getCoins()}개${bobbinPart} · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
+    return `보유 은보빈: ${fmtBobbin(getCoins())}개${bobbinPart} · 간식 ${getSnacks()}개 · 실뜯개 여분 ${getRipperExtra()}회 · 지우개 여분 ${getEraserExtra()}회`;
   }
 
   function renderShop() {
@@ -14091,11 +14178,11 @@ body {
       const card = document.createElement('div');
       card.className = 'shop-item';
       let btnText;
-      if (isConsumable) btnText = `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`;
-      else if (isTerrarium) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`);
-      else if (isFurni) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`);
-      else if (isToy) btnText = owned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`;
-      else btnText = equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${bobbinIcoHTML('silver', 14)}${entry.price})`);
+      if (isConsumable) btnText = `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(entry.price)})`;
+      else if (isTerrarium) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(entry.price)})`);
+      else if (isFurni) btnText = equipped ? '배치 중 ✓' : (owned ? '배치하기' : `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(entry.price)})`);
+      else if (isToy) btnText = owned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(entry.price)})`;
+      else btnText = equipped ? '적용 중' : (owned ? '적용하기' : `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(entry.price)})`);
       const imgTag = isRipper
         ? `<div class="shop-ripper-ico">${ripperSVG('shop')}</div>`
         : (isEraser ? `<div class="shop-ripper-ico" style="transform:none;display:flex;align-items:center;justify-content:center;font-size:32px;line-height:1;">🧽</div>`
@@ -14217,7 +14304,7 @@ body {
         <div style="width:44px;height:44px;border-radius:12px;border:2px solid #5e4535;background:${fabricSwatchCSS(f)};margin-bottom:2px;"></div>
         <div class="shop-item-name">${f.name}</div>
         <div class="shop-item-desc">${patLabel} 원단</div>
-        <button type="button" class="shop-buy-btn ${isOwned ? 'equipped' : ''}">${isOwned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${f.price})`}</button>
+        <button type="button" class="shop-buy-btn ${isOwned ? 'equipped' : ''}">${isOwned ? '보유 중' : `구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(f.price)})`}</button>
       `;
       card.querySelector('button').addEventListener('click', () => {
         if (isOwned) return;
@@ -14308,7 +14395,7 @@ body {
           : (realHere
               ? (owned ? `${it.slotLabel} · 도안 보유 · 만들기 OK!` : `${it.slotLabel} · 도안 사서 직접 만들기`)
               : `${it.slotLabel} · 홈·산책 도트 제작중`);
-        const btnLabel = locked ? '🔒 잠긴 도안' : (!realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (${bobbinIcoHTML('silver', 14)}${it.price})`));
+        const btnLabel = locked ? '🔒 잠긴 도안' : (!realHere ? '제작중' : (owned ? '만들기' : `도안 구매 (${bobbinIcoHTML('silver', 14)}${fmtBobbin(it.price)})`));
         const btnClass = locked ? 'locked' : (!realHere ? 'soon' : (owned ? 'owned' : ''));
         card.innerHTML = `
           <div style="height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;${locked ? 'filter:grayscale(0.55);opacity:0.62;' : ''}">${preview}</div>
@@ -14333,7 +14420,7 @@ body {
             return;
           }
           if (getCoins() < it.price) {
-            alert_toast(`은보빈이 부족해요! (${it.price}개 필요)`);
+            alert_toast(`은보빈이 부족해요! (${fmtBobbin(it.price)}개 필요)`);
             return;
           }
           addCoins(-it.price);
@@ -15848,13 +15935,23 @@ body {
     sewRAF = requestAnimationFrame(loop);
   }
 
-  // 박음질 채점: 시접 점선에서 평균 몇 px 벗어났는지로 점수를 매겨요.
+  // 박음질 채점: 시접 점선에서 평균 몇 px 벗어났는지(정확도) × 도안을 몇 %나 박았는지(진행률)로 점수를 매겨요.
   // v22: 패널티 5.0 · v30: 완벽 허용 구간 1.5px · v55: 패널티 8.0 · 허용 구간 1.2px — 0~1.2px→100 · 1.5px→98 · 2.5px→90 · 3.3px→83 · 5px→70 · 10px→30
+  // v58: 진행률 비율 반영 — 46%만 박고 '완성'을 눌러도 92점이 아니라 42점이 나오게!
+  //   · 도안을 99.5% 이상 다 박아 완성(isSewComplete) → ratio = 1 → 기존과 똑같이 정확도 점수(baseScore) 그대로.
+  //   · 미완성 → UI 진행률(#sew-pct)과 똑같이 내림한 %(최대 99%)를 비율로 곱해요: Math.round(baseScore × pct/100).
+  //     예) 46% · 정확도 92점 → Math.round(92 × 0.46) = 42점 · 100% 완성 · 92점 → 92점 · 10% · 100점 → 10점.
+  //   · 그래서 1~2땀만 박았을 땐 1~2% 비율이라 1~2점으로 보이는 게 정상이에요(덜 박았으면 점수도 그만큼만!).
+  //   · 실시간(#sew-score-live)과 결과 카드(finishSewing)가 같은 computeSewScore()를 써서 항상 같은 값이에요.
   function computeSewScore() {
     if (stitches.length === 0) return 0;
+    refreshSewProgress();   // v58: 도안 커버리지(sewProgress) 최신값 — 호출부가 갱신을 빠뜨려도 항상 최신으로 채점
     const avgErr = stitches.reduce((s, x) => s + x.err, 0) / stitches.length;
     const effErr = Math.max(0, avgErr - SEW_PERFECT_GRACE_PX);
-    return Math.max(0, Math.min(100, Math.round(100 - effErr * SEW_ERR_PENALTY)));
+    const baseScore = Math.max(0, Math.min(100, Math.round(100 - effErr * SEW_ERR_PENALTY)));
+    // v58: 진행률 비율 — 완성이면 1(기존과 동일), 아직이면 updateSewUI(#sew-pct)와 똑같은 내림 %(최대 99%) / 100
+    const ratio = isSewComplete() ? 1 : Math.min(99, Math.floor((sewProgress * 100) / SEW_TOTAL)) / 100;
+    return Math.max(0, Math.min(100, Math.round(baseScore * ratio)));
   }
 
   function updateSewUI() {
@@ -16177,7 +16274,7 @@ body {
       }
     }
     saveOutfit(item);
-    const reward = finalScore >= 85 ? 25 : 15;
+    const reward = (finalScore >= 85 ? 25 : 15) * ECON_V58_SCALE;   // v58: ×100 (15 → 1,500 · 25 → 2,500)
     addCoins(reward);
     // 경험치 + 레벨 (레벨이 오르면 그 이하 레벨 도안이 자동으로 열려요)
     const xpGain = xpForScore(finalScore);
@@ -16217,9 +16314,9 @@ body {
     const rareDone = isRareLimitItem(item);
     meta.innerHTML =
       `본뜨기 <strong>${cutScore}점</strong> · 박음질 <strong>${sewScore}점</strong><br>` +
-      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (은보빈 +${reward}개 획득!)<br>` +
+      `최종 <strong style="color:#2f5e54;font-size:17px">${finalScore}점</strong> (은보빈 +${fmtBobbin(reward)}개 획득!)<br>` +
       `<span class="sew-level-bonus" style="display:inline-block;font-size:11px;color:#7a5a3c;background:#fbf3e6;border:1px solid #e8d5b8;border-radius:999px;padding:1px 7px;">🧵 재봉 보너스 +${sewBonusPct}%</span><br>` +
-      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · ${rareDone ? '<span class="rare-limit-badge">✨ 희귀 한정 · 판매 불가</span>' : `예상 판매가 <strong>+${bobbinIcoHTML('silver', 14)}${estSell}</strong>`}<br>` +
+      `${tier ? `<span class="quality-badge ${tier.key}">${tier.icon} ${tier.label} ${tier.stars}</span> · ` : ''}경험치 <strong>+${xpGain}</strong> · ${rareDone ? '<span class="rare-limit-badge">✨ 희귀 한정 · 판매 불가</span>' : `예상 판매가 <strong>+${bobbinIcoHTML('silver', 14)}${fmtBobbin(estSell)}</strong>`}<br>` +
       `${item.fabricName}${colorName ? ' · ' + colorName : ''}${item.fabricPattern === 'plain' ? ' · 무지' : ''} · 총 ${item.stitchCount}땀` +
       levelLine +
       (item.boutiqueId ? `<br>부티크 도안으로 만든 옷이 옷장에 들어왔어요!` : '');
@@ -16593,6 +16690,14 @@ body {
       return t;
     } catch (e) { return null; }
   }
+  // v58: 열린 공원으로 넘어갈 때 이미 떠 있던 '발견!' 말풍선·토스트를 즉시 정리 (혼자 산책 전용 이벤트)
+  function walkClearFoundPop() {
+    if (walkRewardPopTimer) { clearTimeout(walkRewardPopTimer); walkRewardPopTimer = null; }
+    if (walkRewardPopEl && walkRewardPopEl.remove) { try { walkRewardPopEl.remove(); } catch (e) {} }
+    walkRewardPopEl = null;
+    if (walkDiscoverToastTimer) { clearTimeout(walkDiscoverToastTimer); walkDiscoverToastTimer = null; }
+    if (walkDiscoverToastEl && walkDiscoverToastEl.classList) { try { walkDiscoverToastEl.classList.remove('show'); } catch (e) {} }
+  }
   document.getElementById('btn-walk-make').addEventListener('click', () => showScreen('patterns'));
   document.getElementById('walk-stage').addEventListener('click', (e) => {
     const stage = e.currentTarget;
@@ -16692,6 +16797,9 @@ body {
         inner.classList.add('sniffing');
         inner.innerHTML = renderPixelPetSVG(getPet(), w, 28, 'sniff', a, h);
         parkOnMyPose('sniff');
+        // v58: '발견!' 말풍선·간식 확률 이벤트는 혼자 산책 모드에서만! 열린 공원(parkMode === 'park' 또는 parkJoined)에서는 절대 뜨지 않아요
+        const foundAllowed = (parkMode !== 'park') && !parkJoined;
+        if (foundAllowed) {
         // v41: 아이템 획득 문구 — 4.2초 동안 또렷하게 · 새 문구가 겹치지 않게 교체 + 시간 연장
         if (walkRewardPopTimer) { clearTimeout(walkRewardPopTimer); walkRewardPopTimer = null; }
         if (walkRewardPopEl && walkRewardPopEl.remove) walkRewardPopEl.remove();
@@ -16714,6 +16822,7 @@ body {
           if (walkRewardPopTimer) { clearTimeout(walkRewardPopTimer); walkRewardPopTimer = null; }
           if (sniffPop.remove) sniffPop.remove();
           walkRewardPopEl = null;
+          if (parkMode === 'park' || parkJoined) return;   // v58: 열린 공원에선 간식 이벤트 없음 (안전 가드)
           if (Math.random() < SNIFF_SNACK_CHANCE) {
             const snackDef = SNACK_DEFS[Math.floor(Math.random() * SNACK_DEFS.length)];
             addSnackOwned(snackDef.key, 1);
@@ -16730,6 +16839,7 @@ body {
         walkRewardPopEl = sniffPop;
         playTick(600, 0.06);
         walkRewardPopTimer = setTimeout(() => { walkRewardPopTimer = null; walkRewardPopEl = null; if (sniffPop.remove) sniffPop.remove(); }, WALK_REWARD_POP_MS);
+        }   // v58: foundAllowed — 혼자 산책일 때만 '발견!' 말풍선 생성
 
         walkResetTimer = setTimeout(() => {
           inner.classList.remove('sniffing');
@@ -17275,7 +17385,7 @@ body {
       if (n <= 0) return;
       rows.push({
         key: s.key, kind: 'treat', name: s.name,
-        desc: s.bubble + ' · 경험치 +' + s.xp + (s.coins ? ' · 은보빈 +' + s.coins : ''),
+        desc: s.bubble + ' · 경험치 +' + s.xp + (s.coins ? ' · 은보빈 +' + fmtBobbin(s.coins) : ''),
         count: n, badge: '×' + n, art: SNACK_ART[s.key], img: null
       });
     });
@@ -19622,6 +19732,7 @@ body {
   function parkSetModeUI(mode) {
     const prevMode = parkMode;
     parkMode = mode === 'park' ? 'park' : 'solo';
+    if (parkMode === 'park') { try { walkClearFoundPop(); } catch (e) {} }   // v58: 열린 공원에선 '발견!' 말풍선·토스트 즉시 정리
     try { parkRefreshMyHouseTag(); } catch (e) {}
     const soloBtn = document.getElementById('btn-walk-solo');
     const parkBtn = document.getElementById('btn-walk-park');
@@ -19975,8 +20086,8 @@ body {
   const WALK_GAUGE_STEP_MIN = 2;
   const WALK_GAUGE_STEP_MAX = 2;
   const WALK_GAUGE_FOUNTAIN_BONUS = 4;
-  const WALK_TREASURE_COIN_MIN = 5;
-  const WALK_TREASURE_COIN_MAX = 15;
+  const WALK_TREASURE_COIN_MIN = 500;   // v58: ×100 (5 → 500)
+  const WALK_TREASURE_COIN_MAX = 1500;  // v58: ×100 (15 → 1,500)
   const WALK_TREASURE_TITLE = '🎉 보물상자 발견!';
   let walkGaugeLastChargeAt = 0;
   let walkGaugeBumpTimer = null;
@@ -20093,7 +20204,7 @@ body {
     const rewardEl = document.getElementById('treasure-reward');
     const subEl = document.getElementById('treasure-sub');
     if (titleEl) titleEl.textContent = WALK_TREASURE_TITLE;
-    if (rewardEl) rewardEl.textContent = `은보빈 +${coins}개 + ${snack.name} 1개!`;
+    if (rewardEl) rewardEl.textContent = `은보빈 +${fmtBobbin(coins)}개 + ${snack.name} 1개!`;
     if (subEl) subEl.textContent = "간식은 홈의 '간식 주기'에서 바로 줄 수 있어요!";
     if (burst) burst.innerHTML = buildTreasureSparksHTML(rng);
     if (ov) { ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false'); }
@@ -20108,7 +20219,7 @@ body {
     return {
       opened: true, coins: coins, snackKey: snack.key, snackName: snack.name,
       beforeCoins: beforeCoins, afterCoins: getCoins(), gauge: getWalkGauge(),
-      rewardText: `은보빈 +${coins}개 + ${snack.name} 1개!`
+      rewardText: `은보빈 +${fmtBobbin(coins)}개 + ${snack.name} 1개!`
     };
   }
   function closeWalkTreasureBox() {
@@ -20392,8 +20503,8 @@ body {
   const FOUNTAIN_COOLDOWN_MS = 900;
   const FOUNTAIN_JUMP_MS = 950;
   const FOUNTAIN_WALK_ARRIVE_MS = 1150;   // .walk-dog-wrap 이동 transition 1.15s 와 같은 시각
-  const FOUNTAIN_BONUS_MIN = 3;
-  const FOUNTAIN_BONUS_MAX = 10;
+  const FOUNTAIN_BONUS_MIN = 300;   // v58: ×100 (3 → 300)
+  const FOUNTAIN_BONUS_MAX = 1000;  // v58: ×100 (10 → 1,000)
   const FOUNTAIN_SPLASH_LINES = ['첨벙! 시원해~', '와, 물장구다!', '물이 차가워!', '물보라 쏴아~', '여기 분수대 최고!'];
   const FOUNTAIN_DONE_LINE = '오늘은 행운의 은보빈을 이미 받았어요! (내일 다시)';
   const FOUNTAIN_DONE_BUBBLE = '행운의 은보빈은 내일 또!';
@@ -20573,7 +20684,7 @@ body {
       }
       const pop = document.createElement('div');
       pop.className = 'fountain-bonus-pop';
-      pop.textContent = '🪙 +' + bonus.amount;
+      pop.textContent = '🪙 +' + fmtBobbin(bonus.amount);
       if (pop.style) {
         pop.style.left = '-55px';
         pop.style.bottom = '14px';
@@ -20660,7 +20771,7 @@ body {
     // 말풍선: 보너스를 받으면 '행운의 은보빈 +N개!', 이미 받은 날이면 첨벙 멘트 + 가벼운 안내 토스트
     const splashLine = fountainPick(FOUNTAIN_SPLASH_LINES, o.rng);
     let bubble = splashLine;
-    if (bonus.claimed) bubble = '행운의 은보빈 +' + bonus.amount + '개!';
+    if (bonus.claimed) bubble = '행운의 은보빈 +' + fmtBobbin(bonus.amount) + '개!';
     else if (bonus.already) bubble = FOUNTAIN_DONE_BUBBLE;
     showMyParkBubble(bubble);
     if (bonus.already) showFriendToast(FOUNTAIN_DONE_LINE);
@@ -21007,17 +21118,17 @@ body {
   }
   // 등장 곤충 10종 (온순 7 + 선공 3) · 도감 12칸(10종 + ??? 2칸)
   const HUNT_SPECIES = {
-    // v54: sell = 판매가(은보빈) — v51 의 약 절반(흔한 2~4 · 희귀 7~10)
-    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 2, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 2, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 7, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
-    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 4, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
-    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 3, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 3, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 10, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
-    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 9, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
-    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 11, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
-    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 11, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
+    // v58: 곤충 판매가 — 은보빈 물가 ×100 대신 이 곤충들만 절반(×50) · 흔한 100~150 · 희귀 350~500 · 선공 450~550
+    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 100, move: 'flutter', size: 28, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 100, move: 'crawl', size: 24, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 350, move: 'dart', size: 30, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 24, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 150, move: 'flutter', size: 28, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 150, move: 'crawl', size: 26, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 500, move: 'drift', size: 30, desc: '달빛 아래 희귀종' },
+    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 450, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
+    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 550, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
+    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 550, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
     // v56: 👑 보스몹 2종 (깊은 밤나무 숲 · 달빛 별자리 숲) — 크기 1.6~1.8배 + 왕관/오라 · 높은 HP · 탭해서 여러 번 때려 물리쳐요
     night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '달빛이 감도는 밤나무 숲의 왕' },
     star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '별자리를 수놓은 날개의 왕' }
@@ -21376,7 +21487,7 @@ body {
   }
   const BOSS_FIRST_COLLECTION = 'bossFirst';
   const BOSS_FIRST_PENDING_KEY = 'mungotjang_boss_first_pending';
-  const BOSS_FIRST_FALLBACK_COINS = 30;
+  const BOSS_FIRST_FALLBACK_COINS = 3000;   // v58: ×100 (30 → 3,000)
   const BOSS_FIRST_FALLBACK_XP = 10;
   // v56: 보스 한정 '발밑 바닥 반짝이' 이펙트 4종 — 옷(망토) 아님! 펫 몸 위에는 아무것도 입히지 않고 발밑 바닥에만 반짝이가 흩뿌려져요
   //      · '이펙트' 전용 슬롯(상의·목·모자·악세사리·신발과 완전 별개 · 4종 중 택1 · 어떤 옷 위에든 함께 장착)
@@ -21475,12 +21586,12 @@ body {
         return { won: true, drops: adds };
       }
       const fb = huntBossFirstFallbackReward();
-      huntSetToast('👑 ' + sp.name + ' 최초 처치! 이미 가진 한정 도안이라 은보빈 +' + fb.coins + ' · 사냥 XP +' + fb.xp + ' 보상');
+      huntSetToast('👑 ' + sp.name + ' 최초 처치! 이미 가진 한정 도안이라 은보빈 +' + fmtBobbin(fb.coins) + ' · 사냥 XP +' + fb.xp + ' 보상');
       return { won: true, drops: [], fallback: true };
     }
     const fb = huntBossFirstFallbackReward();
     const who = (res && res.ownerName) ? (res.ownerName + '님이') : '다른 탐험가가';
-    huntSetToast('👑 ' + sp.name + ' 물리쳤어요! 한정 도안은 ' + who + ' 최초 처치자에게 이미 증정됐어요 → 은보빈 +' + fb.coins + ' · 사냥 XP +' + fb.xp);
+    huntSetToast('👑 ' + sp.name + ' 물리쳤어요! 한정 도안은 ' + who + ' 최초 처치자에게 이미 증정됐어요 → 은보빈 +' + fmtBobbin(fb.coins) + ' · 사냥 XP +' + fb.xp);
     return { won: false, drops: [], fallback: true };
   }
   // 오프라인·미로그인 보류 — 로컬에 담아 두고 안내 (연결되면 flushBossFirstPending 이 재시도)
@@ -21491,7 +21602,7 @@ body {
       saveBossFirstPending(list);
     }
     const fb = huntBossFirstFallbackReward();
-    huntSetToast('📡 오프라인이라 최초 처치 확인을 보류했어요 — 연결되면 한정 도안을 받아요 (은보빈 +' + fb.coins + ' · XP +' + fb.xp + ')');
+    huntSetToast('📡 오프라인이라 최초 처치 확인을 보류했어요 — 연결되면 한정 도안을 받아요 (은보빈 +' + fmtBobbin(fb.coins) + ' · XP +' + fb.xp + ')');
     return { pending: true, fallback: true };
   }
   // 보스 처치 — BOSS_LIMITED_FIRST_ONLY=true 일 때만: bossFirst/{bossId} 트랜잭션으로 최초 처치자 1명 확인/기록
@@ -21681,7 +21792,7 @@ body {
     const gain = sold * price;
     addCoins(gain);
     saveHuntBag(kept);
-    huntBagNote = `${sp.name} ${sold}마리를 팔았어요! +${gain} 은보빈`;
+    huntBagNote = `${sp.name} ${sold}마리를 팔았어요! +${fmtBobbin(gain)} 은보빈`;
     huntSetToast(huntBagNote);
     huntRefreshBagViews();
     return gain;
@@ -21693,7 +21804,7 @@ body {
     const n = bag.length;
     saveHuntBag([]);
     if (total > 0) addCoins(total);
-    huntBagNote = `곤충 ${n}마리를 전부 팔았어요! +${total} 은보빈`;
+    huntBagNote = `곤충 ${n}마리를 전부 팔았어요! +${fmtBobbin(total)} 은보빈`;
     huntSetToast(huntBagNote);
     huntRefreshBagViews();
     return total;
@@ -21718,8 +21829,8 @@ body {
     const main = document.getElementById('closet-bag-bar-main');
     if (main) main.textContent = `🎒 채집 가방 ${bag.length}/${getBagCap()}`;
     const val = document.getElementById('closet-bag-bar-val');
-    if (val) val.textContent = has ? `· 팔면 +${total} 은보빈` : '· 비어 있어요';
-    try { bar.setAttribute('aria-label', has ? `채집 가방 ${bag.length}/${getBagCap()} · 팔면 ${total} 은보빈 · 열기` : `채집 가방 ${bag.length}/${getBagCap()} · 비어 있어요 · 열기`); } catch (e) {}
+    if (val) val.textContent = has ? `· 팔면 +${fmtBobbin(total)} 은보빈` : '· 비어 있어요';
+    try { bar.setAttribute('aria-label', has ? `채집 가방 ${bag.length}/${getBagCap()} · 팔면 ${fmtBobbin(total)} 은보빈 · 열기` : `채집 가방 ${bag.length}/${getBagCap()} · 비어 있어요 · 열기`); } catch (e) {}
     return { count: bag.length, max: getBagCap(), total: total, has: has };
   }
   // v49: 입고 있는 옷의 제작 점수(0~100) → 사냥 능력치 (부위별 가장 높은 점수 1개만)
@@ -21804,6 +21915,7 @@ body {
   function huntSetModeUI() {
     const scr = document.getElementById('screen-walk');
     if (scr && scr.classList) scr.classList.toggle('is-hunt', huntPanelOpen);
+    try { if (!huntPanelOpen && document.body && document.body.classList) document.body.classList.remove('hunt-field-open'); } catch (e) {}
     const soloBtn = document.getElementById('btn-walk-solo');
     const parkBtn = document.getElementById('btn-walk-park');
     const huntBtn = document.getElementById('btn-walk-hunt');
@@ -21820,6 +21932,11 @@ body {
     const fieldEl = document.getElementById('hunt-field');
     if (mapsEl) mapsEl.hidden = view !== 'maps';
     if (fieldEl) fieldEl.hidden = view !== 'field';
+    // v58: 사냥터 필드가 열려 있는 동안엔 우상단 플로팅 ☰(#btn-menu-fab)를 숨겨 HUD·필드 아이콘과 겹치지 않게 해요 (HUD ☰ 는 지도 목록으로)
+    try {
+      if (document.body && document.body.classList) document.body.classList.toggle('hunt-field-open', view === 'field');
+      if (view === 'field') { try { setMenuOpen(false); } catch (e2) {} }
+    } catch (e) {}
   }
   function renderHuntMaps() {
     const info = huntLevelInfo();
@@ -21865,7 +21982,7 @@ body {
         // v54: 온순 몹이 없는 사냥터(노을 꽃언덕~)는 '판매 없음' — 팔 수 있는 곤충이 없어요 (출현 몹 이름은 여전히 비공개)
         const noSell = sellRange[1] <= 0;
         const lowHalfCard = !noSell && huntMapLowLvHalf(m, info.level);
-        reward.textContent = (noSell ? '판매 없음' : `판매 ${sellRange[0]}~${sellRange[1]}`) + ` · XP ${m.xpMin}~${m.xpMax}` + (lowHalfCard ? ' · 50%' : '');
+        reward.textContent = (noSell ? '판매 없음' : `판매 ${fmtBobbin(sellRange[0])}~${fmtBobbin(sellRange[1])}`) + ` · XP ${m.xpMin}~${m.xpMax}` + (lowHalfCard ? ' · 50%' : '');
         textParts.push(reward.textContent);
         btn.appendChild(reward);
         // 3줄: Lv 배지(잠금 🔒 Lv.N) + 입장 › / 🔒
@@ -21900,7 +22017,7 @@ body {
     const dmini = document.getElementById('hunt-dex-mini-text');
     if (dmini) dmini.textContent = `📖 곤충 도감 ${huntDexCount()}/${HUNT_DEX_MAX} · ` + huntTrophyBadgeText();   // v56: 트로피 진행 배지
     const bmini = document.getElementById('hunt-bag-mini-text');
-    if (bmini) { const bNow = getHuntBag(); const tv = huntBagTotalValue(bNow); bmini.textContent = `🎒 채집 가방 ${bNow.length}/${getBagCap()}` + (tv > 0 ? ` · 팔면 +${tv} 은보빈` : ''); }
+    if (bmini) { const bNow = getHuntBag(); const tv = huntBagTotalValue(bNow); bmini.textContent = `🎒 채집 가방 ${bNow.length}/${getBagCap()}` + (tv > 0 ? ` · 팔면 +${fmtBobbin(tv)} 은보빈` : ''); }
   }
   let huntEnterPendingMapId = '';   // v56: 입장 전 안내 팝업에서 [입장하기]를 누를 때 입장할 사냥터 id
   function huntOnMapCard(id) {
@@ -22251,9 +22368,9 @@ body {
     el.style.left = Math.round(x) + '%'; el.style.top = Math.round(y) + '%';
     const hpBar = `<span class="he-hp" aria-hidden="true"><span class="he-hp-fill" style="width:100%"></span></span>`;
     const marks = sp.kind === 'foe' ? `<span class="he-mark">!</span><span class="he-label">${sp.name}</span>`
-      : (sp.kind === 'boss' ? `<span class="he-aura" aria-hidden="true"></span><span class="he-label">👑 ${sp.name}</span>` : '');
+      : (sp.kind === 'boss' ? `<span class="he-aura" aria-hidden="true"></span><span class="he-label">👑 ${sp.name}</span>` : `<span class="he-mark">!</span><span class="he-label">${sp.name}</span>`);   // v58: 온순 곤충도 화나면(.is-provoked) '!' 마크·이름표 (평소엔 CSS 로 숨김)
     el.innerHTML = `<span class="he-sprite" style="background-image:url('hunt-bug-${sid}.png')"></span>` + marks + hpBar;
-    const e = { uid: ++huntEntSeq, sid: sid, kind: sp.kind, el: el, x: x, y: y, vx: 0, vy: 0, phase: Math.random() * 6.28, state: 'idle', t: 0, cd: 0, dir: 1, speed: 0, atkTime: 0, pause: 0, wpX: x, wpY: y, wpTime: 0, hp: maxHp, maxHp: maxHp };
+    const e = { uid: ++huntEntSeq, sid: sid, kind: sp.kind, el: el, x: x, y: y, vx: 0, vy: 0, phase: Math.random() * 6.28, state: 'idle', t: 0, cd: 0, dir: 1, speed: 0, atkTime: 0, pause: 0, wpX: x, wpY: y, wpTime: 0, provoked: false, hp: maxHp, maxHp: maxHp };
     huntInitMotion(e, sp);
     el.addEventListener('pointerdown', (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (ev && ev.stopPropagation) ev.stopPropagation(); huntOnEntTap(e); });
     box.appendChild(el);
@@ -22341,21 +22458,169 @@ body {
     if (huntState.raf) { try { if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(huntState.raf); clearTimeout(huntState.raf); } catch (e) {} huntState.raf = 0; }
   }
   // v56: 선공 몹 공격 상태 기계 (예고 → 돌진 → 충돌 → 당당한 포즈 → 쿨타임) — 보스는 더 위엄 있게(예고 0.6s · 빠른 돌진 · 2칸 데미지)
+  /* ===== v58: 🐝 선공 몹 추적 AI — idle 이면 지형(물·울타리)을 우회해 내 펫에게 다가와요 =====
+     · v57 의 24×24 격자 BFS + 시야 단축(huntFindPath)을 바탕으로, 선공 몹 전용 huntFoeFindPath 를 써요
+       (이웃 칸 사이도 huntPathClear 로 연결을 확인해 물가의 얇은 물줄기를 건너지 않고, 출발 칸 중심을 첫 경유지로 넣어 모서리에서 덜 걸려요)
+     · 경로는 매 프레임 다시 찾지 않고 0.55초 간격 · 또는 펫이 8% 이상 움직였을 때만 갱신 (e.chasePath · e.chaseIdx · e.chaseT · e.chasePX/PY)
+     · 추적 속도(%/초): 성난 왕벌 11 · 장수풍뎅이 9 · 가시 밤송이 10 · 보스 7.8 — 부담스럽지 않지만 확실히 다가와요
+     · 사거리(선공 28% · 보스 32%) 안 + 직선에 막힘이 없을 때(또는 아주 가까울 때) + 쿨타임이 끝나면 예고('!') → 돌진 → 쿵!
+     · 돌진 · 충돌 데미지 · 넉백 · ㅎㅎ 포즈 · 후퇴 쿨타임 연출은 기존(v56 · v57) 그대로예요 */
+  const HUNT_FOE_CHASE = { angry_bee: 11, rhino_beetle: 9, chestnut_burr: 10, night_boss: 7.8, star_boss: 7.8 };
+  const HUNT_FOE_CHASE_DEFAULT = 9;
+  const HUNT_FOE_CHASE_REPATH_SEC = 0.55;   // 경로 갱신 간격 (0.45~0.7초)
+  const HUNT_FOE_CHASE_REPATH_DIST = 8;     // 펫이 이만큼(8%) 이상 움직이면 바로 경로 갱신
+  const HUNT_FOE_REACH = 28, HUNT_FOE_BOSS_REACH = 32, HUNT_FOE_CLOSE_ENOUGH = 10;   // 예고→돌진 사거리 · 아주 가까우면 막힘 무시
+  function huntFoeChaseSpeed(e, sp) {
+    const v = e && HUNT_FOE_CHASE[e.sid];
+    if (typeof v === 'number') return v;
+    return (sp && sp.kind === 'boss') ? 7.8 : HUNT_FOE_CHASE_DEFAULT;
+  }
+  // v58: 선공 몹 전용 이웃 칸 연결표 — 24×24 격자에서 옆 칸 중심끼리 huntPathClear 로 진짜 이어지는지 미리 계산해 두고 BFS 에서 재사용
+  //      (v57 격자는 칸 중심만 봐서 물가의 얇은 물줄기를 건너지을 수 있었어요 — 선공 몹이 물가에서 멈추지 않게)
+  let huntFoeEdgeCache = { key: '', edges: null };
+  function huntFoeGridEdges(map) {
+    const info = huntBgCover();
+    const key = ((map && (map.id || map.bg)) || '') + '|' + Math.round(info.w) + 'x' + Math.round(info.h);
+    if (huntFoeEdgeCache.key === key && huntFoeEdgeCache.edges) return huntFoeEdgeCache.edges;
+    const grid = huntTerrainGrid(map), n = HUNT_GRID_N;
+    const edges = new Uint8Array(n * n * 2);   // [i*2] = 오른쪽 이웃과 통행 가능 · [i*2+1] = 아래 이웃과 통행 가능
+    const cxp = (i) => ((i % n) + 0.5) / n * 100, cyp = (i) => (Math.floor(i / n) + 0.5) / n * 100;
+    for (let gy = 0; gy < n; gy++) for (let gx = 0; gx < n; gx++) {
+      const i = gy * n + gx; if (grid[i]) continue;
+      if (gx + 1 < n && !grid[i + 1] && huntPathClear(map, cxp(i), cyp(i), cxp(i + 1), cyp(i + 1))) edges[i * 2] = 1;
+      if (gy + 1 < n && !grid[i + n] && huntPathClear(map, cxp(i), cyp(i), cxp(i + n), cyp(i + n))) edges[i * 2 + 1] = 1;
+    }
+    huntFoeEdgeCache = { key: key, edges: edges };
+    return edges;
+  }
+  // v58: 선공 몹 길찾기 — v57 huntFindPath 와 같은 24×24 BFS + 시야 단축이지만,
+  //      이웃 칸 사이도 진짜 통행 가능한지(연결표) 확인하고, 출발 칸 중심을 첫 경유지로 넣어 모서리에서 덜 걸려요
+  function huntFoeFindPath(map, fromX, fromY, toX, toY) {
+    if (!map) return [{ x: toX, y: toY }];
+    const grid = huntTerrainGrid(map), n = HUNT_GRID_N, edges = huntFoeGridEdges(map);
+    const tgt = huntSnapWalkable(map, toX, toY);
+    toX = tgt.x; toY = tgt.y;
+    if (huntPathClear(map, fromX, fromY, toX, toY)) return [{ x: toX, y: toY }];
+    const ca = huntGridCell(fromX, fromY), cb = huntGridCell(toX, toY);
+    const fa = huntGridNearestFree(grid, ca[0], ca[1]) || ca;
+    const fb = huntGridNearestFree(grid, cb[0], cb[1]) || cb;
+    const cen = (i) => ({ x: ((i % n) + 0.5) / n * 100, y: (Math.floor(i / n) + 0.5) / n * 100 });
+    const start = fa[1] * n + fa[0], goal = fb[1] * n + fb[0];
+    const prev = new Int32Array(n * n).fill(-1);
+    const seen = new Uint8Array(n * n);
+    const q = new Int32Array(n * n); let qh = 0, qt = 0;
+    q[qt++] = start; seen[start] = 1;
+    let found = (start === goal);
+    while (qh < qt && !found) {
+      const cur = q[qh++];
+      const cx = cur % n, cy = (cur - cx) / n;
+      if (cx + 1 < n) { const nb = cur + 1; if (!seen[nb] && !grid[nb] && edges[cur * 2]) { seen[nb] = 1; prev[nb] = cur; q[qt++] = nb; if (nb === goal) { found = true; break; } } }
+      if (cx - 1 >= 0) { const nb = cur - 1; if (!seen[nb] && !grid[nb] && edges[nb * 2]) { seen[nb] = 1; prev[nb] = cur; q[qt++] = nb; if (nb === goal) { found = true; break; } } }
+      if (cy + 1 < n) { const nb = cur + n; if (!seen[nb] && !grid[nb] && edges[cur * 2 + 1]) { seen[nb] = 1; prev[nb] = cur; q[qt++] = nb; if (nb === goal) { found = true; break; } } }
+      if (cy - 1 >= 0) { const nb = cur - n; if (!seen[nb] && !grid[nb] && edges[nb * 2 + 1]) { seen[nb] = 1; prev[nb] = cur; q[qt++] = nb; if (nb === goal) { found = true; break; } } }
+    }
+    if (!found) return null;
+    const cells = []; let cur = goal;
+    while (cur !== start && cur >= 0) { cells.push(cur); cur = prev[cur]; }
+    cells.reverse();
+    const pts = cells.map(cen);
+    pts.unshift(cen(start));
+    pts.push({ x: toX, y: toY });
+    // 시야 단축 — 지금 자리에서 직선으로 닿는 가장 먼 경유지로 건너뛰어요 (닿는 곳이 없으면 가장 가까운 경유지부터)
+    const out = []; let px = fromX, py = fromY, i = 0;
+    while (i < pts.length) {
+      let j = Math.min(pts.length - 1, i + 8);
+      for (; j > i; j--) { if (huntPathClear(map, px, py, pts[j].x, pts[j].y)) break; }
+      if (j < i) j = i;
+      out.push(pts[j]); px = pts[j].x; py = pts[j].y; i = j + 1;
+    }
+    return out;
+  }
+  // v58: 선공 몹 추적 이동 — 웨이포인트 경로를 따라 chaseSpeed 로 이동해요. 막히면 경로를 버리고 다음 프레임에 새로 찾아요
+  function huntFoeChaseMove(e, sp, dt, st, dist) {
+    if (!e.chasePath || e.chaseIdx >= e.chasePath.length) { e.chasePath = null; e.chaseIdx = 0; }
+    const moved = (typeof e.chasePX === 'number') ? Math.sqrt((st.petX - e.chasePX) * (st.petX - e.chasePX) + (st.petY - e.chasePY) * (st.petY - e.chasePY)) : 999;
+    e.chaseT = (typeof e.chaseT === 'number') ? e.chaseT - dt : 0;
+    if (!e.chasePath || e.chaseT <= 0 || moved >= HUNT_FOE_CHASE_REPATH_DIST) {
+      let p = null;
+      try { p = huntFoeFindPath(st.map, e.x, e.y, st.petX, st.petY); } catch (err) { p = null; }
+      e.chasePath = (p && p.length) ? p : null;
+      e.chaseIdx = 0; e.chaseT = HUNT_FOE_CHASE_REPATH_SEC; e.chasePX = st.petX; e.chasePY = st.petY;
+      if (!e.chasePath) return;   // 길을 못 찾으면(고립된 구역) 제자리에서 다음 갱신을 기다려요
+    }
+    let remain = huntFoeChaseSpeed(e, sp) * Math.max(0, dt);
+    let guard = 0;
+    while (remain > 0 && e.chasePath && e.chaseIdx < e.chasePath.length && guard++ < 4) {
+      const wp = e.chasePath[e.chaseIdx];
+      const wdx = wp.x - e.x, wdy = wp.y - e.y;
+      const wd = Math.sqrt(wdx * wdx + wdy * wdy);
+      if (wd <= Math.max(0.5, remain)) {
+        if (huntEntBlockedAt(st.map, wp.x, wp.y)) { e.chasePath = null; e.chaseT = 0; break; }
+        e.x = wp.x; e.y = wp.y; remain -= wd; e.chaseIdx++;
+      } else {
+        const sx = (wdx / wd) * remain, sy = (wdy / wd) * remain;
+        if (!huntEntBlockedAt(st.map, e.x + sx, e.y + sy)) { e.x += sx; e.y += sy; }
+        else if (!huntEntBlockedAt(st.map, e.x + sx, e.y)) { e.x += sx; e.chasePath = null; e.chaseT = 0; }   // 모서리 미끄러지기 — 막히면 경로를 새로
+        else if (!huntEntBlockedAt(st.map, e.x, e.y + sy)) { e.y += sy; e.chasePath = null; e.chaseT = 0; }
+        else {
+          // 물가 모서리에 끼었을 때 — 주변 8방향 중 목표 쪽에 가장 가까운 통행 가능한 칸으로 한 걸음 빠져나와요
+          const ux = wdx / wd, uy = wdy / wd;
+          let bx = 0, by = 0, bd = -9;
+          for (let a = 0; a < 8; a++) {
+            const ddx = Math.cos(a * Math.PI / 4), ddy = Math.sin(a * Math.PI / 4);
+            if (huntEntBlockedAt(st.map, e.x + ddx * remain, e.y + ddy * remain)) continue;
+            const dot = ddx * ux + ddy * uy; if (dot > bd) { bd = dot; bx = ddx; by = ddy; }
+          }
+          if (bd > -9) { e.x += bx * remain; e.y += by * remain; e.chasePath = null; e.chaseT = 0; }
+          else { e.chasePath = null; e.chaseT = 0.15; break; }
+        }
+        remain = 0;
+      }
+    }
+    e.x = Math.max(3, Math.min(97, e.x)); e.y = Math.max(3, Math.min(95, e.y));
+    if (e.chasePath && e.chaseIdx >= e.chasePath.length) { e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0; }
+  }
   function huntFoeFoeClass(e, cls) { if (e.el && e.el.classList) { try { e.el.classList.add(cls); } catch (err) {} } }
   function huntFoeClearCls(e) { if (e.el && e.el.classList) { try { e.el.classList.remove('is-alert', 'is-windup-foe', 'is-charge', 'is-pose'); } catch (err) {} } }
+  /* ===== v58: 😠 맞아서 화난 온순 곤충 — 한 대 맞았는데 살아 있으면(hp > 0) 반격 모드 =====
+     · e.provoked = true 로 전환 → 그 뒤로는 선공 몹과 똑같이 huntFoeStep(추적 · '!' 예고 · 돌진 · 충돌 huntFoeHit)으로 내 펫을 쫓아와요
+     · 데미지는 선공 몹보다 가볍게 기본 0.5칸 (보호력 적용 · 최소 0.25칸) — 햇살 풀밭에서 한 번 쳤다고 순식간에 기절하지 않게
+     · 한 방에 잡히면(hp <= 0) 이 전환까지 오지 않고 기존처럼 바로 포획되거나(확률) 도망 → 반격 없음
+     · 시각 표시: .is-provoked — 빨간 '!' 마크 + 이름표 + 살짝 붉은 기 (평소 온순 곤충은 그대로 조용히 돌아다님) */
+  const HUNT_GENTLE_ANGER_DMG = 0.5, HUNT_GENTLE_ANGER_MIN_DMG = 0.25;   // 반격 데미지 기본 0.5칸 · 최소 0.25칸
+  const HUNT_GENTLE_ANGER_CD_MIN = 0.8, HUNT_GENTLE_ANGER_CD_SPAN = 0.5;   // 맞고 나서 잠깐 부글부글(0.8~1.3초) → 곧 '!' 예고
+  function huntProvokeGentle(e, sp) {
+    if (!e || e.kind !== 'gentle' || e.provoked === true) return false;
+    e.provoked = true;
+    e.dmgBase = HUNT_GENTLE_ANGER_DMG;
+    e.state = 'idle'; e.atkTime = 0;
+    e.cd = HUNT_GENTLE_ANGER_CD_MIN + Math.random() * HUNT_GENTLE_ANGER_CD_SPAN;
+    e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0;
+    e.vx = 0; e.vy = 0;
+    if (e.el && e.el.classList) { try { e.el.classList.add('is-provoked'); } catch (err) {} }
+    return true;
+  }
   function huntFoeStep(e, sp, dt, st) {
     st = st || huntState; if (!st || !e) return;
     const dx = st.petX - e.x, dy = st.petY - e.y;
     const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
     if (typeof e.dmgBase !== 'number') e.dmgBase = (sp.kind === 'boss') ? 2 : ((st.map && (st.map.minProtect || 0) >= 25) ? 1.5 : 1);
-    if (!e.state || e.state === 'attack') { e.state = 'idle'; e.cd = (typeof e.cd === 'number' && e.cd > 0) ? e.cd : (1.0 + Math.random() * 1.2); e.atkTime = 0; }
+    if (e.provoked === true && e.kind === 'gentle') e.dmgBase = HUNT_GENTLE_ANGER_DMG;   // v58: 화난 온순 곤충 반격 데미지 0.5칸
+    if (!e.state || e.state === 'attack') { e.state = 'idle'; e.cd = (typeof e.cd === 'number' && e.cd > 0) ? e.cd : (1.0 + Math.random() * 1.2); e.atkTime = 0; e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0; }
     if (e.state === 'idle') {
       e.cd -= dt;
-      if (e.cd <= 0) {
+      // v58: 추적 AI — 사거리 안 + 직선에 막힘 없음(또는 아주 가까움) + 쿨타임 끝 → 예고('!') → 돌진
+      const reach = (sp.kind === 'boss') ? HUNT_FOE_BOSS_REACH : HUNT_FOE_REACH;
+      const lineClear = (dist <= HUNT_FOE_CLOSE_ENOUGH) || huntPathClear(st.map, e.x, e.y, st.petX, st.petY);
+      const inRange = (dist <= reach) && lineClear;
+      if (inRange && e.cd <= 0) {
         e.state = 'windup'; e.atkTime = 0;
         e.ax = dx / dist; e.ay = dy / dist;
+        e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0;
         huntFoeClearCls(e);
         huntFoeFoeClass(e, 'is-alert'); huntFoeFoeClass(e, 'is-windup-foe');   // 예고 '!' + 웅크림
+      } else if (!inRange) {
+        huntFoeChaseMove(e, sp, dt, st, dist);   // 멀거나 울타리 너머면 길 따라 쫓아와요
       }
     } else if (e.state === 'windup') {
       e.atkTime += dt;
@@ -22391,6 +22656,7 @@ body {
       } else if (e.atkTime > maxT || e.x < 2 || e.x > 98 || e.y < 2 || e.y > 96) {
         e.state = 'retreat'; e.atkTime = 0;
         e.cd = (sp.kind === 'boss') ? 2.8 : (2.5 + Math.random() * 1.0);   // 쿨타임 2.5~3.5초
+        e.chasePath = null; e.chaseIdx = 0;
         huntFoeClearCls(e);
       }
     } else if (e.state === 'pose') {
@@ -22406,7 +22672,7 @@ body {
       e.x = Math.max(3, Math.min(97, e.x)); e.y = Math.max(3, Math.min(95, e.y));
       if (huntEntBlockedAt(st.map, e.x, e.y)) { e.x = rpx; e.y = rpy; }   // v57: 후퇴도 물·울타리로 못 들어감
       e.cd -= dt;
-      if (e.cd <= 0) { e.state = 'idle'; e.atkTime = 0; e.cd = 0.9 + Math.random() * 1.1; huntFoeClearCls(e); }
+      if (e.cd <= 0) { e.state = 'idle'; e.atkTime = 0; e.cd = 0.9 + Math.random() * 1.1; e.chasePath = null; e.chaseIdx = 0; e.chaseT = 0; huntFoeClearCls(e); }
     }
     huntPlaceEnt(e);
   }
@@ -22418,7 +22684,7 @@ body {
     for (let i = st.ents.length - 1; i >= 0; i--) {
       const e = st.ents[i]; const sp = HUNT_SPECIES[e.sid]; if (!sp) continue;
       e.t += dt;
-      if (e.kind === 'gentle') {
+      if (e.kind === 'gentle' && !(e.provoked === true && e.state !== 'flee')) {   // v58: 맞아서 화난 온순 곤충(e.provoked)은 huntFoeStep 반격 AI 로!
         if (e.state === 'flee') {
           e.x += e.fx * dt; e.y += e.fy * dt;
           if (e.x < -6 || e.x > 106 || e.y < -6 || e.y > 106) {
@@ -22484,9 +22750,9 @@ body {
     const st = huntState; if (!st || !st.ents) return;
     const ents = st.ents;
     for (let i = 0; i < ents.length; i++) {
-      const a = ents[i]; if (!a || a.kind !== 'gentle' || a.state === 'flee') continue;
+      const a = ents[i]; if (!a || a.kind !== 'gentle' || a.state === 'flee' || a.provoked === true) continue;
       for (let j = i + 1; j < ents.length; j++) {
-        const b = ents[j]; if (!b || b.kind !== 'gentle' || b.state === 'flee') continue;
+        const b = ents[j]; if (!b || b.kind !== 'gentle' || b.state === 'flee' || b.provoked === true) continue;
         let dx = b.x - a.x, dy = b.y - a.y;
         let d = Math.sqrt(dx * dx + dy * dy);
         if (d >= HUNT_SEP_DIST) continue;
@@ -22513,7 +22779,7 @@ body {
     const now = Date.now();
     if (now < st.invUntil) return;
     const sp = HUNT_SPECIES[e.sid]; if (!sp) return;
-    huntMarkDex(e.sid, false);
+    if (e.kind !== 'gentle') huntMarkDex(e.sid, false);   // v58: 온순 곤충 반격은 도감 '만난 친구' 기록을 건드리지 않아요 (기존 동작 유지)
     if (Math.random() * 100 < st.stats.dodge) {
       st.invUntil = now + 600;
       huntShowPetBubble('살짝 피했어요!');
@@ -22523,7 +22789,8 @@ body {
     // v56: 선공 몹 피격 — 훅훅 깎이는 타격감! 기본 1칸 · 높은 사냥터 선공 1.5칸 · 보스 2칸 / 보호력으로 최대 60% 경감
     const dmgBase = (typeof e.dmgBase === 'number') ? e.dmgBase : (sp.kind === 'boss' ? 2 : ((st.map && (st.map.minProtect || 0) >= 25) ? 1.5 : 1));
     const red = Math.max(0, Math.min(0.6, (st.stats.protect || 0) / 100));
-    const dmg = Math.max(0.1, Math.round(dmgBase * (1 - red) * 100) / 100);
+    let dmg = Math.max(0.1, Math.round(dmgBase * (1 - red) * 100) / 100);
+    if (e.provoked === true && e.kind === 'gentle') dmg = Math.max(HUNT_GENTLE_ANGER_MIN_DMG, dmg);   // v58: 화난 온순 곤충 반격 — 보호력이 높아도 최소 0.25칸
     st.hp = Math.max(0, Math.round((st.hp - dmg) * 100) / 100);
     st.invUntil = now + 1200;
     st.hitCount++;
@@ -22818,7 +23085,8 @@ body {
     huntPopAt(e.x, Math.max(4, Math.round((e.y - 8) * 10) / 10), '-' + dmg, 'dmg');
     if (e.kind === 'gentle') {
       // v57c: 아직 살아 있음(여러 번 때려야 하는 몹) — 공격 상태만 비우고 대기열이 있으면 바로 다음 곤충으로! (st.attack null + 대기열 남음 데드락 방지)
-      if (e.hp > 0) { if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext(); return true; }
+      // v58: 살아 있으면 화나서 반격! huntProvokeGentle → 선공 몹과 같이 추적·예고('!')·돌진으로 내 펫을 쫓아와요 (한 방에 hp<=0 이면 이 줄에 오지 않고 바로 포획/도망)
+      if (e.hp > 0) { huntProvokeGentle(e, sp); if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext(); return true; }
       // HP 0 → 포획 성공률 판정 (기존 그대로) · 가방이 가득 차도 사냥은 계속 (XP·도감만)
       const rate = Math.max(0, Math.min(100, sp.rate + st.stats.capture));
       if (Math.random() * 100 < rate) {
@@ -22827,7 +23095,8 @@ body {
         if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext();
         return true;
       }
-      e.state = 'flee'; if (e.el && e.el.classList) e.el.classList.add('is-flee');
+      e.state = 'flee'; if (e.el && e.el.classList) { e.el.classList.add('is-flee'); e.el.classList.remove('is-provoked', 'is-alert', 'is-windup-foe', 'is-charge', 'is-pose'); }
+      e.provoked = false;   // v58: 도망가면 반격 모드 해제
       const ang = Math.atan2(e.y - st.petY, e.x - st.petX);
       e.fx = Math.cos(ang) * 60; e.fy = Math.sin(ang) * 42;
       const hadCombo = huntComboReset(false);   // v56: 놓치면 콤보 리셋
@@ -23181,11 +23450,11 @@ body {
         h += '<div class="hunt-sell-list">' + groups.map(g =>
           `<div class="hunt-sell-row" data-hunt-sell-row="${g.id}">` +
             `<span class="hbi-ico" style="background-image:url('hunt-bug-${g.id}.png')"></span>` +
-            `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${g.sell} 은보빈</small></span>` +
+            `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${fmtBobbin(g.sell)} 은보빈</small></span>` +
             (terrOwned && HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind === 'gentle' ? `<button type="button" class="hunt-display-btn" data-hunt-display="${g.id}">🫙 전시</button>` : '') +
-            `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${g.total} 은보빈</button>` +
+            `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${fmtBobbin(g.total)} 은보빈</button>` +
           `</div>`).join('') + '</div>';
-        h += `<button type="button" class="hunt-sell-all-btn" id="hunt-sell-all">전부 팔기 +${totalValue} 은보빈</button>`;
+        h += `<button type="button" class="hunt-sell-all-btn" id="hunt-sell-all">전부 팔기 +${fmtBobbin(totalValue)} 은보빈</button>`;
       }
     } else {
       const dex = getHuntDex();
@@ -23351,6 +23620,15 @@ body {
     huntPanelOpen = false;
     huntSetModeUI();
   }
+  // v58: 사냥터 필드 우상단 작은 아이콘 버튼(🎒 가방 · 📖 도감) — 필드(#hunt-scene) pointerdown 이동·공격과 겹치지 않게 전파를 막아요
+  function huntBindCornerBtn(btn, kind) {
+    if (!btn) return false;
+    const stop = (ev) => { try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch (e) {} };
+    btn.addEventListener('pointerdown', stop);
+    btn.addEventListener('touchstart', stop, { passive: true });
+    btn.addEventListener('click', (ev) => { stop(ev); try { playTick(600, 0.05); } catch (e) {} huntOpenSheet(kind); });
+    return true;
+  }
   function initHuntFeature() {
     const huntBtn = document.getElementById('btn-walk-hunt');
     if (huntBtn) huntBtn.addEventListener('click', () => { if (huntPanelOpen) return; try { playTick(660, 0.06); } catch (e) {} huntOpenPanel(); try { maybeOpenBossEventModal(); } catch (e) {} });   // v57b: 사냥터 탭 진입 → 보스 처치 한정 이펙트 이벤트 팝업 (하루 한 번)
@@ -23375,9 +23653,9 @@ body {
     const exitOv = document.getElementById('hunt-exit-overlay');
     if (exitOv) exitOv.addEventListener('click', (e) => { if (e.target === exitOv) huntCloseExitConfirm(true); });
     const bagBtn = document.getElementById('hunt-btn-bag');
-    if (bagBtn) bagBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('bag'); });
+    if (bagBtn) huntBindCornerBtn(bagBtn, 'bag');   // v58: 필드 우상단 🎒 아이콘 — pointerdown 전파를 막아 필드 이동·공격과 안 겹침
     const dexBtn = document.getElementById('hunt-btn-dex');
-    if (dexBtn) dexBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
+    if (dexBtn) huntBindCornerBtn(dexBtn, 'dex');   // v58: 필드 우상단 📖 아이콘
     const dexBtn2 = document.getElementById('hunt-btn-dex2');
     if (dexBtn2) dexBtn2.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} huntOpenSheet('dex'); });
     const bagBtn2 = document.getElementById('hunt-btn-bag2');
@@ -23601,7 +23879,7 @@ body {
   }
   function cloudSummaryText(data) {
     const s = summarizeCloudData(data);
-    return 'Lv.' + s.level + ' · 옷 ' + s.clothes + '벌 · 은보빈 ' + s.coins;
+    return 'Lv.' + s.level + ' · 옷 ' + s.clothes + '벌 · 은보빈 ' + fmtBobbin(s.coins);
   }
 
   // 아직 아무것도 안 한 새 기기인지 (첫 실행 펫 선택 전 · 옷 0벌 · XP/은보빈 0)
@@ -23904,6 +24182,7 @@ body {
           pendingOnboardAuthRestore = false;
           cloudMeta.pendingConflictUid = '';
           const count = applyCloudData(serverData);
+          try { reconcileEconomyV58AfterRestore(serverData); } catch (e) {}   // v58: 구버전 서버 저장본이면 10,000 리셋
           cloudLastUploadSig = JSON.stringify(collectCloudData());
           cloudMeta.email = email;
           cloudMeta.lastSyncAt = Number(d.updatedAt) || Date.now();
@@ -24008,6 +24287,7 @@ body {
     const pc = cloudPendingConflict;
     if (!pc) { closeCloudConflict(); return false; }
     const count = applyCloudData(pc.serverData || {});
+    try { reconcileEconomyV58AfterRestore(pc.serverData || {}); } catch (e) {}   // v58: 구버전 서버 저장본이면 10,000 리셋
     closeCloudConflict();
     cloudLastUploadSig = JSON.stringify(collectCloudData());
     cloudMeta.email = (cloudUser && cloudUser.email) || cloudMeta.email || '';
@@ -25090,6 +25370,7 @@ body {
   applyPremiumShopFlag();   // v39: 출시 무료 모드 — 프리미엄(금보빈) UI 를 첫 화면 전에 내려요
   applyRoomDecor();
   ensureLevelState();
+  try { migrateEconomyV58Once(); } catch (e) {}   // v58: 은보빈 물가 개편 1회성 리셋(기존 유저 → 10,000 · 새 기기는 첫 시작 때)
   renderPetPicker();
   renderPatternGrid();
   refreshSummaryViews();
