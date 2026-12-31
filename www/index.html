@@ -6606,7 +6606,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <p class="terrarium-sub" id="terrarium-sub">가방에서 곤충을 골라 유리병에 전시해요 · 홈 감상 전용 (사냥 없음)</p>
     <div class="terrarium-list" id="terrarium-list"></div>
     <div class="terrarium-actions">
-      <button type="button" class="terrarium-btn-remove" id="btn-terrarium-remove">빼기 (가방으로)</button>
+      <button type="button" class="terrarium-btn-remove" id="btn-terrarium-remove" style="white-space:nowrap;">빼기</button>
       <button type="button" class="terrarium-btn-off" id="btn-terrarium-off">병 치우기</button>
       <button type="button" class="terrarium-btn-close" id="btn-terrarium-close">닫기</button>
     </div>
@@ -12645,7 +12645,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62b';
+  const APP_VERSION = 'v62c';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22600,14 +22600,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getTerrariumState() {
     const st = getDecorState();
     const t = (st.terrarium && typeof st.terrarium === 'object') ? st.terrarium : {};
-    const bugId = (typeof t.bugId === 'string' && HUNT_SPECIES[t.bugId] && HUNT_SPECIES[t.bugId].kind === 'gentle') ? t.bugId : '';
+    const bugId = (typeof t.bugId === 'string' && HUNT_SPECIES[t.bugId] && HUNT_SPECIES[t.bugId].kind !== 'boss') ? t.bugId : '';
     return { owned: !!t.owned, on: t.owned ? t.on !== false : false, bugId: bugId, at: Number(t.at) || 0 };
   }
   function saveTerrariumState(patch) {
     const st = getDecorState();
     const cur = (st.terrarium && typeof st.terrarium === 'object') ? st.terrarium : {};
     st.terrarium = Object.assign({ owned: false, on: true, bugId: '', at: 0 }, cur, patch || {});
-    if (st.terrarium.bugId && !(HUNT_SPECIES[st.terrarium.bugId] && HUNT_SPECIES[st.terrarium.bugId].kind === 'gentle')) st.terrarium.bugId = '';
+    if (st.terrarium.bugId && !(HUNT_SPECIES[st.terrarium.bugId] && HUNT_SPECIES[st.terrarium.bugId].kind !== 'boss')) st.terrarium.bugId = '';
     saveDecorState(st);   // setLS + applyRoomDecor + 친구 집 동기화
     return getTerrariumState();
   }
@@ -22616,7 +22616,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     try { if (el.setAttribute) el.setAttribute('data-terrarium-bug', bugId || ''); } catch (e) {}
     const inner = (el.querySelector ? el.querySelector('.terrarium-inner') : null) || (el.children && el.children[0]) || el;   // v56: 마크업이 단순한 곳(검증 목 DOM)에선 el 자체에 넣어요
     if (!inner) return;
-    if (bugId && HUNT_SPECIES[bugId] && HUNT_SPECIES[bugId].kind === 'gentle') {
+    if (bugId && HUNT_SPECIES[bugId] && HUNT_SPECIES[bugId].kind !== 'boss') {
       inner.innerHTML = `<span class="terrarium-bug" data-bug="${bugId}" style="background-image:url('hunt-bug-${bugId}.png')"></span>`;
     } else {
       inner.innerHTML = '<span class="terrarium-empty-txt" aria-hidden="true"></span>';
@@ -24490,7 +24490,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           `<div class="hunt-sell-row" data-hunt-sell-row="${g.id}">` +
             `<span class="hbi-ico" style="background-image:url('hunt-bug-${g.id}.png')"></span>` +
             `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${fmtBobbin(g.sell)} 은보빈</small></span>` +
-            (terrOwned && HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind === 'gentle' ? `<button type="button" class="hunt-display-btn" data-hunt-display="${g.id}">🫙 전시</button>` : '') +
+            (terrOwned && HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind !== 'boss' ? `<button type="button" class="hunt-display-btn" data-hunt-display="${g.id}">🫙 전시</button>` : '') +
             `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${fmtBobbin(g.total)} 은보빈</button>` +
           `</div>`).join('') + '</div>';
         h += `<button type="button" class="hunt-sell-all-btn" id="hunt-sell-all">전부 팔기 +${fmtBobbin(totalValue)} 은보빈</button>`;
@@ -24583,7 +24583,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const sub = document.getElementById('terrarium-sub');
     if (sub) sub.textContent = ts.bugId ? `지금 전시 중 — ${HUNT_SPECIES[ts.bugId].name} · 홈 감상 전용 (사냥 없음)` : '가방에서 곤충을 골라 유리병에 전시해요 · 홈 감상 전용 (사냥 없음)';
     const bag = getHuntBag();
-    const groups = huntBagGroups(bag).filter(g => HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind === 'gentle');   // v56: 유리병 전시는 온순 곤충만
+    const groups = huntBagGroups(bag).filter(g => HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind !== 'boss');   // v62c: 유리병 전시는 보스 제외 모든 몹 허용
     const list = document.getElementById('terrarium-list');
     let h = '';
     if (!groups.length) {
@@ -24618,10 +24618,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     ov.classList.remove('show'); ov.setAttribute('aria-hidden', 'true');
     return true;
   }
-  // 가방의 온순 곤충 한 마리를 유리병에 전시 (이미 전시 중이면 그 곤충은 가방으로 돌아와 자리 유지)
+  // 가방의 몹(보스 제외) 한 마리를 유리병에 전시 (이미 전시 중이면 그 몹은 가방으로 돌아와 자리 유지)
   function terrariumPutBug(bugId) {
     const ts = getTerrariumState();
-    if (!(HUNT_SPECIES[bugId] && HUNT_SPECIES[bugId].kind === 'gentle')) return false;
+    if (!(HUNT_SPECIES[bugId] && HUNT_SPECIES[bugId].kind !== 'boss')) return false;
     if (ts.bugId === bugId) { try { alert_toast('이미 유리병에 전시 중이에요'); } catch (e) {} return false; }
     const bag = getHuntBag();
     const idx = bag.findIndex(b => b.id === bugId);
