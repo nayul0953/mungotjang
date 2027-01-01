@@ -12636,7 +12636,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v64b';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64c';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22272,11 +22272,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (pos <= 0.75) return 'strong';
     return 'vstrong';
   }
-  // 일반 몹 체력 = 처치 경험치와 비례(같은 값) · 보스는 bossHp 그대로(440~1720)라 훨씬 단단해요
+  // 일반 몹 체력 = 처치 경험치의 1.5배 · 보스는 bossHp 그대로(440~1720)라 훨씬 단단해요
   function huntMobHp(sp, map, sid) {
     if (!map) return 1;
     if (sp && sp.kind === 'boss') return Math.max(1, Math.round(map.bossHp || 100));
-    return Math.max(1, huntMobXp(sp, map, sid));
+    return Math.max(1, Math.round(huntMobXp(sp, map, sid) * 1.5));
   }
   // 처치 XP는 몹 레벨에 비례 — 반올림(레벨 × 0.5), 최소 1 (Lv.1=1 · Lv.11=6 · Lv.70=35) · 보스는 종별 XP 그대로
   function huntMobXp(sp, map, sid) {
