@@ -12636,7 +12636,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v64c';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64d';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22078,48 +22078,48 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // v64: 초반 5개 사냥터 전용 몹 11종 추가(총 35종) · lv = 초반 5맵에서만 쓰는 몹 레벨(이름표 색 기준)
   const HUNT_SPECIES = {
     // v59: 곤충 판매가 — v58 값(×50)의 절반(×25) · 흔한 50~75 · 희귀 175~250 · 선공 225~275 (보스는 판매 없음)
-    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 50, move: 'flutter', size: 28, lv: 1, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 50, move: 'crawl', size: 24, lv: 3, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 175, move: 'dart', size: 30, lv: 15, desc: '빠르게 슝! 희귀종' },
-    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 100, move: 'drift', size: 24, lv: 18, desc: '반짝반짝 빛나요' },
-    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 75, move: 'flutter', size: 28, lv: 6, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 75, move: 'crawl', size: 26, lv: 9, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 250, move: 'drift', size: 30, lv: 21, desc: '달빛 아래 희귀종' },
-    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 225, lv: 11, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
-    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 275, lv: 28, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
-    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 275, lv: 45, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
+    white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 25, move: 'flutter', size: 28, lv: 1, desc: '하얀 날개를 팔랑팔랑' },
+    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 25, move: 'crawl', size: 24, lv: 3, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 90, move: 'dart', size: 30, lv: 15, desc: '빠르게 슝! 희귀종' },
+    firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 50, move: 'drift', size: 24, lv: 18, desc: '반짝반짝 빛나요' },
+    yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 40, move: 'flutter', size: 28, lv: 6, desc: '노란 날개를 팔랑팔랑' },
+    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 40, move: 'crawl', size: 26, lv: 9, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 125, move: 'drift', size: 30, lv: 21, desc: '달빛 아래 희귀종' },
+    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 110, lv: 11, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
+    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 140, lv: 28, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
+    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 140, lv: 45, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
     // v56: 👑 보스몹 2종 (깊은 밤나무 숲 · 달빛 별자리 숲) — 크기 1.6~1.8배 + 왕관/오라 · 높은 HP · 탭해서 여러 번 때려 물리쳐요
     night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 45, desc: '달빛이 감도는 밤나무 숲의 왕' },
     star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 50, desc: '별자리를 수놓은 날개의 왕' },
     // v63: 새 사냥터 4곳 몹 12종 + 보스 4종
-    golden_scorpion: { name: '황금 전갈', xp: 22, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 300, lv: 52, desc: '황금 집게를 딱딱! 여러 번 때려야 잡아요!' },
-    mummy: { name: '미라', xp: 24, rate: 0, kind: 'foe', move: 'roll', size: 30, sell: 325, lv: 56, desc: '붕대를 풀풀 날리며 굴러와요!' },
-    desert_fox: { name: '사막 여우', xp: 14, rate: 45, kind: 'gentle', rare: true, sell: 300, move: 'dart', size: 30, lv: 54, desc: '큰 귀로 모래바람 소리를 들어요 · 희귀종' },
-    angry_crab: { name: '성난 꽃게', xp: 26, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 350, lv: 62, desc: '집게를 치켜들고 옆으로 돌진해요!' },
-    starfish: { name: '불가사리', xp: 10, rate: 65, kind: 'gentle', sell: 150, move: 'crawl', size: 26, lv: 57, desc: '모래 위에서 느긋하게 일광욕' },
-    hermit_crab: { name: '소라게', xp: 12, rate: 60, kind: 'gentle', sell: 175, move: 'crawl', size: 28, lv: 59, desc: '예쁜 소라집을 짊어지고 다녀요' },
-    cloud_sheep: { name: '구름 양', xp: 14, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 30, lv: 63, desc: '몽글몽글 구름 털이 푹신해요' },
-    rainbow_bird: { name: '무지개 새', xp: 18, rate: 42, kind: 'gentle', rare: true, sell: 375, move: 'flutter', size: 30, lv: 65, desc: '무지개 깃털을 팔랑팔랑 · 희귀종' },
-    star_fairy: { name: '별사탕 요정', xp: 28, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 400, lv: 67, desc: '별 지팡이로 장난을 쳐요! 여러 번 때려야 잡아요!' },
-    snowman: { name: '눈사람', xp: 30, rate: 0, kind: 'foe', move: 'roll', size: 32, sell: 425, lv: 70, desc: '눈덩이를 굴리며 다가와요!' },
-    penguin: { name: '펭귄', xp: 16, rate: 58, kind: 'gentle', sell: 225, move: 'crawl', size: 28, lv: 68, desc: '뒤뚱뒤뚱 귀엽게 걸어요' },
-    arctic_fox: { name: '북극 여우', xp: 20, rate: 40, kind: 'gentle', rare: true, sell: 450, move: 'dart', size: 30, lv: 69, desc: '하얀 털이 눈밭에 스며들어요 · 희귀종' },
+    golden_scorpion: { name: '황금 전갈', xp: 22, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 150, lv: 52, desc: '황금 집게를 딱딱! 여러 번 때려야 잡아요!' },
+    mummy: { name: '미라', xp: 24, rate: 0, kind: 'foe', move: 'roll', size: 30, sell: 160, lv: 56, desc: '붕대를 풀풀 날리며 굴러와요!' },
+    desert_fox: { name: '사막 여우', xp: 14, rate: 45, kind: 'gentle', rare: true, sell: 150, move: 'dart', size: 30, lv: 54, desc: '큰 귀로 모래바람 소리를 들어요 · 희귀종' },
+    angry_crab: { name: '성난 꽃게', xp: 26, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 175, lv: 62, desc: '집게를 치켜들고 옆으로 돌진해요!' },
+    starfish: { name: '불가사리', xp: 10, rate: 65, kind: 'gentle', sell: 75, move: 'crawl', size: 26, lv: 57, desc: '모래 위에서 느긋하게 일광욕' },
+    hermit_crab: { name: '소라게', xp: 12, rate: 60, kind: 'gentle', sell: 90, move: 'crawl', size: 28, lv: 59, desc: '예쁜 소라집을 짊어지고 다녀요' },
+    cloud_sheep: { name: '구름 양', xp: 14, rate: 60, kind: 'gentle', sell: 100, move: 'drift', size: 30, lv: 63, desc: '몽글몽글 구름 털이 푹신해요' },
+    rainbow_bird: { name: '무지개 새', xp: 18, rate: 42, kind: 'gentle', rare: true, sell: 190, move: 'flutter', size: 30, lv: 65, desc: '무지개 깃털을 팔랑팔랑 · 희귀종' },
+    star_fairy: { name: '별사탕 요정', xp: 28, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 200, lv: 67, desc: '별 지팡이로 장난을 쳐요! 여러 번 때려야 잡아요!' },
+    snowman: { name: '눈사람', xp: 30, rate: 0, kind: 'foe', move: 'roll', size: 32, sell: 210, lv: 70, desc: '눈덩이를 굴리며 다가와요!' },
+    penguin: { name: '펭귄', xp: 16, rate: 58, kind: 'gentle', sell: 110, move: 'crawl', size: 28, lv: 68, desc: '뒤뚱뒤뚱 귀엽게 걸어요' },
+    arctic_fox: { name: '북극 여우', xp: 20, rate: 40, kind: 'gentle', rare: true, sell: 225, move: 'dart', size: 30, lv: 69, desc: '하얀 털이 눈밭에 스며들어요 · 희귀종' },
     desert_boss: { name: '황금 스핑크스', xp: 70, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 56, desc: '사막 유적을 지키는 황금의 왕' },
     beach_boss: { name: '진주 조개왕', xp: 80, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 62, desc: '커다란 진주를 품은 바닷가의 왕' },
     sky_boss: { name: '무지개 고래', xp: 90, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 67, desc: '구름 바다를 헤엄치는 무지개 고래' },
     snow_boss: { name: '눈꽃 여왕', xp: 100, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 70, desc: '오로라 아래 눈꽃의 여왕' },
     // v64: 초반 5맵 전용 몹 11종 (맵마다 비슷 2 · 좀 더 쎈 1 · 완전 쎈 1 · 맵 간 겹침 0)
-    ant: { name: '개미', xp: 1, rate: 82, kind: 'gentle', sell: 50, move: 'crawl', size: 22, lv: 2, desc: '꼬물꼬물 떡잎을 나르는 부지런쟁이' },
-    grasshopper: { name: '방아깨비', xp: 4, rate: 58, kind: 'gentle', rare: true, sell: 120, move: 'dart', size: 28, lv: 5, desc: '풀잎 사이를 폴짝폴짝 뛰어다니는 희귀종' },
-    clover_caterpillar: { name: '클로버 애벌레', xp: 3, rate: 78, kind: 'gentle', sell: 70, move: 'crawl', size: 26, lv: 7, desc: '클로버 잎을 아삭아삭 먹어요' },
-    lotus_mantis: { name: '연꽃 사마귀', xp: 9, rate: 70, kind: 'gentle', sell: 150, move: 'crawl', size: 28, lv: 19, desc: '연꽃잎인 척 꼼짝 않고 앉아 있어요' },
-    sunset_longhorn: { name: '노을 하늘소', xp: 20, rate: 62, kind: 'gentle', sell: 220, move: 'crawl', size: 28, lv: 26, desc: '노을빛 등껍질에 긴 더듬이를 살랑살랑' },
-    water_beetle: { name: '물방개', xp: 7, rate: 70, kind: 'gentle', sell: 125, move: 'crawl', size: 26, lv: 12, desc: '물 위를 둥실둥실 헤엄쳐요' },
-    water_strider: { name: '소금쟁이', xp: 6, rate: 72, kind: 'gentle', sell: 100, move: 'dart', size: 24, lv: 13, desc: '물 위를 미끌미끌 미끄러져요' },
-    water_bug: { name: '물장군', xp: 16, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 250, lv: 17, desc: '낫 같은 앞다리를 들고 다가와요! 여러 번 때려야 잡아요!' },
-    peacock_butterfly: { name: '노을 공작나비', xp: 19, rate: 62, kind: 'gentle', sell: 200, move: 'flutter', size: 32, lv: 25, desc: '노을빛 날개에 공작눈 무늬가 반짝여요' },
-    stag_beetle: { name: '사슴벌레', xp: 22, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 300, lv: 31, desc: '큰 집게뿔로 직선 돌진! 여러 번 때려야 잡아요!' },
-    lotus_jewel: { name: '연꽃 비단벌레', xp: 24, rate: 52, kind: 'gentle', hidden: true, sell: 400, move: 'drift', size: 24, lv: 24, desc: '연꽃 위에만 아주 가끔 내려앉는 전설의 비단벌레' }
+    ant: { name: '개미', xp: 1, rate: 82, kind: 'gentle', sell: 25, move: 'crawl', size: 22, lv: 2, desc: '꼬물꼬물 떡잎을 나르는 부지런쟁이' },
+    grasshopper: { name: '방아깨비', xp: 4, rate: 58, kind: 'gentle', rare: true, sell: 60, move: 'dart', size: 28, lv: 5, desc: '풀잎 사이를 폴짝폴짝 뛰어다니는 희귀종' },
+    clover_caterpillar: { name: '클로버 애벌레', xp: 3, rate: 78, kind: 'gentle', sell: 35, move: 'crawl', size: 26, lv: 7, desc: '클로버 잎을 아삭아삭 먹어요' },
+    lotus_mantis: { name: '연꽃 사마귀', xp: 9, rate: 70, kind: 'gentle', sell: 75, move: 'crawl', size: 28, lv: 19, desc: '연꽃잎인 척 꼼짝 않고 앉아 있어요' },
+    sunset_longhorn: { name: '노을 하늘소', xp: 20, rate: 62, kind: 'gentle', sell: 110, move: 'crawl', size: 28, lv: 26, desc: '노을빛 등껍질에 긴 더듬이를 살랑살랑' },
+    water_beetle: { name: '물방개', xp: 7, rate: 70, kind: 'gentle', sell: 60, move: 'crawl', size: 26, lv: 12, desc: '물 위를 둥실둥실 헤엄쳐요' },
+    water_strider: { name: '소금쟁이', xp: 6, rate: 72, kind: 'gentle', sell: 50, move: 'dart', size: 24, lv: 13, desc: '물 위를 미끌미끌 미끄러져요' },
+    water_bug: { name: '물장군', xp: 16, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 125, lv: 17, desc: '낫 같은 앞다리를 들고 다가와요! 여러 번 때려야 잡아요!' },
+    peacock_butterfly: { name: '노을 공작나비', xp: 19, rate: 62, kind: 'gentle', sell: 100, move: 'flutter', size: 32, lv: 25, desc: '노을빛 날개에 공작눈 무늬가 반짝여요' },
+    stag_beetle: { name: '사슴벌레', xp: 22, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 150, lv: 31, desc: '큰 집게뿔로 직선 돌진! 여러 번 때려야 잡아요!' },
+    lotus_jewel: { name: '연꽃 비단벌레', xp: 24, rate: 52, kind: 'gentle', hidden: true, sell: 200, move: 'drift', size: 24, lv: 24, desc: '연꽃 위에만 아주 가끔 내려앉는 전설의 비단벌레' }
   };
   // v56: 곤충 종별 XP — 맵 표기 XP A~B 는 그 맵에 나오는 곤충·희귀·선공·보스 xp 의 실제 최소~최대
   function huntMapXpRange(map) {
@@ -23391,7 +23391,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const savedHp = huntReadSavedHp();
     const hpStart = Math.max(1, Math.min(HUNT_HP_MAX, savedHp.hp));
     const regenWait0 = Math.max(1000, getAdminBalance().regenInSec * 1000);
-    huntState = { map: map, hp: hpStart, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: startSpot.x, petY: startSpot.y, petPath: null, petPathI: 0, bag: getHuntBag(), hitCount: 0, attack: null, dexPause: false, combo: 0, comboAt: 0, comboTimer: 0, comboXpCarry: 0, attackQueue: [], lastHitAt: Date.now(), regenNextAt: Date.now() + regenWait0 };
+    huntState = { map: map, hp: hpStart, invUntil: 0, stats: stats, ents: [], raf: 0, lastTs: 0, running: false, ko: false, koToken: null, petX: startSpot.x, petY: startSpot.y, petPath: null, petPathI: 0, bag: getHuntBag(), hitCount: 0, attack: null, dexPause: false, combo: 0, comboAt: 0, comboTimer: 0, comboXpCarry: 0, attackQueue: [], autoEnt: null, lastHitAt: Date.now(), regenNextAt: Date.now() + regenWait0 };
     const nameEl = document.getElementById('hunt-map-name'); if (nameEl) nameEl.textContent = map.name;
     const lvEl = document.getElementById('hunt-hud-lv'); if (lvEl) lvEl.textContent = '사냥 Lv.' + info.level;
     const bg = document.getElementById('hunt-bg'); if (bg) { bg.src = map.bg; if (bg.style) bg.style.filter = map.filter || ''; }   // v51: 배경 4장 재활용 + 맵별 filter tint
@@ -24197,6 +24197,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const e = st.attack.ent;
     huntAttackPetClass('');
     if (e && e.el && e.el.classList) { try { e.el.classList.remove('is-hit'); } catch (err) {} }
+    if (st.autoEnt === e) st.autoEnt = null;   // v64d
     st.attack = null;
     return true;
   }
@@ -24243,6 +24244,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (pet.classList) { pet.classList.remove('is-windup', 'is-attack', 'is-recoil'); if (dir < 0) pet.classList.add('is-face-left'); else pet.classList.remove('is-face-left'); }
     }
     const nowMs = huntNowMs();
+    st.autoEnt = e;   // v64d: 한 번 톡 치면 이 몹이 잡힐 때까지 계속 때려요
     st.attack = { ent: e, sid: e.sid, uid: e.uid, phase: 'move', dir: dir, moveMs: moveMs, t0: nowMs, deadline: nowMs + moveMs, timer: 0 };
     const tok = setTimeout(() => huntAttackWindup(e), moveMs);
     if (st.attack && st.attack.uid === e.uid) st.attack.timer = tok;
@@ -24325,15 +24327,22 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (e.kind === 'gentle') {
       // v57c: 아직 살아 있음(여러 번 때려야 하는 몹) — 공격 상태만 비우고 대기열이 있으면 바로 다음 곤충으로! (st.attack null + 대기열 남음 데드락 방지)
       // v58: 살아 있으면 화나서 반격! huntProvokeGentle → 선공 몹과 같이 추적·예고('!')·돌진으로 내 펫을 쫓아와요 (한 방에 hp<=0 이면 이 줄에 오지 않고 바로 포획/도망)
-      if (e.hp > 0) { huntProvokeGentle(e, sp); if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext(); return true; }
+      if (e.hp > 0) {
+        huntProvokeGentle(e, sp);
+        if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext();
+        else huntAutoReattack(e);   // v64d: 잡힐 때까지 계속 공격
+        return true;
+      }
       // HP 0 → 포획 성공률 판정 (기존 그대로) · 가방이 가득 차도 사냥은 계속 (XP·도감만)
       const rate = Math.max(0, Math.min(100, sp.rate + st.stats.capture));
       if (Math.random() * 100 < rate) {
+        if (st.autoEnt === e) st.autoEnt = null;
         huntCatch(e, sp);
         // v56: 처치 직후 대기열 첫 곤충으로 바로 돌진 (도감/드랍 모달이 열렸으면 모달이 대기열을 비워요)
         if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext();
         return true;
       }
+      if (st.autoEnt === e) st.autoEnt = null;
       e.state = 'flee'; if (e.el && e.el.classList) { e.el.classList.add('is-flee'); e.el.classList.remove('is-provoked', 'is-alert', 'is-windup-foe', 'is-charge', 'is-pose'); }
       e.provoked = false;   // v58: 도망가면 반격 모드 해제
       const ang = Math.atan2(e.y - st.petY, e.x - st.petX);
@@ -24346,7 +24355,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
       return false;
     }
     // 선공 몹 · 보스몹: HP 0 이면 물리침 (보상 XP · 보스는 한정 도안 드랍) · v57c: 살아 있으면 대기열 이어서 (데드락 방지)
-    if (e.hp > 0) { if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext(); return true; }
+    if (e.hp > 0) {
+      if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext();
+      else huntAutoReattack(e);   // v64d: 선공 몹·보스도 잡힐 때까지 계속 공격
+      return true;
+    }
+    if (st.autoEnt === e) st.autoEnt = null;
     if (e.kind === 'boss') { huntBossDefeat(e, sp); if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext(); return true; }
     huntFoeDefeat(e, sp);
     if (st.attackQueue && st.attackQueue.length && !st.dexPause && st.running && !st.ko) huntChainNext();
@@ -24499,19 +24513,57 @@ body.hunt-field-open .menu-fab { display: none !important; }
     }
     return false;
   }
+  // v64d: 몹을 한 번 톡 치면 잡힐 때까지 계속 때려요 — 살아 있으면 잠깐 쉬었다가 같은 몹을 다시 공격
+  function huntAutoReattack(e) {
+    const st = huntState; if (!st || st.ko || !e) return false;
+    const tok = setTimeout(() => {
+      if (huntState !== st || !st || st.ko || !st.running || st.dexPause || st.attack) return;
+      if (st.ents.indexOf(e) < 0 || e.state === 'flee') return;
+      if (typeof e.hp === 'number' && e.hp <= 0) return;
+      if (st.attackQueue && st.attackQueue.length) { huntChainNext(); return; }
+      huntAttackStart(e);
+    }, 240);
+    huntRespawnTimers.push(tok);
+    return true;
+  }
+  // v64d: 때리는 중에 다른 몹을 톡 치면 → 누른 몹을 먼저 처치하고, 살아 있던 원래 몹은 그 뒤에 이어서
+  function huntTapSwitch(e) {
+    const st = huntState; if (!st || !e) return false;
+    const cur = st.attack ? st.attack.ent : (st.autoEnt || null);
+    if (!cur || cur.uid === e.uid) return false;
+    const q = st.attackQueue || (st.attackQueue = []);
+    const i = q.findIndex(x => x.uid === e.uid);
+    if (i >= 0) q.splice(i, 1);
+    q.unshift({ sid: e.sid, uid: e.uid, ent: e });
+    if (e.el && e.el.classList) { try { e.el.classList.add('is-queued'); } catch (err) {} }
+    if (st.ents.indexOf(cur) >= 0 && cur.state !== 'flee' && !(typeof cur.hp === 'number' && cur.hp <= 0)) {
+      const j = q.findIndex(x => x.uid === cur.uid);
+      if (j >= 0) q.splice(j, 1);
+      q.push({ sid: cur.sid, uid: cur.uid, ent: cur });
+    }
+    while (q.length > HUNT_ATTACK_QUEUE_MAX) { const d = q.pop(); if (d && d.ent && d.ent.el && d.ent.el.classList) { try { d.ent.el.classList.remove('is-queued'); } catch (err) {} } }
+    try { huntPopAt(e.x, Math.max(4, Math.round((e.y - 11) * 10) / 10), '⏳ 먼저!', 'queue'); } catch (err) {}
+    st.autoEnt = null;
+    return true;
+  }
   function huntOnEntTap(e) {
     const st = huntState; if (!st || st.ko || !e) return;
     const sp = HUNT_SPECIES[e.sid]; if (!sp) return;
     if (e.state === 'flee') return;
     if (sp.kind === 'foe') huntMarkDex(e.sid, false);   // 선공 몹은 도감 '만난 친구' 기록
-    // v57c: 공격 중이면 다른 곤충 탭 → 대기열에 추가 (최대 3 · 중복 금지) · 공격은 그대로 진행
-    if (st.attack) {
-      huntQueueAdd(e);
-      return;
+    // v64d: 때리는 중이거나 자동으로 이어서 때릴 몹이 있는데 다른 몹을 톡 치면 → 누른 몹을 먼저 처치!
+    if (st.attack || (st.autoEnt && st.autoEnt.uid !== e.uid)) {
+      if (huntTapSwitch(e)) { if (!st.attack) huntChainNext(); return; }
+      if (st.attack) return;
     }
-    // v57c: 공격은 끝났는데 대기열만 남은 상태(예: HP 높은 몹을 몇 대 때린 직후) → 대기열에 넣고 바로 연계 재개 (터치 먹통 방지)
+    // v57c: 대기열이 남은 상태에서 새 몹을 톡 치면 누른 몹을 맨 앞으로 넣고 바로 연계 재개 (터치 먹통 방지)
     if ((st.attackQueue || []).length > 0 && st.running && !st.dexPause) {
-      huntQueueAdd(e);
+      const q = st.attackQueue;
+      const i = q.findIndex(x => x.uid === e.uid);
+      if (i >= 0) q.splice(i, 1);
+      q.unshift({ sid: e.sid, uid: e.uid, ent: e });
+      if (e.el && e.el.classList) { try { e.el.classList.add('is-queued'); } catch (err) {} }
+      while (q.length > HUNT_ATTACK_QUEUE_MAX) q.pop();
       huntChainNext();
       return;
     }
