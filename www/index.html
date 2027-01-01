@@ -12592,7 +12592,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62i';
+  const APP_VERSION = 'v62j';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22352,9 +22352,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // 보스 처치로만 얻는 한정 도안 — 상점 판매 불가 · 그로 만든 완성 옷도 판매 불가(rareLimit)
   const BOSS_DROPS_KEY = 'mungotjang_boss_drops';     // 보유한 한정 도안 effectId 배열 (setLS → 클라우드 동기화)
   const HUNT_BOSS_DROP_RATE = 0.5;                    // 첫 처치 확정 → 이후 처치 50% 확률 (아직 없는 도안이 있을 때만)
-  const HUNT_BOSS_RESPAWN_MS = 5 * 60 * 1000;   // v62: 보스 리스폰 14초 → 5분
-  const HUNT_BOSS_MAP_RESPAWN_MS = 5 * 60 * 1000;   // v62: 보스와 함께 있는 몹(보스맵 선공 몹)도 리스폰 5분
-  function huntRespawnMs(map, normalMs) { return (map && map.boss) ? HUNT_BOSS_MAP_RESPAWN_MS : normalMs; }
+  const HUNT_BOSS_RESPAWN_MS = 60 * 1000;   // v62j: 보스 리스폰 1분
+  const HUNT_BOSS_MAP_RESPAWN_MS = 0;       // v62j: 보스맵 일반·선공 몹은 대기 없이 기본 리스폰(0.3~5.8초) 사용
+  function huntRespawnMs(map, normalMs) { return normalMs; }
   const HUNT_ATTACK_QUEUE_MAX = 3;   // v56: 멀티 탭 연계 공격 — 대기열 최대 3마리 (처치 직후 첫 대기열로 바로 돌진)                 // 보스를 물리치면 14초 뒤 다시 등장
   /* ===== v56: 보스 한정 도안 증정 스위치 — BOSS_LIMITED_FIRST_ONLY =====
      false (지금 · 출시 전): 누구든 보스를 잡으면 지금처럼 한정 도안 드랍 (첫 처치 확정 · 이후 50%)
