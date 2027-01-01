@@ -5556,15 +5556,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-bag-empty small { font-family: inherit; font-size: 11px; color: #a08a74; }
 .hunt-sell-note { margin: 4px 0 8px; padding: 6px 10px; border-radius: 999px; background: #e8f3df; border: 1.5px solid #b9d6a0; color: #3f6a2e; font-size: 12px; font-weight: 700; text-align: center; }
 .hunt-sell-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
-.hunt-sell-row { display: flex; align-items: center; gap: 6px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 6px 8px; }
-.hunt-sell-row .hbi-ico { display: inline-block; flex: 0 0 auto; width: 24px; height: 24px; background-size: 200% 100%; background-repeat: no-repeat; image-rendering: pixelated; }
+.hunt-sell-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; background: #fffaf0; border: 1.5px solid #e6d5bb; border-radius: 12px; padding: 8px 10px; }
+.hunt-sell-row .hsr-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hunt-sell-row .hbi-ico { display: inline-block; flex: 0 0 auto; width: 30px; height: 30px; background-size: 200% 100%; background-repeat: no-repeat; image-rendering: pixelated; }
 .hunt-sell-row .hsr-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
-.hunt-sell-row .hsr-info strong { font-family: 'Jua', sans-serif; font-size: 13px; color: #4b3524; font-weight: 400; white-space: nowrap; }
+.hunt-sell-row .hsr-info strong { font-family: 'Jua', sans-serif; font-size: 14px; color: #4b3524; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .hunt-sell-row .hsr-info em { font-style: normal; color: #c0636b; }
-.hunt-sell-row .hsr-info small { font-size: 10px; color: #9a7a62; white-space: nowrap; }
-.hunt-sell-btn { flex: 0 0 auto; min-height: 32px; border-radius: 999px; border: 1.5px solid #d97a82; background: #fff0f1; color: #a8444d; font-family: 'Jua', sans-serif; font-size: 12px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.hunt-sell-row .hsr-info small { font-size: 11px; color: #9a7a62; white-space: nowrap; }
+.hunt-sell-row .hsr-actions { display: flex; align-items: center; gap: 6px; }
+.hunt-sell-btn { flex: 1 1 auto; min-height: 34px; border-radius: 999px; border: 1.5px solid #d97a82; background: #fff0f1; color: #a8444d; font-family: 'Jua', sans-serif; font-size: 12.5px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
 /* v56: 채집 가방 시트의 🫙 전시 버튼(유리병 테라리움 보유 시) */
-.hunt-display-btn { flex: 0 0 auto; min-height: 32px; border-radius: 999px; border: 1.5px solid #b79bd8; background: #f6f0fd; color: #6b4a86; font-family: 'Jua', sans-serif; font-size: 11.5px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+.hunt-display-btn { flex: 0 0 auto; min-width: 78px; min-height: 34px; border-radius: 999px; border: 1.5px solid #b79bd8; background: #f6f0fd; color: #6b4a86; font-family: 'Jua', sans-serif; font-size: 12px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
 .hunt-display-btn:active { transform: scale(.96); }
 .hunt-sell-btn:active { transform: scale(.96); }
 .hunt-sell-all-btn { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #e0b04a; background: #fff3d6; color: #7a4a17; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin: 2px 0 4px; }
@@ -5583,7 +5585,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 .hunt-stats-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 6px 0 4px; font-size: 11px; color: #5b3f2c; }
 .hunt-stats-row span { background: #faf0df; border: 1px solid #e6d5bb; border-radius: 999px; padding: 2px 8px; }
 .hunt-sheet-close { width: 100%; min-height: 40px; border-radius: 999px; border: 1.5px solid #d97a82; background: #d97a82; color: #fff; font-family: 'Jua', sans-serif; font-size: 14px; cursor: pointer; margin-top: 4px; }
-.hunt-sheet-hint { font-size: 11px; color: #9a7a62; text-align: center; margin: 4px 0 8px; }
+.hunt-sheet-hint { font-size: 11px; color: #9a7a62; text-align: center; margin: 4px 0 8px; word-break: keep-all; }
 /* v51: 새 곤충 도감 등록 창 */
 .hunt-dexnew-overlay .result-card { max-width: 320px; width: 88%; text-align: center; }
 .hunt-dexnew-title { font-family: 'Jua', sans-serif; font-size: 18px; color: #4b3524; margin: 0 0 6px; }
@@ -24476,10 +24478,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
       } else {
         h += '<div class="hunt-sell-list">' + groups.map(g =>
           `<div class="hunt-sell-row" data-hunt-sell-row="${g.id}">` +
-            `<span class="hbi-ico" style="background-image:url('hunt-bug-${g.id}.png')"></span>` +
-            `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${fmtBobbin(g.sell)} 은보빈</small></span>` +
-            (terrOwned && HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind !== 'boss' ? `<button type="button" class="hunt-display-btn" data-hunt-display="${g.id}">🫙 전시</button>` : '') +
-            `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${fmtBobbin(g.total)} 은보빈</button>` +
+            `<div class="hsr-top">` +
+              `<span class="hbi-ico" style="background-image:url('hunt-bug-${g.id}.png')"></span>` +
+              `<span class="hsr-info"><strong>${g.name} <em>×${g.count}</em></strong><small>1마리 ${fmtBobbin(g.sell)} 은보빈</small></span>` +
+            `</div>` +
+            `<div class="hsr-actions">` +
+              (terrOwned && HUNT_SPECIES[g.id] && HUNT_SPECIES[g.id].kind !== 'boss' ? `<button type="button" class="hunt-display-btn" data-hunt-display="${g.id}">🫙 전시</button>` : '') +
+              `<button type="button" class="hunt-sell-btn" data-hunt-sell="${g.id}">팔기 +${fmtBobbin(g.total)} 은보빈</button>` +
+            `</div>` +
           `</div>`).join('') + '</div>';
         h += `<button type="button" class="hunt-sell-all-btn" id="hunt-sell-all">전부 팔기 +${fmtBobbin(totalValue)} 은보빈</button>`;
       }
