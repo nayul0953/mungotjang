@@ -5539,7 +5539,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 @keyframes huntPop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -70%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
 .hunt-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff6c2; box-shadow: 0 0 6px #ffd34d; animation: huntSpark .55s ease-out forwards; }
 @keyframes huntSpark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2); } }
-.hunt-toast { position: absolute; left: 10px; right: 102px; top: 10px; max-width: none; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transform: translateY(-4px); transition: opacity .16s ease-in, transform .16s ease-in; text-align: center; pointer-events: none; z-index: 8; }   /* v58: 우상단 아이콘 버튼(🎒·📖) 자리를 비워 두고 왼쪽 영역 안에서 가운데 정렬 */
+.hunt-toast { position: absolute; left: 10px; right: 10px; top: 54px; max-width: none; background: rgba(60,38,16,.82); color: #fff8ea; font-family: 'Jua', sans-serif; font-size: 13px; border-radius: 999px; padding: 6px 12px; opacity: 0; transform: translateY(-4px); transition: opacity .16s ease-in, transform .16s ease-in; text-align: center; pointer-events: none; z-index: 8; }   /* v64b: 우상단 아이콘 버튼 줄(💊·🎒·📖) 아래로 내려 가려지지 않게 — 필드 폭 전체 사용 */
 .hunt-toast.show { opacity: 1; transform: translateY(0); transition: opacity .2s ease-out, transform .24s ease-out; }
 /* v58: 사냥터 필드 우상단 아이콘 버튼 2개 — 🎒 채집 가방(0/20) · 📖 곤충 도감(0/12) 작은 반투명 둥근 버튼 + 아래쪽 숫자 배지 */
 .hunt-corner-dock { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 6px; z-index: 10; }
@@ -12065,6 +12065,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const th = b.children && b.children[0];
       if (th && th.style) th.style.background = petStudioPatternTileBg(pid, look);
     });
+    if (r.pointRow) r.pointRow.style.display = (look.pattern === 'solid') ? 'none' : '';   // v64b: 단색=숨김 · 가슴/양말=보임
     if (r.saveBtn) {
       if (inst.mode === 'start') {
         const typed = String(inst.name || '').trim();
@@ -12166,6 +12167,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     patBox.appendChild(petStudioEl('div', 'pet-studio-box-head', '🐾 무늬 (Pattern)'));
     patBox.appendChild(petStudioPatternTiles(mode, look.pattern, look, refs));
     const pointRow = petStudioEl('div', 'pet-point-row');
+    pointRow.setAttribute('data-point-row', '1');
+    if (look.pattern === 'solid') pointRow.style.display = 'none';   // v64b: 단색이면 무늬 색 줄 숨김
+    refs.pointRow = pointRow;
     pointRow.appendChild(petStudioEl('div', 'pet-point-label', '무늬 색 (Point Color)'));
     pointRow.appendChild(petStudioSwatchRow(mode, 'pointColor', PET_FUR_PALETTE, look.pointColor, prefix + '-pointcolor', refs, 'pet-point-swatches'));
     patBox.appendChild(pointRow);
@@ -12632,7 +12636,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62q';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64b';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22075,56 +22079,58 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const HUNT_SPECIES = {
     // v59: 곤충 판매가 — v58 값(×50)의 절반(×25) · 흔한 50~75 · 희귀 175~250 · 선공 225~275 (보스는 판매 없음)
     white_butterfly: { name: '흰나비', xp: 1, rate: 70, kind: 'gentle', sell: 50, move: 'flutter', size: 28, lv: 1, desc: '하얀 날개를 팔랑팔랑' },
-    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 50, move: 'crawl', size: 24, lv: 2, desc: '느긋하게 기어 다녀요' },
-    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 175, move: 'dart', size: 30, lv: 14, desc: '빠르게 슝! 희귀종' },
+    ladybug: { name: '무당벌레', xp: 2, rate: 80, kind: 'gentle', sell: 50, move: 'crawl', size: 24, lv: 3, desc: '느긋하게 기어 다녀요' },
+    blue_dragonfly: { name: '파란 잠자리', xp: 8, rate: 55, kind: 'gentle', rare: true, sell: 175, move: 'dart', size: 30, lv: 15, desc: '빠르게 슝! 희귀종' },
     firefly: { name: '반딧불이', xp: 6, rate: 60, kind: 'gentle', sell: 100, move: 'drift', size: 24, lv: 18, desc: '반짝반짝 빛나요' },
     yellow_butterfly: { name: '노랑나비', xp: 3, rate: 70, kind: 'gentle', sell: 75, move: 'flutter', size: 28, lv: 6, desc: '노란 날개를 팔랑팔랑' },
-    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 75, move: 'crawl', size: 26, lv: 8, desc: '꽃 위를 어슬렁' },
-    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 250, move: 'drift', size: 30, lv: 20, desc: '달빛 아래 희귀종' },
-    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 225, lv: 9, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
-    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 275, lv: 26, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
-    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 275, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
+    flower_beetle: { name: '꽃무지', xp: 4, rate: 75, kind: 'gentle', sell: 75, move: 'crawl', size: 26, lv: 9, desc: '꽃 위를 어슬렁' },
+    moon_moth: { name: '달빛 나방', xp: 12, rate: 50, kind: 'gentle', rare: true, sell: 250, move: 'drift', size: 30, lv: 21, desc: '달빛 아래 희귀종' },
+    angry_bee: { name: '성난 왕벌', xp: 15, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 225, lv: 11, desc: '천천히 쫓아와요! 여러 번 때려야 잡아요!' },
+    rhino_beetle: { name: '장수풍뎅이', xp: 20, rate: 0, kind: 'foe', move: 'charge', size: 32, sell: 275, lv: 28, desc: '직선으로 다가와요 · 여러 번 때려야 잡아요!' },
+    chestnut_burr: { name: '가시 밤송이', xp: 18, rate: 0, kind: 'foe', move: 'roll', size: 28, sell: 275, lv: 45, desc: '제자리에서 굴러와요 · 여러 번 때려야 잡아요!' },
     // v56: 👑 보스몹 2종 (깊은 밤나무 숲 · 달빛 별자리 숲) — 크기 1.6~1.8배 + 왕관/오라 · 높은 HP · 탭해서 여러 번 때려 물리쳐요
-    night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '달빛이 감도는 밤나무 숲의 왕' },
-    star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '별자리를 수놓은 날개의 왕' },
+    night_boss: { name: '달빛 장수왕', xp: 40, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 45, desc: '달빛이 감도는 밤나무 숲의 왕' },
+    star_boss: { name: '별자리 나방왕', xp: 60, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 50, desc: '별자리를 수놓은 날개의 왕' },
     // v63: 새 사냥터 4곳 몹 12종 + 보스 4종
-    golden_scorpion: { name: '황금 전갈', xp: 22, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 300, desc: '황금 집게를 딱딱! 여러 번 때려야 잡아요!' },
-    mummy: { name: '미라', xp: 24, rate: 0, kind: 'foe', move: 'roll', size: 30, sell: 325, desc: '붕대를 풀풀 날리며 굴러와요!' },
-    desert_fox: { name: '사막 여우', xp: 14, rate: 45, kind: 'gentle', rare: true, sell: 300, move: 'dart', size: 30, desc: '큰 귀로 모래바람 소리를 들어요 · 희귀종' },
-    angry_crab: { name: '성난 꽃게', xp: 26, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 350, desc: '집게를 치켜들고 옆으로 돌진해요!' },
-    starfish: { name: '불가사리', xp: 10, rate: 65, kind: 'gentle', sell: 150, move: 'crawl', size: 26, desc: '모래 위에서 느긋하게 일광욕' },
-    hermit_crab: { name: '소라게', xp: 12, rate: 60, kind: 'gentle', sell: 175, move: 'crawl', size: 28, desc: '예쁜 소라집을 짊어지고 다녀요' },
-    cloud_sheep: { name: '구름 양', xp: 14, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 30, desc: '몽글몽글 구름 털이 푹신해요' },
-    rainbow_bird: { name: '무지개 새', xp: 18, rate: 42, kind: 'gentle', rare: true, sell: 375, move: 'flutter', size: 30, desc: '무지개 깃털을 팔랑팔랑 · 희귀종' },
-    star_fairy: { name: '별사탕 요정', xp: 28, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 400, desc: '별 지팡이로 장난을 쳐요! 여러 번 때려야 잡아요!' },
-    snowman: { name: '눈사람', xp: 30, rate: 0, kind: 'foe', move: 'roll', size: 32, sell: 425, desc: '눈덩이를 굴리며 다가와요!' },
-    penguin: { name: '펭귄', xp: 16, rate: 58, kind: 'gentle', sell: 225, move: 'crawl', size: 28, desc: '뒤뚱뒤뚱 귀엽게 걸어요' },
-    arctic_fox: { name: '북극 여우', xp: 20, rate: 40, kind: 'gentle', rare: true, sell: 450, move: 'dart', size: 30, desc: '하얀 털이 눈밭에 스며들어요 · 희귀종' },
-    desert_boss: { name: '황금 스핑크스', xp: 70, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '사막 유적을 지키는 황금의 왕' },
-    beach_boss: { name: '진주 조개왕', xp: 80, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '커다란 진주를 품은 바닷가의 왕' },
-    sky_boss: { name: '무지개 고래', xp: 90, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '구름 바다를 헤엄치는 무지개 고래' },
-    snow_boss: { name: '눈꽃 여왕', xp: 100, rate: 0, kind: 'boss', move: 'boss', size: 56, desc: '오로라 아래 눈꽃의 여왕' },
+    golden_scorpion: { name: '황금 전갈', xp: 22, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 300, lv: 52, desc: '황금 집게를 딱딱! 여러 번 때려야 잡아요!' },
+    mummy: { name: '미라', xp: 24, rate: 0, kind: 'foe', move: 'roll', size: 30, sell: 325, lv: 56, desc: '붕대를 풀풀 날리며 굴러와요!' },
+    desert_fox: { name: '사막 여우', xp: 14, rate: 45, kind: 'gentle', rare: true, sell: 300, move: 'dart', size: 30, lv: 54, desc: '큰 귀로 모래바람 소리를 들어요 · 희귀종' },
+    angry_crab: { name: '성난 꽃게', xp: 26, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 350, lv: 62, desc: '집게를 치켜들고 옆으로 돌진해요!' },
+    starfish: { name: '불가사리', xp: 10, rate: 65, kind: 'gentle', sell: 150, move: 'crawl', size: 26, lv: 57, desc: '모래 위에서 느긋하게 일광욕' },
+    hermit_crab: { name: '소라게', xp: 12, rate: 60, kind: 'gentle', sell: 175, move: 'crawl', size: 28, lv: 59, desc: '예쁜 소라집을 짊어지고 다녀요' },
+    cloud_sheep: { name: '구름 양', xp: 14, rate: 60, kind: 'gentle', sell: 200, move: 'drift', size: 30, lv: 63, desc: '몽글몽글 구름 털이 푹신해요' },
+    rainbow_bird: { name: '무지개 새', xp: 18, rate: 42, kind: 'gentle', rare: true, sell: 375, move: 'flutter', size: 30, lv: 65, desc: '무지개 깃털을 팔랑팔랑 · 희귀종' },
+    star_fairy: { name: '별사탕 요정', xp: 28, rate: 0, kind: 'foe', move: 'chase', size: 28, sell: 400, lv: 67, desc: '별 지팡이로 장난을 쳐요! 여러 번 때려야 잡아요!' },
+    snowman: { name: '눈사람', xp: 30, rate: 0, kind: 'foe', move: 'roll', size: 32, sell: 425, lv: 70, desc: '눈덩이를 굴리며 다가와요!' },
+    penguin: { name: '펭귄', xp: 16, rate: 58, kind: 'gentle', sell: 225, move: 'crawl', size: 28, lv: 68, desc: '뒤뚱뒤뚱 귀엽게 걸어요' },
+    arctic_fox: { name: '북극 여우', xp: 20, rate: 40, kind: 'gentle', rare: true, sell: 450, move: 'dart', size: 30, lv: 69, desc: '하얀 털이 눈밭에 스며들어요 · 희귀종' },
+    desert_boss: { name: '황금 스핑크스', xp: 70, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 56, desc: '사막 유적을 지키는 황금의 왕' },
+    beach_boss: { name: '진주 조개왕', xp: 80, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 62, desc: '커다란 진주를 품은 바닷가의 왕' },
+    sky_boss: { name: '무지개 고래', xp: 90, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 67, desc: '구름 바다를 헤엄치는 무지개 고래' },
+    snow_boss: { name: '눈꽃 여왕', xp: 100, rate: 0, kind: 'boss', move: 'boss', size: 56, lv: 70, desc: '오로라 아래 눈꽃의 여왕' },
     // v64: 초반 5맵 전용 몹 11종 (맵마다 비슷 2 · 좀 더 쎈 1 · 완전 쎈 1 · 맵 간 겹침 0)
-    ant: { name: '개미', xp: 1, rate: 82, kind: 'gentle', sell: 50, move: 'crawl', size: 22, lv: 1, desc: '꼬물꼬물 떡잎을 나르는 부지런쟁이' },
-    grasshopper: { name: '방아깨비', xp: 4, rate: 58, kind: 'gentle', rare: true, sell: 120, move: 'dart', size: 28, lv: 4, desc: '풀잎 사이를 폴짝폴짝 뛰어다니는 희귀종' },
-    clover_caterpillar: { name: '클로버 애벌레', xp: 3, rate: 78, kind: 'gentle', sell: 70, move: 'crawl', size: 26, lv: 6, desc: '클로버 잎을 아삭아삭 먹어요' },
-    lotus_mantis: { name: '연꽃 사마귀', xp: 9, rate: 70, kind: 'gentle', sell: 150, move: 'crawl', size: 28, lv: 18, desc: '연꽃잎인 척 꼼짝 않고 앉아 있어요' },
-    sunset_longhorn: { name: '노을 하늘소', xp: 20, rate: 62, kind: 'gentle', sell: 220, move: 'crawl', size: 28, lv: 25, desc: '노을빛 등껍질에 긴 더듬이를 살랑살랑' },
+    ant: { name: '개미', xp: 1, rate: 82, kind: 'gentle', sell: 50, move: 'crawl', size: 22, lv: 2, desc: '꼬물꼬물 떡잎을 나르는 부지런쟁이' },
+    grasshopper: { name: '방아깨비', xp: 4, rate: 58, kind: 'gentle', rare: true, sell: 120, move: 'dart', size: 28, lv: 5, desc: '풀잎 사이를 폴짝폴짝 뛰어다니는 희귀종' },
+    clover_caterpillar: { name: '클로버 애벌레', xp: 3, rate: 78, kind: 'gentle', sell: 70, move: 'crawl', size: 26, lv: 7, desc: '클로버 잎을 아삭아삭 먹어요' },
+    lotus_mantis: { name: '연꽃 사마귀', xp: 9, rate: 70, kind: 'gentle', sell: 150, move: 'crawl', size: 28, lv: 19, desc: '연꽃잎인 척 꼼짝 않고 앉아 있어요' },
+    sunset_longhorn: { name: '노을 하늘소', xp: 20, rate: 62, kind: 'gentle', sell: 220, move: 'crawl', size: 28, lv: 26, desc: '노을빛 등껍질에 긴 더듬이를 살랑살랑' },
     water_beetle: { name: '물방개', xp: 7, rate: 70, kind: 'gentle', sell: 125, move: 'crawl', size: 26, lv: 12, desc: '물 위를 둥실둥실 헤엄쳐요' },
-    water_strider: { name: '소금쟁이', xp: 6, rate: 72, kind: 'gentle', sell: 100, move: 'dart', size: 24, lv: 12, desc: '물 위를 미끌미끌 미끄러져요' },
-    water_bug: { name: '물장군', xp: 16, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 250, lv: 15, desc: '낫 같은 앞다리를 들고 다가와요! 여러 번 때려야 잡아요!' },
+    water_strider: { name: '소금쟁이', xp: 6, rate: 72, kind: 'gentle', sell: 100, move: 'dart', size: 24, lv: 13, desc: '물 위를 미끌미끌 미끄러져요' },
+    water_bug: { name: '물장군', xp: 16, rate: 0, kind: 'foe', move: 'chase', size: 30, sell: 250, lv: 17, desc: '낫 같은 앞다리를 들고 다가와요! 여러 번 때려야 잡아요!' },
     peacock_butterfly: { name: '노을 공작나비', xp: 19, rate: 62, kind: 'gentle', sell: 200, move: 'flutter', size: 32, lv: 25, desc: '노을빛 날개에 공작눈 무늬가 반짝여요' },
-    stag_beetle: { name: '사슴벌레', xp: 22, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 300, lv: 28, desc: '큰 집게뿔로 직선 돌진! 여러 번 때려야 잡아요!' },
-    lotus_jewel: { name: '연꽃 비단벌레', xp: 24, rate: 52, kind: 'gentle', hidden: true, sell: 400, move: 'drift', size: 24, lv: 21, desc: '연꽃 위에만 아주 가끔 내려앉는 전설의 비단벌레' }
+    stag_beetle: { name: '사슴벌레', xp: 22, rate: 0, kind: 'foe', move: 'charge', size: 30, sell: 300, lv: 31, desc: '큰 집게뿔로 직선 돌진! 여러 번 때려야 잡아요!' },
+    lotus_jewel: { name: '연꽃 비단벌레', xp: 24, rate: 52, kind: 'gentle', hidden: true, sell: 400, move: 'drift', size: 24, lv: 24, desc: '연꽃 위에만 아주 가끔 내려앉는 전설의 비단벌레' }
   };
   // v56: 곤충 종별 XP — 맵 표기 XP A~B 는 그 맵에 나오는 곤충·희귀·선공·보스 xp 의 실제 최소~최대
   function huntMapXpRange(map) {
     const xs = [];
     if (!map) return [1, 2];
-    (map.bugs || []).forEach(b => { const sp = HUNT_SPECIES[b.id]; if (sp && sp.xp) xs.push(sp.xp); });
-    (map.rares || []).forEach(id => { const sp = HUNT_SPECIES[id]; if (sp && sp.xp) xs.push(sp.xp); });
-    (map.foes || []).forEach(f => { const sp = HUNT_SPECIES[f.id]; if (sp && sp.xp) xs.push(sp.xp); });
-    if (map.boss && HUNT_SPECIES[map.boss] && HUNT_SPECIES[map.boss].xp) xs.push(HUNT_SPECIES[map.boss].xp);
+    const addOne = (id) => { const sp = HUNT_SPECIES[id]; if (sp) xs.push(huntMobXp(sp, map, id)); };
+    (map.bugs || []).forEach(b => addOne(b.id));
+    (map.rares || []).forEach(id => addOne(id));
+    (map.foes || []).forEach(f => addOne(f.id));
+    if (map.hidden && map.hidden.id) addOne(map.hidden.id);
+    if (map.boss && HUNT_SPECIES[map.boss]) xs.push(HUNT_SPECIES[map.boss].xp);
     if (!xs.length) return [1, 2];
     return [Math.min.apply(null, xs), Math.max.apply(null, xs)];
   }
@@ -22220,14 +22226,14 @@ body.hunt-field-open .menu-fab { display: none !important; }
       xpMin: 19, xpMax: 22, rareRate: 0, hpMin: 20, hpMax: 28,
       bugs: [{ id: 'peacock_butterfly', n: 4 }, { id: 'sunset_longhorn', n: 3 }], rares: [], foes: [{ id: 'rhino_beetle', min: 1, max: 2 }, { id: 'stag_beetle', min: 1, max: 2 }] },   // v64: 비슷(노을 공작나비·노을 하늘소) · 좀 더 쎈(장수풍뎅이) · 완전 쎈(사슴벌레·선공)
     { id: 'amber', name: '호박빛 숲길', emoji: '🍂', unlock: 32, minProtect: 44, lvRange: 'Lv.32~39', bg: 'hunt-bg-amber.jpg', filter: '', blurb: '호박빛 단풍 숲길 · 낙엽이 사각',
-      xpMin: 4, xpMax: 7, rareRate: 0, hpMin: 25, hpMax: 35,
+      xpMin: 4, xpMax: 7, rareRate: 0, hpMin: 25, hpMax: 35, lvOver: { angry_bee: 35, rhino_beetle: 39 },
       bugs: [], rares: [], foes: [{ id: 'angry_bee', min: 3, max: 5 }, { id: 'rhino_beetle', min: 2, max: 3 }] },
     { id: 'night', name: '깊은 밤나무 숲', emoji: '🌙', unlock: 40, minProtect: 50, lvRange: 'Lv.40~45', bg: 'hunt-bg-night.jpg', filter: '', blurb: '달빛 밤나무 숲 · 귀틀다리 · 등불 · 개울',
-      xpMin: 4, xpMax: 8, rareRate: 0, hpMin: 28, hpMax: 40,
+      xpMin: 4, xpMax: 8, rareRate: 0, hpMin: 28, hpMax: 40, lvOver: { rhino_beetle: 42, chestnut_burr: 45 },
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
       boss: 'night_boss', bossHp: 440, bossDrops: ['leaves'] },   // v62b: 보스 HP ×2 (220→440) · v60: 보스 드랍 분리
     { id: 'star', name: '달빛 별자리 숲', emoji: '🌌', unlock: 46, minProtect: 55, lvRange: 'Lv.46~50', bg: 'hunt-bg-star.jpg', filter: '', blurb: '별 쏟아지는 밤 숲 · 별빛 가득',
-      xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48,
+      xpMin: 5, xpMax: 9, rareRate: 0, hpMin: 34, hpMax: 48, lvOver: { rhino_beetle: 48, chestnut_burr: 50 },
       bugs: [], rares: [], foes: [{ id: 'rhino_beetle', min: 2, max: 3 }, { id: 'chestnut_burr', min: 2, max: 3 }],
       boss: 'star_boss', bossHp: 680, bossDrops: ['moon'] },   // v62b: 보스 HP ×2 (340→680) · v60: 달빛 별자리 숲
     // v63: 새 사냥터 4곳 (Lv.51~70 · 레벨 상한 70 확장)
@@ -22249,14 +22255,37 @@ body.hunt-field-open .menu-fab { display: none !important; }
       boss: 'snow_boss', bossHp: 1720, bossDrops: ['starlight'] }   // v62b: 보스 HP ×2 (860→1720)
   ];
   HUNT_MAPS.forEach(m => { const r = huntMapXpRange(m); m.xpMin = r[0]; m.xpMax = r[1]; });   // v56: 맵 XP 범위 자동
-  // v64: 몹 이름표 글자색 — 초반 5개 사냥터에서만 몹 레벨(sp.lv) − 내 사냥 Lv 기준 · 그 밖의 맵은 맵 lvRange 위 끝 기준(기존과 같음)
-  const HUNT_LV_MAPS = { meadow: 1, clover: 1, stream: 1, pond: 1, sunset: 1 };
+  // v64b: 몹 레벨은 모든 사냥터의 모든 몹에 있다 — 같은 종이 여러 맵에 나오면 맵의 lvOver 가 그 맵 레벨
   HUNT_MAPS.forEach(m => { const mm = String(m.lvRange || '').match(/~\s*(\d+)/); m.lvHi = mm ? Number(mm[1]) : m.unlock; });
-  function huntLabelLvClass(sp, map) {
+  function huntMobLv(sp, map, sid) {
+    if (map && map.lvOver && sid && typeof map.lvOver[sid] === 'number') return map.lvOver[sid];
+    if (sp && typeof sp.lv === 'number') return sp.lv;
+    return (map && typeof map.lvHi === 'number') ? map.lvHi : (map ? map.unlock : 1);
+  }
+  // 몹 등급(맵 기준): 그 사냥터 레벨 범위(예: 1~5) 안에서 몹 레벨 위치 — 아래 30% = 비슷 · 75%까지 = 좀 더 쎈 · 맨 위 = 완전 쎈
+  function huntMobTier(sp, map, sid) {
+    const lo = (map && map.unlock) || 1;
+    const hi = (map && typeof map.lvHi === 'number' && map.lvHi > lo) ? map.lvHi : lo;
+    const lv = huntMobLv(sp, map, sid);
+    const pos = (lv - lo) / Math.max(1, hi - lo);
+    if (pos <= 0.30) return 'similar';
+    if (pos <= 0.75) return 'strong';
+    return 'vstrong';
+  }
+  // 일반 몹 체력 = 처치 경험치와 비례(같은 값) · 보스는 bossHp 그대로(440~1720)라 훨씬 단단해요
+  function huntMobHp(sp, map, sid) {
+    if (!map) return 1;
+    if (sp && sp.kind === 'boss') return Math.max(1, Math.round(map.bossHp || 100));
+    return Math.max(1, huntMobXp(sp, map, sid));
+  }
+  // 처치 XP는 몹 레벨에 비례 — 반올림(레벨 × 0.5), 최소 1 (Lv.1=1 · Lv.11=6 · Lv.70=35) · 보스는 종별 XP 그대로
+  function huntMobXp(sp, map, sid) {
+    if (sp && sp.kind === 'boss') return Math.max(1, Math.round((sp && sp.xp) || 1));
+    return Math.max(1, Math.round(huntMobLv(sp, map, sid) * 0.5));
+  }
+  function huntLabelLvClass(sp, map, sid) {
     const lv = huntLevelInfo().level;
-    let mlv = null;
-    if (map && HUNT_LV_MAPS[map.id] && sp && typeof sp.lv === 'number') mlv = sp.lv;
-    if (mlv === null) mlv = (map && typeof map.lvHi === 'number') ? map.lvHi : (map ? map.unlock : lv);
+    const mlv = huntMobLv(sp, map, sid);
     const diff = mlv - lv;
     if (diff <= -1) return 'lv-low';
     if (diff === 0) return 'lv-eq';
@@ -22270,7 +22299,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const e = st.ents[i]; if (!e || !e.el || !e.el.querySelector) continue;
       const sp = HUNT_SPECIES[e.sid]; if (!sp || sp.kind === 'boss') continue;
       const lab = e.el.querySelector('.he-label'); if (!lab) continue;
-      const cls = huntLabelLvClass(sp, st.map);
+      const cls = huntLabelLvClass(sp, st.map, e.sid);
       if (lab.classList.contains(cls)) continue;
       lab.classList.remove('lv-low', 'lv-eq', 'lv-high', 'lv-vhigh');
       lab.classList.add(cls);
@@ -23542,17 +23571,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const el = document.createElement('div');
     const size = sp.size || 26;
     const stNow = huntState;
-    // v56: 몸 체력(HP) — 사냥터 레벨이 높을수록·선공/보스일수록 단단해 여러 번 때려야 잡혀요
-    let maxHp = 1;
-    if (sp.kind === 'boss') maxHp = Math.max(1, Math.round((stNow.map && stNow.map.bossHp) || 100));
-    else {
-      const hpMin = (stNow.map && stNow.map.hpMin) || 1;
-      const hpMax = Math.max(hpMin, (stNow.map && stNow.map.hpMax) || hpMin);
-      maxHp = huntRand(hpMin, hpMax);
-      if (sp.rare) maxHp = hpMax;
-      // v57: 일반(온순) 곤충 HP 는 v56 값의 정확히 절반으로 (너무 낮추진 말고 반으로) — 선공 몹·보스 HP 는 v56 그대로
-      if (sp.kind === 'gentle') maxHp = huntGentleHalfHp(maxHp);
-    }
+    // v64b: 몹 체력은 몹 레벨 등급으로 정해요 — 비슷(한 방) · 좀 더 쎈(두어 방) · 완전 쎈(여러 방) · 보스는 bossHp 그대로
+    const maxHp = huntMobHp(sp, stNow.map, sid);
     const atkNow = (stNow.stats && stNow.stats.atk) || 1;
     const showHp = sp.kind === 'boss' || maxHp > atkNow;   // 여러 번 때려야 하는 몹만 HP 바
     el.className = 'hunt-ent' + (sp.kind === 'foe' ? ' is-foe' : '') + (sp.kind === 'boss' ? ' is-foe is-boss' : '') + (showHp ? ' has-hp' : '');
@@ -23562,7 +23582,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     el.style.width = size + 'px'; el.style.height = size + 'px';
     el.style.left = Math.round(x) + '%'; el.style.top = Math.round(y) + '%';
     const hpBar = `<span class="he-hp" aria-hidden="true"><span class="he-hp-fill" style="width:100%"></span></span>`;
-    const lvCls = huntLabelLvClass(sp, stNow.map);   // v64: 이름표 글자색 — 나보다 낮음 흰 · 같음 노랑 · 1~2 높음 주황 · 3+ 높음 빨강
+    const lvCls = huntLabelLvClass(sp, stNow.map, sid);   // v64b: 이름표 글자색 — 나보다 낮음 흰 · 같음 노랑 · 1~2 높음 주황 · 3+ 높음 빨강
     const marks = sp.kind === 'foe' ? `<span class="he-mark">!</span><span class="he-label ${lvCls}">${sp.name}</span>`
       : (sp.kind === 'boss' ? `<span class="he-aura" aria-hidden="true"></span><span class="he-label">👑 ${sp.name}</span>` : `<span class="he-mark">!</span><span class="he-label ${lvCls}">${sp.name}</span>`);   // v64: 모든 몹 이름표 상시 표시 · 색으로 레벨 차이 구분
     el.innerHTML = `<span class="he-sprite" style="background-image:url('hunt-bug-${sid}.png')"></span>` + marks + hpBar;
@@ -24337,7 +24357,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const st = huntState; if (!st) return;
     const map = st.map;
     // v56: 선공 몹도 잡을 수 있어요! 일반 곤충보다 XP 두둑(지도 xpMax×2) + 가방에 담아 판매 가능 (가방 가득이면 XP·기록만)
-    const baseXp = sp.xp || Math.max(2, Math.round((map.xpMax || 5) * 2));   // v56: 선공 몹 종별 XP (15~20)
+    const baseXp = huntMobXp(sp, map, e.sid);   // v64b: 처치 XP = 몹 레벨에 비례 (반올림 lv × 0.5)
     const lowLvHalf = huntMapLowLvHalf(map);
     const xp = lowLvHalf ? huntMapLowLvXp(map, baseXp) : baseXp;
     const before = huntLevelInfo();
@@ -24503,7 +24523,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const map = st.map;
     const rare = !!sp.rare;
     // v51: 잡을 때는 XP·가방·도감만 — 은보빈은 가방에서 팔 때만 받아요
-    const baseXp = sp.xp || (rare ? map.xpMax : huntRand(map.xpMin, map.xpMax));   // v56: 종별 XP (희귀·선공·보스일수록 높게)
+    const baseXp = huntMobXp(sp, map, e.sid);   // v64b: 처치 XP = 몹 레벨에 비례 (반올림 lv × 0.5)
     const lowLvHalf = huntMapLowLvHalf(map);
     const xp = lowLvHalf ? huntMapLowLvXp(map, baseXp) : baseXp;
     const before = huntLevelInfo();
