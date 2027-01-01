@@ -3647,6 +3647,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
   gap: 8px;
   justify-content: flex-end;
 }
+/* v62q: 🐞 버그 제보 사진 첨부 */
+.bug-report-attach-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.bug-report-attach-btn { flex: none; padding: 8px 12px; border-radius: 12px; border: 2px dashed #e3c9a6; background: #fffdf9; font-family: 'Jua', sans-serif; font-size: 13px; color: #8a5a2b; cursor: pointer; }
+.bug-report-attach-hint { font-size: 10.5px; color: #a58b72; line-height: 1.35; word-break: keep-all; }
+.bug-report-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.bug-report-thumbs:empty { display: none; }
+.bug-report-thumb { position: relative; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; border: 2px solid #e6d2b6; background: #fff; }
+.bug-report-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bug-report-thumb button { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; border: none; background: rgba(60,35,10,.72); color: #fff; font-size: 12px; line-height: 20px; padding: 0; cursor: pointer; }
 /* v36: ⚙️ 설정 패널 하단 '앱 정보' 크레딧 카드 (이메일 주소는 표기하지 않아요) */
 .settings-about {
   border: 2px dashed #e3cfb4;
@@ -6980,6 +6989,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <div class="bug-report-count" id="bug-report-count">0 / 500 · 5자 이상</div>
     <label class="bug-report-label" for="bug-report-contact">답변받을 연락처 (선택)</label>
     <input type="text" class="bug-report-input" id="bug-report-contact" maxlength="80" placeholder="이메일이나 닉네임 — 비워 둬도 괜찮아요" autocomplete="off"/>
+    <span class="bug-report-label" id="bug-report-photo-label">사진 첨부 (선택)</span>
+    <input type="file" id="bug-report-photo-input" accept="image/*" multiple style="display:none;"/>
+    <div class="bug-report-attach-row">
+      <button type="button" class="bug-report-attach-btn" id="btn-bug-report-photo" aria-describedby="bug-report-photo-label">📷 사진 고르기</button>
+      <span class="bug-report-attach-hint" id="bug-report-attach-hint">최대 2장 · 자동으로 줄여서 보내요</span>
+    </div>
+    <div class="bug-report-thumbs" id="bug-report-thumbs"></div>
     <p class="bug-report-note" id="bug-report-note" role="status" aria-live="polite"></p>
     <div class="bug-report-actions">
       <button type="button" class="mini-btn" id="btn-bug-report-cancel">닫기</button>
@@ -12616,7 +12632,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62p';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v62q';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -12629,11 +12645,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const BUG_REPORT_CONTACT_MAX = 80;
   const BUG_REPORT_COOLDOWN_MS = 10000;
   const BUG_REPORT_UA_MAX = 160;
+  // v62q: 사진 첨부 — 최대 2장 · 긴 변 720px JPEG(품질 0.62)로 줄여 Firestore 문서(1MiB) 안에 들어가게
+  const BUG_REPORT_MAX_IMAGES = 2;
+  const BUG_REPORT_IMG_SIDE = 720;
+  const BUG_REPORT_IMG_QUALITY = 0.62;
+  const BUG_REPORT_IMG_MAX_B64 = 300000;
   const BUG_REPORT_SUCCESS_MSG = '소중한 제보 감사해요! 꼼꼼히 확인하고 고칠게요 ♥';
   const BUG_REPORT_FAIL_MSG = '잠시 후 다시 시도해 주세요';
   let bugReportCategory = BUG_REPORT_DEFAULT_CATEGORY;
   let bugReportSubmitting = false;
   let bugReportLastSentAt = 0;
+  let bugReportImages = [];   // v62q: 첨부 사진 base64(JPEG) 배열 — 제출 후·닫을 때 비워요
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -12669,11 +12691,86 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const cnt = document.getElementById('bug-report-count');
     if (ta && cnt) cnt.textContent = `${String(ta.value || '').length} / ${BUG_REPORT_MAX_LEN} · 5자 이상`;
   }
+  // v62q: 버그 제보 사진 첨부 — 고른 사진을 캔버스로 줄여 JPEG(base64)로 담고, 썸네일·빼기 버튼을 보여 줘요
+  function renderBugReportThumbs() {
+    const box = document.getElementById('bug-report-thumbs');
+    const hint = document.getElementById('bug-report-attach-hint');
+    if (box) {
+      box.innerHTML = '';
+      for (let i = 0; i < bugReportImages.length; i++) {
+        const wrap = document.createElement('div'); wrap.className = 'bug-report-thumb';
+        const img = document.createElement('img'); img.alt = '첨부 사진 ' + (i + 1); img.src = 'data:image/jpeg;base64,' + bugReportImages[i];
+        const rm = document.createElement('button'); rm.type = 'button'; rm.setAttribute('aria-label', '첨부 사진 빼기'); rm.textContent = '×';
+        rm.addEventListener('click', () => { bugReportImages.splice(i, 1); renderBugReportThumbs(); });
+        wrap.appendChild(img); wrap.appendChild(rm); box.appendChild(wrap);
+      }
+    }
+    if (hint) hint.textContent = bugReportImages.length ? (bugReportImages.length + ' / ' + BUG_REPORT_MAX_IMAGES + '장 첨부됨 · 자동으로 줄여서 보내요') : ('최대 ' + BUG_REPORT_MAX_IMAGES + '장 · 자동으로 줄여서 보내요');
+  }
+  function compressBugReportImage(file) {
+    return new Promise(resolve => {
+      try {
+        const fr = new FileReader();
+        fr.onerror = () => resolve('');
+        fr.onload = () => {
+          try {
+            const img = new Image();
+            img.onerror = () => resolve('');
+            img.onload = () => {
+              try {
+                let side = BUG_REPORT_IMG_SIDE;
+                let out = '';
+                for (let attempt = 0; attempt < 4; attempt++) {
+                  const w0 = img.naturalWidth || img.width || 1, h0 = img.naturalHeight || img.height || 1;
+                  const sc = Math.min(1, side / Math.max(w0, h0));
+                  const w = Math.max(1, Math.round(w0 * sc)), h = Math.max(1, Math.round(h0 * sc));
+                  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                  const cx = cv.getContext && cv.getContext('2d');
+                  if (!cx) { resolve(''); return; }
+                  cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h);
+                  cx.drawImage(img, 0, 0, w, h);
+                  out = String(cv.toDataURL('image/jpeg', BUG_REPORT_IMG_QUALITY) || '');
+                  const b64 = out.indexOf(',') >= 0 ? out.slice(out.indexOf(',') + 1) : '';
+                  if (b64 && b64.length <= BUG_REPORT_IMG_MAX_B64) { resolve(b64); return; }
+                  side = Math.round(side * 0.75);
+                }
+                const b64 = out.indexOf(',') >= 0 ? out.slice(out.indexOf(',') + 1) : '';
+                resolve(b64 && b64.length <= BUG_REPORT_IMG_MAX_B64 ? b64 : '');
+              } catch (e) { resolve(''); }
+            };
+            img.src = String(fr.result || '');
+          } catch (e) { resolve(''); }
+        };
+        fr.readAsDataURL(file);
+      } catch (e) { resolve(''); }
+    });
+  }
+  function addBugReportPhotos(fileList) {
+    const files = [];
+    if (fileList && fileList.length) { for (let i = 0; i < fileList.length; i++) files.push(fileList[i]); }
+    if (!files.length) return Promise.resolve(false);
+    if (bugReportImages.length >= BUG_REPORT_MAX_IMAGES) { setBugReportNote('사진은 최대 ' + BUG_REPORT_MAX_IMAGES + '장까지 첨부할 수 있어요.', true); return Promise.resolve(false); }
+    const room = BUG_REPORT_MAX_IMAGES - bugReportImages.length;
+    const picked = files.filter(f => !f || !f.type || f.type.indexOf('image/') === 0).slice(0, room);
+    if (!picked.length) { setBugReportNote('사진 파일만 첨부할 수 있어요.', true); return Promise.resolve(false); }
+    setBugReportNote('사진을 줄여서 준비하는 중...', false);
+    let p = Promise.resolve();
+    picked.forEach(f => { p = p.then(() => compressBugReportImage(f).then(b64 => { if (b64 && bugReportImages.length < BUG_REPORT_MAX_IMAGES && bugReportImages.indexOf(b64) < 0) bugReportImages.push(b64); })); });
+    return p.then(() => {
+      renderBugReportThumbs();
+      setBugReportNote(files.length > room ? ('사진은 최대 ' + BUG_REPORT_MAX_IMAGES + '장까지라 ' + picked.length + '장만 담았어요.') : '', false);
+      return true;
+    });
+  }
   function resetBugReportForm() {
     const ta = document.getElementById('bug-report-message');
     const ct = document.getElementById('bug-report-contact');
+    const ph = document.getElementById('bug-report-photo-input');
     if (ta) ta.value = '';
     if (ct) ct.value = '';
+    if (ph) ph.value = '';
+    bugReportImages = [];
+    renderBugReportThumbs();
     setBugReportCategory(BUG_REPORT_DEFAULT_CATEGORY);
     updateBugReportCount();
     setBugReportNote('', false);
@@ -12726,6 +12823,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       screenSize: `${w}x${h}`,
       userAgent: ua,
       currentTab: currentScreenName,
+      images: (Array.isArray(bugReportImages) ? bugReportImages.slice(0, BUG_REPORT_MAX_IMAGES) : []),   // v62q: 첨부 사진(JPEG base64, 최대 2장)
       createdAt: ts
     };
   }
@@ -12774,6 +12872,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       setBugReportNote('', false);
       try { playTick(760, 0.07); } catch (e) {}
       showBugReportSuccessToast();
+      resetBugReportForm();   // v62q: 보낸 사진·글 비우기
       closeBugReportModal();
       return true;
     }).catch(err => {
@@ -12805,8 +12904,16 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (cancelBtn) cancelBtn.addEventListener('click', () => { playTick(480, 0.05); closeBugReportModal(); });
     const submitBtn = document.getElementById('btn-bug-report-submit');
     if (submitBtn) submitBtn.addEventListener('click', () => { submitBugReport(); });
+    const photoBtn = document.getElementById('btn-bug-report-photo');
+    const photoIn = document.getElementById('bug-report-photo-input');
+    if (photoBtn && photoIn) photoBtn.addEventListener('click', () => { try { playTick(600, 0.05); } catch (e) {} photoIn.click(); });
+    if (photoIn) photoIn.addEventListener('change', () => {
+      const fl = photoIn.files;
+      addBugReportPhotos(fl).then(() => { try { photoIn.value = ''; } catch (e) {} }).catch(() => { try { photoIn.value = ''; } catch (e) {} });
+    });
     setBugReportCategory(BUG_REPORT_DEFAULT_CATEGORY);
     updateBugReportCount();
+    renderBugReportThumbs();
   }
 
   // Audio feedback (guarded for older WebViews)
