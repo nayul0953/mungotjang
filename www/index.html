@@ -6456,7 +6456,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   <div class="result-card auth-onboard-card" role="dialog" aria-modal="true" aria-labelledby="auth-onboard-title">
     <div class="auth-onboard-logo" aria-hidden="true">🐾</div>
     <h2 class="auth-onboard-title" id="auth-onboard-title">멍옷장</h2>
-    <p class="auth-onboard-sub">로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫 · 옷장 · 은보빈 · 레벨이 그대로 유지돼요!</p>
+    <p class="auth-onboard-sub" id="auth-onboard-sub">로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫 · 옷장 · 은보빈 · 레벨이 그대로 유지돼요!</p>
     <div class="auth-onboard-fields">
       <label class="account-field-label" for="onboard-email-input">이메일</label>
       <input type="email" id="onboard-email-input" class="account-input" placeholder="이메일 주소" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"/>
@@ -6470,7 +6470,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     <button type="button" id="btn-onboard-reset" class="account-link">비밀번호 찾기</button>
     <div id="onboard-note" class="friend-note"></div>
     <button type="button" id="btn-onboard-guest" class="auth-onboard-guest">게스트로 그냥 시작 →</button>
-    <p class="auth-onboard-guest-hint">나중에 ☰ → 친구 → 계정 연동에서 로그인할 수 있어요</p>
+    <p class="auth-onboard-guest-hint" id="auth-onboard-guest-hint">나중에 ☰ → 친구 → 계정 연동에서 로그인할 수 있어요</p>
   </div>
 </div>
 
@@ -12616,7 +12616,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62o';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v62p';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -25305,7 +25305,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (cloudMeta.pendingConflictUid) { cloudMeta.pendingConflictUid = ''; saveCloudMeta(); }
     cloudLastUploadSig = '';
     renderAccountUI();
-    if (wasSignedIn) setAccountNote('로그아웃했어요. 이 기기의 기록은 그대로 남아 있어요.', false);
+    if (wasSignedIn) {
+      setAccountNote('로그아웃했어요. 이 기기의 기록은 그대로 남아 있어요.', false);
+      try { openAuthOnboard('logout'); } catch (e) {}   // v62p: 다른 계정으로 로그인 / 게스트로 계속하기 선택
+    }
   }
 
   function handleCloudSignedIn(user, source) {
@@ -25630,6 +25633,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const AUTH_ONBOARDED_KEY = 'mungotjang_auth_onboarded_v56';
   const PET_LOOK_CHOICE_KEY = 'mungotjang_pet_look_choice_v56';
   let authOnboardingActive = false;
+  let authOnboardLogoutMode = false;   // v62p: 로그아웃 직후 — 다른 계정 로그인 / 게스트로 계속 고르기
   let authOnboardBound = false;
   let pendingOnboardAuthRestore = false;   // 온보딩 로그인/회원가입 직후 — handleCloudSignedIn 이 결과를 보고 처리
   function isOnboardAuthFlow(source) {
@@ -25655,9 +25659,29 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (b) b.disabled = !!disabled;
     });
   }
-  function openAuthOnboard() {
+  // v62p: 온보딩 문구를 '첫 실행' / '로그아웃 직후' 두 모드로 바꿔요
+  function applyAuthOnboardMode(mode) {
+    authOnboardLogoutMode = (mode === 'logout');
+    const title = document.getElementById('auth-onboard-title');
+    const sub = document.getElementById('auth-onboard-sub');
+    const guest = document.getElementById('btn-onboard-guest');
+    const hint = document.getElementById('auth-onboard-guest-hint');
+    if (authOnboardLogoutMode) {
+      if (title) title.textContent = '로그아웃했어요';
+      if (sub) sub.textContent = '다른 계정으로 로그인하거나, 이 기기의 기록 그대로 게스트로 계속할 수 있어요.';
+      if (guest) guest.textContent = '게스트로 계속하기 →';
+      if (hint) hint.textContent = '이 기기의 기록은 그대로 남아 있어요 · 나중에 ☰ → 친구 → 계정 연동에서 로그인할 수 있어요';
+    } else {
+      if (title) title.textContent = '멍옷장';
+      if (sub) sub.textContent = '로그인하면 폰을 바꾸거나 앱을 다시 깔아도 내 펫 · 옷장 · 은보빈 · 레벨이 그대로 유지돼요!';
+      if (guest) guest.textContent = '게스트로 그냥 시작 →';
+      if (hint) hint.textContent = '나중에 ☰ → 친구 → 계정 연동에서 로그인할 수 있어요';
+    }
+  }
+  function openAuthOnboard(mode) {
     const ov = document.getElementById('auth-onboard-overlay'); if (!ov) return false;
     authOnboardingActive = true;
+    applyAuthOnboardMode(mode === 'logout' ? 'logout' : 'first');
     setOnboardNote('', false);
     ov.classList.add('show'); ov.setAttribute('aria-hidden', 'false');
     return true;
@@ -25702,9 +25726,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   // 온보딩 완료 — 플래그 저장 + 화면 닫기 → 게스트면 첫 시작(펫 고르기 + 커스터마이징)
   function finishAuthOnboard(kind) {
+    const wasLogout = authOnboardLogoutMode;
     markAuthOnboarded();
     closeAuthOnboard();
-    if (kind === 'guest') { try { initFirstLaunchPetPicker(); } catch (e) {} return; }
+    authOnboardLogoutMode = false;
+    if (kind === 'guest') {
+      if (wasLogout) { setAccountNote('게스트로 계속해요. 이 기기의 기록은 그대로 남아 있어요.', false); return; }
+      try { initFirstLaunchPetPicker(); } catch (e) {}
+      return;
+    }
     try { afterOnboardAuthSettle(); } catch (e) {}
   }
   // 로그인/회원가입 직후 — 서버 기록이 복원됐으면(펫 잠김·펫) 첫 시작 화면 스킵 바로 홈 · 새 계정이면 첫 시작(펫 고르기 + 커스터마이징)
