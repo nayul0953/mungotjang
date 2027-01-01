@@ -665,9 +665,9 @@ body {
 .room-pet-inner.flip {
   transform: scaleX(-1);
 }
-.room-pet-inner.walking svg {
-  animation: waddle 0.3s ease-in-out infinite;   /* v51: 걸음 흔들림 0.36s → 0.3s */
-}
+/* v62h: 🐛 부츠 달랑달랑 수정 — 예전 waddle 규칙(.room-pet-inner.walking svg)이 남아 있어
+   베이스 도트(img/시트 div)는 안 흔들리는데 부츠·모자 템플릿 같은 SVG 오버레이만
+   translateY(-2px)·rotate(±2deg)로 따로 흔들렸어요. 걷기는 v61 4프레임이 대신하므로 규칙 제거. */
 /* v28: v22 pawTrot 걷기 바운스/기울기 + 먼지 퍼프 제거 — 이동은 원래처럼 담백하게 미끄러지듯 */
 .room-pet-inner.sleeping svg,
 .room-pet-inner.sleeping img {
@@ -899,7 +899,9 @@ body {
 /* v61: 도트 걷기(4프레임으로 개선) — 다리가 실제로 교차해요 (기존 waddle 흔들림은 걷기 프레임이 대신해요).
    오버레이(모자·목소품·소품)는 몸통 bob·기울기에 맞춰 JS 가 transform 을 걸므로 CSS 흔들림을 꺼요. */
 .walk-anim { display: inline-block; position: relative; line-height: 0; }
-.walk-anim [data-walk-overlay] { animation: none !important; }
+/* v62h: 오버레이 div뿐 아니라 그 안의 svg(부츠·템플릿 파츠)까지 — 자손 svg에 걸린
+   애니메이션이 오버레이만 따로 흔들지 않게 해요 (animation:none은 자손에게 상속되지 않음) */
+.walk-anim [data-walk-overlay], .walk-anim [data-walk-overlay] svg { animation: none !important; }
 /* v29: 진짜 수면 도트(둥글게 말아 눈 감고 자는 전용 스프라이트)용 — 기울임 없이(rotate 0deg) 부드러운 숨쉬기만 */
 @keyframes sleepBreathe {
   0%, 100% { transform: rotate(0deg) scaleY(1) translateY(0); }
@@ -1098,8 +1100,9 @@ body {
   32% { transform: translateY(-2px) scale(1); opacity: 1; }
   100% { transform: translateY(-46px) scale(1.05); opacity: 0; }
 }
-/* 내 펫 폴짝 점프 — flip(scaleX)은 inner 에, 점프는 svg 에 걸어 서로 방해하지 않아요 */
-.walk-dog-wrap.fountain-jump #walk-pet-sprite svg {
+/* 내 펫 폴짝 점프 — flip(scaleX)은 inner 에, 점프는 펫 전체 래퍼(직접 자식 div)에 걸어 서로 방해하지 않아요
+   v62h: svg에만 걸면 베이스 도트는 가만히 있고 부츠 같은 SVG 오버레이만 점프해요 */
+.walk-dog-wrap.fountain-jump #walk-pet-sprite > div {
   animation: fountainJump 0.95s cubic-bezier(0.3, 0.72, 0.4, 1) both;
 }
 @keyframes fountainJump {
@@ -3231,9 +3234,10 @@ body {
   60% { transform: rotate(-8deg); }
   80% { transform: rotate(8deg); }
 }
-.room-pet-inner.toy-hop svg { animation: toyHop 0.55s ease-in-out 2; transform-origin: center bottom; }
-.room-pet-inner.toy-bounce svg { animation: toyBounce 0.4s ease-in-out 3; transform-origin: center bottom; }
-.room-pet-inner.toy-shake svg { animation: toyShake 0.3s ease-in-out 4; transform-origin: center bottom; }
+/* v62h: svg에만 걸면 베이스 도트는 가만히 있고 SVG 오버레이(부츠 등)만 움직여요 — 펫 전체 래퍼에 걸어요 */
+.room-pet-inner.toy-hop > div { animation: toyHop 0.55s ease-in-out 2; transform-origin: center bottom; }
+.room-pet-inner.toy-bounce > div { animation: toyBounce 0.4s ease-in-out 3; transform-origin: center bottom; }
+.room-pet-inner.toy-shake > div { animation: toyShake 0.3s ease-in-out 4; transform-origin: center bottom; }
 /* v25: 장난감을 20번 넘게 연속으로 놀면 지친 모션 — 주저앉아 혀를 내밀고 헉헉(빠른 숨쉬기) + 땀방울 */
 @keyframes petPant {
   0%, 100% { transform: translateY(0) scaleY(1) rotate(-5deg); }
@@ -3244,8 +3248,7 @@ body {
   30% { opacity: 1; }
   100% { opacity: 0; transform: translateY(9px) scale(1.06); }
 }
-.room-pet-inner.pet-tired svg,
-.room-pet-inner.pet-tired img {
+.room-pet-inner.pet-tired > div {   /* v62h: 베이스·오버레이가 한 덩어리로 헉헉대도록 전체 래퍼에 */
   animation: petPant 0.32s ease-in-out infinite;
   transform-origin: center bottom;
   filter: saturate(0.86) brightness(0.97);
@@ -5868,8 +5871,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
   .hunt-hud-title { font-size: 14px; }
   .hunt-hud-lv { font-size: 10.5px; padding: 2px 6px; }
 }
-/* v60: 냄새 맡기(sniff) — 부티크 베이스 위 DIY 목도리·손수건 파츠(고개 숙인 자리로 살짝 내림) */
-.diy-neck-sniff { position: absolute; inset: 0; transform: translateY(12%) rotate(5deg); transform-origin: 50% 60%; pointer-events: none; }
+/* v60: 냄새 맡기(sniff) — 부티크 베이스 위 DIY 목도리·손수건 파츠
+   v62h: 🐛 얼굴 가림 수정 — 서 있는 좌표계 파츠를 translateY(12%)만 하면 개는 앞감김 부분이
+   숙인 얼굴 위로, 고양이는 머리 위로 올라갔어요. 펫별 킁킁 목 위치(킁킁 시트 목소품 칸 실측)에
+   맞춰 가로로 좁히고(개) 아래로 내리며(고양이) 얼굴 뒤 목에 앉혀요. */
+.diy-neck-sniff { position: absolute; inset: 0; pointer-events: none; }
+.diy-neck-sniff-bori   { transform: translate(-14%, 16%) rotate(8deg) scale(0.58, 0.92); transform-origin: 50% 55%; }
+.diy-neck-sniff-kkami  { transform: translate(-4%, 30%) rotate(6deg) scale(0.9, 1);     transform-origin: 70% 35%; }
+.diy-neck-sniff-dubu   { transform: translate(-10%, 14%) rotate(8deg) scale(0.62, 0.92); transform-origin: 55% 55%; }
+.diy-neck-sniff-cheese { transform: translate(-8%, 30%) rotate(6deg) scale(0.8, 1);     transform-origin: 75% 35%; }
 </style>
 </head>
 <body>
@@ -8638,10 +8648,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   /* v32: `brooch` — 당근 브로치 같은 '가슴 브로치'는 머리핀(pin) 자리가 아니라 가슴에!
      좌표는 펫별 부티크 실제 도트(a19)에서 당근 픽셀 중심을 직접 재서 잡았어요 (bori 81%/53% · kkami 80.5%/41% · dubu 75%/58% · cheese 84%/47%) */
   const BQ_PART_ANCHORS = {
-    bori:   { hat: [48, -16, 50, 34], neck: [56, 46, 36, 20], glasses: [62, 22, 34, 16], bag: [14, 24, 38, 34], pin: [54, -2, 22, 16], brooch: [70, 43, 22, 20], wings: [14, 12, 42, 34], socks: [10, 76, 80, 22] },
-    kkami:  { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [70, 31, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] },
-    dubu:   { hat: [46, -15, 52, 34], neck: [52, 44, 36, 20], glasses: [58, 22, 32, 16], bag: [14, 24, 38, 34], pin: [52, 0, 20, 16], brooch: [64, 48, 22, 20], wings: [14, 12, 44, 34], socks: [10, 76, 80, 22] },
-    cheese: { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [73, 37, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20] }
+    bori:   { hat: [48, -16, 50, 34], neck: [56, 46, 36, 20], glasses: [62, 22, 34, 16], bag: [14, 24, 38, 34], pin: [54, -2, 22, 16], brooch: [70, 43, 22, 20], wings: [14, 12, 42, 34], socks: [10, 76, 80, 22], top: [16, 36, 54, 46] },
+    kkami:  { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [70, 31, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20], top: [24, 34, 52, 40] },
+    dubu:   { hat: [46, -15, 52, 34], neck: [52, 44, 36, 20], glasses: [58, 22, 32, 16], bag: [14, 24, 38, 34], pin: [52, 0, 20, 16], brooch: [64, 48, 22, 20], wings: [14, 12, 44, 34], socks: [10, 76, 80, 22], top: [16, 36, 54, 46] },
+    cheese: { hat: [54, -10, 48, 34], neck: [56, 42, 34, 20], glasses: [64, 22, 30, 16], bag: [22, 28, 34, 30], pin: [64, 6, 20, 16], brooch: [73, 37, 22, 20], wings: [22, 18, 38, 28], socks: [16, 66, 68, 20], top: [24, 34, 52, 40] }
   };
   // sniff(고개 숙임) 포즈에서는 머리가 아래로 내려가니 머리 파츠는 sniff 시트 기준 위치로 옮겨요! (등·발 파츠는 거의 그대로)
   // v41: sniff-sheet-{pet}.png 400칸을 직접 재서(그리드 측정) 헤드·목·발 위치를 실제 도트에 다시 맞췄어요.
@@ -8649,11 +8659,64 @@ body.hunt-field-open .menu-fab { display: none !important; }
   //      brooch(당근 브로치)는 v32 가슴 앵커 그대로 유지.
   /* v60: 🐛 냄새 맡기(sniff) 모자 사라짐 수정 — v41 재보정 때 hat 상자가 13~15%로 너무 작아져(핀 크기) 모자가 3~4px 로 줄어 사라진 것처럼 보였어요.
      sniff-sheet 400칸(96px)에서 모자 영역(h25·h21·h23 실측)을 다시 재서 머리에 맞는 크기·위치로 복원했어요. */
+  /* v62h: 🐛 킁킁 얼굴 가림 수정 — 템플릿 폴백 앵커를 킁킁 시트 칸 실측(머리·눈·목 위치)으로
+     다시 잡았어요. [left, top, width, height]% · 템플릿은 상자 아래쪽(xMidYMax)에 붙으므로
+     top+height = 아이템 아래 끝(모자는 눈 위, 목소품은 가슴)이에요.
+     (예전 보리 hat [52,38,40,30]은 아래 끝이 68%라 썬캡 템플릿이 눈·얼굴을 덮었고,
+      안경·브로치는 입·뺨 위에, top 오버레이는 키가 없어 hat 앵커를 빌려 썼어요) */
   const BQ_SNIFF_ANCHORS = {
-    bori:   { hat: [52, 38, 40, 30], neck: [57, 60, 14, 13], glasses: [67, 75, 14, 11], bag: [21, 41, 14, 22], pin: [55, 27, 15, 12], brooch: [60, 55, 22, 20], wings: [21, 21, 32, 26], socks: [14, 81, 75, 16] },
-    kkami:  { hat: [74, 53, 24, 22], neck: [79, 74, 14, 12], glasses: [77, 69, 19, 17], bag: [26, 40, 29, 23], pin: [80, 71, 14, 12], brooch: [62, 52, 22, 20], wings: [36, 34, 25, 23], socks: [14, 83, 78, 14] },
-    dubu:   { hat: [67, 40, 26, 27], neck: [53, 67, 14, 11], glasses: [65, 71, 27, 16], bag: [24, 33, 21, 28], pin: [60, 52, 14, 13], brooch: [56, 56, 22, 20], wings: [37, 21, 26, 30], socks: [9, 81, 84, 16] },
-    cheese: { hat: [73, 60, 25, 21], neck: [67, 69, 14, 12], glasses: [75, 73, 21, 14], bag: [25, 41, 23, 26], pin: [81, 62, 14, 12], brooch: [64, 50, 22, 20], wings: [36, 23, 23, 30], socks: [11, 81, 82, 16] }
+    bori:   { hat: [48, 24, 48, 36], neck: [40, 52, 32, 28], glasses: [60, 54, 38, 16], bag: [26, 26, 26, 34], pin: [64, 36, 20, 16], brooch: [74, 66, 20, 18], wings: [22, 16, 34, 44], socks: [14, 81, 75, 16], top: [14, 30, 46, 52] },
+    kkami:  { hat: [62, 30, 38, 28], neck: [56, 56, 28, 26], glasses: [70, 52, 30, 14], bag: [50, 36, 26, 28], pin: [72, 48, 18, 14], brooch: [80, 64, 18, 16], wings: [54, 28, 34, 38], socks: [14, 83, 78, 14], top: [28, 44, 46, 40] },
+    dubu:   { hat: [50, 22, 46, 36], neck: [38, 52, 34, 30], glasses: [56, 52, 40, 18], bag: [32, 28, 28, 34], pin: [62, 40, 20, 16], brooch: [76, 68, 20, 18], wings: [26, 14, 38, 48], socks: [9, 81, 84, 16], top: [14, 28, 48, 54] },
+    cheese: { hat: [60, 32, 40, 28], neck: [56, 56, 28, 26], glasses: [70, 54, 30, 14], bag: [50, 36, 28, 30], pin: [72, 46, 18, 14], brooch: [82, 66, 18, 16], wings: [52, 24, 36, 42], socks: [11, 81, 82, 16], top: [28, 42, 48, 42] }
+  };
+  /* v62h: 킁킁 부티크 파츠는 템플릿 SVG 대신 킁킁 시트(sniff-sheet-{pet}.png)의 그 아이템 칸을
+     슬롯 영역만 clip-path로 잘라 겹쳐요. 킁킁 시트 칸·킁킁 스프라이트({pet}-sniff.png 하단 정렬)·
+     부티크 킁킁 베이스 칸은 모두 같은 좌표계(정사각 박스 하단 정렬)라 실제 도트 모자·목소품이
+     숙인 머리·목 자리에 정확히 앉고, 영역 밖(얼굴·몸통)은 베이스가 그대로 보여요.
+     폴리곤 좌표는 4펫 킁킁 시트 대표 칸(썬캡·토끼귀·갓·목도리·케이프·안경·가방·핀·날개·브로치)을
+     직접 재서 잡았어요 (% 단위). */
+  const BQ_SNIFF_CLIPS = {
+    bori: {
+      hat: 'polygon(52% 0, 100% 0, 100% 58%, 62% 58%, 52% 40%)',
+      neck: 'polygon(40% 26%, 64% 30%, 74% 50%, 74% 86%, 52% 86%, 44% 62%, 38% 44%)',
+      top: 'polygon(16% 28%, 58% 28%, 58% 82%, 16% 82%)',
+      glasses: 'polygon(50% 42%, 100% 42%, 100% 78%, 60% 78%, 50% 60%)',
+      bag: 'polygon(32% 26%, 46% 26%, 52% 40%, 50% 58%, 36% 62%, 26% 50%, 26% 36%)',
+      pin: 'polygon(60% 30%, 92% 30%, 92% 58%, 60% 58%)',
+      brooch: 'polygon(68% 60%, 100% 60%, 100% 88%, 68% 88%)',
+      wings: 'polygon(24% 14%, 48% 14%, 58% 34%, 60% 72%, 48% 72%, 42% 44%, 26% 34%)'
+    },
+    kkami: {
+      hat: 'polygon(64% 28%, 100% 28%, 100% 64%, 72% 64%, 64% 48%)',
+      neck: 'polygon(56% 44%, 76% 48%, 82% 62%, 80% 84%, 62% 84%, 56% 64%)',
+      top: 'polygon(28% 44%, 74% 44%, 74% 84%, 28% 84%)',
+      glasses: 'polygon(62% 44%, 100% 44%, 100% 74%, 70% 74%)',
+      bag: 'polygon(52% 36%, 68% 36%, 74% 50%, 70% 66%, 56% 66%, 48% 52%)',
+      pin: 'polygon(70% 42%, 98% 42%, 98% 66%, 70% 66%)',
+      brooch: 'polygon(76% 58%, 100% 58%, 100% 84%, 76% 84%)',
+      wings: 'polygon(54% 28%, 78% 28%, 84% 48%, 82% 74%, 70% 74%, 64% 50%, 54% 42%)'
+    },
+    dubu: {
+      hat: 'polygon(48% 0, 100% 0, 100% 58%, 60% 58%, 48% 38%)',
+      neck: 'polygon(38% 24%, 62% 28%, 72% 48%, 72% 86%, 50% 86%, 42% 60%, 36% 42%)',
+      top: 'polygon(14% 26%, 60% 26%, 60% 84%, 14% 84%)',
+      glasses: 'polygon(48% 42%, 100% 42%, 100% 78%, 56% 78%)',
+      bag: 'polygon(36% 28%, 52% 28%, 58% 42%, 56% 62%, 40% 64%, 30% 50%, 30% 38%)',
+      pin: 'polygon(58% 32%, 94% 32%, 94% 60%, 58% 60%)',
+      brooch: 'polygon(66% 60%, 100% 60%, 100% 90%, 66% 90%)',
+      wings: 'polygon(28% 14%, 54% 14%, 64% 36%, 64% 74%, 50% 74%, 44% 46%, 30% 36%)'
+    },
+    cheese: {
+      hat: 'polygon(64% 24%, 100% 24%, 100% 64%, 72% 64%, 64% 46%)',
+      neck: 'polygon(56% 42%, 76% 46%, 82% 60%, 80% 84%, 62% 84%, 56% 62%)',
+      top: 'polygon(28% 42%, 76% 42%, 76% 84%, 28% 84%)',
+      glasses: 'polygon(62% 44%, 100% 44%, 100% 76%, 70% 76%)',
+      bag: 'polygon(52% 36%, 70% 36%, 76% 52%, 72% 68%, 56% 68%, 48% 52%)',
+      pin: 'polygon(70% 42%, 98% 42%, 98% 66%, 70% 66%)',
+      brooch: 'polygon(76% 58%, 100% 58%, 100% 84%, 76% 84%)',
+      wings: 'polygon(52% 24%, 78% 24%, 86% 46%, 84% 76%, 70% 76%, 64% 50%, 52% 40%)'
+    }
   };
 
   /* v32: 당근 브로치(a19)처럼 이름에 '브로치'가 들어간 acc 소품은 머리핀(pin)이 아니라 가슴 위치(brooch)에 그려요! */
@@ -8699,9 +8762,27 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!src) return '';
     return `<img data-walk-overlay="bob" src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
   }
-  function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt) {
+  function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt, lookOverride) {
     if (!item) return '';
-    const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
+    const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : (slot === 'top' ? 3 : 4));   // v62h: top 오버레이는 목·모자·소품 아래로
+    let key = slot;
+    if (slot === 'acc' || slot === 'shoes') {
+      const sh = item.shape || '';
+      if (isBroochItem(item)) key = 'brooch';
+      else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
+      if (slot === 'shoes') key = 'socks';
+    }
+    /* v62h: 킁킁(sniffArt) 부티크 파츠 — 킁킁 시트의 그 아이템 칸을 슬롯 영역만 잘라 겹쳐요.
+       실제 도트 썬캡·목도리가 숙인 머리·목 자리에 그대로 앉아 얼굴을 덮지 않아요.
+       (양말·신발은 발 위치가 그대로라 아래 실제 도트 파츠 시트 경로 유지) */
+    if (mode === 'sniff' && sniffArt && slot !== 'shoes' && item.shape !== 'socks'
+        && typeof boutiqueSniffDone === 'function' && boutiqueSniffDone(petId, item.id)) {
+      const clip = (BQ_SNIFF_CLIPS[petId] || BQ_SNIFF_CLIPS.bori)[key];
+      const sniffStyle = (typeof sniffSpriteStyle === 'function') ? sniffSpriteStyle(petId, item.id, lookOverride) : '';
+      if (clip && sniffStyle) {
+        return `<div data-walk-overlay="bob" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};clip-path:${clip};${sniffStyle}"></div>`;
+      }
+    }
     // v38: 실제 도트 파츠 시트로 자연스럽게 겹쳐 입기 (스티커 SVG 대신!)
     // v41: sniff 라도 베이스가 '서 있는 도트 + 고개 끄덕임(sniffNod)' 이면(까미·두부·치즈의 일반 DIY 옷 등)
     //      같은 서 있는 좌표계라 실제 도트 파츠 시트를 그대로 겹쳐요 (sniffArt === false).
@@ -8717,22 +8798,15 @@ body.hunt-field-open .menu-fab { display: none !important; }
       }
     }
     const tab = ((mode === 'sniff' && sniffArt) ? BQ_SNIFF_ANCHORS : BQ_PART_ANCHORS)[petId] || BQ_PART_ANCHORS.bori;
-    let key = slot;
-    if (slot === 'acc' || slot === 'shoes') {
-      const sh = item.shape || '';
-      if (isBroochItem(item)) key = 'brooch';
-      else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
-      if (slot === 'shoes') key = 'socks';
-    }
     const a = tab[key] || tab.hat;
     const left = a[0], top = a[1], widthPct = a[2], heightPct = a[3];
     const pxW = Math.max(12, Math.round(sz * Math.max(widthPct, heightPct) / 100));
     let svg = renderBoutiquePixelSVG(item, pxW);
     svg = svg.replace(/fill="#432818"/g, 'fill="#7a533c"').replace(/fill="#3c2618"/g, 'fill="#7a533c"');
-    const align = slot === 'hat' ? 'xMidYMax meet' : 'xMidYMid meet';
+    // v62h: 킁킁 템플릿 폴백은 앵커 아래 끝(top+height)에 붙여요 — 모자가 눈 위에서 끝나도록
+    const align = (slot === 'hat' || (mode === 'sniff' && sniffArt)) ? 'xMidYMax meet' : 'xMidYMid meet';
     svg = svg.replace(/width="\d+"\s+height="\d+"/, `preserveAspectRatio="${align}"`).replace(/\sstyle="display:block;margin:0 auto;image-rendering:pixelated;"/, ' style="width:100%;height:100%;display:block;image-rendering:pixelated;"');
-    const zvOld = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : 4);
-    return `<div data-walk-overlay="bob" style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zvOld};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
+    return `<div data-walk-overlay="bob" style="position:absolute;left:${left}%;top:${top}%;width:${widthPct}%;height:${heightPct}%;pointer-events:none;z-index:${zv};filter:drop-shadow(0 1px 0 rgba(40,25,10,0.25));">${svg}</div>`;
   }
 
   // 부티크 실제 도트 전용 냄새 맡기 스프라이트 시트 (펫별 10열×10행, 96px 칸 — 다리 고정 + 얼굴만 숙인 실제 도트!)
@@ -9845,8 +9919,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : (mode === 'sniff' ? ' class="sniff-gentle"' : ''));
       const src = mode === 'sniff' ? comboHit.sniff : comboHit.normal;
       coveredSlots = comboHit.covered;
+      // v62h: 킁킁 조합 도트도 하단 정렬 — 킁킁 시트 파츠 클립·DIY 목도리 변환과 같은 좌표계로 맞춰요
       base = `<div${bqPoseCls} style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
-          <img src="${petLookApply(src, src, lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+          <img src="${petLookApply(src, src, lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;${mode === 'sniff' ? 'object-position:center bottom;' : ''}image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
         </div>`;
     } else if (realId) {
       const sniffCell = mode === 'sniff' && boutiqueSniffDone(p.id, realId);
@@ -9882,7 +9957,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const partId = eq[sl];
       if (!partId) return;
       const partItem = boutiqueItemById(partId);
-      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase));
+      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv));
     });
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
@@ -9893,7 +9968,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
       realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck'
-        ? (mode === 'sniff' ? `<div class="diy-neck-sniff">${diyNeckPartOverlayHTML(p.id, accItem, sz)}</div>` : diyNeckPartOverlayHTML(p.id, accItem, sz)) : '',
+        ? (mode === 'sniff' ? `<div class="diy-neck-sniff diy-neck-sniff-${p.id}">${diyNeckPartOverlayHTML(p.id, accItem, sz)}</div>` : diyNeckPartOverlayHTML(p.id, accItem, sz)) : '',
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : '',
       sleepZzz
     ].filter(Boolean).join('');
@@ -11585,7 +11660,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
           : (mainBody ? (BORI_SNIFF[mainBody.patternId] || '') : (neckAcc ? (BORI_SNIFF[neckAcc.patternId] || '') : ''));
         if (dedicatedSingle) {
           petBaseSniffArt = true;
-          const sniffAccLayer2 = (mainBody && neckAcc) ? sideOutfitSVG(p.id, neckAcc, sz) : '';
+          // v62h: 서 있는 좌표계 목도리 SVG를 킁킁 도트 위에 그대로 얹으면 얼굴을 덮어요 — 펫별 킁킁 목 변환 적용
+          const sniffAccLayer2 = (mainBody && neckAcc) ? `<div class="diy-neck-sniff diy-neck-sniff-${p.id}">${sideOutfitSVG(p.id, neckAcc, sz)}</div>` : '';
           return `<div class="sniff-gentle" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${lookDiy(dedicatedSingle, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
             ${sniffAccLayer2}
@@ -12503,7 +12579,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62g';
+  const APP_VERSION = 'v62h';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
