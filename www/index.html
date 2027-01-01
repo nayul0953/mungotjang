@@ -9850,6 +9850,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (item && item.effectId) { if (effectOverride === undefined) fxId = normalizeEffectId(item.effectId); item = null; }   // 이펙트는 옷으로 그리지 않아요
     if (accItem && accItem.effectId) accItem = null;
     if (hatItem && hatItem.effectId) hatItem = null;
+    // v62i: 킁킁(sniff) 포즈에서는 목 슬롯(목도리·손수건·넥타이·스카프·목걸이 등) 전체를 숨겨요 — 얼굴 가림 방지
+    //   DIY 목 아이템을 여기서 빼면 조합/단독 킁킁 도트도 목 없는 버전(상의 단독·맨몸)으로 골라져요.
+    if (mode === 'sniff') {
+      if (item && getItemSlot(item) === 'neck') item = null;
+      if (accItem && getItemSlot(accItem) === 'neck') accItem = null;
+      if (hatItem && getItemSlot(hatItem) === 'neck') hatItem = null;
+    }
     if (!fxId) {
       if (effectOverride === undefined) fxId = getEquippedEffectId();
       else if (typeof effectOverride === 'string' && effectOverride && effectOverride !== 'none') fxId = normalizeEffectId(effectOverride);
@@ -9868,7 +9875,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       return tagNatFace(petWithGroundFx(renderSleepPetHTML(p, sz, item, accItem, hatItem, eqSleep, skipBoutique, lookOv), fxId));
     }
     // eqOverride: 친구 집 펫처럼 '내 집 상태(getBoutiqueEq)'를 건드리지 않고 다른 코디로 그릴 때만 넘겨요!
-    const eq = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
+    const eqRaw = eqOverride && typeof eqOverride === 'object' ? eqOverride : getBoutiqueEq();
+    // v62i: 킁킁에서는 부티크 목 파츠도 숨겨요 (원본 eq 는 건드리지 않고 복제본에서만 neck 제거 —
+    //   목 파츠가 베이스 도트로 뽑히는 경우와 오버레이로 얹히는 경우 모두 차단, 모자·상의·신발은 유지)
+    const eq = (mode === 'sniff' && eqRaw && typeof eqRaw === 'object') ? Object.assign({}, eqRaw, { neck: '' }) : eqRaw;
     // 입은 옷들의 완성도 중 가장 높은 값 → 등급 효과(반짝임/누더기 구멍)
     // v42: 카테고리별(옷·악세사리·신발) 최고 완성도도 함께 모아 색·모양이 다른 광채/반짝이를 그려요
     let bestAcc = null;
@@ -11613,8 +11623,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const lookDiy = (s, mb, na) => petLookApply(diySpriteSrc(s, mb, na), s, lookNow);
     const sleepStyle = ''; // v29: 수면은 renderPixelPetSVG의 진짜 수면 도트 분기에서 처리 (기울임 폐기)
     const sniffStyle = mode === 'sniff' ? 'transform-origin:center bottom;animation:sniffNod 0.5s ease-in-out infinite;' : '';
-    const mainBody = item && !isNeckAcc(item) ? item : null;
-    const neckAcc = accItem || (item && isNeckAcc(item) ? item : null);
+    // v62i: 킁킁에서는 목 슬롯 전체 숨김 (커스텀 목 도안 포함) — 상의만 남기고 목 없는 킁킁 도트를 골라요
+    const mainBody = item && !isNeckAcc(item) && !(mode === 'sniff' && getItemSlot(item) === 'neck') ? item : null;
+    const neckAcc = mode === 'sniff' ? null : (accItem || (item && isNeckAcc(item) ? item : null));
 
     if (p.id === 'bori') {
       if (mode === 'sit') {
@@ -12581,7 +12592,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62h';
+  const APP_VERSION = 'v62i';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
