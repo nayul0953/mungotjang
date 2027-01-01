@@ -12613,7 +12613,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62m';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v62n';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -22153,6 +22153,19 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (diff <= 2) return 'lv-high';
     return 'lv-vhigh';
   }
+  // v64b: 내 사냥 레벨이 오르면 화면에 떠 있는 몹 이름표 색도 바로 갱신(레벨 차이에 따라 점점 바뀜)
+  function huntRefreshLabelColors() {
+    const st = huntState; if (!st || !st.ents) return;
+    for (let i = 0; i < st.ents.length; i++) {
+      const e = st.ents[i]; if (!e || !e.el || !e.el.querySelector) continue;
+      const sp = HUNT_SPECIES[e.sid]; if (!sp || sp.kind === 'boss') continue;
+      const lab = e.el.querySelector('.he-label'); if (!lab) continue;
+      const cls = huntLabelLvClass(sp, st.map);
+      if (lab.classList.contains(cls)) continue;
+      lab.classList.remove('lv-low', 'lv-eq', 'lv-high', 'lv-vhigh');
+      lab.classList.add(cls);
+    }
+  }
 
   /* ===== v57: 🗺️ 사냥터 지형(물 · 개울 · 울타리 · 다리) — 배경 4장에 맞춘 지형 영역 + 웨이포인트 길찾기 =====
      · 배경 이미지(hunt-bg-{맵id}.jpg 720×1280)의 % 좌표로 정의하고, object-fit:cover 로 잘려 보이는 실제 화면 위치(씬 %)와 변환해요
@@ -23299,6 +23312,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   function huntRenderHud() {
     const st = huntState; if (!st) return;
+    try { huntRefreshLabelColors(); } catch (e) {}   // v64b: 레벨 차이에 따라 떠 있는 몹 이름표 색 갱신
     const info = huntLevelInfo();
     const lvBadge = document.getElementById('hunt-lv-badge'); if (lvBadge) lvBadge.textContent = '사냥 Lv.' + info.level;
     const xpText = document.getElementById('hunt-xp-text'); if (xpText) xpText.textContent = info.maxed ? 'MAX' : (info.into + ' / ' + info.need + ' XP');
@@ -24236,6 +24250,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const unlocked = after.level === 10 || after.level === 25 || after.level === 40 || after.level === 46;
       huntSetToast('🎉 사냥 Lv.' + after.level + ' 달성!' + (unlocked ? ' 새 사냥터가 열렸어요!' : ''));
       huntShowPetBubble('레벨 업!');
+      try { huntRefreshLabelColors(); } catch (e) {}   // v64b: 레벨업 즉시 이름표 색 갱신
     }
     const timer = setTimeout(() => {
       if (huntState === st && st.running && !st.ko) huntSpawnFoe(e.sid);
@@ -24280,6 +24295,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const unlocked = after.level === 10 || after.level === 25 || after.level === 40 || after.level === 46;
       huntSetToast('🎉 사냥 Lv.' + after.level + ' 달성!' + (unlocked ? ' 새 사냥터가 열렸어요!' : ''));
       huntShowPetBubble('레벨 업!');
+      try { huntRefreshLabelColors(); } catch (e) {}   // v64b: 레벨업 즉시 이름표 색 갱신
     }
     const timer = setTimeout(() => {
       if (huntState === st && st.running && !st.ko) huntSpawnBoss(map);
@@ -24420,6 +24436,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const unlocked = after.level === 10 || after.level === 25 || after.level === 40 || after.level === 46;
       huntSetToast('🎉 사냥 Lv.' + after.level + ' 달성!' + (unlocked ? ' 새 사냥터가 열렸어요!' : ''));
       huntShowPetBubble('레벨 업!');
+      try { huntRefreshLabelColors(); } catch (e) {}   // v64b: 레벨업 즉시 이름표 색 갱신
     }
     if (first) { try { huntOpenDexNew(e.sid); } catch (err) {} }   // v51: 처음 잡은 곤충 → 도감 등록 창 (사냥 루프 일시정지)
   }
