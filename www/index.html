@@ -10541,6 +10541,29 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
   let fabricRecolorNotifyTimer = null;
   // v30: 완성 결과 카드(#result-overlay)가 떠 있으면 염색이 끝난 순간 그 카드의 펫 도트도 다시 그려요
+  // v62k: DIY 부츠 완성 창에서 입고 있던 옷(상의·목·모자)이 사라지지 않게 현재 착용 중인 DIY 코디를 함께 넘겨요
+  function renderResultPetHTML(pet, item, score) {
+    const slot = getItemSlot(item);
+    if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
+      const inner = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
+      return wrapPetQuality(inner, 120, score, pet.id, { [qualityCategoryOfItem(item)]: score });
+    }
+    let resTop = slot === 'top' ? item : null;
+    let resNeck = slot === 'neck' ? item : null;
+    let resHat = slot === 'hat' ? item : null;
+    let resEq = null;
+    if (slot === 'shoes') {
+      const closetAll = loadCloset();
+      const wearRaw = closetAll.find(x => x.id === getWearingId()) || null;
+      const accRaw = closetAll.find(x => x.id === getWearingAccId()) || null;
+      const hatRaw = closetAll.find(x => x.id === getWearingHatId()) || null;
+      resTop = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+      resNeck = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+      resHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+      resEq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq(), { shoes: '' });
+    }
+    return renderPixelPetSVG(pet, resTop, 128, 'sit', resNeck, resHat, null, resEq, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined, slot === 'shoes' ? item : null);
+  }
   function refreshResultOverlaySprite() {
     const ov = document.getElementById('result-overlay');
     if (!ov || !ov.classList || !ov.classList.contains('show')) return false;
@@ -10549,13 +10572,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const wrap = document.getElementById('res-pet-sprite');
     if (!wrap) return false;
     const pet = getPet();
-    const slot = getItemSlot(item);
-    if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
-      wrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
-      wrap.innerHTML = wrapPetQuality(wrap.innerHTML, 120, item.accuracy, pet.id, { [qualityCategoryOfItem(item)]: item.accuracy });
-    } else {
-      wrap.innerHTML = renderPixelPetSVG(pet, slot === 'top' ? item : null, 128, 'sit', slot === 'neck' ? item : null, slot === 'hat' ? item : null, null, null, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined, slot === 'shoes' ? item : null);   // v62: DIY 부츠 완성 카드
-    }
+    wrap.innerHTML = renderResultPetHTML(pet, item, item.accuracy);
     return true;
   }
   function notifyFabricRecolorReady() {
@@ -12592,7 +12609,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v62j';
+  const APP_VERSION = 'v62k';
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -16977,23 +16994,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     setTimeout(() => playTick(659, 0.15), 110);
 
     card.style.borderColor = '#74b2a5';
-    const itemSlotDone = getItemSlot(item);
-    if (item.boutiqueId && boutiqueHasReal(pet.id, item.boutiqueId)) {
-      spriteWrap.innerHTML = `<div role="img" aria-label="${item.patternName}" style="width:120px;height:120px;margin:0 auto;${boutiqueSpriteStyle(pet.id, item.boutiqueId)}filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"></div>`;
-      spriteWrap.innerHTML = wrapPetQuality(spriteWrap.innerHTML, 120, finalScore, pet.id, { [qualityCategoryOfItem(item)]: finalScore });
-    } else {
-      spriteWrap.innerHTML = renderPixelPetSVG(
-        pet,
-        itemSlotDone === 'top' ? item : null,
-        128,
-        'sit',
-        itemSlotDone === 'neck' ? item : null,
-        itemSlotDone === 'hat' ? item : null,
-        null, null, null, null,
-        itemSlotDone === 'effect' ? normalizeEffectId(item.effectId) : undefined,
-        itemSlotDone === 'shoes' ? item : null   // v62: 완성 카드에 DIY 부츠 착용 모습
-      );
-    }
+    spriteWrap.innerHTML = renderResultPetHTML(pet, item, finalScore);
     title.textContent = `${item.patternName} 완성!`;
     const levelLine = xpRes.leveledUp
       ? `<br><strong style="color:#be5a64;font-family:'Jua',sans-serif">🎉 Lv.${xpRes.lvAfter} 달성!` + (xpRes.opened.length ? ` 새 도안 ${xpRes.opened.length}개가 상점에 열렸어요` : '') + `</strong>`
