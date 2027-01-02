@@ -5905,7 +5905,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g (3) — 모자 5종 수정 · 보리 앉은 모자 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g (4) — 모자 5종 · 보리 앉은 모자+핀 11종 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
@@ -8803,10 +8803,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
       if (slot === 'shoes') key = 'socks';
     }
-    /* v64g: 앉기(sitArt) 보리 모자 — 앉은 모습 전용 시트(sit-sheet-bori.png)의 모자 칸을 겹쳐요.
-       칸에 모자 픽셀만 투명 배경으로 들어 있어 클립은 전체 영역(BQ_SIT_CLIPS)이면 되고,
-       앉은 도트(bori-sit.png)와 같은 좌표계(정사각 박스)라 머리 자리에 그대로 앉아요. */
-    if (mode === 'sit' && sitArt && slot === 'hat'
+    /* v64g: 앉기(sitArt) 보리 모자·핀 — 앉은 모습 전용 시트(sit-sheet-bori.png)의 해당 칸을 겹쳐요.
+       칸에 아이템 픽셀만 투명 배경으로 들어 있어 클립은 전체 영역(BQ_SIT_CLIPS)이면 되고,
+       앉은 도트(bori-sit.png)와 같은 좌표계(정사각 박스)라 귀 밑동 머리 털(브로치는 가슴) 자리에 그대로 앉아요. */
+    if (mode === 'sit' && sitArt && (slot === 'hat' || slot === 'acc')
         && typeof boutiqueSitDone === 'function' && boutiqueSitDone(petId, item.id)) {
       const clip = (BQ_SIT_CLIPS[petId] || BQ_SIT_CLIPS.bori)[key];
       const sitStyle = (typeof sitSpriteStyle === 'function') ? sitSpriteStyle(petId, item.id) : '';
@@ -8892,21 +8892,21 @@ body.hunt-field-open .menu-fab { display: none !important; }
     return `background-image:url('${sniffUrl}');background-repeat:no-repeat;background-size:${SNIFF_SHEET_COLS * 100}% ${SNIFF_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
   }
 
-  // 보리 앉은 모습 모자 시트 (10×10칸 · 96px 칸 — 칸 순서 = BOUTIQUE_REAL_ITEMS, 모자 칸만 채워져 있어요)
+  // 보리 앉은 모습 모자·핀 시트 (10×10칸 · 96px 칸 — 칸 순서 = BOUTIQUE_REAL_ITEMS, 모자·핀 칸만 채워져 있어요)
   // 기준 도트: bori-sit.png (왼쪽을 보는 방향 그대로 · 정사각 박스에 contain으로 들어간 좌표계)
-  // 칸에는 모자 픽셀만 투명 배경 위에 있어 앉은 베이스 위에 그대로 겹치면 돼요.
-  // (털색 커스텀 리컬러는 하지 않아요 — 시트에 털 픽셀이 없고 모자 색은 그대로 유지돼요)
+  // 칸에는 아이템 픽셀만 투명 배경 위에 있어 앉은 베이스 위에 그대로 겹치면 돼요.
+  // (털색 커스텀 리컬러는 하지 않아요 — 시트에 털 픽셀이 없고 아이템 색은 그대로 유지돼요)
   const SIT_SHEET_COLS = 10;
   const SIT_SHEET_ROWS = 10;
   const SIT_SHEETS = {
     bori: 'preview2/patch-assets/sit-sheet-bori.png'
   };
-  // BOUTIQUE_SIT_DONE[petId] = 앉은 모습 도트가 완성된 itemId만 모아 둔 목록 (지금은 보리 모자 25종)
+  // BOUTIQUE_SIT_DONE[petId] = 앉은 모습 도트가 완성된 itemId만 모아 둔 목록 (지금은 보리 모자 25종 + 핀 11종)
   const BOUTIQUE_SIT_DONE = {
-    bori: ['h01','h02','h03','h04','h05','h06','h07','h08','h09','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25']
+    bori: ['h01','h02','h03','h04','h05','h06','h07','h08','h09','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','a07','a08','a09','a10','a11','a12','a13','a16','a17','a19','a20']
   };
-  // 칸에 모자 픽셀만 있어서 클립은 전체 영역이면 됩니다.
-  const BQ_SIT_CLIPS = { bori: { hat: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' } };
+  // 칸에 아이템 픽셀만 있어서 클립은 전체 영역이면 됩니다. (pin=귀 밑동 머리 털, brooch=가슴)
+  const BQ_SIT_CLIPS = { bori: { hat: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', pin: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', brooch: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' } };
   const BOUTIQUE_SIT_DONE_INDEX = {};
   Object.keys(SIT_SHEETS).forEach(pid => {
     const m = {};
@@ -10002,22 +10002,25 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (bqTopId) realPick = { slot: 'top', id: bqTopId };
       else if (!hasDiyClothes) realPick = pickBoutiqueRealSprite(p.id, eq);
     }
-    /* v64g: 앉기(sit) + 보리 부티크 모자 — 앉은 모습 전용 시트(sit-sheet-bori.png)로 그려요.
-       베이스가 앉은 좌표계일 때만 써요: ① 모자만 착용(맨몸 앉은 도트 bori-sit.png가 베이스)
-       ② 전용 앉기 그림이 있는 비옷+목도리 조합. 그 밖(부티크 상의·목/소품/신발·DIY 옷·부츠·조합 도트)은
+    /* v64g: 앉기(sit) + 보리 부티크 모자·핀 — 앉은 모습 전용 시트(sit-sheet-bori.png)로 그려요.
+       베이스가 앉은 좌표계일 때만 써요: ① 모자/핀만 착용(맨몸 앉은 도트 bori-sit.png가 베이스, 모자+핀 동시 착용 포함)
+       ② 전용 앉기 그림이 있는 비옷+목도리 조합. 그 밖(부티크 상의·목/신발·앉은 칸 없는 소품·DIY 옷·부츠·조합 도트)은
        서 있는 좌표계 베이스와 맞는 기존 파츠 시트 방식을 그대로 유지해요. */
-    const boriSitHatId = (mode === 'sit' && p.id === 'bori' && !skipBoutique && eq && eq.hat
-      && typeof boutiqueSitDone === 'function' && boutiqueSitDone(p.id, eq.hat)) ? eq.hat : '';
+    const boriSitDoneId = id => (mode === 'sit' && p.id === 'bori' && !skipBoutique && eq && id
+      && typeof boutiqueSitDone === 'function' && boutiqueSitDone(p.id, id)) ? id : '';
+    const boriSitHatId = boriSitDoneId(eq && eq.hat);
+    const boriSitAccId = boriSitDoneId(eq && eq.acc);
     const diySitCombo = !!(diyTopItem && diyTopItem.patternId === 'raincoat'
       && diyNeckItem && diyNeckItem.patternId === 'scarf');
-    const useSitHat = !!boriSitHatId && !bqTopId
-      && (diySitCombo || (!hasDiyClothes && !diyShoesItem && !eq.neck && !eq.acc && !eq.shoes));
-    if (useSitHat && !hasDiyClothes) realPick = null;   // 모자 칸이 베이스가 되지 않게 — 맨몸 앉은 도트 + 앉은 모자 오버레이
+    const useSitSheet = (!!boriSitHatId || !!boriSitAccId) && !bqTopId
+      && (diySitCombo || (!hasDiyClothes && !diyShoesItem && !eq.neck && !eq.shoes
+        && (!eq.hat || !!boriSitHatId) && (!eq.acc || !!boriSitAccId)));
+    if (useSitSheet && !hasDiyClothes) realPick = null;   // 아이템 칸이 베이스가 되지 않게 — 맨몸 앉은 도트 + 앉은 모자·핀 오버레이
     const realId = realPick ? realPick.id : '';
     const realSlot = realPick ? realPick.slot : '';
     let coveredSlots = [];
     let comboHit = null;
-    if (!skipBoutique && !useSitHat && BOUTIQUE_REAL_COMBOS[p.id] && eq.top && eq.hat) {
+    if (!skipBoutique && !useSitSheet && BOUTIQUE_REAL_COMBOS[p.id] && eq.top && eq.hat) {
       const ck = `${eq.top}+${eq.hat}`;
       if (BOUTIQUE_REAL_COMBOS[p.id][ck]) comboHit = BOUTIQUE_REAL_COMBOS[p.id][ck];
     }
@@ -10067,7 +10070,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const partId = eq[sl];
       if (!partId) return;
       const partItem = boutiqueItemById(partId);
-      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv, useSitHat));
+      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv, useSitSheet));
     });
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
@@ -12719,7 +12722,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v64g-preview2';   // preview2 전용(모자 패치 검증) — v64g: 보리 앉은 모습 모자 시트(sit-sheet-bori.png · 모자 25종) + 모자 5종(h03 니트 캡·h05 트래퍼 캡·h10 산타 캡·h14 개구리 후드 캡·h19 꽃 화관) 얼굴 링 제거 — 기존 화풍 유지 생성 편집으로 머리 위에 얹는 캡 형태로 교체 (부티크·파츠·킁킁 시트 + 마스크)   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64g-preview2';   // preview2 전용(모자+핀 패치 540cefa6 검증) — v64g: 보리 앉은 모습 모자·핀 시트(sit-sheet-bori.png · 모자 25종 + 핀 11종 a07·a08·a09·a10·a11·a12·a13·a16·a17·a19·a20) + 모자 5종(h03 니트 캡·h05 트래퍼 캡·h10 산타 캡·h14 개구리 후드 캡·h19 꽃 화관) 얼굴 링 제거 — 기존 화풍 유지 생성 편집으로 머리 위에 얹는 캡 형태로 교체 (부티크·파츠·킁킁 시트 + 마스크)   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
