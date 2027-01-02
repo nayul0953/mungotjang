@@ -2,6 +2,9 @@
 <html lang="ko" data-wide>
 <head>
 <base href="../">
+<script>/* v64g preview2: 메인 서비스워커 캐시를 우회하기 위해 미리보기 전용으로 SW 등록을 해제 */
+try { if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ try { r.unregister(); } catch (e) {} }); }); } } catch (e) {}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>(미리보기) 멍옷장</title>
@@ -5902,7 +5905,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g — 아직 반영 전 (5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g (2) — 아직 반영 전 (5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
