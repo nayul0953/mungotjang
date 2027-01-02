@@ -9749,7 +9749,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // 발끝 + 밑창, 외곽선은 따뜻한 딥톤(#5a4131) 2px. 원단 색·무늬(check/stripe/denim/dots/
   // plain)·실색 스티치를 셀 단위로 반영하고, 크기는 4펫 발 실측(pet-*.png 알파 런)에 맞췄어요.
   // 걷기 중에는 행(y)별 그룹(data-boot-row)이 베이스 다리 행과 똑같은 규칙으로 움직여요.
-  function diyBootsOverlayHTML(petId, item, sz) {
+  function diyBootsOverlayHTML(petId, item, sz, mode, sitSprite) {
     if (!item || item.patternId !== 'boots') return '';
     const def = WALK_ANIM_PETS[petId] || WALK_ANIM_PETS.bori;
     const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe, item.fabricPattern);
@@ -9813,10 +9813,13 @@ body.hunt-field-open .menu-fab { display: none !important; }
       } else if (gx % 2 === 1) c = darkenHex(base, 0.05);   // plain: 니트 골(rib) 음영만 살짝
       return c;
     };
+    // 보리 전용 앉기 도트의 발 위치 (bori-sit*.png 알파 실측, 256×256 좌표)
+    const SIT_BOOTS = {"plain":{"hind":{"y":248,"rows":[[144,189],[144,189],[144,189],[144,189],[144,189],[144,189],[144,189],[144,189],[144,189],[144,189],[144,183],[144,175],[146,169]]},"near":{"y":250,"rows":[[50,79],[50,79],[50,79],[48,79],[46,79],[46,79],[44,79],[42,79],[42,77],[42,75],[42,73],[44,71],[44,71]]},"front":{"y":254,"rows":[[96,131],[96,131],[96,131],[96,131],[96,131],[96,131],[96,131],[96,131],[96,129],[96,129],[96,129],[96,129],[96,127]]}},"raincoat":{"hind":{"y":248,"rows":[[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185],[140,185]]},"near":{"y":250,"rows":[[48,77],[48,77],[48,77],[46,77],[42,77],[40,77],[40,77],[40,77],[40,77],[40,77],[40,77],[40,77],[40,77]]},"front":{"y":254,"rows":[[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127],[92,127]]}}};
+    const sit = (mode === 'sit' && petId === 'bori') ? SIT_BOOTS[sitSprite] : null;
     const boot = (leg, far) => {
-      const spans = rowsTab[leg];           // 행별 [x0, x1] — 실제 발 알파 실루엣
+      const spans = sit ? sit[leg].rows : rowsTab[leg];           // 행별 [x0, x1] — 실제 발 알파 실루엣
       const Hr = spans.length;              // 18행 (36px)
-      const by = 2 * Math.round((yOff + def.legs[leg][1] + 1) / 2); // 밑창 바닥 (2px 격자)
+      const by = sit ? sit[leg].y : 2 * Math.round((yOff + def.legs[leg][1] + 1) / 2); // 밑창 바닥 (2px 격자)
       const y0 = by - Hr * 2;
       const inSpan = (gy, x) => gy >= 0 && gy < Hr && x >= spans[gy][0] && x <= spans[gy][1];
       const cellColor = (x, gy) => {
@@ -9855,7 +9858,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
       }
       return `<g data-walk-shoe-leg="${leg}"${far ? ' opacity="0.88"' : ''}>${rowsHTML}</g>`;
     };
-    return `<div data-walk-overlay="shoes-svg" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;"><svg viewBox="0 0 256 256" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;">${boot('rear_far', true)}${boot('front_far', true)}${boot('rear_near', false)}${boot('front_near', false)}</svg></div>`;
+    const legs = sit
+      ? boot('hind') + boot('near') + boot('front')
+      : boot('rear_far', true) + boot('front_far', true) + boot('rear_near') + boot('front_near');
+    // 까미·두부·치즈(그 외 서 있는 도트로 앉는 경우)는 펫과 같은 눌림 변형을 같이 적용
+    const cls = (mode === 'sit' && !sit) ? ' class="boutique-sit"' : '';
+    return `<div${cls} data-walk-overlay="shoes-svg" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;"><svg viewBox="0 0 256 256" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;">${legs}</svg></div>`;
   }
   function getWearingShoesId() { try { return localStorage.getItem(WEARING_SHOES_KEY) || ''; } catch (e) { return ''; } }
   function getWearingShoesItem() {
@@ -9866,6 +9874,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 
   function renderPixelPetSVG(pet, item, size, pose, accItem, hatItem, skipBoutique, eqOverride, eqAccOverride, lookOverride, effectOverride, shoesOverride) {
     const p = pet || PETS[0];
+    petBaseSitSprite = '';   // v64g: 이번 렌더에서 앉은 보리 전용 도트를 썼는지 초기화
     const sz = size || 72;
     const mode = pose || 'sit';
     // v43: 손님(친구 집·열린 공원) 펫은 각자의 털·코(petLook)로 그려요 — 안 넘기면 내 펫 커스텀(getMyPetLook)
@@ -9981,8 +9990,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       base = renderPixelPetBaseHTML(pet, item, size, pose, accItem, lookOv);
     }
     base = petWithGroundFx(base, fxId);   // v56: 발밑 바닥 반짝이 — 펫 뒤(z-index:-1)에만 깔려요
+    // v64g: 앉은 자세(sit) DIY 부츠용 — 이번 베이스가 보리 전용 앉기 도트면 그 종류를 넘겨요 (서 있는 도트일 땐 '')
+    const sitSprite = (mode === 'sit') ? (petBaseSitSprite || (/bori-sit(-blink)?-raincoat/.test(base) ? 'raincoat' : (/bori-sit(-blink)?\.png/.test(base) ? 'plain' : ''))) : '';
     if (skipBoutique) {
-      if (diyShoesItem && mode !== 'sniff') base = base.replace(/<\/div>\s*$/, `${diyBootsOverlayHTML(p.id, diyShoesItem, sz)}</div>`);
+      if (diyShoesItem && mode !== 'sniff') base = base.replace(/<\/div>\s*$/, `${diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite)}</div>`);
       const skipped = tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
       return mode === 'walk' ? walkAnimWrap(skipped, p.id, sz) : skipped;
     }
@@ -10001,7 +10012,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const overlays = [
       bqParts.join(''),
       // v62: DIY 부츠 — 부티크 신발(eq.shoes)이 없을 때만 (같은 슬롯 1개 규칙)
-      (diyShoesItem && !eq.shoes) ? diyBootsOverlayHTML(p.id, diyShoesItem, sz) : '',
+      (diyShoesItem && !eq.shoes) ? diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite) : '',
       item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
       accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
@@ -11655,8 +11666,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // v41: 마지막으로 그린 베이스가 '진짜 고개 숙인 sniff 도트(하단 정렬)' 인지 — 
   //   sniff 모드 오버레이가 실제 도트 파츠 시트(서 있는 좌표계) vs sniff 템플릿 앵커 중 무엇을 쓸지 결정해요.
   let petBaseSniffArt = false;
+  let petBaseSitSprite = '';   // v64g: 앉은 보리 도트 종류('plain'|'raincoat') — DIY 부츠 오버레이가 앉은 발 좌표를 고를 때 사용
   function renderPixelPetBaseHTML(pet, item, size, pose, accItem, look) {
     petBaseSniffArt = false;
+    petBaseSitSprite = '';
     const p = pet || PETS[0];
     const sz = size || 72;
     const mode = pose || 'sit';
@@ -11676,6 +11689,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         // v25: 전용 앉기 그림(맨몸·비옷+목도리)이 있으면 그 그림 그대로
         const dedicatedSit = BORI_SIT[comboKey] || ((!mainBody && !neckAcc) ? BORI_SIT.plain : '');
         if (dedicatedSit) {
+          petBaseSitSprite = BORI_SIT[comboKey] ? 'raincoat' : 'plain';   // v64g: 앉은 자세 부츠 좌표 선택용
           return `<div style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
             <img src="${lookDiy(dedicatedSit, mainBody, neckAcc)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
           </div>`;
