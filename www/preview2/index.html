@@ -1966,22 +1966,37 @@ body {
 }
 .closet-sub-actions {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
+  align-items: stretch;
 }
+/* v64p (9) 버그 43 덤: 360px 좁은 카드에서 `팔기 + 2,300` 글자가 × 버튼에 가려 잘리지 않게
+   글자를 살짝 줄이고 필요할 때만 두 줄로 줄바꿈 + 버튼 밖으로 넘치지 않게 고정 */
 .closet-sub-actions .sell-btn {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 32px;
-  padding: 0 6px;
-  white-space: nowrap;
-  font-size: 11.5px;
+  padding: 2px 4px;
+  white-space: normal;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: -0.2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 2px;
+  row-gap: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
+.closet-sub-actions .sell-btn .bobbin-ico { width: 11px !important; height: 11px !important; flex: 0 0 auto; }
 .closet-sub-actions .del-btn {
-  flex: 0 0 auto;
-  min-width: 34px;
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0;
 }
 .wear-btn, .sell-btn, .del-btn, .closet-item-name, .closet-sell-hint {
   word-break: keep-all;
@@ -5905,7 +5920,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64p (8) — 보리 앉은 DIY 7종(원단·실색 반영) + 부티크 90종 · 테스트 은보빈 50,000 (아직 반영 전 · 5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64p (9) — 버그 42·43·44 수정(상의 1벌·고유 착용·완성 카드) + 팔기 버튼 정리 (5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
@@ -7902,6 +7917,97 @@ body.hunt-field-open .menu-fab { display: none !important; }
     setLS(BOUTIQUE_EQ_KEY, JSON.stringify(eq));
     scheduleHouseSync();
   }
+  /* v64p (9) — 버그 43: 부티크 착용은 '도안(boutiqueId)'이 아니라 옷장의 그 1벌(item.id)을 기억해요.
+     같은 도안으로 만든 옷이 두 벌(예: 도넛 올인원내복 84.4점·77.3점)이어도 실제로 입힌 한 벌만 '벗기'로 표시되고,
+     완성도(사냥 능력치·등급 효과)도 입은 그 벌 기준으로 계산돼요. 도안별 착용 여부(eq)는 렌더링용으로 그대로 두고,
+     슬롯별 고유 옷장 id를 이 가벼운 병렬 키에 함께 저장합니다. */
+  const BOUTIQUE_EQ_IDS_KEY = 'mungotjang_boutique_eq_ids';
+  const BOUTIQUE_EQ_SLOTS = ['hat', 'neck', 'top', 'acc', 'shoes'];
+  function getBoutiqueEqIds() {
+    const out = { hat: '', neck: '', top: '', acc: '', shoes: '' };
+    try {
+      const raw = JSON.parse(localStorage.getItem(BOUTIQUE_EQ_IDS_KEY) || '{}');
+      if (raw && typeof raw === 'object') BOUTIQUE_EQ_SLOTS.forEach(sl => { if (typeof raw[sl] === 'string') out[sl] = raw[sl]; });
+    } catch (e) {}
+    return out;
+  }
+  function setBoutiqueEqIds(ids) {
+    const out = { hat: '', neck: '', top: '', acc: '', shoes: '' };
+    BOUTIQUE_EQ_SLOTS.forEach(sl => { out[sl] = (ids && typeof ids[sl] === 'string') ? ids[sl] : ''; });
+    setLS(BOUTIQUE_EQ_IDS_KEY, JSON.stringify(out));
+    return out;
+  }
+  // 슬롯에 실제로 입은 옷장 item.id '하나만' 돌려줘요 — 저장된 id가 없거나 낡았으면(예전 저장본·클라우드 복원)
+  // 같은 도안의 옷 중 완성도가 가장 높은 한 벌(loadCloset 정렬 첫 번째)로 안전하게 폴백! (절대 여러 벌을 worn으로 보지 않음)
+  function resolveBoutiqueWornId(slot, eqObj, idsObj) {
+    if (!slot) return '';
+    const eq = eqObj || getBoutiqueEq();
+    const bid = eq[slot] || '';
+    if (!bid) return '';
+    const ids = idsObj || getBoutiqueEqIds();
+    const recId = ids[slot] || '';
+    let list = null;
+    if (recId) {
+      list = loadCloset();
+      const rec = list.find(x => x.id === recId);
+      if (rec && rec.boutiqueId === bid && getItemSlot(rec) === slot) return recId;
+    }
+    if (!list) list = loadCloset();
+    const first = list.find(x => x.boutiqueId === bid && getItemSlot(x) === slot);
+    return first ? first.id : '';
+  }
+  // 슬롯에 입힌 부티크 옷을 벗기거나 다른 옷(또는 DIY 옷)으로 바꿀 때 — 도안(eq)과 고유 id(eqIds)를 함께 정리해요.
+  function clearBoutiqueSlot(slot) {
+    const cur = getBoutiqueEq();
+    const ids = getBoutiqueEqIds();
+    let changed = false;
+    if (cur[slot]) {
+      applyBoutiqueEquip(cur, getPet().id, slot, '');
+      saveBoutiqueEq(cur);
+      changed = true;
+    }
+    if (ids[slot]) { ids[slot] = ''; setBoutiqueEqIds(ids); changed = true; }
+    return changed;
+  }
+  // 부티크 옷 입히기 — 같은 부위 DIY 옷(특히 상의)은 자동 해제하고, 입힌 그 1벌의 id를 기록해요. (버그 42·43)
+  function equipBoutiqueItem(item) {
+    if (!item || !item.boutiqueId) return;
+    const sl = getItemSlot(item);
+    const cur = getBoutiqueEq();
+    const ids = getBoutiqueEqIds();
+    clearDiySlotFor(sl);   // v64p (9) 버그 42: 부티크 상의를 입으면 DIY 상의(WEARING_KEY) 자동 해제 — 상의는 한 벌만!
+    applyBoutiqueEquip(cur, getPet().id, sl, item.boutiqueId);
+    saveBoutiqueEq(cur);
+    ids[sl] = item.id;
+    setBoutiqueEqIds(ids);
+  }
+  /* v64p (9) 버그 42: 예전 저장 데이터에 DIY 옷(WEARING_KEY 등)과 부티크 옷(eq)이 같은 부위에 함께 남아 있으면
+     한 벌만 입은 상태로 정리해요 — 화면에 두 옷이 겹쳐 그려지지 않게 DIY 옷을 남기고 부티크 옷을 비워요.
+     (top뿐 아니라 hat·neck·shoes도 같은 규칙 — 한 부위에는 한 벌만. 새 착용 동작은 이 상태를 만들지 않아요.) */
+  function normalizeExclusiveWearState() {
+    try {
+      const items = loadCloset();
+      const eq = getBoutiqueEq();
+      const ids = getBoutiqueEqIds();
+      let eqChanged = false, idsChanged = false;
+      [[WEARING_KEY, 'top'], [WEARING_ACC_KEY, 'neck'], [WEARING_HAT_KEY, 'hat'], [WEARING_SHOES_KEY, 'shoes']].forEach(pair => {
+        const key = pair[0], fallbackSlot = pair[1];
+        const wornId = localStorage.getItem(key) || '';
+        if (!wornId) return;
+        const wornItem = items.find(x => x.id === wornId) || null;
+        const sl = wornItem ? getItemSlot(wornItem) : fallbackSlot;
+        if (sl === 'effect') return;
+        if (eq[sl]) {
+          applyBoutiqueEquip(eq, getPet().id, sl, '');
+          eqChanged = true;
+        }
+        if (ids[sl]) { ids[sl] = ''; idsChanged = true; }
+      });
+      if (eqChanged) saveBoutiqueEq(eq);
+      if (idsChanged) setBoutiqueEqIds(ids);
+      return eqChanged || idsChanged;
+    } catch (e) { return false; }
+  }
 
   // [id, slot, shape, name, color1, color2, price] — 총 100종!
   const BOUTIQUE_RAW = [
@@ -8467,20 +8573,23 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const cls = 'pet-quality ' + tier.key + (cats.length ? ' ' + cats.map(c => 'q-cat-' + c).join(' ') : '');
     return '<div class="' + cls + '" style="width:' + sz + 'px;height:' + sz + 'px;">' + html + qualityFxHTML(tier.key, petId, sz, null, cats) + '</div>';
   }
-  // 보유 옷 중 그 부티크 도안으로 만든 옷의 완성도 (없으면 null)
-  function getBoutiqueAccuracy(boutiqueId) {
+  // 보유 옷 중 그 부티크 도안으로 만든 옷의 완성도 (없으면 null) — itemId를 주면 그 1벌의 완성도 (버그 43: 입은 그 벌 기준)
+  function getBoutiqueAccuracy(boutiqueId, itemId) {
     if (!boutiqueId) return null;
-    const mine = loadCloset().find(x => x.boutiqueId === boutiqueId);
+    const list = loadCloset();
+    let mine = itemId ? list.find(x => x.id === itemId && x.boutiqueId === boutiqueId) : null;
+    if (!mine) mine = list.find(x => x.boutiqueId === boutiqueId);
     return (mine && typeof mine.accuracy === 'number') ? mine.accuracy : null;
   }
   // 내가 지금 부티크 슬롯에 입고 있는 옷들의 완성도 맵(친구 집 방문에 실어 보내 등급 효과를 보여 줘요)
   function getMyBoutiqueAcc() {
     const eq = getBoutiqueEq();
+    const ids = getBoutiqueEqIds();
     const out = { top: null, hat: null, neck: null, acc: null, shoes: null };
     ['top', 'hat', 'neck', 'acc', 'shoes'].forEach(sl => {
       const bid = eq[sl];
       if (!bid) return;
-      const acc = getBoutiqueAccuracy(bid);
+      const acc = getBoutiqueAccuracy(bid, resolveBoutiqueWornId(sl, eq, ids));
       if (typeof acc === 'number') out[sl] = acc;
     });
     return out;
@@ -8674,15 +8783,27 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function isBoutiqueMadeWorn(item) {
     if (!item || !item.boutiqueId) return false;
     const slot = getItemSlot(item);
-    return getBoutiqueEq()[slot] === item.boutiqueId;
+    const eq = getBoutiqueEq();
+    if (eq[slot] !== item.boutiqueId) return false;
+    // 버그 43: 같은 도안이라도 실제로 입힌 그 1벌(item.id)만 착용으로 봐요 (기존 저장본은 한 벌로 안전 폴백)
+    return resolveBoutiqueWornId(slot, eq, getBoutiqueEqIds()) === item.id;
   }
   function clearBoutiqueEqForItem(item) {
     if (!item || !item.boutiqueId) return;
     const sl = getItemSlot(item);
     const cur = getBoutiqueEq();
     if (cur[sl] !== item.boutiqueId) return;
-    const others = loadCloset().filter(x => x.id !== item.id && x.boutiqueId === item.boutiqueId);
-    if (others.length) return;
+    const ids = getBoutiqueEqIds();
+    if (ids[sl]) {
+      // 실제로 입고 있던 그 1벌을 팔거나 지운 경우에만 슬롯을 비워요 (같은 도안의 다른 벌은 그대로)
+      if (ids[sl] !== item.id) return;
+      ids[sl] = '';
+      setBoutiqueEqIds(ids);
+    } else {
+      // 레거시 저장본: 남은 같은 도안의 옷이 있으면 그중 한 벌(완성도 높은 첫 번째)이 이어서 착용, 없으면 비움
+      const others = loadCloset().filter(x => x.id !== item.id && x.boutiqueId === item.boutiqueId && getItemSlot(x) === sl);
+      if (others.length) { ids[sl] = others[0].id; setBoutiqueEqIds(ids); return; }
+    }
     applyBoutiqueEquip(cur, getPet().id, sl, '');
     saveBoutiqueEq(cur);
   }
@@ -10873,17 +10994,27 @@ body.hunt-field-open .menu-fab { display: none !important; }
     let resNeck = slot === 'neck' ? item : null;
     let resHat = slot === 'hat' ? item : null;
     let resEq = null;
-    if (slot === 'shoes') {
+    /* v64p (9) 버그 44: 완성 카드에 새로 만든 DIY 옷이 지금 입고 있는 다른 옷(특히 부티크 상의)에 가려지지 않게,
+       새 옷과 같은 슬롯의 부티크 착용은 비운 eq 복사본을 넘겨요. (42번 상의 한 벌 규칙과 같은 원리)
+       · 상의·목·모자·신발 완성: 새 옷 = 그 슬롯, 나머지 슬롯은 지금 입고 있는 DIY 옷 + 부티크 옷 그대로
+       · 부티크 착용 중이던 슬롯(eq[slot])만 비우고, _last 도 함께 정리해요. */
+    if (slot === 'top' || slot === 'neck' || slot === 'hat' || slot === 'shoes') {
       const closetAll = loadCloset();
       const wearRaw = closetAll.find(x => x.id === getWearingId()) || null;
       const accRaw = closetAll.find(x => x.id === getWearingAccId()) || null;
       const hatRaw = closetAll.find(x => x.id === getWearingHatId()) || null;
-      resTop = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
-      resNeck = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
-      resHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
-      resEq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq(), { shoes: '' });
+      const curDiyTop = wearRaw && getItemSlot(wearRaw) === 'top' ? wearRaw : null;
+      const curDiyNeck = accRaw || (wearRaw && getItemSlot(wearRaw) === 'neck' ? wearRaw : null);
+      const curDiyHat = hatRaw && getItemSlot(hatRaw) === 'hat' ? hatRaw : (wearRaw && getItemSlot(wearRaw) === 'hat' ? wearRaw : null);
+      if (slot !== 'top') resTop = curDiyTop;
+      if (slot !== 'neck') resNeck = curDiyNeck;
+      if (slot !== 'hat') resHat = curDiyHat;
+      resEq = Object.assign({ hat: '', neck: '', top: '', acc: '', shoes: '' }, getBoutiqueEq());
+      resEq[slot] = '';
+      if (resEq._last === slot) resEq._last = '';
     }
-    return renderPixelPetSVG(pet, resTop, 128, 'sit', resNeck, resHat, null, resEq, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined, slot === 'shoes' ? item : null);
+    const resShoes = (slot === 'shoes') ? item : (slot === 'top' || slot === 'neck' || slot === 'hat') ? getWearingShoesItem() : undefined;
+    return renderPixelPetSVG(pet, resTop, 128, 'sit', resNeck, resHat, null, resEq, null, null, slot === 'effect' ? normalizeEffectId(item.effectId) : undefined, resShoes);
   }
   function refreshResultOverlaySprite() {
     const ov = document.getElementById('result-overlay');
@@ -13516,17 +13647,23 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (item && item.boutiqueId) {
       const bSlot = getItemSlot(item);
       const curEq = getBoutiqueEq();
-      const onNow = curEq[bSlot] === item.boutiqueId;
-      if (!onNow) clearDiySlotFor(bSlot);   // v32: 같은 부위 DIY 옷(손수건·목도리·모자·상의)은 자동 해제
-      applyBoutiqueEquip(curEq, getPet().id, bSlot, onNow ? '' : item.boutiqueId);
-      saveBoutiqueEq(curEq);
+      const curIds = getBoutiqueEqIds();
+      // v64p (9) 버그 43: 같은 도안(boutiqueId)의 다른 벌이 아니라 '이 1벌(item.id)'이 입고 있는지로 판정해요
+      const onNow = resolveBoutiqueWornId(bSlot, curEq, curIds) === item.id;
+      if (onNow) {
+        applyBoutiqueEquip(curEq, getPet().id, bSlot, '');
+        saveBoutiqueEq(curEq);
+        curIds[bSlot] = '';
+        setBoutiqueEqIds(curIds);
+      } else {
+        equipBoutiqueItem(item);   // v32·v64p(9) 42번: 같은 부위 DIY 옷(상의 포함) 자동 해제 + 입힌 그 1벌 id 기록
+      }
       refreshSummaryViews();
       return;
     }
     const slot = getItemSlot(item);
-    // 일반 옷을 입히면 같은 슬롯의 부티크 도안 착장은 벗겨요 (입힌 옷이 바로 보이도록)
-    const curEqReg = getBoutiqueEq();
-    if (curEqReg[slot]) { applyBoutiqueEquip(curEqReg, getPet().id, slot, ''); saveBoutiqueEq(curEqReg); }
+    // 일반/DIY 옷을 입히면 같은 슬롯의 부티크 도안 착장은 벗겨요 — v64p(9) 42번: eq와 고유 id(eqIds) 함께 정리 (상의는 한 벌만!)
+    clearBoutiqueSlot(slot);
     if (slot === 'shoes') {   // v62: DIY 신발 슬롯
       if (getWearingShoesId() === item.id) removeLS(WEARING_SHOES_KEY);
       else { clearDiySlotFor('shoes'); setLS(WEARING_SHOES_KEY, item.id); }
@@ -13547,17 +13684,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!item) return;
     if (getItemSlot(item) === 'effect') { setLS(EFFECT_EQ_KEY, item.id); refreshSummaryViews(); return; }
     if (item.boutiqueId) {
-      const bSlot = getItemSlot(item);
-      const curEq = getBoutiqueEq();
-      clearDiySlotFor(bSlot);   // v32: 같은 부위 DIY 착장 자동 해제
-      applyBoutiqueEquip(curEq, getPet().id, bSlot, item.boutiqueId);
-      saveBoutiqueEq(curEq);
+      equipBoutiqueItem(item);   // v64p (9): 같은 부위 DIY 해제(상의 포함) + 입힌 그 1벌 id 기록
       refreshSummaryViews();
       return;
     }
     const slot = getItemSlot(item);
-    const curEqReg2 = getBoutiqueEq();
-    if (curEqReg2[slot]) { applyBoutiqueEquip(curEqReg2, getPet().id, slot, ''); saveBoutiqueEq(curEqReg2); }
+    clearBoutiqueSlot(slot);   // v64p (9) 42번: DIY 상의를 입히면 부티크 상의(eq.top·eqIds.top) 자동 해제 — 한 벌만!
     clearDiySlotFor(slot);
     if (slot === 'shoes') setLS(WEARING_SHOES_KEY, item.id);   // v62
     else if (slot === 'hat') setLS(WEARING_HAT_KEY, item.id);
@@ -13570,6 +13702,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const item = loadCloset().find(x => x.id === id);
     if (item) equipItemBySlot(item);
     else {
+      if (id) clearBoutiqueSlot('top');   // v64p (9) 42번: 레거시 DIY 상의(WEARING_KEY) 착용 시 부티크 상의 자동 해제
       setLS(WEARING_KEY, id);
       refreshSummaryViews();
     }
@@ -13600,8 +13733,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const bid = bEq && bEq[sl];
       if (!bid) return;
       const bi = SHOP_BOUTIQUE.find(x => x.id === bid);
-      const mine = (items || []).find(x => x.boutiqueId === bid);
-      const acc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid);
+      // v64p (9) 버그 43: 같은 도안의 옷이 여러 벌이면 실제로 입은 그 1벌의 완성도로 보여 줘요
+      const wornId = resolveBoutiqueWornId(sl, bEq, getBoutiqueEqIds());
+      const mine = (items || []).find(x => x.id === wornId) || null;
+      const acc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid, wornId);
       push(sl === 'top' ? '상의' : (sl === 'neck' ? '목 소품' : (sl === 'hat' ? '모자' : (sl === 'shoes' ? '신발' : '소품'))), bi ? bi.name : '', acc);
     });
     return list;
@@ -13614,6 +13749,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   function refreshSummaryViews() {
+    // v64p (9) 버그 42: 옛 저장본에 DIY 옷과 부티크 옷이 같은 부위에 함께 남아 있으면 한 벌만 남기도록 정리
+    try { normalizeExclusiveWearState(); } catch (e) {}
     refreshLevelUI();
     try { migrateLegacyEffectEquip(); } catch (e) {}   // v56: 옛 이펙트 옷을 상의로 입고 있던 저장값 → 이펙트 슬롯으로
     const items = loadCloset();
@@ -13719,9 +13856,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         off.textContent = '벗기';
         off.style.cssText = 'flex:0 0 auto;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid #e2c5c8;background:#fff5f6;color:#b44c57;font-size:12px;font-weight:700;cursor:pointer;';
         off.addEventListener('click', () => {
-          const cur = getBoutiqueEq();
-          applyBoutiqueEquip(cur, pet.id, le.slot, '');
-          saveBoutiqueEq(cur);
+          clearBoutiqueSlot(le.slot);   // v64p (9): 도안(eq)과 고유 id(eqIds) 함께 비움
           playTick(480, 0.06);
           refreshSummaryViews();
         });
@@ -13782,7 +13917,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
           <div class="closet-actions">
             <button class="wear-btn">${isOn ? '벗기' : (sKey === 'effect' ? '장착' : '입히기')}</button>
             <div class="closet-sub-actions">
-              <button class="sell-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒 판매 불가' : `팔기 +${bobbinIcoHTML('silver', 13)}${fmtBobbin(sellPrice)}`}</button>
+              <button class="sell-btn" type="button"${noSell ? ' disabled' : ''}>${rareLimit ? '🔒 판매 불가' : `팔기 +${bobbinIcoHTML('silver', 11)}${fmtBobbin(sellPrice)}`}</button>
               <button class="del-btn" type="button"${locked ? ' disabled' : ''} title="삭제">${rareLimit ? '삭제' : '×'}</button>
             </div>
           </div>
@@ -13882,7 +14017,12 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!item) return false;
     const sl = getItemSlot(item);
     if (sl === 'effect') return getEquippedEffectItemId() === item.id;
-    if (item.boutiqueId) return getBoutiqueEq()[sl] === item.boutiqueId;
+    if (item.boutiqueId) {
+      // v64p (9) 버그 43: 같은 도안의 다른 벌이 아니라 실제로 입힌 그 1벌(item.id)만 worn (옛 저장본은 한 벌로 폴백)
+      const eq = getBoutiqueEq();
+      if (eq[sl] !== item.boutiqueId) return false;
+      return resolveBoutiqueWornId(sl, eq, getBoutiqueEqIds()) === item.id;
+    }
     if (sl === 'shoes') return getWearingShoesId() === item.id;   // v62
     if (sl === 'hat') return getWearingHatId() === item.id;
     if (sl === 'neck') return getWearingAccId() === item.id;
@@ -23297,8 +23437,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const bid = bEq[sl];
       if (!bid) return;
       const bi = SHOP_BOUTIQUE.find(x => x.id === bid) || null;
-      const mine = items.find(x => x.boutiqueId === bid);
-      const sc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid);
+      // v64p (9) 버그 43: 같은 도안의 옷이 여러 벌이면 실제로 입은 그 1벌의 완성도로 사냥 능력치 계산
+      const wornId = resolveBoutiqueWornId(sl, bEq, getBoutiqueEqIds());
+      const mine = (wornId && items.find(x => x.id === wornId)) || items.find(x => x.boutiqueId === bid);
+      const sc = (mine && typeof mine.accuracy === 'number') ? mine.accuracy : getBoutiqueAccuracy(bid, wornId);
       list.push({ slot: sl, name: bi ? bi.name : '', score: huntClampScore(sc) });
     });
     return list;
