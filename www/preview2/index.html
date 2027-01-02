@@ -5905,7 +5905,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g (2) — 아직 반영 전 (5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64g (3) — 모자 5종 수정 · 보리 앉은 모자 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
@@ -8540,10 +8540,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const BOUTIQUE_SHEET_ROWS = 10;
   const BOUTIQUE_REAL_ITEMS = ['t01','h01','h02','h03','h07','h09','n02','n03','n06','t02','t03','t06','t10','t12','a01','a04','a14','h04','h05','h06','h08','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25','n01','n04','n05','n07','n08','n09','n10','n11','n12','n13','n14','n15','n16','n17','n18','n19','n20','n21','n22','n23','n24','n25','t04','t05','t07','t08','t09','t11','t13','t14','t15','t16','t17','t18','t19','t20','t21','t22','t23','t24','t25','a02','a03','a05','a06','a07','a08','a09','a10','a11','a12','a13','a15','a16','a17','a18','a19','a20','a21','a22','a23','a24','a25'];
   const BOUTIQUE_REAL_SHEETS = {
-    bori: 'boutique-sheet-bori.png',
-    kkami: 'boutique-sheet-kkami.png',
-    dubu: 'boutique-sheet-dubu.png',
-    cheese: 'boutique-sheet-cheese.png'
+    bori: 'preview2/patch-assets/boutique-sheet-bori.png',
+    kkami: 'preview2/patch-assets/boutique-sheet-kkami.png',
+    dubu: 'preview2/patch-assets/boutique-sheet-dubu.png',
+    cheese: 'preview2/patch-assets/boutique-sheet-cheese.png'
   };
   // BOUTIQUE_REAL_SPRITES[petId][itemId] = 시트 칸 번호(1부터). 값이 있으면 실제 도트 제작 완료!
   const BOUTIQUE_REAL_SPRITES = {};
@@ -8759,10 +8759,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
      이제는 각 부티크 도트 칸에서 그 아이템 픽셀만 투명 배경 위에 뽑아 둔 파츠 시트를 펫 박스에 꽉 맞게 겹쳐요.
      (sniff 포즈·파츠가 없는 칸·top 슬롯은 기존 템플릿 오버레이로 안전하게 폴백) */
   const BOUTIQUE_PART_SHEETS = {
-    bori: 'boutique-part-sheet-bori.png',
-    kkami: 'boutique-part-sheet-kkami.png',
-    dubu: 'boutique-part-sheet-dubu.png',
-    cheese: 'boutique-part-sheet-cheese.png'
+    bori: 'preview2/patch-assets/boutique-part-sheet-bori.png',
+    kkami: 'preview2/patch-assets/boutique-part-sheet-kkami.png',
+    dubu: 'preview2/patch-assets/boutique-part-sheet-dubu.png',
+    cheese: 'preview2/patch-assets/boutique-part-sheet-cheese.png'
   };
   // 자세가 달라 아이템 픽셀만 뽑지 못한 칸 → 템플릿 오버레이로 폴백
   const BOUTIQUE_PART_MISSING = { dubu: { h02: 1 }, cheese: { h02: 1 } };
@@ -8793,7 +8793,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     if (!src) return '';
     return `<img data-walk-overlay="bob" src="${src}" alt="" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 rgba(40,25,10,0.22));"/>`;
   }
-  function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt, lookOverride) {
+  function boutiquePartOverlayHTML(petId, item, sz, slot, mode, sniffArt, lookOverride, sitArt) {
     if (!item) return '';
     const zv = slot === 'hat' ? 6 : (slot === 'neck' ? 5 : (slot === 'top' ? 3 : 4));   // v62h: top 오버레이는 목·모자·소품 아래로
     let key = slot;
@@ -8802,6 +8802,17 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (isBroochItem(item)) key = 'brooch';
       else key = (sh === 'glasses' || sh === 'bag' || sh === 'wings' || sh === 'socks') ? sh : 'pin';
       if (slot === 'shoes') key = 'socks';
+    }
+    /* v64g: 앉기(sitArt) 보리 모자 — 앉은 모습 전용 시트(sit-sheet-bori.png)의 모자 칸을 겹쳐요.
+       칸에 모자 픽셀만 투명 배경으로 들어 있어 클립은 전체 영역(BQ_SIT_CLIPS)이면 되고,
+       앉은 도트(bori-sit.png)와 같은 좌표계(정사각 박스)라 머리 자리에 그대로 앉아요. */
+    if (mode === 'sit' && sitArt && slot === 'hat'
+        && typeof boutiqueSitDone === 'function' && boutiqueSitDone(petId, item.id)) {
+      const clip = (BQ_SIT_CLIPS[petId] || BQ_SIT_CLIPS.bori)[key];
+      const sitStyle = (typeof sitSpriteStyle === 'function') ? sitSpriteStyle(petId, item.id) : '';
+      if (clip && sitStyle) {
+        return `<div data-walk-overlay="bob" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};clip-path:${clip};${sitStyle}"></div>`;
+      }
     }
     /* v62h: 킁킁(sniffArt) 부티크 파츠 — 킁킁 시트의 그 아이템 칸을 슬롯 영역만 잘라 겹쳐요.
        실제 도트 썬캡·목도리가 숙인 머리·목 자리에 그대로 앉아 얼굴을 덮지 않아요.
@@ -8845,10 +8856,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const SNIFF_SHEET_COLS = 10;
   const SNIFF_SHEET_ROWS = 10;
   const SNIFF_SHEETS = {
-    bori: 'sniff-sheet-bori.png',
-    kkami: 'sniff-sheet-kkami.png',
-    dubu: 'sniff-sheet-dubu.png',
-    cheese: 'sniff-sheet-cheese.png'
+    bori: 'preview2/patch-assets/sniff-sheet-bori.png',
+    kkami: 'preview2/patch-assets/sniff-sheet-kkami.png',
+    dubu: 'preview2/patch-assets/sniff-sheet-dubu.png',
+    cheese: 'preview2/patch-assets/sniff-sheet-cheese.png'
   };
   // BOUTIQUE_SNIFF_DONE[petId] = 진짜 냄새 맡기 도트가 완성된 itemId만 모아 둔 목록.
   // 여기 없는 칸은 시트에서 절대 잘라 보여 주지 않고 기존 sniff-gentle fallback을 유지해요!
@@ -8879,6 +8890,42 @@ body.hunt-field-open .menu-fab { display: none !important; }
     // v43: 펫 털·눈·코 커스텀 — 기본이면 원본 냄새맡기 시트 그대로
     const sniffUrl = petLookSheetUrl(SNIFF_SHEETS[petId], petId, lookOverride);
     return `background-image:url('${sniffUrl}');background-repeat:no-repeat;background-size:${SNIFF_SHEET_COLS * 100}% ${SNIFF_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
+  }
+
+  // 보리 앉은 모습 모자 시트 (10×10칸 · 96px 칸 — 칸 순서 = BOUTIQUE_REAL_ITEMS, 모자 칸만 채워져 있어요)
+  // 기준 도트: bori-sit.png (왼쪽을 보는 방향 그대로 · 정사각 박스에 contain으로 들어간 좌표계)
+  // 칸에는 모자 픽셀만 투명 배경 위에 있어 앉은 베이스 위에 그대로 겹치면 돼요.
+  // (털색 커스텀 리컬러는 하지 않아요 — 시트에 털 픽셀이 없고 모자 색은 그대로 유지돼요)
+  const SIT_SHEET_COLS = 10;
+  const SIT_SHEET_ROWS = 10;
+  const SIT_SHEETS = {
+    bori: 'preview2/patch-assets/sit-sheet-bori.png'
+  };
+  // BOUTIQUE_SIT_DONE[petId] = 앉은 모습 도트가 완성된 itemId만 모아 둔 목록 (지금은 보리 모자 25종)
+  const BOUTIQUE_SIT_DONE = {
+    bori: ['h01','h02','h03','h04','h05','h06','h07','h08','h09','h10','h11','h12','h13','h14','h15','h16','h17','h18','h19','h20','h21','h22','h23','h24','h25']
+  };
+  // 칸에 모자 픽셀만 있어서 클립은 전체 영역이면 됩니다.
+  const BQ_SIT_CLIPS = { bori: { hat: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' } };
+  const BOUTIQUE_SIT_DONE_INDEX = {};
+  Object.keys(SIT_SHEETS).forEach(pid => {
+    const m = {};
+    (BOUTIQUE_SIT_DONE[pid] || []).forEach(id => { m[id] = true; });
+    BOUTIQUE_SIT_DONE_INDEX[pid] = m;
+  });
+  function boutiqueSitDone(petId, itemId) {
+    const m = BOUTIQUE_SIT_DONE_INDEX[petId];
+    return !!(m && itemId && m[itemId]);
+  }
+  function sitSpriteStyle(petId, itemId) {
+    const n = BOUTIQUE_REAL_ITEMS.indexOf(itemId) + 1;
+    if (!n || !SIT_SHEETS[petId]) return '';
+    const i = n - 1;
+    const col = i % SIT_SHEET_COLS;
+    const row = Math.floor(i / SIT_SHEET_COLS);
+    const px = SIT_SHEET_COLS > 1 ? (col * 100 / (SIT_SHEET_COLS - 1)) : 0;
+    const py = SIT_SHEET_ROWS > 1 ? (row * 100 / (SIT_SHEET_ROWS - 1)) : 0;
+    return `background-image:url('${SIT_SHEETS[petId]}');background-repeat:no-repeat;background-size:${SIT_SHEET_COLS * 100}% ${SIT_SHEET_ROWS * 100}%;background-position:${px}% ${py}%;image-rendering:pixelated;`;
   }
 
   // 진짜 고퀄 도트 조합 스프라이트 (두 아이템을 한 몸처럼 직접 그린 그림 — SVG 블록 오버레이 대신 사용!)
@@ -9955,11 +10002,22 @@ body.hunt-field-open .menu-fab { display: none !important; }
       if (bqTopId) realPick = { slot: 'top', id: bqTopId };
       else if (!hasDiyClothes) realPick = pickBoutiqueRealSprite(p.id, eq);
     }
+    /* v64g: 앉기(sit) + 보리 부티크 모자 — 앉은 모습 전용 시트(sit-sheet-bori.png)로 그려요.
+       베이스가 앉은 좌표계일 때만 써요: ① 모자만 착용(맨몸 앉은 도트 bori-sit.png가 베이스)
+       ② 전용 앉기 그림이 있는 비옷+목도리 조합. 그 밖(부티크 상의·목/소품/신발·DIY 옷·부츠·조합 도트)은
+       서 있는 좌표계 베이스와 맞는 기존 파츠 시트 방식을 그대로 유지해요. */
+    const boriSitHatId = (mode === 'sit' && p.id === 'bori' && !skipBoutique && eq && eq.hat
+      && typeof boutiqueSitDone === 'function' && boutiqueSitDone(p.id, eq.hat)) ? eq.hat : '';
+    const diySitCombo = !!(diyTopItem && diyTopItem.patternId === 'raincoat'
+      && diyNeckItem && diyNeckItem.patternId === 'scarf');
+    const useSitHat = !!boriSitHatId && !bqTopId
+      && (diySitCombo || (!hasDiyClothes && !diyShoesItem && !eq.neck && !eq.acc && !eq.shoes));
+    if (useSitHat && !hasDiyClothes) realPick = null;   // 모자 칸이 베이스가 되지 않게 — 맨몸 앉은 도트 + 앉은 모자 오버레이
     const realId = realPick ? realPick.id : '';
     const realSlot = realPick ? realPick.slot : '';
     let coveredSlots = [];
     let comboHit = null;
-    if (!skipBoutique && BOUTIQUE_REAL_COMBOS[p.id] && eq.top && eq.hat) {
+    if (!skipBoutique && !useSitHat && BOUTIQUE_REAL_COMBOS[p.id] && eq.top && eq.hat) {
       const ck = `${eq.top}+${eq.hat}`;
       if (BOUTIQUE_REAL_COMBOS[p.id][ck]) comboHit = BOUTIQUE_REAL_COMBOS[p.id][ck];
     }
@@ -10009,7 +10067,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const partId = eq[sl];
       if (!partId) return;
       const partItem = boutiqueItemById(partId);
-      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv));
+      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv, useSitHat));
     });
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
@@ -10748,7 +10806,9 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const m = /^(bori|kkami|dubu|cheese)-/.exec(base);
     return m ? m[1] : '';
   }
-  function petLookMaskUrl(origSrc) { return PET_LOOK_MASK_DIR + String(origSrc || '').split('/').pop().split('?')[0]; }
+  // preview2: 모자 패치로 새로 바뀐 8장(부티크·킁킁 시트 4펫 마스크)만 preview2/patch-assets/petmasks/에서 읽고, 나머지 마스크는 그대로 petmasks/를 써요.
+  const PREVIEW2_PATCHED_MASKS = { 'boutique-sheet-bori.png': 1, 'boutique-sheet-kkami.png': 1, 'boutique-sheet-dubu.png': 1, 'boutique-sheet-cheese.png': 1, 'sniff-sheet-bori.png': 1, 'sniff-sheet-kkami.png': 1, 'sniff-sheet-dubu.png': 1, 'sniff-sheet-cheese.png': 1 };
+  function petLookMaskUrl(origSrc) { const b = String(origSrc || '').split('/').pop().split('?')[0]; return (PREVIEW2_PATCHED_MASKS[b] ? 'preview2/patch-assets/petmasks/' : PET_LOOK_MASK_DIR) + b; }
   function petLookHexRgb(hex) {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
     if (!m) return null;
@@ -12659,7 +12719,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v64f';   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64g-preview2';   // preview2 전용(모자 패치 검증) — v64g: 보리 앉은 모습 모자 시트(sit-sheet-bori.png · 모자 25종) + 모자 5종(h03 니트 캡·h05 트래퍼 캡·h10 산타 캡·h14 개구리 후드 캡·h19 꽃 화관) 얼굴 링 제거 — 기존 화풍 유지 생성 편집으로 머리 위에 얹는 캡 형태로 교체 (부티크·파츠·킁킁 시트 + 마스크)   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
@@ -17499,8 +17559,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
     'kkami-sniff.png', 'dubu-sniff.png', 'cheese-sniff.png',
     'kkami-wear-raincoat-scarf.png', 'kkami-sniff-raincoat-scarf.png', 'kkami-sleep-raincoat-scarf.png',
     'kkami-sniff-raincoat.png', 'dubu-sniff-raincoat.png', 'cheese-sniff-raincoat.png',
-    'boutique-sheet-bori.png', 'boutique-sheet-kkami.png', 'boutique-sheet-dubu.png', 'boutique-sheet-cheese.png',
-    'sniff-sheet-bori.png', 'sniff-sheet-kkami.png', 'sniff-sheet-dubu.png', 'sniff-sheet-cheese.png',
+    'preview2/patch-assets/boutique-sheet-bori.png', 'preview2/patch-assets/boutique-sheet-kkami.png', 'preview2/patch-assets/boutique-sheet-dubu.png', 'preview2/patch-assets/boutique-sheet-cheese.png',
+    'preview2/patch-assets/sniff-sheet-bori.png', 'preview2/patch-assets/sniff-sheet-kkami.png', 'preview2/patch-assets/sniff-sheet-dubu.png', 'preview2/patch-assets/sniff-sheet-cheese.png', 'preview2/patch-assets/sit-sheet-bori.png',
     'rug-pink.png', 'rug-mint.png', 'decor-frame.png',
     'sofa-mustard.png', 'sofa-navy.png', 'decor-plant.png', 'decor-lamp.png',
     'park-open-dawn.png', 'park-open-day.png', 'park-open-night.png'
