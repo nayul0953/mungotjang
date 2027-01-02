@@ -17846,7 +17846,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   }
 
   function stepHomeRoam() {
-    if (Date.now() < homeSofaRestUntil || Date.now() < homeEatRestUntil) return;
+    if (Date.now() < homeSofaRestUntil || Date.now() < homeEatRestUntil || Date.now() < homeSitRestUntil) return;
     const rPick = Math.random();
     const sofaEl = getPlacedSofaEl();
     // v41: 소파가 없을 때 가끔 바닥/러그에서 낮잠 — 소파 높이 허공에서 자는 일 없이 바닥·러그 위에서 쿨쿨
@@ -17854,7 +17854,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       walkPetToSofa(null, 7000);
       return;
     }
-    if (rPick < 0.35) {
+    if (rPick < 0.5) {
       // Sit neatly on the rug (unless touching sofa or terrarium!)
       let sx0 = 28 + Math.random() * 44;
       let sy0 = 56 + Math.random() * 14;
@@ -17868,6 +17868,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
         }
       }
       setHomePetPose('sit', sx0, sy0, getPet().kind === 'cat' ? '골골…' : '휴식 중');
+      homeSitRestUntil = Date.now() + 7000 + Math.random() * 5000;   // v64g: 앉은 자세를 7~12초는 유지 (금방 다시 걸어가 버리지 않게)
     } else {
       // Walk / chase across the rug (go around terrarium, curl up on sofa if touching it!)
       let nextX = 22 + Math.random() * 56;
@@ -18539,6 +18540,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
     });
   }
   let homeSofaRestUntil = 0;
+  let homeSitRestUntil = 0;   // v64g: 홈에서 앉은 자세를 유지하는 시간(ms 시각) — 그동안 로밍을 멈춰 앉은 모습이 잘 보이게
   let homeSofaTimer = null;
   /* v41: 소파 없을 때 바닥/러그에서 자기(허공 수면 해결) —
      방에 배치된 소파(머스터드·네이비 decor-sofa 또는 로열 골드 소파 decor-royalsofa)가 있으면 그 위에서,
