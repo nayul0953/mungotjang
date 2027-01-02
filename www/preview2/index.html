@@ -5905,7 +5905,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64o (6) — 모자 5종 · 보리 앉은 상의 25+모자 25+핀 11+목 25+신발 4 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64o (7) — 테스트 은보빈 50,000 지갑 · 본계정 잔액 보호 · 모자 5종 · 보리 앉은 상의 25+모자 25+핀 11+목 25+신발 4 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
@@ -7314,6 +7314,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
   const PET_LOCKED_KEY = 'mungotjang_pet_locked';
   const PET_NAME_KEY = 'mungotjang_pet_name';
   const COINS_KEY = 'mungotjang_coins';
+  /* preview2 전용 테스트 지갑 — 실제 은보빈(localStorage['mungotjang_coins'] · 클라우드 동기화)과 완전히 분리된 메모리 잔액.
+     preview2 를 열 때마다 50,000 으로 새로 시작하고, 어떤 경로로도 COINS_KEY 에는 쓰지 않아요. */
+  const PREVIEW2_TEST_WALLET = true;
+  const PREVIEW2_START_COINS = 50000;
+  var preview2Coins = PREVIEW2_START_COINS;
   const BOBBINS_KEY = 'mungotjang_bobbins';   // v34: 두 번째 재화 '금색 보빈'
   const CUSTOM_PATTERNS_KEY = 'mungotjang_custom_patterns';
   const DECOR_KEY = 'mungotjang_decor_state';
@@ -7338,9 +7343,18 @@ body.hunt-field-open .menu-fab { display: none !important; }
   let petPose = 'sit'; // 'sit' | 'walk' | 'sleep'
 
   function getCoins() {
+    // preview2: 테스트 지갑(메모리)만 사용 — 실제 mungotjang_coins 는 읽지 않아요
+    if (PREVIEW2_TEST_WALLET) return preview2Coins;
     return parseInt(localStorage.getItem(COINS_KEY) || '0', 10) || 0;
   }
   function addCoins(n) {
+    // preview2: 메모리 테스트 지갑만 갱신 — setLS(COINS_KEY, ...) 로 실제 잔액·클라우드에 쓰지 않아요
+    if (PREVIEW2_TEST_WALLET) {
+      const next = Math.max(0, preview2Coins + (Number(n) || 0));
+      preview2Coins = next;
+      updateCurrencyBadges();
+      return next;
+    }
     const next = Math.max(0, getCoins() + n);
     setLS(COINS_KEY, String(next));
     updateCurrencyBadges();
@@ -7352,6 +7366,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
      · 플래그가 생기면 다시 지급하지 않아요 (그 뒤에 번·쓴 은보빈은 그대로) */
   function grantEconomyV58Starter() {
     try {
+      // preview2: 테스트 지갑(preview2Coins)은 항상 50,000 — 실제 mungotjang_coins·리셋 플래그는 건드리지 않아요
+      if (PREVIEW2_TEST_WALLET) return false;
       if (localStorage.getItem(ECON_V58_RESET_KEY) === '1') return false;
       setLS(COINS_KEY, String(V58_RESET_SILVER));
       setLS(ECON_V58_RESET_KEY, '1');
@@ -7372,6 +7388,8 @@ body.hunt-field-open .menu-fab { display: none !important; }
   // v58: 구버전(물가 개편 전 · 플래그 없음) 서버 저장본을 불러왔으면 옛 잔액은 버리고 10,000 으로 리셋
   function reconcileEconomyV58AfterRestore(serverData) {
     try {
+      // preview2: 테스트 지갑은 항상 50,000 — 서버 복원이 실제 mungotjang_coins 를 10,000 으로 덮어쓰지 않아요
+      if (PREVIEW2_TEST_WALLET) return false;
       if (serverData && serverData[ECON_V58_RESET_KEY] === '1') return false;
       setLS(COINS_KEY, String(V58_RESET_SILVER));
       setLS(ECON_V58_RESET_KEY, '1');
@@ -25375,6 +25393,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
       let count = 0;
       Object.keys(src).forEach(k => {
         if (!isCloudSyncKey(k)) return;
+        if (k === COINS_KEY) return;   // preview2: 실제 은보빈 잔액은 복원으로도 건드리지 않아요 (테스트 지갑은 preview2Coins)
         let v = src[k];
         if (typeof v !== 'string') return;
         // v34: 구버전 서버 저장본에는 없을 수 있는 '금색 보빈'(mungotjang_bobbins) 병합 —
