@@ -5905,7 +5905,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
 </style>
 </head>
 <body>
-<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64o (7) — 테스트 은보빈 50,000 지갑 · 본계정 잔액 보호 · 모자 5종 · 보리 앉은 상의 25+모자 25+핀 11+목 25+신발 4 시트 (아직 반영 전 · 5초 뒤 사라져요)</div>
+<div id="preview-banner" style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#5a3d22;color:#fff8ea;font:700 12px/1.25 -apple-system,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;opacity:.92;">🧪 미리보기 v64p (8) — 보리 앉은 DIY 7종(원단·실색 반영) + 부티크 90종 · 테스트 은보빈 50,000 (아직 반영 전 · 5초 뒤 사라져요)</div>
 <script>setTimeout(function(){var b=document.getElementById('preview-banner'); if(b&&b.parentNode) b.parentNode.removeChild(b);},5000);</script>
 <div class="app-shell">
   <div class="stitch-frame">
@@ -8968,6 +8968,156 @@ body.hunt-field-open .menu-fab { display: none !important; }
     </div>`;
   }
 
+  /* v64p: 보리 앉은 모습 DIY 7종 — 승인 미리보기에서 추출한 투명 파츠 시트(sit-diy-bori.png · 512px 칸 6종)
+     + 마스크 시트(sit-diy-mask-bori.png · R=원단, G=실색 스티치, 그 밖=단추 등 고정 디테일).
+     원단 색·무늬는 fabricRecolorPixels(기존 로직)로, 실색은 라벨 3 스펙으로 함께 염색해요.
+     부츠는 앉은 발 실루엣 실측 좌표(SIT_BOOTS · 256 박스, 행 2px)로 도트 SVG를 그려요. */
+  const DIY_SIT_INDEX = { raincoat: 0, vest: 1, overalls: 2, padding: 3, scarf: 4, bandana: 5 };
+  const DIY_SIT_SHEET = 'preview2/patch-assets/sit-diy-bori.png';
+  const DIY_SIT_MASK = 'preview2/patch-assets/sit-diy-mask-bori.png';
+  const DIY_SIT_CELL = 512;
+  const diySitRecolorCache = new Map();
+  const diySitRecolorPending = new Map();
+  function diySitThreadHex(item) {
+    return (item && typeof item.threadColor === 'string' && /^#[0-9a-f]{6}$/i.test(item.threadColor.trim()))
+      ? item.threadColor.trim() : '';
+  }
+  function scheduleDiySitRecolor(idx, key, spec, threadHex) {
+    if (diySitRecolorCache.has(key) || diySitRecolorPending.has(key)) return;
+    diySitRecolorPending.set(key, true);
+    Promise.all([fabricLoadImage(DIY_SIT_SHEET), fabricLoadImage(DIY_SIT_MASK)]).then(imgs => {
+      const sheetImg = imgs[0], maskImg = imgs[1];
+      if (!sheetImg || !maskImg) return null;
+      const W = DIY_SIT_CELL, H = DIY_SIT_CELL;
+      const cropPixels = (img) => {
+        const c = fabricMakeCanvas(W, H);
+        const ctx = c.getContext('2d');
+        if (!ctx) return null;
+        ctx.drawImage(img, idx * W, 0, W, H, 0, 0, W, H);
+        return ctx.getImageData(0, 0, W, H).data;
+      };
+      const px = cropPixels(sheetImg);
+      const mk = cropPixels(maskImg);
+      if (!px || !mk) return null;
+      const labels = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) {
+        if (mk[i * 4 + 1] > 128) labels[i] = 3;        // G = 실색 스티치
+        else if (mk[i * 4] > 128) labels[i] = 1;       // R = 원단
+      }
+      const specs = {};
+      if (spec) specs[1] = Object.assign({}, spec, { patternScale: 2 });   // 512px 칸이라 무늬 주기도 2배
+      if (threadHex) specs[3] = { colorHex: threadHex, stripeHex: threadHex, pattern: 'plain' };
+      const out = fabricRecolorPixels(px, labels, W, H, specs);
+      const c = fabricMakeCanvas(W, H);
+      const ctx = c.getContext('2d');
+      if (!ctx || typeof ctx.createImageData !== 'function') return null;
+      const id = ctx.createImageData(W, H);
+      id.data.set(out);
+      ctx.putImageData(id, 0, 0);
+      const dataUrl = c.toDataURL('image/png');
+      return (typeof dataUrl === 'string' && dataUrl.indexOf('data:image') === 0) ? dataUrl : null;
+    }).then(dataUrl => {
+      diySitRecolorPending.delete(key);
+      if (dataUrl) {
+        diySitRecolorCache.set(key, dataUrl);
+        try { notifyFabricRecolorReady(); } catch (e) {}
+      }
+    }).catch(() => { diySitRecolorPending.delete(key); });
+  }
+  function diySitPartHTML(item, slot) {
+    if (!item) return '';
+    const idx = DIY_SIT_INDEX[item.patternId];
+    if (idx === undefined) return '';
+    const zv = slot === 'neck' ? 5 : 3;
+    const baseStyle = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${zv};`;
+    const spec = (typeof fabricRecolorSpecForItem === 'function') ? fabricRecolorSpecForItem(item) : null;
+    const threadHex = diySitThreadHex(item);
+    if (spec || threadHex) {
+      const key = [item.patternId,
+        spec ? fabricRecolorKey('F', spec.colorHex, spec.pattern, spec.stripeHex) : 'F-',
+        threadHex || 'T-'].join('|');
+      if (diySitRecolorCache.has(key)) {
+        return `<img data-walk-overlay="bob" src="${diySitRecolorCache.get(key)}" alt="" aria-hidden="true" style="${baseStyle}object-fit:contain;image-rendering:auto;"/>`;
+      }
+      scheduleDiySitRecolor(idx, key, spec, threadHex);
+    }
+    return `<div data-walk-overlay="bob" aria-hidden="true" style="${baseStyle}background-image:url('${DIY_SIT_SHEET}');background-repeat:no-repeat;background-size:600% 100%;background-position:${idx * 20}% 0%;image-rendering:auto;"></div>`;
+  }
+  // 앉은 발 실루엣 실측 (bori-sit.png 알파 런 → 256 박스 좌표 · 행 높이 2px · 각 행 [왼쪽 x, 오른쪽 x])
+  const SIT_BOOTS = {
+    front_far:  { top: 224, rows: [[52,76],[50,77],[48,78],[46,78],[50,74],[44,78],[42,76],[42,76],[42,75],[42,70],[45,70],[46,68],[47,67]] },
+    front_near: { top: 220, rows: [[94,126],[92,128],[90,130],[88,132],[86,133],[90,130],[86,133],[84,132],[83,131],[90,131],[95,131],[95,130],[95,129],[95,129],[95,128],[97,126],[99,122]] },
+    hind:       { top: 226, rows: [[140,176],[141,180],[142,183],[144,184],[146,182],[143,184],[144,182],[144,179],[145,175],[146,171],[147,167]] }
+  };
+  function diySitBootsOverlayHTML(item) {
+    if (!item || item.patternId !== 'boots') return '';
+    const fObj = fabricWithColor(item.fabricId, item.fabricColor, item.fabricStripe, item.fabricPattern);
+    const base = (fObj && fObj.base) || item.fabricColor || '#f4eee2';
+    const stripe = (fObj && fObj.stripe) || darkenHex(base, 0.18);
+    const ftype = (fObj && fObj.type) || 'plain';
+    const thread = item.threadColor || '#5e4535';
+    const OUTLINE = '#5a4131';
+    const mix = (a, b, t) => {
+      const pa = /^#?([0-9a-f]{6})$/i.exec(a || ''), pb = /^#?([0-9a-f]{6})$/i.exec(b || '');
+      if (!pa || !pb) return a;
+      const na = parseInt(pa[1], 16), nb = parseInt(pb[1], 16);
+      const ch = sh => Math.round(((na >> sh) & 255) * (1 - t) + ((nb >> sh) & 255) * t);
+      return '#' + [16, 8, 0].map(sh => ch(sh).toString(16).padStart(2, '0')).join('');
+    };
+    const fabricCell = (gx, gy) => {
+      let c = base;
+      if (ftype === 'check') {
+        const vx = (gx % 4) < 2, hy = (gy % 4) < 2;
+        if (vx && hy) c = stripe;
+        else if (vx || hy) c = mix(base, stripe, 0.55);
+      } else if (ftype === 'stripe') {
+        if ((gx % 4) >= 2) c = mix(base, stripe, 0.75);
+      } else if (ftype === 'denim') {
+        if ((gx + gy) % 4 === 0) c = mix(base, stripe, 0.8);
+        else if ((gx - gy + 64) % 4 === 2) c = mix(base, '#ffffff', 0.10);
+      } else if (ftype === 'dots') {
+        if ((gx % 4 === 1 && gy % 4 === 1) || (gx % 4 === 3 && gy % 4 === 3)) c = stripe;
+      } else if (gx % 2 === 1) c = darkenHex(base, 0.05);
+      return c;
+    };
+    const boot = (def, far) => {
+      const spans = def.rows, Hr = spans.length;
+      const inSpan = (gy, x) => gy >= 0 && gy < Hr && x >= spans[gy][0] && x <= spans[gy][1];
+      const cellColor = (x, gy) => {
+        const gx = Math.round((x - spans[gy][0]) / 2);
+        const edge = !inSpan(gy - 1, x) || !inSpan(gy + 1, x) || !inSpan(gy, x - 2) || !inSpan(gy, x + 2);
+        if (edge) return OUTLINE;
+        if (gy < 2) {   // 뽀글이 커프 + 아랫줄 실색 스티치 (앉은 발은 짧아서 커프 2행)
+          if (gy === 1) return gx % 2 === 0 ? thread : mix('#f3e3cb', stripe, 0.35);
+          const hsh = (gx * 7 + gy * 13) % 9;
+          return mix(hsh === 0 ? '#e2c69e' : (hsh === 4 ? '#f3dfc0' : '#fdf0da'), stripe, 0.30);
+        }
+        if (gy >= Hr - 1) return gx % 3 === 0 ? '#6b4630' : '#7a5238';   // 밑창 1행
+        if (gy === 2 && gx % 2 === 1) return thread;
+        let c = fabricCell(gx, gy);
+        if (x <= spans[gy][0] + 2) c = mix(c, '#ffffff', 0.16);
+        if (x >= spans[gy][1] - 3) c = darkenHex(c, 0.13);
+        return c;
+      };
+      let rowsHTML = '';
+      for (let gy = 0; gy < Hr; gy++) {
+        const y = def.top + gy * 2;
+        const sx0 = spans[gy][0], sx1 = spans[gy][1];
+        let rects = '', runStart = sx0, runColor = cellColor(sx0, gy);
+        for (let x = sx0 + 2; x <= sx1 + 2; x += 2) {
+          const c = x <= sx1 ? cellColor(x, gy) : null;
+          if (c !== runColor) {
+            rects += `<rect x="${runStart}" y="${y}" width="${x - runStart}" height="2" fill="${runColor}"/>`;
+            runStart = x; runColor = c;
+          }
+        }
+        rowsHTML += rects;
+      }
+      return `<g${far ? ' opacity="0.92"' : ''}>${rowsHTML}</g>`;
+    };
+    return `<div data-walk-overlay="bob" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;"><svg viewBox="0 0 256 256" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;">${boot(SIT_BOOTS.hind, true)}${boot(SIT_BOOTS.front_far, true)}${boot(SIT_BOOTS.front_near, false)}</svg></div>`;
+  }
+
   // 진짜 고퀄 도트 조합 스프라이트 (두 아이템을 한 몸처럼 직접 그린 그림 — SVG 블록 오버레이 대신 사용!)
   const BOUTIQUE_REAL_COMBOS = {
     bori: {
@@ -10053,16 +10203,23 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const boriSitAccId = boriSitDoneId(eq && eq.acc);
     const boriSitNeckId = boriSitDoneId(eq && eq.neck);
     const boriSitShoesId = boriSitDoneId(eq && eq.shoes);
-    const diySitCombo = !!(diyTopItem && diyTopItem.patternId === 'raincoat'
-      && diyNeckItem && diyNeckItem.patternId === 'scarf');
     const sitSlotsOk = (!eq.top || !!boriSitTopId) && (!eq.hat || !!boriSitHatId) && (!eq.acc || !!boriSitAccId)
       && (!eq.neck || !!boriSitNeckId) && (!eq.shoes || !!boriSitShoesId);   // 앉은 칸 없는 아이템이 섞이면 기존 폴백
-    // 부티크 상의가 있으면 DIY 옷(비옷+목도리 전용 앉기 그림 포함)과 겹치지 않을 때만 앉은 상의 칸을 써요
-    const sitBaseOk = boriSitTopId ? (!hasDiyClothes && !diyShoesItem)
-      : (diySitCombo || (!hasDiyClothes && !diyShoesItem));
+    /* v64p: 보리 앉은 DIY 7종(상의 4·목 2·부츠) — 투명 파츠+마스크로 맨몸 앉은 도트 위에 겹쳐요 (조합 포함).
+       부티크 모자·핀과는 앉은 시트 오버레이로 함께, 부티크 상의와는 전체 칸 베이스 위에 DIY 목·부츠만 얹어요.
+       같은 슬롯 부티크와 겹치거나 DIY 모자·앉은 파츠 없는 DIY 옷이 섞이면 기존 폴백 유지. */
+    const diySitTopItem = (diyTopItem && DIY_SIT_INDEX[diyTopItem.patternId] !== undefined) ? diyTopItem : null;
+    const diySitNeckItem = (diyNeckItem && DIY_SIT_INDEX[diyNeckItem.patternId] !== undefined) ? diyNeckItem : null;
+    const hasDiySit = !!(diySitTopItem || diySitNeckItem || diyShoesItem);
+    const diySitConflict = !!diyHatItem || (!!diyTopItem && !diySitTopItem) || (!!diyNeckItem && !diySitNeckItem)
+      || (!skipBoutique && ((!!eq.top && !!diySitTopItem) || (!!eq.neck && !!diySitNeckItem) || (!!eq.shoes && !!diyShoesItem)));
+    const useDiySit = mode === 'sit' && p.id === 'bori' && hasDiySit && !diySitConflict && (skipBoutique || sitSlotsOk);
+    const sitBaseOk = useDiySit || (boriSitTopId ? (!hasDiyClothes && !diyShoesItem)
+      : (!hasDiyClothes && !diyShoesItem));
     const useSitSheet = (!!boriSitTopId || !!boriSitHatId || !!boriSitAccId || !!boriSitNeckId || !!boriSitShoesId)
       && sitSlotsOk && sitBaseOk;
-    if (useSitSheet && !hasDiyClothes) realPick = null;   // 아이템 칸이 베이스가 되지 않게 — 맨몸 앉은 도트 + 앉은 상의·모자·핀·목·신발 오버레이
+    const useSitArt = useSitSheet || useDiySit;
+    if ((useSitSheet && !hasDiyClothes) || useDiySit) realPick = null;   // 아이템 칸이 베이스가 되지 않게 — 맨몸 앉은 도트 + 오버레이
     const realId = realPick ? realPick.id : '';
     const realSlot = realPick ? realPick.slot : '';
     let coveredSlots = [];
@@ -10075,6 +10232,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
     const useSitTopFull = !!(useSitSheet && boriSitTopId);
     if (useSitTopFull) {
       base = sitTopFullHTML(boriSitTopId, sz, p.name);
+    } else if (useDiySit) {
+      // v64p: DIY 앉은 파츠는 맨몸 앉은 도트(bori-sit.png)와 같은 좌표계 — 베이스는 맨몸 앉은 모습 그대로
+      base = `<div data-nat-face="left" style="position:relative;width:${sz}px;height:${sz}px;display:inline-flex;align-items:flex-end;justify-content:center;">
+          <img src="${petLookApply('bori-sit.png', 'bori-sit.png', lookOv)}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(50,32,16,0.22));"/>
+        </div>`;
     } else if (comboHit) {
       petBaseSniffArt = (mode === 'sniff');
       const bqPoseCls = mode === 'sleep' ? ' class="boutique-sleep"' : (mode === 'sit' ? ' class="boutique-sit"' : (mode === 'sniff' ? ' class="sniff-gentle"' : ''));
@@ -10107,7 +10269,10 @@ body.hunt-field-open .menu-fab { display: none !important; }
     // v64g: 앉은 자세(sit) DIY 부츠용 — 이번 베이스가 보리 전용 앉기 도트면 그 종류를 넘겨요 (서 있는 도트일 땐 '')
     const sitSprite = (mode === 'sit') ? (petBaseSitSprite || (/bori-sit(-blink)?-raincoat/.test(base) ? 'raincoat' : (/bori-sit(-blink)?\.png/.test(base) ? 'plain' : ''))) : '';
     if (skipBoutique) {
-      if (diyShoesItem && mode !== 'sniff') base = base.replace(/<\/div>\s*$/, `${diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite)}</div>`);
+      if (useDiySit) {
+        const diySitOverlays = [diySitPartHTML(diySitTopItem, 'top'), diySitBootsOverlayHTML(diyShoesItem), diySitPartHTML(diySitNeckItem, 'neck')].filter(Boolean).join('');
+        if (diySitOverlays) base = base.replace(/<\/div>\s*$/, `${diySitOverlays}</div>`);
+      } else if (diyShoesItem && mode !== 'sniff') base = base.replace(/<\/div>\s*$/, `${diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite)}</div>`);
       const skipped = tagNatFace(wrapPetQuality(base, sz, bestAcc, p.id, qCatAcc));
       return mode === 'walk' ? walkAnimWrap(skipped, p.id, sz) : skipped;
     }
@@ -10121,17 +10286,20 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const partId = eq[sl];
       if (!partId) return;
       const partItem = boutiqueItemById(partId);
-      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv, useSitSheet));
+      if (partItem) bqParts.push(boutiquePartOverlayHTML(p.id, partItem, sz, sl, mode, sniffArtBase, lookOv, useSitArt));
     });
     const sleepZzz = (mode === 'sleep' ? sleepZzzHTML(sz) : '');
     const overlays = [
       bqParts.join(''),
-      // v62: DIY 부츠 — 부티크 신발(eq.shoes)이 없을 때만 (같은 슬롯 1개 규칙)
-      (diyShoesItem && !eq.shoes) ? diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite) : '',
-      item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
-      accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
+      // v64p: 보리 앉은 DIY 파츠(상의·목) — 원단 색·무늬·실색 반영 투명 파츠
+      useDiySit ? diySitPartHTML(diySitTopItem, 'top') : '',
+      useDiySit ? diySitPartHTML(diySitNeckItem, 'neck') : '',
+      // v62: DIY 부츠 — 부티크 신발(eq.shoes)이 없을 때만 (같은 슬롯 1개 규칙) · v64p: 앉은 모습은 SIT_BOOTS 좌표
+      (diyShoesItem && !eq.shoes) ? (useDiySit ? diySitBootsOverlayHTML(diyShoesItem) : diyBootsOverlayHTML(p.id, diyShoesItem, sz, mode, sitSprite)) : '',
+      !useDiySit && item && getItemSlot(item) === 'top' && realSlot !== 'top' ? customItemOverlayHTML(p.id, item, sz, 'top', mode) : '',
+      !useDiySit && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck' ? customItemOverlayHTML(p.id, accItem, sz, 'neck', mode) : '',
       // v38: 부티크 옷(base) + DIY 목도리/손수건 → 실제 도트 파츠를 그대로 얹어요 (예전엔 아예 안 보였어요)
-      realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck'
+      !useDiySit && realId && accItem && getItemSlot(accItem) === 'neck' && realSlot !== 'neck'
         ? (mode === 'sniff' ? `<div class="diy-neck-sniff diy-neck-sniff-${p.id}">${diyNeckPartOverlayHTML(p.id, accItem, sz)}</div>` : diyNeckPartOverlayHTML(p.id, accItem, sz)) : '',
       hatItem && realSlot !== 'hat' ? customItemOverlayHTML(p.id, hatItem, sz, 'hat', mode) : '',
       sleepZzz
@@ -10550,10 +10718,11 @@ body.hunt-field-open .menu-fab { display: none !important; }
       const ratio = Math.max(0.45, Math.min(1.35, L / ref[k]));
       let r = rgb[0] * ratio, g = rgb[1] * ratio, b = rgb[2] * ratio;
       const pat = sp.pattern || 'plain';
+      const ps = (typeof sp.patternScale === 'number' && sp.patternScale > 0) ? sp.patternScale : 1;   // v64p: 고해상도 칸(512px) 무늬 주기 배율
       let inPat = false;
-      if (pat === 'stripe') inPat = (x % stl.stripe.period) < stl.stripe.on;
-      else if (pat === 'check') inPat = ((x % stl.check.period) < stl.check.on) || ((y % stl.check.period) < stl.check.on);
-      else if (pat === 'dot') { const dx = (x % stl.dot.grid) - stl.dot.grid / 2, dy = (y % stl.dot.grid) - stl.dot.grid / 2; inPat = (dx * dx + dy * dy) <= stl.dot.radius * stl.dot.radius; }
+      if (pat === 'stripe') inPat = (x % (stl.stripe.period * ps)) < stl.stripe.on * ps;
+      else if (pat === 'check') inPat = ((x % (stl.check.period * ps)) < stl.check.on * ps) || ((y % (stl.check.period * ps)) < stl.check.on * ps);
+      else if (pat === 'dot') { const dx = (x % (stl.dot.grid * ps)) - stl.dot.grid * ps / 2, dy = (y % (stl.dot.grid * ps)) - stl.dot.grid * ps / 2; inPat = (dx * dx + dy * dy) <= (stl.dot.radius * ps) * (stl.dot.radius * ps); }
       if (inPat) {
         const a = (pat === 'dot') ? 0.5 : 0.45;
         r = r * (1 - a) + st[0] * ratio * a;
@@ -12773,7 +12942,7 @@ body.hunt-field-open .menu-fab { display: none !important; }
   function getAdminBalance() { return Object.assign({}, BALANCE_DEFAULTS); }
 
   const BUG_REPORT_COLLECTION = 'bug_reports';
-  const APP_VERSION = 'v64o-preview2';   // preview2 전용(상의 포함 5종 패치 49659b58 검증) — v64o: 보리 앉은 상의 승인 미리보기 칸 전체(얼굴+옷) 베이스로 교체 (sit-top-bori.png) — 옷만 추출해 얹던 방식 폐기, 모자·핀·목·신발 오버레이는 그대로   // v64n: 보리 앉은 시트 96px→256px 칸 고해상도 재추출 (상의·목·신발 원본 해상도, 미리보기 퀄리티 유지)   // v64m: 보리 앉은 모습 동그라미 5칸 참고 이미지 재반영 (t05 트래퍼 모자·스트랩, t09 후드 판초, t12 작은 금무늬·리본, 조합 모자·케이프·부츠 / 화관·세일러카라·캔디양말 정렬)   // v64l: 보리 앉은 모습 상의 25종 참고 이미지 반영 (t03 곰후드 귀·얼굴 구멍, t05 트래퍼 모자 포함, t10 분홍 튜튜 등 전 칸 정렬·형태 수정)   // v64k: 보리 앉은 모습 t03 곰후드 올인원 후드 맞춤 수정 (얼굴 구멍 확대·곰 귀 대칭)   // v64i: 보리 앉은 모습 상의 25종(t01~t25) sit 시트 칸 추가 — 상의+모자·핀·목·신발 조합 착용 포함, 얼굴은 앉은 베이스 그대로   // v64h: 보리 앉은 모습 목소품 25종(n01~n25) + 신발 4종(a22~a25, 앞발+뒷발) sit 시트 칸 추가 — 모자·핀·목·신발 조합 착용 포함   // v64g: 보리 앉은 모습 모자·핀 시트(sit-sheet-bori.png · 모자 25종 + 핀 11종 a07·a08·a09·a10·a11·a12·a13·a16·a17·a19·a20) + 모자 5종(h03 니트 캡·h05 트래퍼 캡·h10 산타 캡·h14 개구리 후드 캡·h19 꽃 화관) 얼굴 링 제거 — 기존 화풍 유지 생성 편집으로 머리 위에 얹는 캡 형태로 교체 (부티크·파츠·킁킁 시트 + 마스크)   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
+  const APP_VERSION = 'v64p-preview2';   // preview2 전용(v64p DIY 7종 패치 779b2ec0 반영) — v64p: 보리 앉은 모습 DIY 7종(상의 raincoat·vest·overalls·padding, 목 scarf·bandana, 부츠) 투명 파츠+마스크(sit-diy-bori.png 512px 칸) 통합 — 원단 색·무늬·실색 스티치 반영, 상의+목+신발 조합 포함   // v64o: 보리 앉은 상의 승인 미리보기 칸 전체(얼굴+옷) 베이스로 교체 (sit-top-bori.png) — 옷만 추출해 얹던 방식 폐기, 모자·핀·목·신발 오버레이는 그대로   // v64n: 보리 앉은 시트 96px→256px 칸 고해상도 재추출 (상의·목·신발 원본 해상도, 미리보기 퀄리티 유지)   // v64m: 보리 앉은 모습 동그라미 5칸 참고 이미지 재반영 (t05 트래퍼 모자·스트랩, t09 후드 판초, t12 작은 금무늬·리본, 조합 모자·케이프·부츠 / 화관·세일러카라·캔디양말 정렬)   // v64l: 보리 앉은 모습 상의 25종 참고 이미지 반영 (t03 곰후드 귀·얼굴 구멍, t05 트래퍼 모자 포함, t10 분홍 튜튜 등 전 칸 정렬·형태 수정)   // v64k: 보리 앉은 모습 t03 곰후드 올인원 후드 맞춤 수정 (얼굴 구멍 확대·곰 귀 대칭)   // v64i: 보리 앉은 모습 상의 25종(t01~t25) sit 시트 칸 추가 — 상의+모자·핀·목·신발 조합 착용 포함, 얼굴은 앉은 베이스 그대로   // v64h: 보리 앉은 모습 목소품 25종(n01~n25) + 신발 4종(a22~a25, 앞발+뒷발) sit 시트 칸 추가 — 모자·핀·목·신발 조합 착용 포함   // v64g: 보리 앉은 모습 모자·핀 시트(sit-sheet-bori.png · 모자 25종 + 핀 11종 a07·a08·a09·a10·a11·a12·a13·a16·a17·a19·a20) + 모자 5종(h03 니트 캡·h05 트래퍼 캡·h10 산타 캡·h14 개구리 후드 캡·h19 꽃 화관) 얼굴 링 제거 — 기존 화풍 유지 생성 편집으로 머리 위에 얹는 캡 형태로 교체 (부티크·파츠·킁킁 시트 + 마스크)   // v64 반영분: 초반 5개 사냥터 전용 몹 11종 · 강함 3단계 · 이름표 4색 · 히든 스폰 · 도감 35종(12줄·3페이지)
   const BUG_REPORT_CATEGORIES = [
     { id: 'bug', label: '오류/버그' },
     { id: 'ui', label: '화면 깨짐' },
